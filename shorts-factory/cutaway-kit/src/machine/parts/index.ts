@@ -179,7 +179,8 @@ const condenser: Builder = ({part, mat}) => {
   const curve = roundedPath(pts, pitch / 2);
   const g = new THREE.Group();
   g.add(mesh(tubeAlong(curve, r, 60, 10), mat()));
-  // vertical wire rods on both faces
+  // vertical wire rods on both faces; wire 0 leaves them off (an evaporator coil)
+  if (part.wire === 0) return {root: g, curve};
   const rods: THREE.BufferGeometry[] = [];
   const n = Math.max(4, Math.round(w / 0.035));
   for (let i = 0; i < n; i++) {

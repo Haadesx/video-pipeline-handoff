@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Writes src/data/machine-fridge.json, the MachineFilm sample ("How a refrigerator
-keeps food cold"). Placeholder caption lines until narration exists.
-usage: python3 tools/make_machine_fridge.py [OUT.json]"""
+"""Writes src/data/machine-fridge.plan.json, the MachineFilm sample plan ("How a
+refrigerator keeps food cold"), one shot per beat of the fridge episode's clock.json.
+Times are word references ("w:boils") that tools/episode_to_machine.py resolves:
+  python3 tools/make_machine_fridge.py
+  python3 tools/episode_to_machine.py EPISODE_DIR src/data/machine-fridge.plan.json src/data/machine-fridge.json
+usage: python3 tools/make_machine_fridge.py [OUT_PLAN.json]"""
 import json, os, sys
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "src", "data", "machine-fridge.json")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "src", "data", "machine-fridge.plan.json")
 P=[]
 def part(**k): P.append(k)
 # --- fridge body
 part(id="cabinet",type="cabinet",pos=[0,0.93,0],size=[0.75,1.8,0.7],wall=0.05,material="enamel",color="#bcd8e4")
-part(id="liner",type="cabinet",pos=[0,0.93,0.012],size=[0.64,1.68,0.6],wall=0.012,material="white_plastic",color="#dfe9ee")
+part(id="liner",type="cabinet",pos=[0,0.93,0.012],size=[0.64,1.68,0.6],wall=0.012,material="white_plastic",color="#c7d6de")
 part(id="door",type="door",pos=[0,0.93,0.386],size=[0.75,1.8,0.07],hinge="left",swing=110,bins=3,material="enamel",color="#bcd8e4")
 part(id="lamp",type="lamp",pos=[0,1.70,0.12],radius=0.022,intensity=0.8)
 for i,y in enumerate([0.52,0.92,1.27]):
     part(id=f"shelf{i+1}",type="shelf",pos=[0,y,0.02],size=[0.62,0.01,0.56])
-part(id="apple1",type="apple",pos=[-0.2,0.57,0.06],radius=0.045)
-part(id="apple2",type="apple",pos=[-0.1,0.57,0.14],radius=0.043,color="#7cb342")
-part(id="apple3",type="apple",pos=[-0.16,0.57,-0.06],radius=0.045)
-part(id="carton",type="carton",pos=[0.16,0.625,-0.04],size=[0.08,0.21,0.08])
+part(id="apple1",type="apple",pos=[-0.22,0.57,0.1],radius=0.045)
+part(id="apple2",type="apple",pos=[-0.13,0.57,0.17],radius=0.043,color="#7cb342")
+part(id="apple3",type="apple",pos=[-0.21,0.57,-0.08],radius=0.045)
+part(id="carton",type="carton",pos=[-0.06,0.625,0.0],size=[0.08,0.21,0.08])
 part(id="bottle",type="bottle",pos=[-0.18,1.055,-0.02],radius=0.036,height=0.26)
 part(id="cheese",type="box",pos=[0.12,0.96,0.06],size=[0.16,0.07,0.11],material="food",color="#f2c94c",bevel=0.012)
 part(id="jar",type="can",pos=[0.14,1.33,-0.04],radius=0.042,height=0.11,material="food",color="#d94f3d")
 # --- evaporator inside (top back)
 part(id="evap_plate",type="box",pos=[0,1.52,-0.295],size=[0.56,0.36,0.012],material="brushed_steel",bevel=0.004)
-part(id="evaporator",type="condenser",pos=[0,1.52,-0.27],size=[0.5,0.3,0.02],rows=6,radius=0.006,material="brushed_steel")
+part(id="evaporator",type="condenser",pos=[0,1.52,-0.27],size=[0.5,0.3,0.02],rows=7,radius=0.0065,wire=0,material="copper",color="#c9d4dc")
 # --- back of the fridge
 part(id="condenser",type="condenser",pos=[0,1.0,-0.42],size=[0.6,1.2,0.03],rows=12,radius=0.0065)
 part(id="compressor",type="compressor",pos=[0.12,0.17,-0.52],radius=0.11,height=0.25)
@@ -36,80 +39,113 @@ part(id="suction",type="tube",points=[[-0.25,1.37,-0.27],[-0.25,1.30,-0.31],[-0.
 part(id="air_left",type="path",points=[[-0.18,1.38,-0.2],[-0.18,1.2,-0.05],[-0.18,1.02,0.12],[-0.18,0.98,0.22]],bend=0.1)
 part(id="air_right",type="path",points=[[0.05,1.38,-0.2],[0.05,1.15,-0.04],[0.05,0.64,0.12],[0.05,0.58,0.24]],bend=0.12)
 part(id="air_low",type="path",points=[[-0.25,0.9,-0.22],[-0.25,0.72,-0.05],[-0.25,0.62,0.2]],bend=0.1)
-# --- a person for scale
-part(id="person",type="figure",pos=[1.45,0.98,0.75],rot=[0,-125,0],height=1.75,pose="stand",color="#d8d2c8")
+# --- cover over the evaporator (slides out in s03)
+part(id="evap_cover",type="box",pos=[0,1.52,-0.235],size=[0.6,0.36,0.014],material="white_plastic",color="#e6edf1",bevel=0.006)
+# --- heat leaving the milk, and cold air spilling out of the open door (invisible paths)
+part(id="heat_milk",type="path",points=[[-0.06,0.76,0.0],[-0.06,0.95,-0.08],[-0.04,1.18,-0.18],[-0.02,1.40,-0.245]],bend=0.12)
+for i,x in enumerate([-0.2,0.0,0.2]):
+    part(id=f"spill{i+1}",type="path",points=[[x,1.05-0.25*i,0.12],[x,1.0-0.25*i,0.42],[x,0.7-0.2*i,0.72],[x,0.12,0.98],[x,0.04,1.4]],bend=0.15)
 
-HOT=["#ff4a1c","#ff8a2a"]
+
+HOT=["#ff3d1a","#ff6a1a"]
+COLD=["#bff1ff","#7fe0ff"]
 A=[]
-A.append(dict(type="open",part="door",at=3.5,dur=1.3))
-A.append(dict(type="glow",part="lamp",at=3.7,out=49.7,level=1.0))
-A.append(dict(type="close",part="door",at=49.3,dur=1.2))
-A.append(dict(type="pump",part="compressor",at=0,rate=2.6))
-A.append(dict(type="spin",part="fan",at=0,axis="z",rps=1.6))
-A.append(dict(type="flow",part="air_left",at=6.0,out=46.0,colors=["#bff1ff","#7fe0ff"],speed=0.3,count=12,size=0.007,shape="dash"))
-A.append(dict(type="flow",part="air_right",at=6.3,out=46.0,colors=["#bff1ff","#7fe0ff"],speed=0.3,count=16,size=0.007,shape="dash"))
-A.append(dict(type="flow",part="air_low",at=6.6,out=46.0,colors=["#bff1ff","#7fe0ff"],speed=0.27,count=10,size=0.007,shape="dash"))
-inside=["cabinet","liner","door","shelf1","shelf2","shelf3","apple1","apple2","apple3","carton","bottle","cheese","jar","evap_plate","evaporator"]
-A.append(dict(type="section",parts=inside,axis="x",side="+",from_=0.55,to=0.0,at=10.0,dur=1.8,out=12.9,cap="#f0a23a"))
-A.append(dict(type="section",parts=["compressor"],axis="x",side="+",from_=0.3,to=0.12,at=13.3,dur=1.2,out=46.0,cap="#e8603c"))
-A.append(dict(type="flow",part="discharge",at=13.0,colors=["#ff3d1a","#ff6a1a"],speed=0.3))
-A.append(dict(type="flow",part="condenser",at=13.0,colors=["#ff5a1c","#ff9a2e","#ffc24d","#ffd98a"],speed=0.35,count=70))
-A.append(dict(type="flow",part="liquid_line",at=13.0,colors=["#ffc65a","#ffd98a","#41d2ff","#7fe8ff"],stops=[0,0.45,0.55,1],speed=0.22,count=12))
-A.append(dict(type="flow",part="evaporator",at=13.0,colors=["#6fe3ff","#38b6ff","#2c8cff"],speed=0.28,count=30,reverse=True))
-A.append(dict(type="flow",part="suction",at=13.0,colors=["#4aa8ff","#7cc4ff","#a8d6ff"],speed=0.32,count=40))
-A.append(dict(type="glow",part="discharge",at=16.3,out=21.0,color="#ff5a1c",level=0.9,pulse=1.2))
-A.append(dict(type="glow",part="condenser",at=19.4,out=27.5,color="#ff6a1c",level=0.75,pulse=0.7))
-A.append(dict(type="shimmer",part="condenser",at=19.2,out=31.5,height=0.45))
-A.append(dict(type="shimmer",part="condenser",at=52.6,height=0.45))
-A.append(dict(type="glow",part="condenser",at=52.8,color="#ff6a1c",level=0.6,pulse=0.7))
-A.append(dict(type="frost",part="evap_plate",at=33.5,dur=5.5))
-A.append(dict(type="frost",part="evaporator",at=34.0,dur=5.0))
-A.append(dict(type="glow",part="evap_plate",at=35.2,out=39.0,color="#5fd8ff",level=0.35))
-for a in A:
-    if "from_" in a: a["from"]=a.pop("from_")
+def anim(**k):
+    if "from_" in k: k["from"]=k.pop("from_")
+    A.append(k)
+# s01-s02: door hangs open, warm milk gives off its heat
+anim(type="open",part="door",at=-0.6,dur=0.4)
+anim(type="glow",part="lamp",at=0,level=1.0)
+anim(type="glow",part="carton",at=0.2,out="w:Boiling",color="#ff7a2a",level=0.35,pulse=0.6)
+anim(type="flow",part="heat_milk",at="w:heat@s02_heat",out="e:s02_heat",colors=["#ff8a2a","#ffb347","#ffd27a"],speed=0.12,count=14,size=0.012,shape="dot")
+anim(type="pump",part="compressor",at=0,rate=2.6)
+anim(type="spin",part="fan",at=0,axis="z",rps=1.6)
+# s03: cover slides out, blue liquid creeps through the coiled pipe
+anim(type="move",part="evap_cover",at="w:Hidden+0.25",dur=1.0,by=[0,0,0.6],ease="standard")
+anim(type="disappear",part="evap_cover",at="w:Hidden+1.0",dur=0.4)
+anim(type="flow",part="evaporator",at="w:pipe",colors=["#6fe3ff","#38b6ff","#2c8cff"],speed=0.16,count=30,reverse=True)
+# s04-s05: it boils at -26 C, colder than the freezer
+anim(type="flow",part="evaporator",at="w:strange",colors=["#2f8cff","#6fc4ff"],speed=0.09,count=46,size=0.0065,shape="dot")
+anim(type="frost",part="shelf3",at="s:s04_boils",dur=3.0)
+anim(type="glow",part="evaporator",at="w:strange",out="e:s05_colder",color="#5fd8ff",level=0.45,pulse=1.4)
+# s06-s07: heat streams into the pipe, the milk cools
+anim(type="flow",part="heat_milk",at="s:s06_soak",out="e:s07_milk",colors=["#ff8a2a","#ffb347","#ffd27a"],speed=0.22,count=22,size=0.012,shape="dot")
+anim(type="glow",part="carton",at="w:warmth",out="e:s07_milk",color="#5fc8ff",level=0.3)
+anim(type="frost",part="carton",at="w:warmth",dur=2.6)
+for k,p in enumerate(["air_left","air_right","air_low"]):
+    anim(type="flow",part=p,at=f"s:s07_milk+{0.3*k:.1f}",out="e:s16_loop",colors=COLD,speed=0.3,count=[12,16,10][k],size=0.007,shape="dash")
+# s08: warm gas runs down to the compressor
+anim(type="flow",part="suction",at="s:s08_gas",colors=["#7cc4ff","#ffb36b","#ff8a3a"],speed=0.4,count=40)
+# s09: squeezed hot
+anim(type="section",parts=["compressor"],axis="x",side="+",from_=0.3,to=0.12,at="s:s09_squeeze",dur=1.0,out="e:s09_squeeze",cap="#e8603c")
+anim(type="flow",part="discharge",at="w:squeezes",colors=HOT,speed=0.3)
+anim(type="glow",part="compressor",at="w:hot@s09_squeeze",out="e:s09_squeeze",color="#ff3d1a",level=0.8,pulse=1.5)
+anim(type="glow",part="discharge",at="w:hot@s09_squeeze",out="e:s10_coils",color="#ff5a1c",level=0.9,pulse=1.2)
+# s10-s12: through the outside coils, into the kitchen
+anim(type="flow",part="condenser",at="s:s10_coils",colors=["#ff5a1c","#ff9a2e","#ffc24d","#ffd98a"],speed=0.35,count=70)
+anim(type="glow",part="condenser",at="w:hotter",out="e:s12_leaving",color="#ff6a1c",level=0.75,pulse=0.7)
+anim(type="shimmer",part="condenser",at="w:spills",out="e:s12_leaving",height=0.5)
+anim(type="section",parts=["cabinet","liner","door","shelf1","shelf2","shelf3","apple1","apple2","apple3","carton","bottle","cheese","jar","evap_plate","evaporator"],axis="x",side="+",from_=0.55,to=0.02,at="s:s12_leaving-0.1",dur=0.8,out="e:s12_leaving",cap="#f0a23a")
+anim(type="flow",part="heat_milk",at="s:s12_leaving",out="e:s12_leaving",colors=["#ff8a2a","#ffb347"],speed=0.25,count=22,size=0.01,shape="dot")
+# s13-s15: liquid again, through the valve, freezing cold
+anim(type="flow",part="liquid_line",at="s:s13_liquid",colors=["#ffc65a","#ffd98a","#41d2ff","#7fe8ff"],stops=[0,0.45,0.55,1],speed=0.18,count=14,size=0.007,shape="dot")
+anim(type="glow",part="valve",at="w:valve",out="e:s14_valve",color="#9fe6ff",level=0.5,pulse=2.0)
+anim(type="frost",part="liquid_line",at="w:pressure",dur=2.4)
+anim(type="frost",part="evap_plate",at="w:freezing",dur=4.0)
+anim(type="frost",part="evaporator",at="w:freezing+0.3",dur=4.0)
+# s16: once around the loop, lit in order
+order=[("evaporator","#5fd8ff"),("suction","#7cc4ff"),("compressor","#ff3d1a"),("discharge","#ff5a1c"),("condenser","#ff6a1c"),("liquid_line","#9fe6ff")]
+for k,(p,c) in enumerate(order):
+    anim(type="glow",part=p,at=f"w:loop+{-2.2+0.55*k:.2f}" if False else f"s:s16_loop+{0.6+0.55*k:.2f}",out=f"s:s16_loop+{1.35+0.55*k:.2f}",color=c,level=1.0)
+anim(type="section",parts=["cabinet","liner","door","shelf1","shelf2","shelf3","apple1","apple2","apple3","carton","bottle","cheese","jar","evap_plate","evaporator"],axis="x",side="+",from_=0.55,to=0.02,at="s:s16_loop-0.1",dur=0.8,out="e:s16_loop-0.3",cap="#f0a23a")
+# s17: door open, cold spills out the front, more heat pours off the back
+for k in range(3):
+    anim(type="flow",part=f"spill{k+1}",at=f"s:s17_kitchen+{0.2*k:.1f}",colors=COLD,speed=0.45,count=16,size=0.012,shape="dash")
+anim(type="glow",part="condenser",at="s:s17_kitchen",color="#ff6a1c",level=0.9,pulse=0.7)
+anim(type="shimmer",part="condenser",at="s:s17_kitchen",height=0.9)
 
 S=[]
-def shot(id,dur,look,dist,yaw,pitch,move,amount=None,fov=38,callouts=None,pill=None,drift=1,beat=None,ease=None):
+def shot(id,look,dist,yaw,pitch,move,amount=None,fov=38,callouts=None,pill=None,drift=1,ease=None,to=None):
     c=dict(look=look,dist=dist,yaw=yaw,pitch=pitch,fov=fov,move=move)
     if amount is not None: c["amount"]=amount
     if ease: c["ease"]=ease
     if drift!=1: c["drift"]=drift
-    s=dict(id=id,duration=dur,cam=c)
-    if beat: s["beat"]=beat
+    if to: c["to"]=to
+    s=dict(id=id,cam=c)
     if callouts: s["callouts"]=callouts
     if pill: s["pill"]=pill
     S.append(s)
-shot("s01_hook",3.2,[0,0.95,0],5.2,30,8,"push",0.2,fov=42,pill=dict(text="How a fridge works",at=0.2,out=3.0))
-shot("s02_door",3.2,[0,1.0,0.1],2.3,24,6,"orbit",-24)
-shot("s03_inside",3.2,[0,0.95,0],1.1,16,-6,"push",0.33,fov=42)
-shot("s04_cut",3.4,[0,0.95,-0.05],3.1,68,14,"orbit",32,callouts=[dict(part="cabinet",offset=[0.0,0.875,-0.15],text="Insulated wall",at=1.9)])
-shot("s05_compressor",3.2,"compressor",0.75,70,16,"push",0.32,callouts=[dict(part="compressor",offset=[0.0,-0.05,0.0],text="Compressor",at=0.7,side="left"),dict(part="compressor",offset=[0.0,0.07,0.0],text="Piston",at=1.4,side="right")],pill=dict(text="Jacob Perkins · 1834",at=0.15))
-shot("s06_hotgas",3.0,[-0.1,0.42,-0.5],1.0,140,12,"rise",0.25,callouts=[dict(part="discharge",offset=[-0.1,0.36,-0.52],text="Hot gas",at=0.6)])
-shot("s07_condenser",3.4,[0,1.0,-0.42],2.1,166,6,"orbit",32,callouts=[dict(part="condenser",offset=[0.1,0.2,0],text="Condenser",at=0.8)])
-shot("s08_coils",3.0,[0.1,0.85,-0.42],0.55,200,4,"truck",0.28,fov=40)
-shot("s09_fan",3.0,"fan",0.5,-105,14,"orbit",32,fov=40,callouts=[dict(part="fan",text="Fan",at=0.6)])
-shot("s10_valve",3.2,"valve",0.4,200,16,"push",0.35,fov=40,callouts=[dict(part="valve",text="Expansion valve",at=0.7)])
-shot("s11_drop",3.2,[-0.25,1.68,-0.36],0.5,232,-14,"orbit",-34,fov=40)
-shot("s12_evap",3.6,"evap_plate",0.95,8,-12,"push",0.32,fov=42,callouts=[dict(part="evap_plate",offset=[0.12,-0.08,0.01],text="Evaporator",at=0.8)])
-shot("s13_air",3.4,[-0.1,0.78,0.05],0.85,36,18,"crane",-14,fov=42,callouts=[dict(part="air_right",offset=[0.05,1.0,0.0],text="Cold air",at=0.9)])
-shot("s14_loop",3.6,[0,0.95,-0.3],2.9,140,26,"orbit",55)
-shot("s15_heatpump",3.4,[0,0.9,0],3.6,-28,34,"orbit",-36,pill=dict(text="Vapour-compression cycle",at=0.3))
-shot("s16_close",3.6,[0,1.0,0],3.9,18,7,"push",0.18,fov=40)
-shot("s17_warm",3.0,[0,0.95,-0.25],3.2,122,12,"orbit",40)
-t=0
-for s in S: t+=s["duration"]
+def co(part,text,at,offset=None,side=None):
+    d=dict(part=part,text=text,at=at)
+    if offset: d["offset"]=offset
+    if side: d["side"]=side
+    return d
+# one shot per clock.json beat (17)
+shot("s01_hook","carton",0.6,-8,14,"pull",1.0,fov=40,pill=dict(text="How a fridge works",at=0.15))
+shot("s02_heat",[-0.04,1.0,-0.08],1.15,12,6,"to",to=dict(look=[-0.03,1.3,-0.2],dist=1.05,yaw=4,pitch=-4),callouts=[co("carton","Milk","w:milk",offset=[0,0.06,0])])
+shot("s03_pipe","evaporator",1.05,8,-10,"push",0.25,fov=40,callouts=[co("evaporator","Evaporator","w:pipe+0.2",offset=[0.12,-0.08,0.01])])
+shot("s04_boils","evaporator",0.9,-16,4,"push",0.25,fov=40)
+shot("s05_colder",[0,1.4,-0.12],0.95,30,2,"orbit",-24,fov=40,callouts=[co("evaporator","Boils at −26 °C","w:minus",offset=[0.1,0.05,0.01]),co("shelf3","Freezer −18 °C","w:colder",offset=[0.15,0,0.1],side="right")])
+shot("s06_soak",[-0.04,1.05,-0.12],1.2,-12,8,"orbit",14,fov=40)
+shot("s07_milk","carton",0.72,-10,12,"push",0.3,fov=40,callouts=[co("carton","Heat leaving","w:warmth",offset=[0,0.06,0])])
+shot("s08_gas",[0.087,1.2,-0.47],0.85,150,8,"to",to=dict(look=[0.1,0.38,-0.5],dist=0.8,yaw=138,pitch=18),callouts=[co("suction","Warm gas","w:gas",offset=[0.087,1.0,-0.47])])
+shot("s09_squeeze","compressor",0.72,70,16,"push",0.32,callouts=[co("compressor","Compressor","w:pump",offset=[0,-0.05,0],side="left"),co("compressor","Piston","w:squeezes",offset=[0,0.07,0],side="right")])
+shot("s10_coils",[0,1.0,-0.42],2.0,166,6,"orbit",32,callouts=[co("condenser","Condenser","w:coils",offset=[0.1,0.2,0])])
+shot("s11_touch",[0.1,0.85,-0.42],0.55,200,4,"truck",0.28,fov=40,callouts=[co("condenser","Warm to touch","w:back+0.3",offset=[0.05,-0.1,0])])
+shot("s12_leaving",[0,0.95,-0.25],2.7,82,18,"orbit",-28,callouts=[co("carton","Milk's heat","w:heat",offset=[0,0.06,0])])
+shot("s13_liquid",[-0.3,1.6,-0.42],0.6,200,10,"orbit",-25,fov=40,callouts=[co("liquid_line","Liquid again","w:liquid",offset=[-0.34,1.65,-0.42])])
+shot("s14_valve","valve",0.4,200,16,"push",0.35,fov=40,callouts=[co("valve","Expansion valve","w:valve")])
+shot("s15_drop",[-0.25,1.68,-0.36],0.5,232,-14,"orbit",-34,fov=40,callouts=[co("liquid_line","Pressure drops","w:drops",offset=[-0.25,1.7,-0.32])])
+shot("s16_loop",[0,0.95,-0.25],3.0,100,24,"orbit",-42,pill=dict(text="Refrigeration cycle",at=0.3))
+shot("s17_kitchen",[0,0.9,0.1],4.3,38,9,"orbit",22,fov=40)
 
-lines=[(0.3,"Your fridge doesn't make cold.","cold"),(3.4,"It moves heat out.","heat"),(6.6,"Out of your food, and out of the box.","food"),(9.8,"Let's cut one open.","open"),
-(13.2,"It all starts at the compressor.","compressor"),(16.4,"It squeezes refrigerant gas until it's hot.","hot"),(19.4,"The coils on the back dump that heat","coils"),(22.8,"into your kitchen.","kitchen"),
-(25.8,"A fan helps carry it away.","fan"),(28.8,"Then the liquid squeezes through a tiny valve.","valve"),(32.0,"Pressure drops, and it turns freezing cold.","freezing"),(35.2,"Inside, the evaporator soaks up heat.","evaporator"),
-(38.8,"Cold air sinks over your food.","sinks"),(42.2,"Round and round, the same gas, forever.","forever"),(45.8,"So a fridge is really a heat pump,","pump"),(49.2,"moving heat out of a closed box.","box"),(52.8,"That's why the back feels warm.","warm")]
-scene=dict(version=1,title="How a refrigerator keeps food cold",fps=30,
+scene=dict(version=1,fps=30,
   env=dict(preset="kitchen",focus=[0,0.9,-0.1]),
   parts=P,anims=A,shots=S,
-  captions=dict(lines=[dict(at=a,text=b,key=c) for a,b,c in lines],y=1350),
-  sfx=[dict(at=3.5,kind="tick"),dict(at=13.2,kind="hum",gain=0.7),dict(at=28.9,kind="zap",gain=0.6),dict(at=49.9,kind="thud",gain=0.8)],
-  audio=dict(autoSfx=True,sfxGainDb=-10),
+  captions=dict(y=1350,emphasis=["cold","heat","milk","pipe","liquid","minus","boils","boiling","colder","freezer","warmth","gas","pump","hot","hotter","coils","warm","leaving","valve","pressure","freezing","loop","warmer","door"]),
+  sfx=[dict(at="s:s09_squeeze",kind="hum",gain=0.7),dict(at="w:hot@s09_squeeze",kind="zap",gain=0.5),dict(at="s:s17_kitchen",kind="thud",gain=0.7)],
+  audio=dict(autoSfx=True,sfxGainDb=-12),
   render=dict(pixelRatio=0.75,shadowMap=1024,antialias=True))
-scene["_placeholder"]="captions are placeholder script lines (no narration yet); total %.1f s"%t
+scene["_note"]="plan: shots get durations, captions and narration from the episode via tools/episode_to_machine.py"
 json.dump(scene,open(OUT,"w"),indent=1)
-print(t,len(S))
+print("wrote",OUT,len(S),"shots",len(A),"anims")

@@ -42,7 +42,7 @@ export const PART_TYPES = [
   'tube', // pipe through points (relative to pos), radius, bend
   'path', // invisible path through points, only for flow anims and callouts
   'coil', // helix: radius, length, turns, wire; axis
-  'condenser', // serpentine pipe grid with wire rods: size [w,h,-], rows, radius
+  'condenser', // serpentine pipe grid with wire rods: size [w,h,-], rows, radius; wire 0 = no rods (evaporator)
   'fan', // hub + blades in the XY plane, facing +Z: radius, blades
   'propeller', // two long twisted blades: radius
   'gear', // spur gear in the XY plane: radius, teeth, thickness

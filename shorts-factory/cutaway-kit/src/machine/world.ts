@@ -103,8 +103,12 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
   // ---- section planes + caps
   const secDefs = sectionPlanes(scene, 0);
   const planes = secDefs.map(() => new THREE.Plane());
+  // A mesh can be cut by several sections over the film (e.g. the same cutaway twice).
+  // Three.js clips a fragment outside ANY of a material's planes, so the cap (back faces
+  // drawn flat in the cap colour) must carry the same full plane list as the mesh,
+  // otherwise a later, not-yet-swept plane's cap paints the whole removed half.
+  const capFor = new Map<THREE.Mesh, {color: string; planes: THREE.Plane[]}>();
   secDefs.forEach((sd, i) => {
-    const capMat = new THREE.MeshBasicMaterial({color: sd.cap, side: THREE.BackSide, clippingPlanes: [planes[i]]});
     for (const id of sd.parts) {
       const n = nodes[id];
       if (!n) continue;
@@ -112,6 +116,7 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
       const shellOnly = byId[id]?.type === 'compressor' || byId[id]?.type === 'piston';
       for (const m of n.built.materials) {
         if (shellOnly && !m.userData.main) continue;
+        if (m.clippingPlanes?.includes(planes[i])) continue;
         m.clippingPlanes = [...(m.clippingPlanes ?? []), planes[i]];
         m.clipShadows = true;
         m.side = m.transparent ? m.side : THREE.FrontSide;
@@ -119,12 +124,25 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
       for (const mesh of meshesOf(id)) {
         const mm = mesh.material as THREE.Material;
         if (mm.transparent || isGlowMat(mm) || (shellOnly && !mm.userData.main)) continue;
-        const cap = new THREE.Mesh(mesh.geometry, capMat);
-        cap.castShadow = false;
-        cap.userData.overlay = true;
-        mesh.add(cap);
+        const c = capFor.get(mesh);
+        if (c) {
+          if (!c.planes.includes(planes[i])) c.planes.push(planes[i]);
+        } else capFor.set(mesh, {color: sd.cap, planes: [planes[i]]});
       }
     }
+  });
+  const capMats = new Map<string, THREE.MeshBasicMaterial>();
+  capFor.forEach((c, mesh) => {
+    const key = c.color + '|' + c.planes.map((p) => planes.indexOf(p)).join(',');
+    let cm = capMats.get(key);
+    if (!cm) {
+      cm = new THREE.MeshBasicMaterial({color: c.color, side: THREE.BackSide, clippingPlanes: c.planes});
+      capMats.set(key, cm);
+    }
+    const cap = new THREE.Mesh(mesh.geometry, cm);
+    cap.castShadow = false;
+    cap.userData.overlay = true;
+    mesh.add(cap);
   });
 
   // ---- flows

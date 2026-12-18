@@ -107,7 +107,7 @@ def main():
             if k in p and not v3(p[k]):
                 err(f"part {pid}: {k} must be [x, y, z] numbers")
         for k in ("radius", "height", "length", "thickness", "wall", "wire", "stroke"):
-            if k in p and not (num(p[k]) and p[k] > 0):
+            if k in p and not (num(p[k]) and (p[k] > 0 or (k == "wire" and p[k] == 0 and p.get("type") == "condenser"))):
                 err(f"part {pid}: {k} must be a positive number")
         if p.get("type") in ("tube", "path"):
             pts = p.get("points") or []

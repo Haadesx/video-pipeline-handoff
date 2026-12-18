@@ -1,6 +1,5 @@
 {
  "version": 1,
- "title": "How a refrigerator keeps food cold",
  "fps": 30,
  "env": {
   "preset": "kitchen",
@@ -43,7 +42,7 @@
    ],
    "wall": 0.012,
    "material": "white_plastic",
-   "color": "#dfe9ee"
+   "color": "#c7d6de"
   },
   {
    "id": "door",
@@ -121,9 +120,9 @@
    "id": "apple1",
    "type": "apple",
    "pos": [
-    -0.2,
+    -0.22,
     0.57,
-    0.06
+    0.1
    ],
    "radius": 0.045
   },
@@ -131,9 +130,9 @@
    "id": "apple2",
    "type": "apple",
    "pos": [
-    -0.1,
+    -0.13,
     0.57,
-    0.14
+    0.17
    ],
    "radius": 0.043,
    "color": "#7cb342"
@@ -142,9 +141,9 @@
    "id": "apple3",
    "type": "apple",
    "pos": [
-    -0.16,
+    -0.21,
     0.57,
-    -0.06
+    -0.08
    ],
    "radius": 0.045
   },
@@ -152,9 +151,9 @@
    "id": "carton",
    "type": "carton",
    "pos": [
-    0.16,
+    -0.06,
     0.625,
-    -0.04
+    0.0
    ],
    "size": [
     0.08,
@@ -232,9 +231,11 @@
     0.3,
     0.02
    ],
-   "rows": 6,
-   "radius": 0.006,
-   "material": "brushed_steel"
+   "rows": 7,
+   "radius": 0.0065,
+   "wire": 0,
+   "material": "copper",
+   "color": "#c9d4dc"
   },
   {
    "id": "condenser",
@@ -492,61 +493,289 @@
    "bend": 0.1
   },
   {
-   "id": "person",
-   "type": "figure",
+   "id": "evap_cover",
+   "type": "box",
    "pos": [
-    1.45,
-    0.98,
-    0.75
-   ],
-   "rot": [
     0,
-    -125,
-    0
+    1.52,
+    -0.235
    ],
-   "height": 1.75,
-   "pose": "stand",
-   "color": "#d8d2c8"
+   "size": [
+    0.6,
+    0.36,
+    0.014
+   ],
+   "material": "white_plastic",
+   "color": "#e6edf1",
+   "bevel": 0.006
+  },
+  {
+   "id": "heat_milk",
+   "type": "path",
+   "points": [
+    [
+     -0.06,
+     0.76,
+     0.0
+    ],
+    [
+     -0.06,
+     0.95,
+     -0.08
+    ],
+    [
+     -0.04,
+     1.18,
+     -0.18
+    ],
+    [
+     -0.02,
+     1.4,
+     -0.245
+    ]
+   ],
+   "bend": 0.12
+  },
+  {
+   "id": "spill1",
+   "type": "path",
+   "points": [
+    [
+     -0.2,
+     1.05,
+     0.12
+    ],
+    [
+     -0.2,
+     1.0,
+     0.42
+    ],
+    [
+     -0.2,
+     0.7,
+     0.72
+    ],
+    [
+     -0.2,
+     0.12,
+     0.98
+    ],
+    [
+     -0.2,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
+  },
+  {
+   "id": "spill2",
+   "type": "path",
+   "points": [
+    [
+     0.0,
+     0.8,
+     0.12
+    ],
+    [
+     0.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.0,
+     0.49999999999999994,
+     0.72
+    ],
+    [
+     0.0,
+     0.12,
+     0.98
+    ],
+    [
+     0.0,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
+  },
+  {
+   "id": "spill3",
+   "type": "path",
+   "points": [
+    [
+     0.2,
+     0.55,
+     0.12
+    ],
+    [
+     0.2,
+     0.5,
+     0.42
+    ],
+    [
+     0.2,
+     0.29999999999999993,
+     0.72
+    ],
+    [
+     0.2,
+     0.12,
+     0.98
+    ],
+    [
+     0.2,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
   }
  ],
  "anims": [
   {
    "type": "open",
    "part": "door",
-   "at": 3.5,
-   "dur": 1.3
+   "at": -0.6,
+   "dur": 0.4
   },
   {
    "type": "glow",
    "part": "lamp",
-   "at": 3.7,
-   "out": 49.7,
+   "at": 0.0,
    "level": 1.0
   },
   {
-   "type": "close",
-   "part": "door",
-   "at": 49.3,
-   "dur": 1.2
+   "type": "glow",
+   "part": "carton",
+   "at": 0.2,
+   "out": 17.51,
+   "color": "#ff7a2a",
+   "level": 0.35,
+   "pulse": 0.6
+  },
+  {
+   "type": "flow",
+   "part": "heat_milk",
+   "at": 3.537,
+   "out": 5.933,
+   "colors": [
+    "#ff8a2a",
+    "#ffb347",
+    "#ffd27a"
+   ],
+   "speed": 0.12,
+   "count": 14,
+   "size": 0.012,
+   "shape": "dot"
   },
   {
    "type": "pump",
    "part": "compressor",
-   "at": 0,
+   "at": 0.0,
    "rate": 2.6
   },
   {
    "type": "spin",
    "part": "fan",
-   "at": 0,
+   "at": 0.0,
    "axis": "z",
    "rps": 1.6
   },
   {
+   "type": "move",
+   "part": "evap_cover",
+   "at": 6.383,
+   "dur": 1.0,
+   "by": [
+    0,
+    0,
+    0.6
+   ],
+   "ease": "standard"
+  },
+  {
+   "type": "disappear",
+   "part": "evap_cover",
+   "at": 7.133,
+   "dur": 0.4
+  },
+  {
+   "type": "flow",
+   "part": "evaporator",
+   "at": 7.874,
+   "colors": [
+    "#6fe3ff",
+    "#38b6ff",
+    "#2c8cff"
+   ],
+   "speed": 0.16,
+   "count": 30,
+   "reverse": true
+  },
+  {
+   "type": "flow",
+   "part": "evaporator",
+   "at": 10.733,
+   "colors": [
+    "#2f8cff",
+    "#6fc4ff"
+   ],
+   "speed": 0.09,
+   "count": 46,
+   "size": 0.0065,
+   "shape": "dot"
+  },
+  {
+   "type": "frost",
+   "part": "shelf3",
+   "at": 9.8,
+   "dur": 3.0
+  },
+  {
+   "type": "glow",
+   "part": "evaporator",
+   "at": 10.733,
+   "out": 17.333,
+   "color": "#5fd8ff",
+   "level": 0.45,
+   "pulse": 1.4
+  },
+  {
+   "type": "flow",
+   "part": "heat_milk",
+   "at": 17.333,
+   "out": 22.2,
+   "colors": [
+    "#ff8a2a",
+    "#ffb347",
+    "#ffd27a"
+   ],
+   "speed": 0.22,
+   "count": 22,
+   "size": 0.012,
+   "shape": "dot"
+  },
+  {
+   "type": "glow",
+   "part": "carton",
+   "at": 20.772,
+   "out": 22.2,
+   "color": "#5fc8ff",
+   "level": 0.3
+  },
+  {
+   "type": "frost",
+   "part": "carton",
+   "at": 20.772,
+   "dur": 2.6
+  },
+  {
    "type": "flow",
    "part": "air_left",
-   "at": 6.0,
-   "out": 46.0,
+   "at": 19.133,
+   "out": 51.567,
    "colors": [
     "#bff1ff",
     "#7fe0ff"
@@ -559,8 +788,8 @@
   {
    "type": "flow",
    "part": "air_right",
-   "at": 6.3,
-   "out": 46.0,
+   "at": 19.433,
+   "out": 51.567,
    "colors": [
     "#bff1ff",
     "#7fe0ff"
@@ -573,16 +802,99 @@
   {
    "type": "flow",
    "part": "air_low",
-   "at": 6.6,
-   "out": 46.0,
+   "at": 19.733,
+   "out": 51.567,
    "colors": [
     "#bff1ff",
     "#7fe0ff"
    ],
-   "speed": 0.27,
+   "speed": 0.3,
    "count": 10,
    "size": 0.007,
    "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "suction",
+   "at": 22.2,
+   "colors": [
+    "#7cc4ff",
+    "#ffb36b",
+    "#ff8a3a"
+   ],
+   "speed": 0.4,
+   "count": 40
+  },
+  {
+   "type": "section",
+   "parts": [
+    "compressor"
+   ],
+   "axis": "x",
+   "side": "+",
+   "to": 0.12,
+   "at": 25.1,
+   "dur": 1.0,
+   "out": 28.1,
+   "cap": "#e8603c",
+   "from": 0.3
+  },
+  {
+   "type": "flow",
+   "part": "discharge",
+   "at": 25.52,
+   "colors": [
+    "#ff3d1a",
+    "#ff6a1a"
+   ],
+   "speed": 0.3
+  },
+  {
+   "type": "glow",
+   "part": "compressor",
+   "at": 27.54,
+   "out": 28.1,
+   "color": "#ff3d1a",
+   "level": 0.8,
+   "pulse": 1.5
+  },
+  {
+   "type": "glow",
+   "part": "discharge",
+   "at": 27.54,
+   "out": 32.8,
+   "color": "#ff5a1c",
+   "level": 0.9,
+   "pulse": 1.2
+  },
+  {
+   "type": "flow",
+   "part": "condenser",
+   "at": 28.1,
+   "colors": [
+    "#ff5a1c",
+    "#ff9a2e",
+    "#ffc24d",
+    "#ffd98a"
+   ],
+   "speed": 0.35,
+   "count": 70
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": 28.893,
+   "out": 38.667,
+   "color": "#ff6a1c",
+   "level": 0.75,
+   "pulse": 0.7
+  },
+  {
+   "type": "shimmer",
+   "part": "condenser",
+   "at": 30.75,
+   "out": 38.667,
+   "height": 0.5
   },
   {
    "type": "section",
@@ -605,54 +917,31 @@
    ],
    "axis": "x",
    "side": "+",
-   "to": 0.0,
-   "at": 10.0,
-   "dur": 1.8,
-   "out": 12.9,
+   "to": 0.02,
+   "at": 35.9,
+   "dur": 0.8,
+   "out": 38.667,
    "cap": "#f0a23a",
    "from": 0.55
   },
   {
-   "type": "section",
-   "parts": [
-    "compressor"
-   ],
-   "axis": "x",
-   "side": "+",
-   "to": 0.12,
-   "at": 13.3,
-   "dur": 1.2,
-   "out": 46.0,
-   "cap": "#e8603c",
-   "from": 0.3
-  },
-  {
    "type": "flow",
-   "part": "discharge",
-   "at": 13.0,
+   "part": "heat_milk",
+   "at": 36.0,
+   "out": 38.667,
    "colors": [
-    "#ff3d1a",
-    "#ff6a1a"
+    "#ff8a2a",
+    "#ffb347"
    ],
-   "speed": 0.3
-  },
-  {
-   "type": "flow",
-   "part": "condenser",
-   "at": 13.0,
-   "colors": [
-    "#ff5a1c",
-    "#ff9a2e",
-    "#ffc24d",
-    "#ffd98a"
-   ],
-   "speed": 0.35,
-   "count": 70
+   "speed": 0.25,
+   "count": 22,
+   "size": 0.01,
+   "shape": "dot"
   },
   {
    "type": "flow",
    "part": "liquid_line",
-   "at": 13.0,
+   "at": 38.667,
    "colors": [
     "#ffc65a",
     "#ffd98a",
@@ -665,186 +954,395 @@
     0.55,
     1
    ],
-   "speed": 0.22,
-   "count": 12
+   "speed": 0.18,
+   "count": 14,
+   "size": 0.007,
+   "shape": "dot"
   },
   {
-   "type": "flow",
+   "type": "glow",
+   "part": "valve",
+   "at": 43.467,
+   "out": 44.6,
+   "color": "#9fe6ff",
+   "level": 0.5,
+   "pulse": 2.0
+  },
+  {
+   "type": "frost",
+   "part": "liquid_line",
+   "at": 44.291,
+   "dur": 2.4
+  },
+  {
+   "type": "frost",
+   "part": "evap_plate",
+   "at": 45.754,
+   "dur": 4.0
+  },
+  {
+   "type": "frost",
    "part": "evaporator",
-   "at": 13.0,
-   "colors": [
-    "#6fe3ff",
-    "#38b6ff",
-    "#2c8cff"
-   ],
-   "speed": 0.28,
-   "count": 30,
-   "reverse": true
+   "at": 46.054,
+   "dur": 4.0
   },
   {
-   "type": "flow",
+   "type": "glow",
+   "part": "evaporator",
+   "at": 47.767,
+   "out": 48.517,
+   "color": "#5fd8ff",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
    "part": "suction",
-   "at": 13.0,
-   "colors": [
-    "#4aa8ff",
-    "#7cc4ff",
-    "#a8d6ff"
-   ],
-   "speed": 0.32,
-   "count": 40
+   "at": 48.317,
+   "out": 49.067,
+   "color": "#7cc4ff",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "compressor",
+   "at": 48.867,
+   "out": 49.617,
+   "color": "#ff3d1a",
+   "level": 1.0
   },
   {
    "type": "glow",
    "part": "discharge",
-   "at": 16.3,
-   "out": 21.0,
+   "at": 49.417,
+   "out": 50.167,
    "color": "#ff5a1c",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": 49.967,
+   "out": 50.717,
+   "color": "#ff6a1c",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "liquid_line",
+   "at": 50.517,
+   "out": 51.267,
+   "color": "#9fe6ff",
+   "level": 1.0
+  },
+  {
+   "type": "section",
+   "parts": [
+    "cabinet",
+    "liner",
+    "door",
+    "shelf1",
+    "shelf2",
+    "shelf3",
+    "apple1",
+    "apple2",
+    "apple3",
+    "carton",
+    "bottle",
+    "cheese",
+    "jar",
+    "evap_plate",
+    "evaporator"
+   ],
+   "axis": "x",
+   "side": "+",
+   "to": 0.02,
+   "at": 47.067,
+   "dur": 0.8,
+   "out": 51.267,
+   "cap": "#f0a23a",
+   "from": 0.55
+  },
+  {
+   "type": "flow",
+   "part": "spill1",
+   "at": 51.567,
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "spill2",
+   "at": 51.767,
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "spill3",
+   "at": 51.967,
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": 51.567,
+   "color": "#ff6a1c",
    "level": 0.9,
-   "pulse": 1.2
-  },
-  {
-   "type": "glow",
-   "part": "condenser",
-   "at": 19.4,
-   "out": 27.5,
-   "color": "#ff6a1c",
-   "level": 0.75,
    "pulse": 0.7
   },
   {
    "type": "shimmer",
    "part": "condenser",
-   "at": 19.2,
-   "out": 31.5,
-   "height": 0.45
-  },
-  {
-   "type": "shimmer",
-   "part": "condenser",
-   "at": 52.6,
-   "height": 0.45
-  },
-  {
-   "type": "glow",
-   "part": "condenser",
-   "at": 52.8,
-   "color": "#ff6a1c",
-   "level": 0.6,
-   "pulse": 0.7
-  },
-  {
-   "type": "frost",
-   "part": "evap_plate",
-   "at": 33.5,
-   "dur": 5.5
-  },
-  {
-   "type": "frost",
-   "part": "evaporator",
-   "at": 34.0,
-   "dur": 5.0
-  },
-  {
-   "type": "glow",
-   "part": "evap_plate",
-   "at": 35.2,
-   "out": 39.0,
-   "color": "#5fd8ff",
-   "level": 0.35
+   "at": 51.567,
+   "height": 0.9
   }
  ],
  "shots": [
   {
    "id": "s01_hook",
-   "duration": 3.2,
    "cam": {
-    "look": [
-     0,
-     0.95,
-     0
-    ],
-    "dist": 5.2,
-    "yaw": 30,
-    "pitch": 8,
-    "fov": 42,
-    "move": "push",
-    "amount": 0.2
+    "look": "carton",
+    "dist": 0.6,
+    "yaw": -8,
+    "pitch": 14,
+    "fov": 40,
+    "move": "pull",
+    "amount": 1.0
    },
    "pill": {
     "text": "How a fridge works",
-    "at": 0.2,
-    "out": 3.0
-   }
+    "at": 0.15
+   },
+   "duration": 2.5,
+   "beat": "Your fridge can't make cold. Nothing can."
   },
   {
-   "id": "s02_door",
-   "duration": 3.2,
+   "id": "s02_heat",
    "cam": {
     "look": [
-     0,
+     -0.04,
      1.0,
-     0.1
+     -0.08
     ],
-    "dist": 2.3,
-    "yaw": 24,
+    "dist": 1.15,
+    "yaw": 12,
     "pitch": 6,
     "fov": 38,
-    "move": "orbit",
-    "amount": -24
-   }
-  },
-  {
-   "id": "s03_inside",
-   "duration": 3.2,
-   "cam": {
-    "look": [
-     0,
-     0.95,
-     0
-    ],
-    "dist": 1.1,
-    "yaw": 16,
-    "pitch": -6,
-    "fov": 42,
-    "move": "push",
-    "amount": 0.33
-   }
-  },
-  {
-   "id": "s04_cut",
-   "duration": 3.4,
-   "cam": {
-    "look": [
-     0,
-     0.95,
-     -0.05
-    ],
-    "dist": 3.1,
-    "yaw": 68,
-    "pitch": 14,
-    "fov": 38,
-    "move": "orbit",
-    "amount": 32
+    "move": "to",
+    "to": {
+     "look": [
+      -0.03,
+      1.3,
+      -0.2
+     ],
+     "dist": 1.05,
+     "yaw": 4,
+     "pitch": -4
+    }
    },
    "callouts": [
     {
-     "part": "cabinet",
+     "part": "carton",
+     "text": "Milk",
+     "at": 1.525,
      "offset": [
-      0.0,
-      0.875,
-      -0.15
-     ],
-     "text": "Insulated wall",
-     "at": 1.9
+      0,
+      0.06,
+      0
+     ]
     }
-   ]
+   ],
+   "duration": 3.4333,
+   "beat": "It can only grab heat from your milk and carry it somewhere else."
   },
   {
-   "id": "s05_compressor",
-   "duration": 3.2,
+   "id": "s03_pipe",
+   "cam": {
+    "look": "evaporator",
+    "dist": 1.05,
+    "yaw": 8,
+    "pitch": -10,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.25
+   },
+   "callouts": [
+    {
+     "part": "evaporator",
+     "text": "Evaporator",
+     "at": 2.141,
+     "offset": [
+      0.12,
+      -0.08,
+      0.01
+     ]
+    }
+   ],
+   "duration": 3.8667,
+   "beat": "Hidden near the freezer, a thin pipe carries a special liquid."
+  },
+  {
+   "id": "s04_boils",
+   "cam": {
+    "look": "evaporator",
+    "dist": 0.9,
+    "yaw": -16,
+    "pitch": 4,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.25
+   },
+   "duration": 3.7,
+   "beat": "Here's the strange part. In many fridges, that liquid"
+  },
+  {
+   "id": "s05_colder",
+   "cam": {
+    "look": [
+     0,
+     1.4,
+     -0.12
+    ],
+    "dist": 0.95,
+    "yaw": 30,
+    "pitch": 2,
+    "fov": 40,
+    "move": "orbit",
+    "amount": -24
+   },
+   "callouts": [
+    {
+     "part": "evaporator",
+     "text": "Boils at \u221226 \u00b0C",
+     "at": 0.518,
+     "offset": [
+      0.1,
+      0.05,
+      0.01
+     ]
+    },
+    {
+     "part": "shelf3",
+     "text": "Freezer \u221218 \u00b0C",
+     "at": 2.422,
+     "offset": [
+      0.15,
+      0,
+      0.1
+     ],
+     "side": "right"
+    }
+   ],
+   "duration": 3.8333,
+   "beat": "boils at minus twenty-six Celsius, colder than your freezer."
+  },
+  {
+   "id": "s06_soak",
+   "cam": {
+    "look": [
+     -0.04,
+     1.05,
+     -0.12
+    ],
+    "dist": 1.2,
+    "yaw": -12,
+    "pitch": 8,
+    "fov": 40,
+    "move": "orbit",
+    "amount": 14
+   },
+   "duration": 1.8,
+   "beat": "Boiling soaks up heat,"
+  },
+  {
+   "id": "s07_milk",
+   "cam": {
+    "look": "carton",
+    "dist": 0.72,
+    "yaw": -10,
+    "pitch": 12,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.3
+   },
+   "callouts": [
+    {
+     "part": "carton",
+     "text": "Heat leaving",
+     "at": 1.639,
+     "offset": [
+      0,
+      0.06,
+      0
+     ]
+    }
+   ],
+   "duration": 3.0667,
+   "beat": "so as it boils, it pulls the warmth out of your milk."
+  },
+  {
+   "id": "s08_gas",
+   "cam": {
+    "look": [
+     0.087,
+     1.2,
+     -0.47
+    ],
+    "dist": 0.85,
+    "yaw": 150,
+    "pitch": 8,
+    "fov": 38,
+    "move": "to",
+    "to": {
+     "look": [
+      0.1,
+      0.38,
+      -0.5
+     ],
+     "dist": 0.8,
+     "yaw": 138,
+     "pitch": 18
+    }
+   },
+   "callouts": [
+    {
+     "part": "suction",
+     "text": "Warm gas",
+     "at": 0.639,
+     "offset": [
+      0.087,
+      1.0,
+      -0.47
+     ]
+    }
+   ],
+   "duration": 2.9,
+   "beat": "Now it's a gas, loaded with that heat."
+  },
+  {
+   "id": "s09_squeeze",
    "cam": {
     "look": "compressor",
-    "dist": 0.75,
+    "dist": 0.72,
     "yaw": 70,
     "pitch": 16,
     "fov": 38,
@@ -854,71 +1352,39 @@
    "callouts": [
     {
      "part": "compressor",
-     "offset": [
-      0.0,
-      -0.05,
-      0.0
-     ],
      "text": "Compressor",
-     "at": 0.7,
+     "at": 0.13,
+     "offset": [
+      0,
+      -0.05,
+      0
+     ],
      "side": "left"
     },
     {
      "part": "compressor",
-     "offset": [
-      0.0,
-      0.07,
-      0.0
-     ],
      "text": "Piston",
-     "at": 1.4,
+     "at": 0.42,
+     "offset": [
+      0,
+      0.07,
+      0
+     ],
      "side": "right"
     }
    ],
-   "pill": {
-    "text": "Jacob Perkins \u00b7 1834",
-    "at": 0.15
-   }
-  },
-  {
-   "id": "s06_hotgas",
    "duration": 3.0,
-   "cam": {
-    "look": [
-     -0.1,
-     0.42,
-     -0.5
-    ],
-    "dist": 1.0,
-    "yaw": 140,
-    "pitch": 12,
-    "fov": 38,
-    "move": "rise",
-    "amount": 0.25
-   },
-   "callouts": [
-    {
-     "part": "discharge",
-     "offset": [
-      -0.1,
-      0.36,
-      -0.52
-     ],
-     "text": "Hot gas",
-     "at": 0.6
-    }
-   ]
+   "beat": "A pump squeezes it, and squeezing makes it hot."
   },
   {
-   "id": "s07_condenser",
-   "duration": 3.4,
+   "id": "s10_coils",
    "cam": {
     "look": [
      0,
      1.0,
      -0.42
     ],
-    "dist": 2.1,
+    "dist": 2.0,
     "yaw": 166,
     "pitch": 6,
     "fov": 38,
@@ -928,19 +1394,20 @@
    "callouts": [
     {
      "part": "condenser",
+     "text": "Condenser",
+     "at": 3.347,
      "offset": [
       0.1,
       0.2,
       0
-     ],
-     "text": "Condenser",
-     "at": 0.8
+     ]
     }
-   ]
+   ],
+   "duration": 4.7,
+   "beat": "It ends up hotter than your kitchen, so the heat spills out through coils on the outside."
   },
   {
-   "id": "s08_coils",
-   "duration": 3.0,
+   "id": "s11_touch",
    "cam": {
     "look": [
      0.1,
@@ -953,31 +1420,84 @@
     "fov": 40,
     "move": "truck",
     "amount": 0.28
-   }
-  },
-  {
-   "id": "s09_fan",
-   "duration": 3.0,
-   "cam": {
-    "look": "fan",
-    "dist": 0.5,
-    "yaw": -105,
-    "pitch": 14,
-    "fov": 40,
-    "move": "orbit",
-    "amount": 32
    },
    "callouts": [
     {
-     "part": "fan",
-     "text": "Fan",
-     "at": 0.6
+     "part": "condenser",
+     "text": "Warm to touch",
+     "at": 1.52,
+     "offset": [
+      0.05,
+      -0.1,
+      0
+     ]
     }
-   ]
+   ],
+   "duration": 3.2,
+   "beat": "Ever touched the back of your fridge? It's usually"
   },
   {
-   "id": "s10_valve",
-   "duration": 3.2,
+   "id": "s12_leaving",
+   "cam": {
+    "look": [
+     0,
+     0.95,
+     -0.25
+    ],
+    "dist": 2.7,
+    "yaw": 82,
+    "pitch": 18,
+    "fov": 38,
+    "move": "orbit",
+    "amount": -28
+   },
+   "callouts": [
+    {
+     "part": "carton",
+     "text": "Milk's heat",
+     "at": 1.445,
+     "offset": [
+      0,
+      0.06,
+      0
+     ]
+    }
+   ],
+   "duration": 2.6667,
+   "beat": "warm. That's your milk's heat, leaving."
+  },
+  {
+   "id": "s13_liquid",
+   "cam": {
+    "look": [
+     -0.3,
+     1.6,
+     -0.42
+    ],
+    "dist": 0.6,
+    "yaw": 200,
+    "pitch": 10,
+    "fov": 40,
+    "move": "orbit",
+    "amount": -25
+   },
+   "callouts": [
+    {
+     "part": "liquid_line",
+     "text": "Liquid again",
+     "at": 2.642,
+     "offset": [
+      -0.34,
+      1.65,
+      -0.42
+     ]
+    }
+   ],
+   "duration": 3.3,
+   "beat": "Cooled off, the gas turns back into a liquid."
+  },
+  {
+   "id": "s14_valve",
    "cam": {
     "look": "valve",
     "dist": 0.4,
@@ -991,13 +1511,14 @@
     {
      "part": "valve",
      "text": "Expansion valve",
-     "at": 0.7
+     "at": 1.5
     }
-   ]
+   ],
+   "duration": 2.6333,
+   "beat": "It squeezes through a tiny valve, the pressure"
   },
   {
-   "id": "s11_drop",
-   "duration": 3.2,
+   "id": "s15_drop",
    "cam": {
     "look": [
      -0.25,
@@ -1010,254 +1531,943 @@
     "fov": 40,
     "move": "orbit",
     "amount": -34
-   }
-  },
-  {
-   "id": "s12_evap",
-   "duration": 3.6,
-   "cam": {
-    "look": "evap_plate",
-    "dist": 0.95,
-    "yaw": 8,
-    "pitch": -12,
-    "fov": 42,
-    "move": "push",
-    "amount": 0.32
    },
    "callouts": [
     {
-     "part": "evap_plate",
+     "part": "liquid_line",
+     "text": "Pressure drops",
+     "at": 0.051,
      "offset": [
-      0.12,
-      -0.08,
-      0.01
-     ],
-     "text": "Evaporator",
-     "at": 0.8
+      -0.25,
+      1.7,
+      -0.32
+     ]
     }
-   ]
+   ],
+   "duration": 2.5667,
+   "beat": "drops, and it's freezing cold again."
   },
   {
-   "id": "s13_air",
-   "duration": 3.4,
-   "cam": {
-    "look": [
-     -0.1,
-     0.78,
-     0.05
-    ],
-    "dist": 0.85,
-    "yaw": 36,
-    "pitch": 18,
-    "fov": 42,
-    "move": "crane",
-    "amount": -14
-   },
-   "callouts": [
-    {
-     "part": "air_right",
-     "offset": [
-      0.05,
-      1.0,
-      0.0
-     ],
-     "text": "Cold air",
-     "at": 0.9
-    }
-   ]
-  },
-  {
-   "id": "s14_loop",
-   "duration": 3.6,
-   "cam": {
-    "look": [
-     0,
-     0.95,
-     -0.3
-    ],
-    "dist": 2.9,
-    "yaw": 140,
-    "pitch": 26,
-    "fov": 38,
-    "move": "orbit",
-    "amount": 55
-   }
-  },
-  {
-   "id": "s15_heatpump",
-   "duration": 3.4,
-   "cam": {
-    "look": [
-     0,
-     0.9,
-     0
-    ],
-    "dist": 3.6,
-    "yaw": -28,
-    "pitch": 34,
-    "fov": 38,
-    "move": "orbit",
-    "amount": -36
-   },
-   "pill": {
-    "text": "Vapour-compression cycle",
-    "at": 0.3
-   }
-  },
-  {
-   "id": "s16_close",
-   "duration": 3.6,
-   "cam": {
-    "look": [
-     0,
-     1.0,
-     0
-    ],
-    "dist": 3.9,
-    "yaw": 18,
-    "pitch": 7,
-    "fov": 40,
-    "move": "push",
-    "amount": 0.18
-   }
-  },
-  {
-   "id": "s17_warm",
-   "duration": 3.0,
+   "id": "s16_loop",
    "cam": {
     "look": [
      0,
      0.95,
      -0.25
     ],
-    "dist": 3.2,
-    "yaw": 122,
-    "pitch": 12,
+    "dist": 3.0,
+    "yaw": 100,
+    "pitch": 24,
     "fov": 38,
     "move": "orbit",
-    "amount": 40
-   }
+    "amount": -42
+   },
+   "pill": {
+    "text": "Refrigeration cycle",
+    "at": 0.3
+   },
+   "duration": 4.4,
+   "beat": "Back near the freezer, it boils again, and the loop starts over."
+  },
+  {
+   "id": "s17_kitchen",
+   "cam": {
+    "look": [
+     0,
+     0.9,
+     0.1
+    ],
+    "dist": 4.3,
+    "yaw": 38,
+    "pitch": 9,
+    "fov": 40,
+    "move": "orbit",
+    "amount": 22
+   },
+   "duration": 5.3666,
+   "beat": "So if you leave the door open to cool your kitchen, your kitchen gets warmer."
   }
  ],
  "captions": {
-  "lines": [
-   {
-    "at": 0.3,
-    "text": "Your fridge doesn't make cold.",
-    "key": "cold"
-   },
-   {
-    "at": 3.4,
-    "text": "It moves heat out.",
-    "key": "heat"
-   },
-   {
-    "at": 6.6,
-    "text": "Out of your food, and out of the box.",
-    "key": "food"
-   },
-   {
-    "at": 9.8,
-    "text": "Let's cut one open.",
-    "key": "open"
-   },
-   {
-    "at": 13.2,
-    "text": "It all starts at the compressor.",
-    "key": "compressor"
-   },
-   {
-    "at": 16.4,
-    "text": "It squeezes refrigerant gas until it's hot.",
-    "key": "hot"
-   },
-   {
-    "at": 19.4,
-    "text": "The coils on the back dump that heat",
-    "key": "coils"
-   },
-   {
-    "at": 22.8,
-    "text": "into your kitchen.",
-    "key": "kitchen"
-   },
-   {
-    "at": 25.8,
-    "text": "A fan helps carry it away.",
-    "key": "fan"
-   },
-   {
-    "at": 28.8,
-    "text": "Then the liquid squeezes through a tiny valve.",
-    "key": "valve"
-   },
-   {
-    "at": 32.0,
-    "text": "Pressure drops, and it turns freezing cold.",
-    "key": "freezing"
-   },
-   {
-    "at": 35.2,
-    "text": "Inside, the evaporator soaks up heat.",
-    "key": "evaporator"
-   },
-   {
-    "at": 38.8,
-    "text": "Cold air sinks over your food.",
-    "key": "sinks"
-   },
-   {
-    "at": 42.2,
-    "text": "Round and round, the same gas, forever.",
-    "key": "forever"
-   },
-   {
-    "at": 45.8,
-    "text": "So a fridge is really a heat pump,",
-    "key": "pump"
-   },
-   {
-    "at": 49.2,
-    "text": "moving heat out of a closed box.",
-    "key": "box"
-   },
-   {
-    "at": 52.8,
-    "text": "That's why the back feels warm.",
-    "key": "warm"
-   }
+  "y": 1350,
+  "emphasis": [
+   "AGAIN",
+   "BOILING",
+   "BOILS",
+   "COILS",
+   "COLD",
+   "COLDER",
+   "DOOR",
+   "DROPS",
+   "FREEZER",
+   "FREEZING",
+   "GAS",
+   "HEAT",
+   "HOT",
+   "HOTTER",
+   "LEAVING",
+   "LIQUID",
+   "LOOP",
+   "MILK",
+   "MILK'S",
+   "MINUS",
+   "PIPE",
+   "PRESSURE",
+   "PUMP",
+   "VALVE",
+   "WARM",
+   "WARMER",
+   "WARMTH"
   ],
-  "y": 1350
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.065,
+    "end": 0.204
+   },
+   {
+    "text": "fridge",
+    "start": 0.204,
+    "end": 0.541
+   },
+   {
+    "text": "can't",
+    "start": 0.541,
+    "end": 0.785
+   },
+   {
+    "text": "make",
+    "start": 0.785,
+    "end": 0.971
+   },
+   {
+    "text": "cold.",
+    "start": 0.971,
+    "end": 1.47
+   },
+   {
+    "text": "Nothing",
+    "start": 1.47,
+    "end": 1.83
+   },
+   {
+    "text": "can.",
+    "start": 1.83,
+    "end": 2.171
+   },
+   {
+    "text": "It",
+    "start": 2.69,
+    "end": 2.818
+   },
+   {
+    "text": "can",
+    "start": 2.818,
+    "end": 2.992
+   },
+   {
+    "text": "only",
+    "start": 2.992,
+    "end": 3.212
+   },
+   {
+    "text": "grab",
+    "start": 3.212,
+    "end": 3.537
+   },
+   {
+    "text": "heat",
+    "start": 3.537,
+    "end": 3.746
+   },
+   {
+    "text": "from",
+    "start": 3.746,
+    "end": 3.909
+   },
+   {
+    "text": "your",
+    "start": 3.909,
+    "end": 4.025
+   },
+   {
+    "text": "milk",
+    "start": 4.025,
+    "end": 4.269
+   },
+   {
+    "text": "and",
+    "start": 4.269,
+    "end": 4.408
+   },
+   {
+    "text": "carry",
+    "start": 4.408,
+    "end": 4.722
+   },
+   {
+    "text": "it",
+    "start": 4.722,
+    "end": 4.849
+   },
+   {
+    "text": "somewhere",
+    "start": 4.849,
+    "end": 5.325
+   },
+   {
+    "text": "else.",
+    "start": 5.325,
+    "end": 5.623
+   },
+   {
+    "text": "Hidden",
+    "start": 6.133,
+    "end": 6.376
+   },
+   {
+    "text": "near",
+    "start": 6.376,
+    "end": 6.585
+   },
+   {
+    "text": "the",
+    "start": 6.585,
+    "end": 6.701
+   },
+   {
+    "text": "freezer,",
+    "start": 6.701,
+    "end": 7.416
+   },
+   {
+    "text": "a",
+    "start": 7.416,
+    "end": 7.63
+   },
+   {
+    "text": "thin",
+    "start": 7.63,
+    "end": 7.874
+   },
+   {
+    "text": "pipe",
+    "start": 7.874,
+    "end": 8.222
+   },
+   {
+    "text": "carries",
+    "start": 8.222,
+    "end": 8.536
+   },
+   {
+    "text": "a",
+    "start": 8.536,
+    "end": 8.64
+   },
+   {
+    "text": "special",
+    "start": 8.64,
+    "end": 9.139
+   },
+   {
+    "text": "liquid.",
+    "start": 9.139,
+    "end": 9.479
+   },
+   {
+    "text": "Here's",
+    "start": 10.292,
+    "end": 10.617
+   },
+   {
+    "text": "the",
+    "start": 10.617,
+    "end": 10.733
+   },
+   {
+    "text": "strange",
+    "start": 10.733,
+    "end": 11.198
+   },
+   {
+    "text": "part.",
+    "start": 11.198,
+    "end": 11.835
+   },
+   {
+    "text": "In",
+    "start": 11.835,
+    "end": 11.986
+   },
+   {
+    "text": "many",
+    "start": 11.986,
+    "end": 12.242
+   },
+   {
+    "text": "fridges,",
+    "start": 12.242,
+    "end": 12.985
+   },
+   {
+    "text": "that",
+    "start": 12.985,
+    "end": 13.147
+   },
+   {
+    "text": "liquid",
+    "start": 13.147,
+    "end": 13.519
+   },
+   {
+    "text": "boils",
+    "start": 13.519,
+    "end": 13.913
+   },
+   {
+    "text": "at",
+    "start": 13.913,
+    "end": 14.018
+   },
+   {
+    "text": "minus",
+    "start": 14.018,
+    "end": 14.447
+   },
+   {
+    "text": "twenty-six",
+    "start": 14.447,
+    "end": 15.098
+   },
+   {
+    "text": "Celsius,",
+    "start": 15.098,
+    "end": 15.922
+   },
+   {
+    "text": "colder",
+    "start": 15.922,
+    "end": 16.293
+   },
+   {
+    "text": "than",
+    "start": 16.293,
+    "end": 16.444
+   },
+   {
+    "text": "your",
+    "start": 16.444,
+    "end": 16.584
+   },
+   {
+    "text": "freezer.",
+    "start": 16.584,
+    "end": 17.023
+   },
+   {
+    "text": "Boiling",
+    "start": 17.51,
+    "end": 17.963
+   },
+   {
+    "text": "soaks",
+    "start": 17.963,
+    "end": 18.369
+   },
+   {
+    "text": "up",
+    "start": 18.369,
+    "end": 18.543
+   },
+   {
+    "text": "heat,",
+    "start": 18.543,
+    "end": 19.147
+   },
+   {
+    "text": "so",
+    "start": 19.147,
+    "end": 19.321
+   },
+   {
+    "text": "as",
+    "start": 19.321,
+    "end": 19.437
+   },
+   {
+    "text": "it",
+    "start": 19.437,
+    "end": 19.577
+   },
+   {
+    "text": "boils,",
+    "start": 19.577,
+    "end": 20.238
+   },
+   {
+    "text": "it",
+    "start": 20.238,
+    "end": 20.366
+   },
+   {
+    "text": "pulls",
+    "start": 20.366,
+    "end": 20.645
+   },
+   {
+    "text": "the",
+    "start": 20.645,
+    "end": 20.772
+   },
+   {
+    "text": "warmth",
+    "start": 20.772,
+    "end": 21.144
+   },
+   {
+    "text": "out",
+    "start": 21.144,
+    "end": 21.272
+   },
+   {
+    "text": "of",
+    "start": 21.272,
+    "end": 21.376
+   },
+   {
+    "text": "your",
+    "start": 21.376,
+    "end": 21.539
+   },
+   {
+    "text": "milk.",
+    "start": 21.539,
+    "end": 21.877
+   },
+   {
+    "text": "Now",
+    "start": 22.386,
+    "end": 22.618
+   },
+   {
+    "text": "it's",
+    "start": 22.618,
+    "end": 22.766
+   },
+   {
+    "text": "a",
+    "start": 22.766,
+    "end": 22.839
+   },
+   {
+    "text": "gas,",
+    "start": 22.839,
+    "end": 23.605
+   },
+   {
+    "text": "loaded",
+    "start": 23.605,
+    "end": 24.0
+   },
+   {
+    "text": "with",
+    "start": 24.0,
+    "end": 24.186
+   },
+   {
+    "text": "that",
+    "start": 24.186,
+    "end": 24.395
+   },
+   {
+    "text": "heat.",
+    "start": 24.395,
+    "end": 25.102
+   },
+   {
+    "text": "A",
+    "start": 25.102,
+    "end": 25.23
+   },
+   {
+    "text": "pump",
+    "start": 25.23,
+    "end": 25.52
+   },
+   {
+    "text": "squeezes",
+    "start": 25.52,
+    "end": 26.031
+   },
+   {
+    "text": "it,",
+    "start": 26.031,
+    "end": 26.507
+   },
+   {
+    "text": "and",
+    "start": 26.507,
+    "end": 26.67
+   },
+   {
+    "text": "squeezing",
+    "start": 26.67,
+    "end": 27.192
+   },
+   {
+    "text": "makes",
+    "start": 27.192,
+    "end": 27.424
+   },
+   {
+    "text": "it",
+    "start": 27.424,
+    "end": 27.54
+   },
+   {
+    "text": "hot.",
+    "start": 27.54,
+    "end": 27.775
+   },
+   {
+    "text": "It",
+    "start": 28.301,
+    "end": 28.475
+   },
+   {
+    "text": "ends",
+    "start": 28.475,
+    "end": 28.742
+   },
+   {
+    "text": "up",
+    "start": 28.742,
+    "end": 28.893
+   },
+   {
+    "text": "hotter",
+    "start": 28.893,
+    "end": 29.218
+   },
+   {
+    "text": "than",
+    "start": 29.218,
+    "end": 29.357
+   },
+   {
+    "text": "your",
+    "start": 29.357,
+    "end": 29.496
+   },
+   {
+    "text": "kitchen,",
+    "start": 29.496,
+    "end": 30.251
+   },
+   {
+    "text": "so",
+    "start": 30.251,
+    "end": 30.425
+   },
+   {
+    "text": "the",
+    "start": 30.425,
+    "end": 30.518
+   },
+   {
+    "text": "heat",
+    "start": 30.518,
+    "end": 30.75
+   },
+   {
+    "text": "spills",
+    "start": 30.75,
+    "end": 31.11
+   },
+   {
+    "text": "out",
+    "start": 31.11,
+    "end": 31.249
+   },
+   {
+    "text": "through",
+    "start": 31.249,
+    "end": 31.447
+   },
+   {
+    "text": "coils",
+    "start": 31.447,
+    "end": 31.784
+   },
+   {
+    "text": "on",
+    "start": 31.784,
+    "end": 31.888
+   },
+   {
+    "text": "the",
+    "start": 31.888,
+    "end": 32.027
+   },
+   {
+    "text": "outside.",
+    "start": 32.027,
+    "end": 32.488
+   },
+   {
+    "text": "Ever",
+    "start": 33.347,
+    "end": 33.567
+   },
+   {
+    "text": "touched",
+    "start": 33.567,
+    "end": 33.916
+   },
+   {
+    "text": "the",
+    "start": 33.916,
+    "end": 34.02
+   },
+   {
+    "text": "back",
+    "start": 34.02,
+    "end": 34.322
+   },
+   {
+    "text": "of",
+    "start": 34.322,
+    "end": 34.438
+   },
+   {
+    "text": "your",
+    "start": 34.438,
+    "end": 34.589
+   },
+   {
+    "text": "fridge?",
+    "start": 34.589,
+    "end": 35.348
+   },
+   {
+    "text": "It's",
+    "start": 35.348,
+    "end": 35.546
+   },
+   {
+    "text": "usually",
+    "start": 35.546,
+    "end": 36.022
+   },
+   {
+    "text": "warm.",
+    "start": 36.022,
+    "end": 36.702
+   },
+   {
+    "text": "That's",
+    "start": 36.702,
+    "end": 36.957
+   },
+   {
+    "text": "your",
+    "start": 36.957,
+    "end": 37.12
+   },
+   {
+    "text": "milk's",
+    "start": 37.12,
+    "end": 37.445
+   },
+   {
+    "text": "heat,",
+    "start": 37.445,
+    "end": 37.967
+   },
+   {
+    "text": "leaving.",
+    "start": 37.967,
+    "end": 38.346
+   },
+   {
+    "text": "Cooled",
+    "start": 38.859,
+    "end": 39.382
+   },
+   {
+    "text": "off,",
+    "start": 39.382,
+    "end": 39.869
+   },
+   {
+    "text": "the",
+    "start": 39.869,
+    "end": 39.985
+   },
+   {
+    "text": "gas",
+    "start": 39.985,
+    "end": 40.311
+   },
+   {
+    "text": "turns",
+    "start": 40.311,
+    "end": 40.67
+   },
+   {
+    "text": "back",
+    "start": 40.67,
+    "end": 40.996
+   },
+   {
+    "text": "into",
+    "start": 40.996,
+    "end": 41.205
+   },
+   {
+    "text": "a",
+    "start": 41.205,
+    "end": 41.309
+   },
+   {
+    "text": "liquid.",
+    "start": 41.309,
+    "end": 41.635
+   },
+   {
+    "text": "It",
+    "start": 42.155,
+    "end": 42.318
+   },
+   {
+    "text": "squeezes",
+    "start": 42.318,
+    "end": 42.829
+   },
+   {
+    "text": "through",
+    "start": 42.829,
+    "end": 43.081
+   },
+   {
+    "text": "a",
+    "start": 43.081,
+    "end": 43.165
+   },
+   {
+    "text": "tiny",
+    "start": 43.165,
+    "end": 43.467
+   },
+   {
+    "text": "valve,",
+    "start": 43.467,
+    "end": 44.187
+   },
+   {
+    "text": "the",
+    "start": 44.187,
+    "end": 44.291
+   },
+   {
+    "text": "pressure",
+    "start": 44.291,
+    "end": 44.651
+   },
+   {
+    "text": "drops,",
+    "start": 44.651,
+    "end": 45.383
+   },
+   {
+    "text": "and",
+    "start": 45.383,
+    "end": 45.545
+   },
+   {
+    "text": "it's",
+    "start": 45.545,
+    "end": 45.754
+   },
+   {
+    "text": "freezing",
+    "start": 45.754,
+    "end": 46.207
+   },
+   {
+    "text": "cold",
+    "start": 46.207,
+    "end": 46.497
+   },
+   {
+    "text": "again.",
+    "start": 46.497,
+    "end": 46.839
+   },
+   {
+    "text": "Back",
+    "start": 47.339,
+    "end": 47.594
+   },
+   {
+    "text": "near",
+    "start": 47.594,
+    "end": 47.791
+   },
+   {
+    "text": "the",
+    "start": 47.791,
+    "end": 47.908
+   },
+   {
+    "text": "freezer,",
+    "start": 47.908,
+    "end": 48.72
+   },
+   {
+    "text": "it",
+    "start": 48.72,
+    "end": 48.871
+   },
+   {
+    "text": "boils",
+    "start": 48.871,
+    "end": 49.289
+   },
+   {
+    "text": "again,",
+    "start": 49.289,
+    "end": 49.997
+   },
+   {
+    "text": "and",
+    "start": 49.997,
+    "end": 50.148
+   },
+   {
+    "text": "the",
+    "start": 50.148,
+    "end": 50.264
+   },
+   {
+    "text": "loop",
+    "start": 50.264,
+    "end": 50.508
+   },
+   {
+    "text": "starts",
+    "start": 50.508,
+    "end": 51.019
+   },
+   {
+    "text": "over.",
+    "start": 51.019,
+    "end": 51.266
+   },
+   {
+    "text": "So",
+    "start": 52.05,
+    "end": 52.224
+   },
+   {
+    "text": "if",
+    "start": 52.224,
+    "end": 52.317
+   },
+   {
+    "text": "you",
+    "start": 52.317,
+    "end": 52.433
+   },
+   {
+    "text": "leave",
+    "start": 52.433,
+    "end": 52.607
+   },
+   {
+    "text": "the",
+    "start": 52.607,
+    "end": 52.724
+   },
+   {
+    "text": "door",
+    "start": 52.724,
+    "end": 53.025
+   },
+   {
+    "text": "open",
+    "start": 53.025,
+    "end": 53.281
+   },
+   {
+    "text": "to",
+    "start": 53.281,
+    "end": 53.385
+   },
+   {
+    "text": "cool",
+    "start": 53.385,
+    "end": 53.652
+   },
+   {
+    "text": "your",
+    "start": 53.652,
+    "end": 53.815
+   },
+   {
+    "text": "kitchen,",
+    "start": 53.815,
+    "end": 54.512
+   },
+   {
+    "text": "your",
+    "start": 54.512,
+    "end": 54.674
+   },
+   {
+    "text": "kitchen",
+    "start": 54.674,
+    "end": 54.988
+   },
+   {
+    "text": "gets",
+    "start": 54.988,
+    "end": 55.289
+   },
+   {
+    "text": "warmer.",
+    "start": 55.289,
+    "end": 55.714
+   }
+  ]
  },
  "sfx": [
   {
-   "at": 3.5,
-   "kind": "tick"
-  },
-  {
-   "at": 13.2,
+   "at": 25.1,
    "kind": "hum",
    "gain": 0.7
   },
   {
-   "at": 28.9,
+   "at": 27.54,
    "kind": "zap",
-   "gain": 0.6
+   "gain": 0.5
   },
   {
-   "at": 49.9,
+   "at": 51.567,
    "kind": "thud",
-   "gain": 0.8
+   "gain": 0.7
   }
  ],
  "audio": {
   "autoSfx": true,
-  "sfxGainDb": -10
+  "sfxGainDb": -12,
+  "narration": "episodes/20261218-fridge-how-it-keeps-food-cold/narration.wav"
  },
  "render": {
   "pixelRatio": 0.75,
   "shadowMap": 1024,
   "antialias": true
  },
- "_placeholder": "captions are placeholder script lines (no narration yet); total 55.6 s"
+ "title": "How a refrigerator keeps food cold"
 }
