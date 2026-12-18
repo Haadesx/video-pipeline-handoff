@@ -4,7 +4,7 @@
     "base_url": "http://100.116.103.79:11500/v1",
     "key_cmd": [
       "echo",
-      "{\"access_token\": \"REDACTED\"}"
+      "{\"access_token\": \"BAzMhg2jQkppCp1MSsdfRk7wVLRNJng\"}"
     ],
     "headers": {
       "User-Agent": "HermesAgent/0.23.4"

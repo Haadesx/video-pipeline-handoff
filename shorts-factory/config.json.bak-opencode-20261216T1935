@@ -3,8 +3,11 @@
     "name": "deepseek-v4.1-flash",
     "base_url": "https://opencode.ai/zen/go/v1",
     "key_cmd": [
-      "echo",
-      "{\"access_token\": \"REDACTED\"}"
+      "/Users/vareshpatel/.local/share/opencode-console/cli/opencode-console",
+      "token",
+      "--json",
+      "--harness",
+      "HermesAgent/0.23.4"
     ],
     "headers": {
       "x-opencode-session": "shorts-factory",
@@ -13,15 +16,7 @@
     },
     "parallel": 8,
     "double_price": {
-      "utc_hours": [
-        1,
-        2,
-        3,
-        6,
-        7,
-        8,
-        9
-      ],
+      "utc_hours": [1, 2, 3, 6, 7, 8, 9],
       "days": "Monday to Friday",
       "source": "opencode.ai/zen/go/v1/models, cost.multipliers, read 2026-12-16"
     },
