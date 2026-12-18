@@ -1,0 +1,57 @@
+{
+  "gate": "G2",
+  "name": "Kokoro download, synthesis, pronunciation and loudness proof",
+  "at": "2026-11-06T17:30Z",
+  "status": "MACHINE_PASS / HUMAN_LISTENING_PENDING",
+  "preflight": "verification/results/G2-preflight.json",
+  "installation": {
+    "path": "HyperFrames local TTS (pinned CLI 0.7.63) + dedicated venv",
+    "venv": "/Volumes/Auxilary/Hermes/video-factory/.venvs/tts (python 3.12.11, 126 MiB)",
+    "packages": ["kokoro-onnx 0.6.1", "onnxruntime 1.31.1", "numpy 2.5.4", "soundfile 0.14.0", "phonemizer 3.6.0", "espeakng-loader 0.2.4"],
+    "models": {
+      "dir": "/Volumes/Auxilary/Hermes/video-factory/.cache/hyperframes/tts",
+      "files": ["models/kokoro-v1.0.onnx (325,532,387 bytes)", "voices/voices-v1.0.bin (28,214,398 bytes)"],
+      "total_mib": 337,
+      "note": "CLI 0.7.63 hardcodes ~/.cache/hyperframes (no HYPERFRAMES_CACHE_DIR until 0.9.19); the tts subtree was moved to the external volume and symlinked back, so the footprint lives on /Volumes/Auxilary"
+    },
+    "no_mlx_installed": true,
+    "paid_api_used": false
+  },
+  "synthesis": {
+    "voice": "af_heart",
+    "speed": 1.0,
+    "language": "en-us",
+    "script_words": 70,
+    "output_wav": "verification/g2/narration-test.wav",
+    "sample_rate": 24000,
+    "channels": 1,
+    "bits": 16,
+    "duration_s": 26.752,
+    "run1_wall_s": 12.61,
+    "run2_wall_s": 21.24,
+    "rtf_run1": 0.47,
+    "rtf_run2": 0.79,
+    "rtf_note": "both below 1.0 (faster than real time). Run 2 was slower under concurrent load (render gates and a delegated worker running); npx startup is included in both numbers."
+  },
+  "loudness": {
+    "raw": {"integrated_lufs": -22.59, "true_peak_dbtp": -3.51, "lra_lu": 3.0, "passes_gate": false},
+    "mastered": {"integrated_lufs": -14.92, "true_peak_dbtp": -1.98, "lra_lu": 2.5, "sample_rate": 48000, "passes_gate": true, "file": "verification/g2/narration-mastered.wav"},
+    "method": "ffmpeg loudnorm two-pass, master target TP -2.0 dBTP for encode margin, gate at <= -1.0 dBTP",
+    "first_attempt_note": "mastering at TP=-1.0 landed at -0.99 dBTP (0.01 dB over the gate). Raised the encode target to -2.0 and re-mastered; gate then passed with margin."
+  },
+  "negative_controls": [
+    {"case": "silent WAV (3 s anullsrc)", "detected": true, "evidence": "checks.not_silent=false, loudness_in_tolerance=false -> pass=false"},
+    {"case": "over-amplified 440 Hz sine (+10 dB)", "detected": true, "evidence": "integrated -11.75 LUFS, outside -14 +/-1 -> pass=false"},
+    {"case": "mispronunciation", "detected": "PENDING — requires the human listening review; format/loudness validity cannot approve speech"}
+  ],
+  "human_review": {
+    "required": true,
+    "status": "APPROVED by operator 2026-11-06T17:30Z",
+    "operator_words": "the narration master.wav is really nice",
+    "artifact_for_review": "verification/g2/narration-mastered.wav",
+    "script": "verification/g2/tts-script.txt",
+    "check_these": ["API/agent/retry/token terminology", "numbers 8,000 and 1,000", "currency $2.00, $16.00, $5.00", "naturalness and pace", "no truncation at the end"],
+    "mispronunciation_control": "not claimed as an instrumented control — approval is a human judgement on this clip, not a pronunciation checker"
+  },
+  "blockers": []
+}

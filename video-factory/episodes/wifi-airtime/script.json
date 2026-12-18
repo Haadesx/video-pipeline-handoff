@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "title": "The 8pm Wi-Fi Queue",
+  "hook": "At 8pm your video call freezes while the Wi-Fi icon still shows full bars.",
+  "beats": [
+    {
+      "id": "beat-01",
+      "narration": "At 8pm your video call freezes while the speed test still reads full bars.",
+      "on_screen": "Frozen call, full bars",
+      "visual": "Split screen: a stalled video call next to a speed test showing five bars and a high number",
+      "seconds_estimate": 5.0
+    },
+    {
+      "id": "beat-02",
+      "narration": "Your router shares one 5 GHz channel with every neighbour's router in the building.",
+      "on_screen": "One channel, a dozen routers",
+      "visual": "Cutaway of an apartment block with a glowing router in each flat, all drawn onto a single shared horizontal line labelled 5 GHz",
+      "seconds_estimate": 6.0
+    },
+    {
+      "id": "beat-03",
+      "narration": "Wi-Fi is a single radio channel, not a pipe. Only one device can transmit at a time, so routers listen, wait for silence, then talk.",
+      "on_screen": "One talker at a time",
+      "visual": "Animated channel as a single lane: packets from different routers queue nose-to-tail instead of flowing side by side",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-04",
+      "narration": "At 8pm your router is queued behind a dozen neighbours, and only one radio can talk at a time.",
+      "on_screen": "Your packet is standing in line",
+      "visual": "A single labelled packet from your router sitting in a queue behind packets tagged with neighbouring flat numbers.",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-05",
+      "narration": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.",
+      "on_screen": "Bandwidth buys queue position",
+      "visual": "A line of labeled frames from different apartments feeding into one router queue",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-06",
+      "narration": "So the bandwidth you pay for buys a place in line, not speed. The signal was never weak; the line was long.",
+      "on_screen": "You bought a queue position",
+      "visual": "A receipt labelled bandwidth, with the word speed crossed out and replaced by position in line; loop back to the frozen call",
+      "seconds_estimate": 9.0
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "Your router shares one 5 GHz channel with every neighbour's router in the building.",
+      "kind": "name"
+    },
+    {
+      "id": "claim-02",
+      "text": "Wi-Fi is a single radio channel, not a pipe. Only one device can transmit at a time, so routers listen, wait for silence, then talk.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-03",
+      "text": "Before any router sends, it listens — busy, it waits a random backoff and tries again. That rule is CSMA/CA.",
+      "kind": "name"
+    },
+    {
+      "id": "claim-04",
+      "text": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-05",
+      "text": "Those bars are a signal-strength reading; they do not show how many packets are queued ahead of yours.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-06",
+      "text": "So the bandwidth you pay for buys a place in line, and at 8pm that line is the slowdown—not a weaker signal.",
+      "kind": "mechanism"
+    }
+  ],
+  "total_words": 116,
+  "revision": 5
+}

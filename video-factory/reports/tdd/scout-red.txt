@@ -1,0 +1,664 @@
+SCOUT RED — captured before any scout implementation existed
+command: . scripts/env.sh ; export TMPDIR=$PWD/.cache ; env -u PYTHONPATH python3 -m pytest tests/test_cf_scout.py -o addopts='' -q
+exit code: 1
+result: 23 collected, 23 failed (0 passed). Every failure is a live NotImplementedError raised by
+the skeleton src/contentfactory/scout.py discover(), i.e. a behavioral failure at call time, not a
+collection/import error. The module skeleton exists only so the suite collects and the mocks can
+patch scout.trend / scout.search; discover itself has no implementation at capture time.
+
+--- raw pytest output below (unmodified) ---
+FFFFFFFFFFFFFFFFFFFFFFF                                                  [100%]
+=================================== FAILURES ===================================
+______________________ test_measured_happy_path_contract _______________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_happy_path_contr0')
+
+    def test_measured_happy_path_contract(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), _pick(1)])
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_h...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_happy_path_contr0')}
+llm = <test_cf_scout.FakeLLM object at 0x107e53fb0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_________________ test_measured_trail_excludes_weak_candidates _________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_trail_excludes_w0')
+
+    def test_measured_trail_excludes_weak_candidates(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), _pick(0)])
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_t...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_measured_trail_excludes_w0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a2ea80>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+__________________ test_candidates_ranked_by_outlier_multiple __________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_candidates_ranked_by_outl0')
+
+    def test_candidates_ranked_by_outlier_multiple(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), _pick(0)])
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_candidates...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_candidates_ranked_by_outl0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a49460>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_________ test_selection_prompt_carries_evidence_and_untrusted_wording _________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_prompt_carries_0')
+
+    def test_selection_prompt_carries_evidence_and_untrusted_wording(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), _pick(0)])
+    
+>       scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_prompt_carries_0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a4a7e0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_________________ test_non_allowlisted_hosts_are_never_fetched _________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'http://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet': ... airtime is shared among clients; more devices slows throughput for everyone.', 'title': 'Wi-Fi'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_non_allowlisted_hosts_are0')
+
+    def test_non_allowlisted_hosts_are_never_fetched(io, tmp_path):
+        io["hits"] = [
+            _hit("http://en.wikipedia.org/wiki/Wi-Fi"),
+            _hit("https://evil.example/x"),
+            _hit("https://en.wikipedia.org/wiki/Wi-Fi"),
+        ]
+        io["pages"] = {"https://en.wikipedia.org/wiki/Wi-Fi": _page("Wi-Fi", WIFI_PAGE)}
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no evidence"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_non_allowl...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_non_allowlisted_hosts_are0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a4b590>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+___________________ test_source_diversity_requires_two_hosts ___________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... airtime is shared among clients; more devices slows throughput for everyone.', 'title': 'Wi-Fi'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_source_diversity_requires0')
+
+    def test_source_diversity_requires_two_hosts(io, tmp_path):
+        io["hits"] = [
+            _hit("https://en.wikipedia.org/wiki/Wi-Fi"),
+            _hit("https://en.wikipedia.org/wiki/Airtime"),
+            _hit("https://en.wikipedia.org/wiki/Solid-state_drive"),
+            _hit("https://en.wikipedia.org/wiki/Flash_memory"),
+        ]
+        io["pages"] = {
+            "https://en.wikipedia.org/wiki/Wi-Fi": _page("Wi-Fi", WIFI_PAGE),
+            "https://en.wikipedia.org/wiki/Airtime": _page("Airtime", WIFI_PAGE_ALT),
+            "https://en.wikipedia.org/wiki/Solid-state_drive": _page("SSD", SSD_PAGE),
+            "https://en.wikipedia.org/wiki/Flash_memory": _page("Flash", SSD_PAGE_ALT),
+        }
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no evidence"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_source_div...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_source_diversity_requires0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a48d10>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+____________________ test_irrelevant_pages_are_not_evidence ____________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Gardening'}, {'snipp...'https://www.nist.gov/gardening': {'text': 'Soil pH matters for tomatoes.', 'title': 'Gardening'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_irrelevant_pages_are_not_0')
+
+    def test_irrelevant_pages_are_not_evidence(io, tmp_path):
+        io["hits"] = [
+            _hit("https://en.wikipedia.org/wiki/Gardening"),
+            _hit("https://www.nist.gov/gardening"),
+        ]
+        io["pages"] = {
+            "https://en.wikipedia.org/wiki/Gardening": _page("Gardening", "Tomatoes need full sun and water."),
+            "https://www.nist.gov/gardening": _page("Gardening", "Soil pH matters for tomatoes."),
+        }
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no evidence"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_irrelevant...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_irrelevant_pages_are_not_0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a49f40>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+___________________ test_no_data_stops_before_any_model_call ___________________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_no_data_stops_before_any_0')
+
+    def test_no_data_stops_before_any_model_call(io, tmp_path):
+        io["trend"] = _trend(outliers=[], checked=[])
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no data"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_no_data_st...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_no_data_stops_before_any_0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a4bbc0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+___________________ test_malformed_trend_payload_is_not_data ___________________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_malformed_trend_payload_i0')
+
+    def test_malformed_trend_payload_is_not_data(io, tmp_path):
+        io["trend"] = {"outliers": ["not a candidate", 42], "channels_checked": [], "errors": ["degraded"]}
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no data"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:336: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_malformed_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_malformed_trend_payload_i0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa22a0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_________________ test_evergreen_fallback_uses_fetched_sources _________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Solid-state_drive'},...text': 'An empty drive writes faster; a full one writes slower under load.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_fallback_uses_f0')
+
+    def test_evergreen_fallback_uses_fetched_sources(io, tmp_path):
+        io["trend"] = _trend(outliers=[], checked=[])
+        io["hits"] = [
+            _hit("https://en.wikipedia.org/wiki/Solid-state_drive"),
+            _hit("https://www.nist.gov/ssd"),
+        ]
+        io["pages"] = {
+            "https://en.wikipedia.org/wiki/Solid-state_drive": _page("SSD", EVERGREEN_PAGE),
+            "https://www.nist.gov/ssd": _page("NIST SSD", EVERGREEN_PAGE_ALT),
+        }
+        topic = "Why a full SSD writes slower than an empty one"
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic=topic),
+                _hooks(GOOD_HOOKS),
+                _pick(2),
+            ]
+        )
+        channel = _channel(evergreen_topics=[topic])
+    
+>       result = scout.discover(channel, _config(tmp_path), llm, None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'research': {'evergreen_topics': ['Why a full SSD writes slower than an empty one']}, 'slug': 'test-channel', ...}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_fallback_uses_f0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa2c60>, past_topics = None
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+______________ test_evergreen_without_evidence_stops_before_model ______________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_without_evidenc0')
+
+    def test_evergreen_without_evidence_stops_before_model(io, tmp_path):
+        io["trend"] = _trend(outliers=[], checked=[])
+        io["hits"] = []
+        llm = FakeLLM([])
+        channel = _channel(evergreen_topics=["Why a full SSD writes slower than an empty one"])
+    
+        with pytest.raises(StageError, match="no evidence"):
+>           scout.discover(channel, _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'research': {'evergreen_topics': ['Why a full SSD writes slower than an empty one']}, 'slug': 'test-channel', ...}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_evergreen_without_evidenc0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa3bf0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+____________________ test_past_topic_duplicate_is_excluded _____________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_past_topic_duplicate_is_e0')
+
+    def test_past_topic_duplicate_is_excluded(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(candidate_id="c1", topic="SSD write speed collapse"), _hooks(GOOD_HOOKS), _pick(0)])
+        past = ["Why WiFi slows down with more devices"]
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, past)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_past_topic...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_past_topic_duplicate_is_e0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa1820>
+past_topics = ['Why WiFi slows down with more devices']
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+__________________ test_all_candidates_duplicated_is_no_data ___________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_all_candidates_duplicated0')
+
+    def test_all_candidates_duplicated_is_no_data(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([])
+        past = [
+            "Why WiFi slows down with more devices",
+            "SSD write speed collapse after half full",
+            "GPS multipath downtown",
+            "Thin baseline mystery",
+        ]
+    
+        with pytest.raises(StageError, match="no data"):
+>           scout.discover(_channel(), _config(tmp_path), llm, past)
+
+tests/test_cf_scout.py:405: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_all_candid...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_all_candidates_duplicated0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a48a40>
+past_topics = ['Why WiFi slows down with more devices', 'SSD write speed collapse after half full', 'GPS multipath downtown', 'Thin baseline mystery']
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_______________________ test_unknown_candidate_id_raises _______________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_unknown_candidate_id_rais0')
+
+    def test_unknown_candidate_id_raises(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(candidate_id="c9")])
+    
+        with pytest.raises(StageError, match="unknown candidate"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_unknown_ca...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_unknown_candidate_id_rais0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a4a000>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+________________ test_selection_of_ungrounded_candidate_raises _________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_of_ungrounded_c0')
+
+    def test_selection_of_ungrounded_candidate_raises(io, tmp_path):
+        io["hits"] = [
+            _hit("https://en.wikipedia.org/wiki/Wi-Fi"),
+            _hit("https://en.wikipedia.org/wiki/Solid-state_drive"),
+            _hit("https://www.nist.gov/ssd"),
+        ]
+        io["pages"] = {
+            "https://en.wikipedia.org/wiki/Wi-Fi": _page("Wi-Fi", WIFI_PAGE),
+            "https://en.wikipedia.org/wiki/Solid-state_drive": _page("SSD", SSD_PAGE),
+            "https://www.nist.gov/ssd": _page("NIST SSD", SSD_PAGE_ALT),
+        }
+        llm = FakeLLM([_selection(candidate_id="c1")])
+    
+        with pytest.raises(StageError, match="source"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_of_ungrounded_c0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a480b0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_____________________ test_selection_missing_field_raises ______________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_missing_field_r0')
+
+    def test_selection_missing_field_raises(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([{"candidate_id": "c1", "topic": "Wi-Fi airtime is shared", "angle": "a", "tension": "b"}])
+    
+        with pytest.raises(StageError, match="why"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:444: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_selection_missing_field_r0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a485f0>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+____________________ test_model_failure_becomes_stage_error ____________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_model_failure_becomes_sta0')
+
+    def test_model_failure_becomes_stage_error(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([CFError("provider refused the request")])
+    
+        with pytest.raises(StageError, match="scout"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:452: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_model_fail...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_model_failure_becomes_sta0')}
+llm = <test_cf_scout.FakeLLM object at 0x115a2fd10>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+______________________ test_duplicate_hooks_are_repaired _______________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_duplicate_hooks_are_repai0')
+
+    def test_duplicate_hooks_are_repaired(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM(
+            [
+                _selection(),
+                _hooks(["Same hook here", "same hook here", "Other hook here"]),
+                _hooks(GOOD_HOOKS),
+                _pick(0),
+            ]
+        )
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_duplicate_...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_duplicate_hooks_are_repai0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa1d90>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+______________ test_hooks_copied_from_sources_raise_after_repair _______________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_hooks_copied_from_sources0')
+
+    def test_hooks_copied_from_sources_raise_after_repair(io, tmp_path):
+        _happy(io)
+        copied = "WiFi airtime is shared among clients"
+        llm = FakeLLM(
+            [
+                _selection(),
+                _hooks([copied, "One slow phone can stall every screen", "Wi-Fi shares one voice"]),
+                _hooks([copied, "One slow phone can stall every screen", "Wi-Fi shares one voice"]),
+            ]
+        )
+    
+        with pytest.raises(StageError, match="hook"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_hooks_copi...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_hooks_copied_from_sources0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa3c50>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+____________________ test_too_few_hooks_raise_after_repair _____________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_too_few_hooks_raise_after0')
+
+    def test_too_few_hooks_raise_after_repair(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(["One hook only", "Second hook"]), _hooks(["One hook only", "Second hook"])])
+    
+        with pytest.raises(StageError, match="hook"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:495: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_too_few_ho...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_too_few_hooks_raise_after0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa2810>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_____________________ test_pick_index_out_of_range_raises ______________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_index_out_of_range_r0')
+
+    def test_pick_index_out_of_range_raises(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), _pick(7)])
+    
+        with pytest.raises(StageError, match="hook"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:505: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_index...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_index_out_of_range_r0')}
+llm = <test_cf_scout.FakeLLM object at 0x115aa0b30>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+_______________________ test_pick_missing_payoff_raises ________________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_missing_payoff_raise0')
+
+    def test_pick_missing_payoff_raises(io, tmp_path):
+        _happy(io)
+        reply = _pick(0)
+        del reply["payoff"]
+        llm = FakeLLM([_selection(), _hooks(GOOD_HOOKS), reply])
+    
+        with pytest.raises(StageError, match="payoff"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:515: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_missi...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_pick_missing_payoff_raise0')}
+llm = <test_cf_scout.FakeLLM object at 0x115af2300>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+__________________ test_topic_duplicating_a_past_topic_raises __________________
+
+io = {'fetched': [], 'hits': [{'snippet': '', 'title': 'source', 'url': 'https://en.wikipedia.org/wiki/Wi-Fi'}, {'snippet':... {'text': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_topic_duplicating_a_past_0')
+
+    def test_topic_duplicating_a_past_topic_raises(io, tmp_path):
+        _happy(io)
+        llm = FakeLLM([_selection(topic="The hidden cost of airtime")])
+    
+        with pytest.raises(StageError, match="duplicate"):
+>           scout.discover(_channel(), _config(tmp_path), llm, ["The hidden cost of airtime"])
+
+tests/test_cf_scout.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_topic_dupl...ixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-6/test_topic_duplicating_a_past_0')}
+llm = <test_cf_scout.FakeLLM object at 0x115af2c00>
+past_topics = ['The hidden cost of airtime']
+
+    def discover(channel, config, llm, past_topics):
+>       raise NotImplementedError("scout.discover is not implemented yet")
+E       NotImplementedError: scout.discover is not implemented yet
+
+src/contentfactory/scout.py:6: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_cf_scout.py::test_measured_happy_path_contract - NotImpleme...
+FAILED tests/test_cf_scout.py::test_measured_trail_excludes_weak_candidates
+FAILED tests/test_cf_scout.py::test_candidates_ranked_by_outlier_multiple - N...
+FAILED tests/test_cf_scout.py::test_selection_prompt_carries_evidence_and_untrusted_wording
+FAILED tests/test_cf_scout.py::test_non_allowlisted_hosts_are_never_fetched
+FAILED tests/test_cf_scout.py::test_source_diversity_requires_two_hosts - Not...
+FAILED tests/test_cf_scout.py::test_irrelevant_pages_are_not_evidence - NotIm...
+FAILED tests/test_cf_scout.py::test_no_data_stops_before_any_model_call - Not...
+FAILED tests/test_cf_scout.py::test_malformed_trend_payload_is_not_data - Not...
+FAILED tests/test_cf_scout.py::test_evergreen_fallback_uses_fetched_sources
+FAILED tests/test_cf_scout.py::test_evergreen_without_evidence_stops_before_model
+FAILED tests/test_cf_scout.py::test_past_topic_duplicate_is_excluded - NotImp...
+FAILED tests/test_cf_scout.py::test_all_candidates_duplicated_is_no_data - No...
+FAILED tests/test_cf_scout.py::test_unknown_candidate_id_raises - NotImplemen...
+FAILED tests/test_cf_scout.py::test_selection_of_ungrounded_candidate_raises
+FAILED tests/test_cf_scout.py::test_selection_missing_field_raises - NotImple...
+FAILED tests/test_cf_scout.py::test_model_failure_becomes_stage_error - NotIm...
+FAILED tests/test_cf_scout.py::test_duplicate_hooks_are_repaired - NotImpleme...
+FAILED tests/test_cf_scout.py::test_hooks_copied_from_sources_raise_after_repair
+FAILED tests/test_cf_scout.py::test_too_few_hooks_raise_after_repair - NotImp...
+FAILED tests/test_cf_scout.py::test_pick_index_out_of_range_raises - NotImple...
+FAILED tests/test_cf_scout.py::test_pick_missing_payoff_raises - NotImplement...
+FAILED tests/test_cf_scout.py::test_topic_duplicating_a_past_topic_raises - N...
+23 failed in 0.22s
+RC=1

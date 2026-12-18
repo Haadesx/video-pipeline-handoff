@@ -1,0 +1,90 @@
+# protocol review  2026-12-12T19:35:03Z
+[protocol] REVIEW — self-review loop (theo-loop pattern)
+  Project: /Volumes/Auxilary/Hermes/video-factory
+[review] Project root: /Volumes/Auxilary/Hermes/video-factory
+[review] Project type: python
+[review] Changed files: 11
+[review] Diff size: 66223 chars
+[review] Linting: python3 -m ruff check .
+[review] ⚠️  Lint found issues (exit 1)
+F541 [*] f-string without any placeholders
+  --> src/contentfactory/hindsight.py:47:38
+   |
+45 |         if tags:
+46 |             item["tags"] = [str(tag) for tag in tags]
+47 |         return self._request("POST", f"/memories", {"items": [item]})
+   |                                      ^^^^^^^^^^^^
+48 |
+49 |     def recall(self, query: str, tags: Sequence[str] | None = None, limit: int = 5) -> list[dict[str, Any]]:
+   |
+help: Remove extraneous `f` prefix
+
+F841 Local variable `tick_font` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1183:5
+     |
+1181 |     label_font = load_font(max(10, int(20 * s)), "sans")
+1182 |     note_font = load_font(max(10, int(19 * s)), "sans")
+1183 |     tick_font = load_font(max(9, int(17 * s)), "mono")
+     |     ^^^^^^^^^
+1184 |
+1185 |     layer = Image.new("RGBA", canvas.image.size, (0, 0, 0, 0))
+     |
+help: Remove assignment to unused variable `tick_font`
+
+F841 Local variable `last_error` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1466:5
+     |
+1464 |         stderr=subprocess.PIPE,
+1465 |     )
+1466 |     last_error = ""
+     |     ^^^^^^^^^^
+1467 |     try:
+1468 |         for frame_index in range(plan.total_frames):
+     |
+help: Remove assignment to unused variable `last_error`
+
+F401 [*] `typing.Any` imported but unused
+  --> src/contentfactory/stages/trend.py:10:20
+   |
+ 9 | from pathlib import Path
+10 | from typing import Any, Mapping
+   |                    ^^^
+11 |
+12 | from .. import trend
+   |
+help: Remove unused import: `typing.Any`
+
+F841 Local variable `precision` is assigned to but never used
+    --> src/videofactory/audio/captions.py:1232:9
+     |
+1230 |         scene_id = str(scene.get("scene_id", ""))
+1231 |         cues = scene.get("cues") or []
+1232 |         precision = scene.get("precision") or captions_json.get("precision")
+     |         ^^^^^^^^^
+1233 |         bounds = None
+1234 |         if timings_json is not None:
+     |
+help: Remove assignme
+[review] Running: python3 -m pytest -x -q --tb=short
+[review] ✅ All tests passed (46.4s)
+{
+  "verdict": "pass",
+  "diff_size": 66223,
+  "files_changed": 11,
+  "tests": {
+    "command": "python3 -m pytest -x -q --tb=short",
+    "passed": true,
+    "elapsed_s": 46.4
+  },
+  "lint": {
+    "command": [
+      "python3",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "passed": false
+  }
+}
+rc=0

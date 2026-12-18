@@ -1,0 +1,6 @@
+COMMAND: env -u PYTHONPATH python3 -m pytest tests/test_cf_youtube_private.py -o addopts='' -q
+
+.......................................                                  [100%]
+39 passed in 0.24s
+
+EXIT: 0

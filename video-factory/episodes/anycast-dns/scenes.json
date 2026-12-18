@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "episode": "anycast-dns",
+  "aspect": "9:16",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "beat-01",
+      "component": "KineticText",
+      "narration": "scenes/beat-01.txt",
+      "props": {
+        "lines": [
+          "The address in your router settings is not a server —",
+          "it is hundreds of servers",
+          "wearing the same name."
+        ]
+      }
+    },
+    {
+      "id": "beat-02",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-02.txt",
+      "props": {
+        "title": "traceroute 1.1.1.1",
+        "lines": [
+          {
+            "time": "—",
+            "kind": "info",
+            "text": "from Berlin: traceroute 1.1.1.1"
+          },
+          {
+            "time": "20 ms",
+            "kind": "ok",
+            "text": "trace finished — no ocean crossed"
+          },
+          {
+            "time": "—",
+            "kind": "info",
+            "text": "from Dallas: traceroute 1.1.1.1"
+          },
+          {
+            "time": "20 ms",
+            "kind": "ok",
+            "text": "trace finished — no ocean crossed"
+          }
+        ],
+        "counter": {
+          "label": "traces completed",
+          "to": 2
+        }
+      }
+    },
+    {
+      "id": "beat-03",
+      "component": "KineticText",
+      "narration": "scenes/beat-03.txt",
+      "props": {
+        "lines": [
+          "That trick is anycast",
+          "hundreds of networks announce one address",
+          "every router keeps the closest copy"
+        ]
+      }
+    },
+    {
+      "id": "beat-04",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-04.txt",
+      "props": {
+        "title": "Session pinned to first responder",
+        "lines": [
+          {
+            "time": "00:00",
+            "kind": "info",
+            "text": "client -> anycast VIP: session opens"
+          },
+          {
+            "time": "00:01",
+            "kind": "ok",
+            "text": "reply from copy A — session sticks to A"
+          },
+          {
+            "time": "00:02",
+            "kind": "warn",
+            "text": "routing table change: fiber cut"
+          },
+          {
+            "time": "00:02",
+            "kind": "warn",
+            "text": "routing table change: backbone renegotiates"
+          },
+          {
+            "time": "00:03",
+            "kind": "fail",
+            "text": "next packet lands on copy B"
+          },
+          {
+            "time": "00:03",
+            "kind": "fail",
+            "text": "copy B has no session state — connection breaks"
+          }
+        ],
+        "counter": {
+          "label": "routing changes",
+          "to": 2
+        }
+      }
+    },
+    {
+      "id": "beat-05",
+      "component": "KineticText",
+      "narration": "scenes/beat-05.txt",
+      "props": {
+        "lines": [
+          "The download restarts at ninety percent",
+          "The app logs you out, the call freezes on VPN",
+          "Your Wi-Fi was fine — the address was never one place"
+        ]
+      }
+    }
+  ]
+}

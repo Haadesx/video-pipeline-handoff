@@ -1,0 +1,1 @@
+DeepSeek's flash model charges thirty cents per million uncached input tokens. A cache hit costs six-tenths of a cent per million.

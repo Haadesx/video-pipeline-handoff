@@ -1,0 +1,65 @@
+factory:
+  version: 0.1.0
+  root: /Volumes/Auxilary/Hermes/video-factory
+  episodes_dir: episodes
+  output_dir: out
+  work_dir: work
+
+render:
+  engine: hyperframes
+  cli_pin: "0.7.63"
+  fps: 30
+  resolutions:
+    long: 1920x1080
+    short: 1080x1920
+  presets:
+    draft: draft
+    final: high
+
+audio:
+  tts:
+    provider: kokoro
+    model: Kokoro-82M
+    voice: af_heart
+    speed: 1.0
+  loudness:
+    target_lufs: -14
+    true_peak_dbtp: -1.0
+    tolerance_lu: 1.0
+  transcription:
+    engine: whisper-cpp
+    model: base.en
+
+providers:
+  # zero-paid = local only, no paid API calls at all
+  # deepseek  = DeepSeek for text reasoning, everything else local
+  mode: zero-paid
+  reasoning:
+    provider: deepseek
+    model: deepseek-flash
+    base_url: https://api.deepseek.com/v1
+  budgets_usd:
+    per_video: 0
+    cumulative: 0
+  rig:
+    enabled: false
+    endpoint: http://ai-rig.tail6d5242.ts.net:11500/v1
+    auto_wake: false
+
+stages:
+  - ingest
+  - plan
+  - narrate
+  - compose
+  - render
+  - verify
+  - review
+
+limits:
+  per_stage_retries: 2
+  total_retries: 8
+  stage_timeout_s: 1800
+  audio:
+    sample_rate: 48000
+    samples_per_frame: 1600   # 48000 / 30 fps -> integer frame boundaries
+    frame_rate: 30

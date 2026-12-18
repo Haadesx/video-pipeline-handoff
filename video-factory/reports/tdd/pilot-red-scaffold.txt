@@ -1,0 +1,1073 @@
+# RED 2026-12-12T19:29:15Z
+# command: env -u PYTHONPATH python3 -m pytest tests/test_cf_pilot.py tests/test_cf_pilot_stages.py tests/test_cf_pilot_pipeline.py -o addopts='' -q
+.FFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFF.F.FFF.F                 [100%]
+=================================== FAILURES ===================================
+________ test_validate_research_refuses_a_missing_required_field[topic] ________
+
+field = 'topic'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+________ test_validate_research_refuses_a_missing_required_field[angle] ________
+
+field = 'angle'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+_______ test_validate_research_refuses_a_missing_required_field[tension] _______
+
+field = 'tension'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+_________ test_validate_research_refuses_a_missing_required_field[why] _________
+
+field = 'why'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+________ test_validate_research_refuses_a_missing_required_field[hook] _________
+
+field = 'hook'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+_______ test_validate_research_refuses_a_missing_required_field[payoff] ________
+
+field = 'payoff'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+___ test_validate_research_refuses_a_missing_required_field[opening_visual] ____
+
+field = 'opening_visual'
+
+    @pytest.mark.parametrize("field", ["topic", "angle", "tension", "why", "hook", "payoff", "opening_visual"])
+    def test_validate_research_refuses_a_missing_required_field(field):
+        document = dict(RESEARCH)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:232: Failed
+____________ test_validate_research_refuses_an_empty_required_field ____________
+
+    def test_validate_research_refuses_an_empty_required_field():
+        document = dict(RESEARCH, payoff="   ")
+>       with pytest.raises(pilot.PilotError, match="payoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:238: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[http://example.com/wifi] _
+
+url = 'http://example.com/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[https://localhost/wifi] _
+
+url = 'https://localhost/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[https://127.0.0.1/wifi] _
+
+url = 'https://127.0.0.1/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[https://user:pass@example.com/wifi] _
+
+url = 'https://user:pass@example.com/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[https://example.local/wifi] _
+
+url = 'https://example.local/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[https://example.com:8443/wifi] _
+
+url = 'https://example.com:8443/wifi'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+_ test_validate_research_refuses_a_source_that_is_not_public_https[file:///etc/passwd] _
+
+url = 'file:///etc/passwd'
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://example.com/wifi",
+            "https://localhost/wifi",
+            "https://127.0.0.1/wifi",
+            "https://user:pass@example.com/wifi",
+            "https://example.local/wifi",
+            "https://example.com:8443/wifi",
+            "file:///etc/passwd",
+        ],
+    )
+    def test_validate_research_refuses_a_source_that_is_not_public_https(url):
+        document = dict(RESEARCH, sources=[url, "https://example.org/ok"], evidence=[
+            {"url": url, "excerpt": "x"},
+            {"url": "https://example.org/ok", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source|https"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:259: Failed
+________ test_validate_research_requires_at_least_two_distinct_sources _________
+
+    def test_validate_research_requires_at_least_two_distinct_sources():
+        document = dict(RESEARCH, sources=["https://example.com/a"], evidence=[
+            {"url": "https://example.com/a", "excerpt": "x"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="source"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:267: Failed
+_______ test_validate_research_refuses_evidence_outside_the_source_pack ________
+
+    def test_validate_research_refuses_evidence_outside_the_source_pack():
+        document = dict(RESEARCH, evidence=[
+            {"url": "https://example.com/wifi-airtime", "excerpt": "x"},
+            {"url": "https://invented.example/fake", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="evidence"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:276: Failed
+___________ test_validate_research_refuses_an_empty_evidence_excerpt ___________
+
+    def test_validate_research_refuses_an_empty_evidence_excerpt():
+        document = dict(RESEARCH, evidence=[
+            {"url": "https://example.com/wifi-airtime", "excerpt": " "},
+            {"url": "https://example.org/80211-fairness", "excerpt": "y"},
+        ])
+>       with pytest.raises(pilot.PilotError, match="evidence"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:285: Failed
+____________ test_validate_research_refuses_empty_hook_alternatives ____________
+
+    def test_validate_research_refuses_empty_hook_alternatives():
+        document = dict(RESEARCH, hooks=["a hook", "  "])
+>       with pytest.raises(pilot.PilotError, match="hook"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:291: Failed
+______________ test_validate_research_requires_a_candidate_trail _______________
+
+    def test_validate_research_requires_a_candidate_trail():
+        document = dict(RESEARCH, candidates=[])
+>       with pytest.raises(pilot.PilotError, match="candidate"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot.py:297: Failed
+____________________ test_load_research_never_fetches_a_url ____________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_load_research_never_fetch0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dadc70>
+
+    def test_load_research_never_fetches_a_url(tmp_path, monkeypatch):
+        import urllib.request
+    
+        def boom(*args, **kwargs):
+            raise AssertionError("the pilot must not fetch a URL for --research")
+    
+        monkeypatch.setattr(urllib.request, "urlopen", boom)
+        with pytest.raises(pilot.PilotError, match="local file"):
+>           pilot.load_research("https://example.com/research.json")
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'contentfactory.pilot' has no attribute 'load_research'
+
+tests/test_cf_pilot.py:309: AttributeError
+____________ test_load_research_refuses_missing_and_malformed_files ____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_load_research_refuses_mis0')
+
+    def test_load_research_refuses_missing_and_malformed_files(tmp_path):
+        with pytest.raises(pilot.PilotError, match="not a file|missing"):
+>           pilot.load_research(tmp_path / "absent.json")
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'contentfactory.pilot' has no attribute 'load_research'
+
+tests/test_cf_pilot.py:314: AttributeError
+______________ test_review_holds_a_qa_report_without_a_video_hash ______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_qa_report_0')
+
+    def test_review_holds_a_qa_report_without_a_video_hash(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        qa = json.loads((episode / "qa/report.json").read_text(encoding="utf-8"))
+        qa.pop("video_sha256")
+        (episode / "qa/report.json").write_text(json.dumps(qa), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("video_sha256" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_qa_report_without_a_video_hash.<locals>.<genexpr> at 0x106d27780>)
+
+tests/test_cf_pilot.py:404: AssertionError
+_____________________ test_review_holds_a_stale_qa_report ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_stale_qa_r0')
+
+    def test_review_holds_a_stale_qa_report(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        qa = json.loads((episode / "qa/report.json").read_text(encoding="utf-8"))
+        qa["video_sha256"] = "0" * 64
+        (episode / "qa/report.json").write_text(json.dumps(qa), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("stale" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_stale_qa_report.<locals>.<genexpr> at 0x106d26c20>)
+
+tests/test_cf_pilot.py:413: AssertionError
+____________ test_review_holds_a_verify_that_only_passed_with_skips ____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_verify_tha0')
+
+    def test_review_holds_a_verify_that_only_passed_with_skips(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        qa = json.loads((episode / "qa/report.json").read_text(encoding="utf-8"))
+        qa["overall"] = "pass_with_skips"
+        (episode / "qa/report.json").write_text(json.dumps(qa), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("overall" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_verify_that_only_passed_with_skips.<locals>.<genexpr> at 0x1067a31d0>)
+
+tests/test_cf_pilot.py:422: AssertionError
+______________ test_review_holds_a_hook_that_is_not_spoken_first _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_hook_that_0')
+
+    def test_review_holds_a_hook_that_is_not_spoken_first(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        script = json.loads((episode / "script.json").read_text(encoding="utf-8"))
+        script["beats"][0]["narration"] = "Something else entirely."
+        (episode / "script.json").write_text(json.dumps(script), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("spoken first" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_hook_that_is_not_spoken_first.<locals>.<genexpr> at 0x106d7c930>)
+
+tests/test_cf_pilot.py:431: AssertionError
+______________________ test_review_holds_a_dropped_payoff ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_dropped_pa0')
+
+    def test_review_holds_a_dropped_payoff(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        script = json.loads((episode / "script.json").read_text(encoding="utf-8"))
+        script.pop("payoff")
+        (episode / "script.json").write_text(json.dumps(script), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("payoff" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_dropped_payoff.<locals>.<genexpr> at 0x106d7c790>)
+
+tests/test_cf_pilot.py:440: AssertionError
+____________________ test_review_holds_a_contradicted_claim ____________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_contradict0')
+
+    def test_review_holds_a_contradicted_claim(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck["claims"][0]["verdict"] = "contradicted"
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("contradicted" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_contradicted_claim.<locals>.<genexpr> at 0x106d7d2f0>)
+
+tests/test_cf_pilot.py:449: AssertionError
+___________________ test_review_holds_an_unsupported_number ____________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_an_unsupport0')
+
+    def test_review_holds_an_unsupported_number(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck["claims"][0]["verdict"] = "unsupported"
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("high" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_an_unsupported_number.<locals>.<genexpr> at 0x106e11080>)
+
+tests/test_cf_pilot.py:458: AssertionError
+_____ test_review_holds_a_supported_claim_without_a_quote_or_pack_citation _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_supported_0')
+
+    def test_review_holds_a_supported_claim_without_a_quote_or_pack_citation(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck["claims"][0]["evidence_quote"] = ""
+        factcheck["claims"][0]["sources"] = []
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("quoted evidence" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_supported_claim_without_a_quote_or_pack_citation.<locals>.<genexpr> at 0x106e12a80>)
+
+tests/test_cf_pilot.py:468: AssertionError
+____________ test_review_holds_a_ledger_without_quote_verification _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_ledger_wit0')
+
+    def test_review_holds_a_ledger_without_quote_verification(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck.pop("quote_checked")
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("quote" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_ledger_without_quote_verification.<locals>.<genexpr> at 0x106e120c0>)
+
+tests/test_cf_pilot.py:478: AssertionError
+_______________ test_review_holds_a_hook_missing_from_the_ledger _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_review_holds_a_hook_missi0')
+
+    def test_review_holds_a_hook_missing_from_the_ledger(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck["claims"] = [claim for claim in factcheck["claims"] if claim["id"] != "hook"]
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("hook" in problem and "fact-checked" in problem for problem in problems)
+E       assert False
+E        +  where False = any(<generator object test_review_holds_a_hook_missing_from_the_ledger.<locals>.<genexpr> at 0x106e12740>)
+
+tests/test_cf_pilot.py:487: AssertionError
+__________ test_cli_pilot_writes_validated_inputs_and_a_local_request __________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_writes_validate0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_writes_validate0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106da9f40>
+capsys = <_pytest.capture.CaptureFixture object at 0x106dab890>
+
+    def test_cli_pilot_writes_validated_inputs_and_a_local_request(factory, tmp_path, monkeypatch, capsys):
+        calls = install_fake_stages(monkeypatch)
+    
+        def no_network(*args, **kwargs):
+            raise AssertionError("the pilot must not send a telegram request")
+    
+        monkeypatch.setattr("contentfactory.approval.urllib.request.urlopen", no_network)
+        rc = cli.main(["pilot", "demo", "--research", str(research_file(tmp_path))])
+    
+        assert rc == 0, capsys.readouterr().err
+        episode_dir = factory / "episodes" / "demo"
+>       research = json.loads((episode_dir / "research.json").read_text(encoding="utf-8"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot.py:504: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_writes_validate0/factory/episodes/demo/research.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_writes_validate0/factory/episodes/demo/research.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+__________ test_cli_pilot_reuses_a_completed_episode_and_rechecks_it ___________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_reuses_a_comple0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_reuses_a_comple0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106daa540>
+capsys = <_pytest.capture.CaptureFixture object at 0x106da9ee0>
+
+    def test_cli_pilot_reuses_a_completed_episode_and_rechecks_it(factory, tmp_path, monkeypatch, capsys):
+        calls = install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+    
+        store = open_store()
+        try:
+>           before = len(store.history("demo"))
+                         ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot.py:537: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/state.py:346: in history
+    episode_id = self._episode_id(slug)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contentfactory.state.Store object at 0x103bb0f20>, slug = 'demo'
+
+    def _episode_id(self, slug: str) -> int:
+        row = self._conn.execute("SELECT id FROM episodes WHERE slug=?", (slug,)).fetchone()
+        if row is None:
+>           raise NotFound(f"no episode {slug!r} in {self.db_path}")
+E           contentfactory.state.NotFound: no episode 'demo' in /Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_reuses_a_comple0/factory/data/factory.db
+
+src/contentfactory/state.py:159: NotFound
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+_____ test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning ______
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_regenerates_a_m0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_regenerates_a_m0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106d3e7e0>
+capsys = <_pytest.capture.CaptureFixture object at 0x106d3d7c0>
+
+    def test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning(factory, tmp_path, monkeypatch, capsys):
+        calls = install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+>       (factory / "episodes" / "demo" / "sources.json").unlink()
+
+tests/test_cf_pilot.py:557: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_regenerates_a_m0/factory/episodes/demo/sources.json')
+missing_ok = False
+
+    def unlink(self, missing_ok=False):
+        """
+        Remove this file or link.
+        If the path is a directory, use rmdir() instead.
+        """
+        try:
+>           os.unlink(self)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_regenerates_a_m0/factory/episodes/demo/sources.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1342: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+_____ test_cli_pilot_refuses_changed_research_without_touching_the_episode _____
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_changed0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_changed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dabc80>
+capsys = <_pytest.capture.CaptureFixture object at 0x106da8b30>
+
+    def test_cli_pilot_refuses_changed_research_without_touching_the_episode(factory, tmp_path, monkeypatch, capsys):
+        install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+>       stored = (factory / "episodes" / "demo" / "research.json").read_bytes()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot.py:571: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_changed0/factory/episodes/demo/research.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_changed0/factory/episodes/demo/research.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+__________________ test_cli_pilot_refuses_a_nonpilot_episode ___________________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_a_nonpi0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_a_nonpi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106d3f8c0>
+capsys = <_pytest.capture.CaptureFixture object at 0x106d3d340>
+
+    def test_cli_pilot_refuses_a_nonpilot_episode(factory, tmp_path, monkeypatch, capsys):
+        store = open_store()
+        try:
+            store.create_episode("demo", "tech-explainers", "An existing episode", "hyperframes", {})
+        finally:
+            store.close()
+    
+        rc = cli.main(["pilot", "demo", "--research", str(research_file(tmp_path))])
+    
+>       assert rc == 2
+E       assert 0 == 2
+
+tests/test_cf_pilot.py:591: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+___________________ test_cli_pilot_refuses_a_duplicate_topic ___________________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_a_dupli0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_a_dupli0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dacf80>
+capsys = <_pytest.capture.CaptureFixture object at 0x106dafc80>
+
+    def test_cli_pilot_refuses_a_duplicate_topic(factory, tmp_path, monkeypatch, capsys):
+        install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "alpha", "--research", str(source)]) == 0
+    
+        rc = cli.main(["pilot", "beta", "--research", str(source)])
+    
+>       assert rc == 3
+E       assert 0 == 3
+
+tests/test_cf_pilot.py:603: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pilot alpha: 0 executed, 0 reused
+request: None
+pilot beta: 0 executed, 0 reused
+request: None
+___ test_cli_pilot_refuses_missing_research_data_before_creating_an_episode ____
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_missing0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_missing0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106daaba0>
+capsys = <_pytest.capture.CaptureFixture object at 0x106daab40>
+
+    def test_cli_pilot_refuses_missing_research_data_before_creating_an_episode(factory, tmp_path, monkeypatch, capsys):
+        install_fake_stages(monkeypatch)
+        incomplete = dict(RESEARCH)
+        incomplete.pop("payoff")
+        source = research_file(tmp_path, incomplete)
+    
+        rc = cli.main(["pilot", "demo", "--research", str(source)])
+    
+>       assert rc == 3
+E       assert 0 == 3
+
+tests/test_cf_pilot.py:616: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+___________ test_cli_pilot_refuses_corrupt_stored_research_on_resume ___________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_corrupt0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_corrupt0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dacb30>
+capsys = <_pytest.capture.CaptureFixture object at 0x106daf170>
+
+    def test_cli_pilot_refuses_corrupt_stored_research_on_resume(factory, tmp_path, monkeypatch, capsys):
+        install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+>       (factory / "episodes" / "demo" / "research.json").write_text("{}", encoding="utf-8")
+
+tests/test_cf_pilot.py:630: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_corrupt0/factory/episodes/demo/research.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_refuses_corrupt0/factory/episodes/demo/research.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+___________ test_cli_pilot_holds_when_a_cached_verify_pass_is_stale ____________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_holds_when_a_ca0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_holds_when_a_ca0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106daff20>
+capsys = <_pytest.capture.CaptureFixture object at 0x106daf410>
+
+    def test_cli_pilot_holds_when_a_cached_verify_pass_is_stale(factory, tmp_path, monkeypatch, capsys):
+        calls = install_fake_stages(monkeypatch)
+        source = research_file(tmp_path)
+        assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+        episode_dir = factory / "episodes" / "demo"
+>       qa = json.loads((episode_dir / "qa/report.json").read_text(encoding="utf-8"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot.py:643: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_holds_when_a_ca0/factory/episodes/demo/qa/report.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_cli_pilot_holds_when_a_ca0/factory/episodes/demo/qa/report.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+pilot demo: 0 executed, 0 reused
+request: None
+_________ test_script_pins_the_selected_hook_payoff_and_opening_visual _________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_script_pins_the_selected_0')
+
+    def test_script_pins_the_selected_hook_payoff_and_opening_visual(tmp_path):
+        llm = FakeLLM([script_document(pinned_beats())])
+        ctx = script_context(tmp_path, llm, pinned_strategy())
+    
+        script.run(ctx)
+    
+        document = json.loads((ctx.episode_dir / "script.json").read_text(encoding="utf-8"))
+>       assert document["hook"] == HOOK
+E       AssertionError: assert 'A different ...del invented.' == 'Your Wi-Fi i...being polite.'
+E         
+E         - Your Wi-Fi is slow because it is being polite.
+E         + A different hook the model invented.
+
+tests/test_cf_pilot_stages.py:120: AssertionError
+_____ test_script_refuses_a_first_beat_that_does_not_speak_the_pinned_hook _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_script_refuses_a_first_be0')
+
+    def test_script_refuses_a_first_beat_that_does_not_speak_the_pinned_hook(tmp_path):
+        beats = pinned_beats()
+        beats[0]["narration"] = padded("A different opening line entirely.")
+        llm = FakeLLM([script_document(beats)])
+        ctx = script_context(tmp_path, llm, pinned_strategy())
+    
+>       with pytest.raises(StageError, match="hook"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_stages.py:134: Failed
+_________ test_script_refuses_a_closing_beat_without_the_pinned_payoff _________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_script_refuses_a_closing_0')
+
+    def test_script_refuses_a_closing_beat_without_the_pinned_payoff(tmp_path):
+        beats = pinned_beats()
+        beats[-1]["narration"] = padded("The video simply stops without a promise.")
+        llm = FakeLLM([script_document(beats)])
+        ctx = script_context(tmp_path, llm, pinned_strategy())
+    
+>       with pytest.raises(StageError, match="payoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_stages.py:146: Failed
+________ test_script_revision_keeps_the_pins_and_reports_a_new_revision ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_script_revision_keeps_the0')
+
+    def test_script_revision_keeps_the_pins_and_reports_a_new_revision(tmp_path):
+        ctx = script_context(tmp_path, FakeLLM([]), pinned_strategy())
+        previous = script_document(pinned_beats(), hook=HOOK, claims=[
+            {"id": "claim-01", "text": "Wi-Fi 6 tops out at 9.6 Gbps in ideal lab conditions.", "kind": "number"}
+        ])
+        previous["revision"] = 1
+        ctx.write_json("script.json", previous)
+        ctx.write_json("factcheck.feedback.json", {"round": 1, "claims": [
+            {"id": "claim-01", "verdict": "contradicted", "note": "wrong number"}
+        ]})
+        revised = pinned_beats()
+        revised[0]["narration"] = padded(f"{HOOK} The queue starts with one slow device.")
+        llm = FakeLLM([script_document(revised, hook="Another invented hook", claims=[
+            {"id": "claim-01", "text": "Wi-Fi 6 tops out at 9.6 Gbps in ideal lab conditions.", "kind": "number"}
+        ])])
+        ctx.llm = llm
+    
+        script.run(ctx)
+    
+        document = json.loads((ctx.episode_dir / "script.json").read_text(encoding="utf-8"))
+        assert document["revision"] == 2
+>       assert document["hook"] == HOOK
+E       AssertionError: assert 'Another invented hook' == 'Your Wi-Fi i...being polite.'
+E         
+E         - Your Wi-Fi is slow because it is being polite.
+E         + Another invented hook
+
+tests/test_cf_pilot_stages.py:173: AssertionError
+_______________ test_script_revision_cannot_drop_the_pinned_hook _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_script_revision_cannot_dr0')
+
+    def test_script_revision_cannot_drop_the_pinned_hook(tmp_path):
+        ctx = script_context(tmp_path, FakeLLM([]), pinned_strategy())
+        previous = script_document(pinned_beats(), hook=HOOK)
+        previous["revision"] = 1
+        ctx.write_json("script.json", previous)
+        ctx.write_json("factcheck.feedback.json", {"round": 1, "lines": [
+            {"id": "beat-01", "note": "rewrite the opening"}
+        ]})
+        revised = pinned_beats()
+        revised[0]["narration"] = padded("A fresh opening that replaced the hook.")
+        ctx.llm = FakeLLM([script_document(revised, hook=HOOK)])
+    
+>       with pytest.raises(StageError, match="hook"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_stages.py:191: Failed
+_ test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_pilot_factcheck_judges_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dc1af0>
+
+    def test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff(tmp_path, monkeypatch):
+        llm = JudgeLLM([judge(sources=["https://example.com/wifi"]) for _ in range(3)])
+        ctx = fact_context(tmp_path, llm, pilot_episode=True, monkeypatch=monkeypatch)
+    
+        result = factcheck.run(ctx)
+    
+        assert result.metrics["pass"] is True
+        judge_calls = [call for call in llm.calls if call["schema"].get("required") == ["verdict", "reason", "evidence_quote"]]
+>       assert len(judge_calls) == 3
+E       AssertionError: assert 1 == 3
+E        +  where 1 = len([{'prompt': 'Check one claim against the supplied evidence.\nCLAIM: Airtime is shared among all clients on the same ch...-checker. You never assert anything that the supplied evidence does not show. Return only the requested JSON object.'}])
+
+tests/test_cf_pilot_stages.py:271: AssertionError
+___ test_supported_verdict_with_a_quote_missing_from_the_pages_is_downgraded ___
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_supported_verdict_with_a_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dc3170>
+
+    def test_supported_verdict_with_a_quote_missing_from_the_pages_is_downgraded(tmp_path, monkeypatch):
+        llm = JudgeLLM([judge(sources=["https://example.com/wifi"], quote="An invented sentence nobody wrote.")])
+        ctx = fact_context(tmp_path, llm, pilot_episode=False, monkeypatch=monkeypatch)
+    
+        result = factcheck.run(ctx)
+    
+        assert result.metrics["pass"] is True
+        recorded = json.loads((ctx.episode_dir / "factcheck.json").read_text(encoding="utf-8"))["claims"][0]
+>       assert recorded["verdict"] == "not_checkable"
+E       AssertionError: assert 'supported' == 'not_checkable'
+E         
+E         - not_checkable
+E         + supported
+
+tests/test_cf_pilot_stages.py:300: AssertionError
+____ test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim ____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_a_number_in_the_hook_is_g0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106dc3a10>
+
+    def test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim(tmp_path, monkeypatch):
+        script_doc = {
+            "title": "Fast Wi-Fi",
+            "hook": "Wi-Fi 6 tops out at 96 Gbps.",
+            "payoff": PAYOFF,
+            "beats": [{"id": "beat-01", "narration": "The queue decides who speaks next."}],
+            "claims": [],
+        }
+        llm = JudgeLLM([
+            {"claims": []},
+            judge(verdict="unsupported", quote=""),
+        ])
+        ctx = fact_context(tmp_path, llm, pilot_episode=True, script_doc=script_doc, monkeypatch=monkeypatch)
+    
+        result = factcheck.run(ctx)
+    
+>       assert result.metrics["pass"] is False
+E       assert True is False
+
+tests/test_cf_pilot_stages.py:321: AssertionError
+___________________ test_to_stage_stops_the_run_after_verify ___________________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_to_stage_stops_the_run_af0/factory')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106eab440>
+
+    def test_to_stage_stops_the_run_after_verify(factory, monkeypatch):
+        calls = install_stages(monkeypatch)
+        make_episode()
+    
+        report = run_episode("demo", from_stage="script", to_stage="verify")
+    
+        assert report["failed"] == []
+>       assert report["executed"] == ["script", "factcheck", "storyboard", "narrate", "captions", "compose", "render", "verify"]
+E       AssertionError: assert ['script', 'f...compose', ...] == ['script', 'f...compose', ...]
+E         
+E         Left contains 4 more items, first extra item: 'approval'
+E         Use -v to get more diff
+
+tests/test_cf_pilot_pipeline.py:85: AssertionError
+_______________ test_a_to_stage_before_the_from_stage_is_refused _______________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-15/test_a_to_stage_before_the_fro0/factory')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106ea9e50>
+
+    def test_a_to_stage_before_the_from_stage_is_refused(factory, monkeypatch):
+        install_stages(monkeypatch)
+        make_episode()
+    
+>       with pytest.raises(PipelineError, match="after"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pipeline.PipelineError'>
+
+tests/test_cf_pilot_pipeline.py:103: Failed
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[topic]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[angle]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[tension]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[why]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[hook]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[payoff]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_missing_required_field[opening_visual]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_an_empty_required_field
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[http://example.com/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[https://localhost/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[https://127.0.0.1/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[https://user:pass@example.com/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[https://example.local/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[https://example.com:8443/wifi]
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_a_source_that_is_not_public_https[file:///etc/passwd]
+FAILED tests/test_cf_pilot.py::test_validate_research_requires_at_least_two_distinct_sources
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_evidence_outside_the_source_pack
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_an_empty_evidence_excerpt
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_empty_hook_alternatives
+FAILED tests/test_cf_pilot.py::test_validate_research_requires_a_candidate_trail
+FAILED tests/test_cf_pilot.py::test_load_research_never_fetches_a_url - Attri...
+FAILED tests/test_cf_pilot.py::test_load_research_refuses_missing_and_malformed_files
+FAILED tests/test_cf_pilot.py::test_review_holds_a_qa_report_without_a_video_hash
+FAILED tests/test_cf_pilot.py::test_review_holds_a_stale_qa_report - assert F...
+FAILED tests/test_cf_pilot.py::test_review_holds_a_verify_that_only_passed_with_skips
+FAILED tests/test_cf_pilot.py::test_review_holds_a_hook_that_is_not_spoken_first
+FAILED tests/test_cf_pilot.py::test_review_holds_a_dropped_payoff - assert False
+FAILED tests/test_cf_pilot.py::test_review_holds_a_contradicted_claim - asser...
+FAILED tests/test_cf_pilot.py::test_review_holds_an_unsupported_number - asse...
+FAILED tests/test_cf_pilot.py::test_review_holds_a_supported_claim_without_a_quote_or_pack_citation
+FAILED tests/test_cf_pilot.py::test_review_holds_a_ledger_without_quote_verification
+FAILED tests/test_cf_pilot.py::test_review_holds_a_hook_missing_from_the_ledger
+FAILED tests/test_cf_pilot.py::test_cli_pilot_writes_validated_inputs_and_a_local_request
+FAILED tests/test_cf_pilot.py::test_cli_pilot_reuses_a_completed_episode_and_rechecks_it
+FAILED tests/test_cf_pilot.py::test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_changed_research_without_touching_the_episode
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_a_nonpilot_episode - as...
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_a_duplicate_topic - ass...
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_missing_research_data_before_creating_an_episode
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_corrupt_stored_research_on_resume
+FAILED tests/test_cf_pilot.py::test_cli_pilot_holds_when_a_cached_verify_pass_is_stale
+FAILED tests/test_cf_pilot_stages.py::test_script_pins_the_selected_hook_payoff_and_opening_visual
+FAILED tests/test_cf_pilot_stages.py::test_script_refuses_a_first_beat_that_does_not_speak_the_pinned_hook
+FAILED tests/test_cf_pilot_stages.py::test_script_refuses_a_closing_beat_without_the_pinned_payoff
+FAILED tests/test_cf_pilot_stages.py::test_script_revision_keeps_the_pins_and_reports_a_new_revision
+FAILED tests/test_cf_pilot_stages.py::test_script_revision_cannot_drop_the_pinned_hook
+FAILED tests/test_cf_pilot_stages.py::test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff
+FAILED tests/test_cf_pilot_stages.py::test_supported_verdict_with_a_quote_missing_from_the_pages_is_downgraded
+FAILED tests/test_cf_pilot_stages.py::test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim
+FAILED tests/test_cf_pilot_pipeline.py::test_to_stage_stops_the_run_after_verify
+FAILED tests/test_cf_pilot_pipeline.py::test_a_to_stage_before_the_from_stage_is_refused
+51 failed, 5 passed in 0.64s
+# exit=1

@@ -1,0 +1,38 @@
+{
+  "gate": "G2",
+  "phase": "preflight",
+  "at": "2026-11-06T17:20Z",
+  "authorized_by": "consult thread 6aee07c8 (G2 ruling: start with HyperFrames' local Kokoro path, do not install MLX simultaneously)",
+  "files_and_sizes": [
+    {"file": "kokoro-v1.0.onnx", "bytes": 325532387, "mib": 310.5, "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx", "measurement": "HTTP HEAD content-length"},
+    {"file": "voices-v1.0.bin", "bytes": 28214398, "mib": 26.9, "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin", "measurement": "HTTP HEAD content-length"}
+  ],
+  "revisions": {
+    "model_revision": "model-files-v1.0 (GitHub release tag, immutable URL)",
+    "voice_catalog": "12 voices exposed by the installed CLI: af_heart, af_nova, af_sky, am_adam, am_michael, bf_emma, bf_isabella, bm_george, ef_dora, ff_siwis, jf_alpha, zf_xiaobei",
+    "python_package": "kokoro-onnx 0.6.1"
+  },
+  "runtime_dependencies": {
+    "venv": "/Volumes/Auxilary/Hermes/video-factory/.venvs/tts (python 3.12.11)",
+    "packages": ["kokoro-onnx 0.6.1", "onnxruntime 1.31.1", "numpy 2.5.4", "soundfile 0.14.0", "phonemizer 3.6.0", "espeakng-loader 0.2.4"],
+    "venv_size_mib": 126
+  },
+  "existing_cached_assets": {
+    "before": "no kokoro model files in ~/.cache/hyperframes",
+    "cache_dir_after_relocation": "/Volumes/Auxilary/Hermes/video-factory/.cache/hyperframes (HYPERFRAMES_CACHE_DIR)",
+    "chrome_cache_copied": "196 MiB (hyperframes chrome-headless-shell 152.0.7928.2)"
+  },
+  "expected_additional_disk": {
+    "models_mib": 337.4,
+    "venv_mib": 126,
+    "total_mib": 463,
+    "note": "model files land under $HYPERFRAMES_CACHE_DIR/tts/{models,voices} on the external volume"
+  },
+  "test_script": {
+    "path": "verification/g2/tts-script.txt",
+    "target_duration_s": "20-30",
+    "words": 70,
+    "contains": ["technical vocabulary", "numbers", "currency", "punctuation"]
+  },
+  "stop_condition": "installed footprint significantly exceeds this preflight without explanation, or no usable local narration can be produced"
+}

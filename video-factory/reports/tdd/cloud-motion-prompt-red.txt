@@ -1,0 +1,18 @@
+# RED — MotionScene prompt portability (written before the prompt fix)
+# date: 2026-12-12T23:10:33Z
+# HEAD: 7d4a3ba80a86ac168508a3153e6f37e4ba9f2999
+# trigger: live GLM run emitted subject p5 at (2, 5) outside a 5-column/4-row grid; the model-facing prompt never stated zero-based bounds.
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example -q --tb=short -rA
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example ____
+tests/test_cf_cloud_motion.py:538: in test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example
+    assert "zero-based" in lowered
+E   assert 'zero-based' in "beat beat-02 (motionscene) narration:\nthe last tile is different.\n\nvisual direction the props must realise, not me...y step to let caption beats schedule them; if you use 'at', keep the last change at least 0.6 s before the scene ends."
+----------------------------- Captured stdout call -----------------------------
+storyboard: 2 scenes via hyperframes
+=========================== short test summary info ============================
+FAILED tests/test_cf_cloud_motion.py::test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example
+
+# exit: 1

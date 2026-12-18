@@ -1,0 +1,37 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_cf_trend.py ____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_trend.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_trend.py:12: in <module>
+    from contentfactory import trend
+E   ImportError: cannot import name 'trend' from 'contentfactory' (/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/__init__.py)
+___________________ ERROR collecting tests/test_cf_search.py ___________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_search.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_search.py:9: in <module>
+    from contentfactory import search
+E   ImportError: cannot import name 'search' from 'contentfactory' (/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/__init__.py)
+_________________ ERROR collecting tests/test_cf_factcheck.py __________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_factcheck.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_factcheck.py:11: in <module>
+    from contentfactory.stages import factcheck
+E   ModuleNotFoundError: No module named 'contentfactory.stages'
+=========================== short test summary info ============================
+ERROR tests/test_cf_trend.py
+ERROR tests/test_cf_search.py
+ERROR tests/test_cf_factcheck.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!

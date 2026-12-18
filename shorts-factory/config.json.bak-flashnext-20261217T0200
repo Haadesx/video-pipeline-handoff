@@ -1,0 +1,52 @@
+{
+  "model": {
+    "name": "qwen3.8-flash-next-abliterated-basalt",
+    "base_url": "http://100.116.103.79:11500/v1",
+    "key_cmd": [
+      "echo",
+      "{\"access_token\": \"REDACTED\"}"
+    ],
+    "headers": {
+      "User-Agent": "HermesAgent/0.23.4"
+    },
+    "parallel": 3,
+    "double_price": {
+      "utc_hours": [],
+      "days": "none",
+      "source": "local Basalt engine on ai-rig is free any hour; 2026-12-16 Qwen3.8-Flash-Next A/B run (prev: qwen4-35b trial; opencode era in config.json.bak-opencode-20261216T1935)"
+    },
+    "usd_per_million": {
+      "input": 0.0,
+      "cached": 0.0,
+      "output": 0.0,
+      "source": "local engine, no API charge; ledger records $0 so the per-film cap never trips; set 2026-12-16"
+    }
+  },
+  "usd_per_film": 0.5,
+  "voice": {
+    "name": "Vivian",
+    "instruct": "Warm, curious young woman, leaning in close, telling one friend something surprising.",
+    "speed": 1.0,
+    "python": "/Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/venv/bin/python",
+    "model": "/Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/models/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "whisper": "/opt/homebrew/bin/whisper-cli",
+    "whisper_model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin"
+  },
+  "search": {
+    "python": "/Users/vareshpatel/.hermes/hermes-agent/venv/bin/python",
+    "hermes": "/Users/vareshpatel/.hermes/hermes-agent",
+    "engines": [
+      "exa",
+      "parallel",
+      "keenable",
+      "firecrawl"
+    ]
+  },
+  "art": {
+    "takes": 5,
+    "rounds": 5,
+    "good": 8,
+    "browsers": 4
+  },
+  "ready_at": 7
+}

@@ -1,0 +1,14 @@
+{
+  "style": "Stylized 3D clay-render tech explainer illustration, dark navy background, glowing cyan accents, warm coral skin tones, soft rim light, clean forms, subtle gradients, cinematic, high detail, vertical composition, no text",
+  "shots": {
+    "s1": "A single realistic index finger pressing down on a glass smartphone touchscreen, a glowing cyan electrode grid visible under the glass, bright cyan ring at the contact point, warm coral skin",
+    "s2": "Macro cutaway of a smartphone touchscreen: the thin glass top sheet lifted slightly, revealing a lattice grid of hair-thin transparent wires crossing underneath, faint cyan glow on the wires",
+    "s3": "A smartphone showing a bright colorful landscape wallpaper on its display, a perfectly clear glass top sheet over it, light passing through to the picture, glowing edge",
+    "s4": "Extreme macro view of two hair-thin transparent wires crossing, a tiny glowing cyan charge waiting at the intersection, shallow depth of field, dark background",
+    "s5": "A finger pressing a touchscreen exactly where two wires cross, a small cyan charge shifting sideways along the wire toward a small chip at the edge, bright ripple at the contact point",
+    "s6": "Cross-section of a fingertip touching glass, tiny glowing cyan charges jumping from the warm coral skin into the grid below, dark navy background",
+    "s7": "A small chip scanning a transparent wire grid, a cyan wave sweeping across the lattice like radar scan lines",
+    "s8": "Two fingertips touching a smartphone screen at two different points, two bright cyan glowing points with rings, dark navy background",
+    "s9": "A hand in a thick knitted winter glove touching a phone screen, the wire grid under the glass stays dark and inactive, dim glow, dark navy background"
+  }
+}

@@ -1,0 +1,726 @@
+COMMAND: env -u PYTHONPATH python3 -m pytest tests/test_cf_youtube_private.py -o addopts='' -q
+
+-rw-r--r--@ 1 vareshpatel  staff    379 Dec 12 14:28 src/contentfactory/youtube.py
+-rw-r--r--@ 1 vareshpatel  staff  32134 Dec 12 14:29 tests/test_cf_youtube_private.py
+
+--- raw output ---
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FF                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_preflight_refuses_when_factory_publish_disabled _____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_when_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12023a840>
+
+    def test_preflight_refuses_when_factory_publish_disabled(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:211: Failed
+_____________ test_preflight_refuses_when_channel_publish_disabled _____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_when_ch0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106e9b200>
+
+    def test_preflight_refuses_when_channel_publish_disabled(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:224: Failed
+__________ test_preflight_refuses_when_channel_approval_switch_is_off __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_when_ch1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106cb72f0>
+
+    def test_preflight_refuses_when_channel_approval_switch_is_off(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:232: Failed
+__________ test_preflight_refuses_when_factory_approval_switch_is_off __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_when_fa1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120238920>
+
+    def test_preflight_refuses_when_factory_approval_switch_is_off(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:240: Failed
+________________ test_preflight_refuses_without_human_approval _________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_without0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1202391f0>
+
+    def test_preflight_refuses_without_human_approval(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        (episode_dir / "approval" / "decision.json").unlink()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:254: Failed
+___________ test_preflight_refuses_when_video_changed_after_approval ___________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_when_vi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120255ca0>
+
+    def test_preflight_refuses_when_video_changed_after_approval(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        with (episode_dir / "artifacts" / "final.mp4").open("ab") as handle:
+            handle.write(b"re-rendered")
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:264: Failed
+____________ test_preflight_requires_credentials_in_the_environment ____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_requires_creden0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120256ff0>
+
+    def test_preflight_requires_credentials_in_the_environment(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        monkeypatch.delenv("YOUTUBE_REFRESH_TOKEN")
+        episode_dir = make_episode(tmp_path)
+>       with pytest.raises(CredentialError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.CredentialError'>
+
+tests/test_cf_youtube_private.py:273: Failed
+__________ test_preflight_rejects_inline_secret_values_as_credentials __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_rejects_inline_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120255be0>
+
+    def test_preflight_rejects_inline_secret_values_as_credentials(tmp_path, monkeypatch):
+        episode_dir = make_episode(tmp_path)
+        ch = channel(
+            credentials={
+                "client_id": "real-client-id",
+                "client_secret": "real-client-secret",
+                "refresh_token": "real-refresh-token",
+            }
+        )
+>       with pytest.raises(CredentialError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.CredentialError'>
+
+tests/test_cf_youtube_private.py:287: Failed
+___________ test_preflight_requires_three_named_credential_env_vars ____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_requires_three_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120256870>
+
+    def test_preflight_requires_three_named_credential_env_vars(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel(credentials=["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET"])
+>       with pytest.raises(CredentialError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.CredentialError'>
+
+tests/test_cf_youtube_private.py:296: Failed
+__________________ test_preflight_refuses_without_a_qa_report __________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_without1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10341ecc0>
+
+    def test_preflight_refuses_without_a_qa_report(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        (episode_dir / "qa" / "report.json").unlink()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:305: Failed
+__________________ test_preflight_refuses_qa_pass_with_skips ___________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_qa_pass0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1202572c0>
+
+    def test_preflight_refuses_qa_pass_with_skips(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        report = read_json(episode_dir / "qa" / "report.json")
+        report["overall"] = "pass_with_skips"
+        write_json(episode_dir / "qa" / "report.json", report)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:316: Failed
+___________________ test_preflight_refuses_qa_hash_mismatch ____________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_qa_hash0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107764fe0>
+
+    def test_preflight_refuses_qa_hash_mismatch(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        report = read_json(episode_dir / "qa" / "report.json")
+        report["video_sha256"] = "0" * 64
+        write_json(episode_dir / "qa" / "report.json", report)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:327: Failed
+________________ test_preflight_refuses_unsupported_fact_check _________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_unsuppo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120256f30>
+
+    def test_preflight_refuses_unsupported_fact_check(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        factcheck = read_json(episode_dir / "factcheck.json")
+        factcheck["claims"][0]["verdict"] = "unsupported"
+        write_json(episode_dir / "factcheck.json", factcheck)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:338: Failed
+________________ test_preflight_refuses_claim_without_citations ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_claim_w0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120254170>
+
+    def test_preflight_refuses_claim_without_citations(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        factcheck = read_json(episode_dir / "factcheck.json")
+        factcheck["claims"][0]["sources"] = []
+        write_json(episode_dir / "factcheck.json", factcheck)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:349: Failed
+__________________ test_preflight_refuses_missing_fact_check ___________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_missing0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120256c60>
+
+    def test_preflight_refuses_missing_fact_check(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        (episode_dir / "factcheck.json").unlink()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:358: Failed
+_________________ test_preflight_requires_release_confirmation _________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_requires_releas0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120255910>
+
+    def test_preflight_requires_release_confirmation(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        plan = publish.plan(episode_dir, EPISODE, ch, CONFIG)
+        digest = youtube.metadata_sha256(youtube.build_metadata(plan, ch))
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:369: Failed
+________________ test_preflight_refuses_unreleased_confirmation ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_unrelea0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025bad0>
+
+    def test_preflight_refuses_unreleased_confirmation(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        add_release(episode_dir, ch, status="draft")
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:380: Failed
+_______________ test_preflight_refuses_stale_release_video_hash ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_stale_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120255b20>
+
+    def test_preflight_refuses_stale_release_video_hash(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        add_release(episode_dir, ch, video_sha256="f" * 64)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:390: Failed
+_______________ test_preflight_refuses_release_metadata_mismatch _______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_release0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025acf0>
+
+    def test_preflight_refuses_release_metadata_mismatch(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        add_release(episode_dir, ch, metadata_sha256="f" * 64)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:400: Failed
+______________ test_preflight_refuses_release_for_another_channel ______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_release1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120256ea0>
+
+    def test_preflight_refuses_release_for_another_channel(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        add_release(episode_dir, ch, channel_id=OTHER_ID)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:410: Failed
+______________ test_preflight_refuses_release_older_than_approval ______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_refuses_release2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025bc20>
+
+    def test_preflight_refuses_release_older_than_approval(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir = make_episode(tmp_path)
+        ch = channel()
+        add_release(episode_dir, ch, confirmed_at="2026-12-12T11:00:00+00:00")
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:420: Failed
+____________ test_preflight_ready_binds_private_metadata_and_digest ____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_ready_binds_pri0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120259040>
+
+    def test_preflight_ready_binds_private_metadata_and_digest(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        result = youtube.preflight(episode_dir, EPISODE, ch, CONFIG)
+>       assert result["status"] == "READY_FOR_UPLOAD"
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_cf_youtube_private.py:429: TypeError
+___________________ test_preflight_makes_no_network_request ____________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_preflight_makes_no_networ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025be00>
+
+    def test_preflight_makes_no_network_request(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+>       monkeypatch.setattr(
+            youtube, "_urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("network"))
+        )
+E       AttributeError: <module 'contentfactory.youtube' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/youtube.py'> has no attribute '_urlopen'
+
+tests/test_cf_youtube_private.py:446: AttributeError
+___________ test_upload_is_idempotent_when_a_verified_receipt_exists ___________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_is_idempotent_when0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025b2c0>
+
+    def test_upload_is_idempotent_when_a_verified_receipt_exists(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "receipt.json",
+            {
+                "status": "verified",
+                "video_id": VIDEO_ID,
+                "channel_id": CHANNEL_ID,
+                "privacy_status": "private",
+                "video_sha256": VIDEO_SHA,
+            },
+        )
+        transport = Transport([])
+        result = youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+>       assert result["status"] == "ALREADY_UPLOADED"
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_cf_youtube_private.py:467: TypeError
+_______________ test_upload_refuses_when_the_episode_lock_exists _______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_refuses_when_the_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025a0f0>
+
+    def test_upload_refuses_when_the_episode_lock_exists(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        (episode_dir / "youtube").mkdir(exist_ok=True)
+        (episode_dir / "youtube" / "upload.lock").write_text("held", encoding="utf-8")
+        transport = Transport([])
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:478: Failed
+_______ test_upload_verifies_channel_then_uploads_private_and_reads_back _______
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_verifies_channel_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120259670>
+
+    def test_upload_verifies_channel_then_uploads_private_and_reads_back(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = success_transport()
+        logs = []
+        result = youtube.upload(
+            episode_dir, EPISODE, ch, CONFIG, transport=transport, log=logs.append
+        )
+>       assert result["status"] == "VERIFIED"
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_cf_youtube_private.py:494: TypeError
+__________ test_upload_never_sends_bytes_to_an_untrusted_session_host __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_never_sends_bytes_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120254bf0>
+
+    def test_upload_never_sends_bytes_to_an_untrusted_session_host(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": "https://evil.example/upload?upload_id=x"}),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:533: Failed
+______ test_upload_refuses_a_different_authenticated_channel_before_bytes ______
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_refuses_a_differen0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025b2f0>
+
+    def test_upload_refuses_a_different_authenticated_channel_before_bytes(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": OTHER_ID}]}),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:552: Failed
+____ test_upload_marks_network_failure_ambiguous_and_never_blindly_retries _____
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_marks_network_fail0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12025b290>
+
+    def test_upload_marks_network_failure_ambiguous_and_never_blindly_retries(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        first = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": SESSION}),
+                OSError("connection reset"),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:572: Failed
+______ test_upload_resumes_the_recorded_session_without_a_second_initiate ______
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_resumes_the_record0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120258e00>
+
+    def test_upload_resumes_the_recorded_session_without_a_second_initiate(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            {
+                "status": "ambiguous",
+                "session_uri": SESSION,
+                "channel_id": CHANNEL_ID,
+                "video_sha256": VIDEO_SHA,
+                "metadata_sha256": "d" * 64,
+                "bytes_total": len(VIDEO),
+                "bytes_sent": 10,
+                "title": TITLE,
+                "started_at": "2026-12-12T13:01:00+00:00",
+            },
+        )
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(308, headers={"Range": "bytes=0-9"}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+        result = youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+>       assert result["status"] == "VERIFIED"
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_cf_youtube_private.py:635: TypeError
+_______ test_upload_readback_mismatch_is_unverified_and_never_reuploads ________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_readback_mismatch_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027dc10>
+
+    def test_upload_readback_mismatch_is_unverified_and_never_reuploads(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        first = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": SESSION}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "public"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:672: Failed
+___________________ test_upload_rejects_a_malformed_video_id ___________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_rejects_a_malforme0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027d940>
+
+    def test_upload_rejects_a_malformed_video_id(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": SESSION}),
+                Resp(200, {"id": "short"}),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:715: Failed
+__________________ test_upload_token_failure_is_a_safe_error ___________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_token_failure_is_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027d4f0>
+
+    def test_upload_token_failure_is_a_safe_error(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport([Resp(400, {"error": "invalid_grant"})])
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:725: Failed
+____________ test_upload_never_logs_credentials_or_the_session_uri _____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_never_logs_credent0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027c830>
+
+    def test_upload_never_logs_credentials_or_the_session_uri(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = success_transport()
+        logs = []
+        result = youtube.upload(
+            episode_dir, EPISODE, ch, CONFIG, transport=transport, log=logs.append
+        )
+>       output = "\n".join(logs) + json.dumps(result) + json.dumps(read_json(episode_dir / "youtube" / "receipt.json"))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_youtube_private.py:742: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_youtube_private.py:79: in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_never_logs_credent0/wifi-airtime/youtube/receipt.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_upload_never_logs_credent0/wifi-airtime/youtube/receipt.json'
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________________ test_second_upload_after_success_is_idempotent ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_second_upload_after_succe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027dd90>
+
+    def test_second_upload_after_success_is_idempotent(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        first = success_transport()
+        youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=first)
+        second = Transport([])
+        result = youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=second)
+>       assert result["status"] == "ALREADY_UPLOADED"
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_cf_youtube_private.py:754: TypeError
+____________ test_cli_preflight_prints_ready_plan_without_uploading ____________
+
+project = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_cli_preflight_prints_read0/factory')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x120254260>
+capsys = <_pytest.capture.CaptureFixture object at 0x120256de0>
+
+    def test_cli_preflight_prints_ready_plan_without_uploading(
+        project, monkeypatch, capsys
+    ):
+        episode_dir = edit_project_for_cli(project, monkeypatch)
+        code = youtube.main([str(episode_dir), "--root", str(project), "--preflight"])
+        captured = capsys.readouterr()
+>       assert code == 0
+E       assert None == 0
+
+tests/test_cf_youtube_private.py:844: AssertionError
+______________ test_cli_refusal_is_exit_two_with_the_exact_reason ______________
+
+project = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-6/test_cli_refusal_is_exit_two_w0/factory')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12027e0f0>
+capsys = <_pytest.capture.CaptureFixture object at 0x12027f8f0>
+
+    def test_cli_refusal_is_exit_two_with_the_exact_reason(project, monkeypatch, capsys):
+        episode_dir = edit_project_for_cli(project, monkeypatch)
+        config_path = project / "config" / "content_factory.yaml"
+        config_data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        config_data["publish"]["enabled"] = False
+        config_path.write_text(yaml.safe_dump(config_data, sort_keys=False), encoding="utf-8")
+        code = youtube.main([str(episode_dir), "--root", str(project), "--preflight"])
+        captured = capsys.readouterr()
+>       assert code == 2
+E       assert None == 2
+
+tests/test_cf_youtube_private.py:861: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_when_factory_publish_disabled
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_when_channel_publish_disabled
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_when_channel_approval_switch_is_off
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_when_factory_approval_switch_is_off
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_without_human_approval
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_when_video_changed_after_approval
+FAILED tests/test_cf_youtube_private.py::test_preflight_requires_credentials_in_the_environment
+FAILED tests/test_cf_youtube_private.py::test_preflight_rejects_inline_secret_values_as_credentials
+FAILED tests/test_cf_youtube_private.py::test_preflight_requires_three_named_credential_env_vars
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_without_a_qa_report
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_qa_pass_with_skips
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_qa_hash_mismatch
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_unsupported_fact_check
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_claim_without_citations
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_missing_fact_check
+FAILED tests/test_cf_youtube_private.py::test_preflight_requires_release_confirmation
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_unreleased_confirmation
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_stale_release_video_hash
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_release_metadata_mismatch
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_release_for_another_channel
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_release_older_than_approval
+FAILED tests/test_cf_youtube_private.py::test_preflight_ready_binds_private_metadata_and_digest
+FAILED tests/test_cf_youtube_private.py::test_preflight_makes_no_network_request
+FAILED tests/test_cf_youtube_private.py::test_upload_is_idempotent_when_a_verified_receipt_exists
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_when_the_episode_lock_exists
+FAILED tests/test_cf_youtube_private.py::test_upload_verifies_channel_then_uploads_private_and_reads_back
+FAILED tests/test_cf_youtube_private.py::test_upload_never_sends_bytes_to_an_untrusted_session_host
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_different_authenticated_channel_before_bytes
+FAILED tests/test_cf_youtube_private.py::test_upload_marks_network_failure_ambiguous_and_never_blindly_retries
+FAILED tests/test_cf_youtube_private.py::test_upload_resumes_the_recorded_session_without_a_second_initiate
+FAILED tests/test_cf_youtube_private.py::test_upload_readback_mismatch_is_unverified_and_never_reuploads
+FAILED tests/test_cf_youtube_private.py::test_upload_rejects_a_malformed_video_id
+FAILED tests/test_cf_youtube_private.py::test_upload_token_failure_is_a_safe_error
+FAILED tests/test_cf_youtube_private.py::test_upload_never_logs_credentials_or_the_session_uri
+FAILED tests/test_cf_youtube_private.py::test_second_upload_after_success_is_idempotent
+FAILED tests/test_cf_youtube_private.py::test_cli_preflight_prints_ready_plan_without_uploading
+FAILED tests/test_cf_youtube_private.py::test_cli_refusal_is_exit_two_with_the_exact_reason
+37 failed, 2 passed in 0.65s
+
+EXIT: 1

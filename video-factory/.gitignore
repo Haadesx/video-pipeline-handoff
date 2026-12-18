@@ -1,0 +1,43 @@
+# Virtualenvs / build
+.venv/
+.venvs/
+.cache/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+
+# Episode intermediates (regenerable)
+work/
+episodes/*/work/
+episodes/*/audio/*.wav
+
+# Rendered output stays on disk but is not versioned
+out/*.mp4
+out/*.webm
+
+# Content factory state and regenerable episode artifacts
+data/
+episodes/*/build/
+episodes/*/artifacts/*.wav
+episodes/*/artifacts/*.mp4
+episodes/*/artifacts/asr/
+episodes/*/approval/
+remotion/node_modules/
+
+# Secrets
+.env
+.env.local
+config/prices.local.yaml
+
+# OS
+.DS_Store
+
+# Node (hyperframes projects get their own ignore rules)
+node_modules/
+verification/caption-geometry/snaps/
+verification/caption-geometry/*.mp4
+
+# Renderer smoke fixtures (local evidence, not source)
+episodes/_renderer-smoke/

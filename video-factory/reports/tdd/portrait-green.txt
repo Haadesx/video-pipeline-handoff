@@ -1,0 +1,5 @@
+# GREEN (targeted, final)  2026-12-12T19:36:13Z
+# cmd: env -u PYTHONPATH python3 -m pytest tests/test_cf_portrait_qa.py tests/test_cf_verify.py -o addopts='' -q
+.................                                                        [100%]
+17 passed in 39.02s
+rc=0

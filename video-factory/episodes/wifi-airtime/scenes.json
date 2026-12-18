@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "episode": "wifi-airtime",
+  "aspect": "9:16",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "beat-01",
+      "component": "KineticText",
+      "narration": "scenes/beat-01.txt",
+      "props": {
+        "lines": [
+          "At 8pm your video call freezes",
+          "while the speed test still reads",
+          "full bars."
+        ]
+      }
+    },
+    {
+      "id": "beat-02",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-02.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "your-router",
+            "label": "Your router"
+          },
+          {
+            "id": "5ghz-channel",
+            "label": "One 5 GHz channel"
+          },
+          {
+            "id": "neighbour-router",
+            "label": "Neighbour routers"
+          }
+        ],
+        "edges": [
+          {
+            "from": "your-router",
+            "to": "5ghz-channel",
+            "label": "shares"
+          },
+          {
+            "from": "neighbour-router",
+            "to": "5ghz-channel",
+            "label": "shares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat-03",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-03.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "listen",
+            "label": "Devices listen"
+          },
+          {
+            "id": "wait",
+            "label": "Wait for silence"
+          },
+          {
+            "id": "talk",
+            "label": "One device talks"
+          }
+        ],
+        "edges": [
+          {
+            "from": "listen",
+            "to": "wait",
+            "label": "channel busy"
+          },
+          {
+            "from": "wait",
+            "to": "talk",
+            "label": "silence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat-04",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-04.txt",
+      "props": {
+        "title": "8pm — one radio, a dozen neighbours",
+        "lines": [
+          {
+            "time": "20:00",
+            "kind": "info",
+            "text": "router joins the queue"
+          },
+          {
+            "time": "20:00",
+            "kind": "warn",
+            "text": "neighbours ahead: 12"
+          },
+          {
+            "time": "20:00",
+            "kind": "warn",
+            "text": "radios available: 1"
+          },
+          {
+            "time": "20:00",
+            "kind": "fail",
+            "text": "only one radio can talk at a time"
+          },
+          {
+            "time": "20:00",
+            "kind": "info",
+            "text": "your turn waits for the queue to drain"
+          }
+        ],
+        "counter": {
+          "label": "neighbours ahead in queue",
+          "to": 12
+        }
+      }
+    },
+    {
+      "id": "beat-05",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-05.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "streamer",
+            "label": "Extra streamer"
+          },
+          {
+            "id": "queue",
+            "label": "Shared queue"
+          },
+          {
+            "id": "router",
+            "label": "Router waits"
+          }
+        ],
+        "edges": [
+          {
+            "from": "streamer",
+            "to": "queue",
+            "label": "adds frames"
+          },
+          {
+            "from": "queue",
+            "to": "router",
+            "label": "waits its turn"
+          },
+          {
+            "from": "router",
+            "to": "queue",
+            "label": "buys position, not speed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat-06",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-06.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "bandwidth",
+            "label": "Bandwidth paid"
+          },
+          {
+            "id": "queue",
+            "label": "Place in line"
+          },
+          {
+            "id": "speed",
+            "label": "Actual speed"
+          }
+        ],
+        "edges": [
+          {
+            "from": "bandwidth",
+            "to": "queue",
+            "label": "buys"
+          },
+          {
+            "from": "bandwidth",
+            "to": "speed",
+            "label": "not speed"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# command: env -u PYTHONPATH /usr/local/bin/python3 -m pytest tests -o addopts='' -q
+# cwd: /Volumes/Auxilary/Hermes/video-factory
+# captured: 2026-12-12T21:29Z HEAD=5dce661, before any edit in this pass
+# note: the result line is transcribed from the live terminal run at 21:29:13Z, not a saved stdout stream;
+#       the post-change run is reports/tdd/pin-evidence-green.txt
+
+889 passed in 61.25s (0:01:01)
+# exit code: 0

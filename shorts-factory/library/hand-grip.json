@@ -1,0 +1,19 @@
+{
+ "name": "hand-grip",
+ "what": "a fist closed around something upright, seen from outside, sleeve to the right. Draw the handle or lever first and put this in front of it, so the thing passes behind the fingers at x -150. Keep the sleeve end (or the cut top of the finger) out of the frame, it never ends in mid-air",
+ "parts": "fingers: the four closed fingers, -130,0; thumb: on top, -80,-220; cuff: the sleeve at 300,0",
+ "box": [
+  -290,
+  -263,
+  400,
+  192
+ ],
+ "score": 9,
+ "svg": "<path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"#EBAE85\"/><path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"url(#shade)\" opacity=\".55\"/>\n<g class=\"fingers\"><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"#EBAE85\"/><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-218.0 -174H10\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-178 -186q-10 36 0 72\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"#EBAE85\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-239.0 -75H20\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-200 -88q-10 37 0 74\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"#EBAE85\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-231.0 23H16\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-190 12q-10 35 0 70\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"#EBAE85\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-206.0 117H4\" stroke=\"#F8CDAB\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-160 108q-10 30 0 60\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n<path d=\"M30 -150q14 26 0 52M42 -50q14 26 0 52M36 48q14 24 0 48M24 136q10 18 0 34\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".55\"/>\n<g class=\"thumb\"><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"#EBAE85\"/><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"url(#shade)\" opacity=\".45\"/><path d=\"M-172 -248q34 -14 58 -4q4 22 -10 38q-36 -2 -52 -12q-6 -12 4 -22z\" fill=\"#FCE6D8\"/></g>\n<g class=\"cuff\"><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"var(--b)\"/><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"url(#shade)\"/><path d=\"M196 -140Q232 -152 250 -152Q228 0 250 155Q226 152 196 144Q176 0 196 -140Z\" fill=\"#fff\" opacity=\".28\"/></g>",
+ "tip": [
+  -150,
+  0,
+  1,
+  0
+ ]
+}

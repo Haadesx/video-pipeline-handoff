@@ -1,0 +1,597 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+.......................................................................F [ 32%]
+................FF.F....F..........FFFF.F.FF............................ [ 40%]
+..................F..F.................................................. [ 48%]
+.....................F.....................F............................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+........................................................................ [ 97%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_validate_research_accepts_a_complete_document ______________
+
+    else:
+>       def run(ctx, _stage=stage):
+
+tests/test_cf_pilot.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'angle': 'politeness is the bottleneck, not distance', 'candidates': [{'topic': 'Wi-Fi airtime', 'why': 'queue is inv... frame.', 'url': 'https://example.org/80211-fairness'}], 'hook': 'Your Wi-Fi is slow because it is being polite.', ...}
+
+    def validate_research(document: Any) -> dict[str, Any]:
+        if not isinstance(document, Mapping):
+            raise PilotError("pilot: research must be a JSON object")
+        unknown = sorted(set(document) - RESEARCH_KEYS)
+        if unknown:
+            raise PilotError(f"pilot: research has unknown field(s): {', '.join(unknown)}")
+        normalized: dict[str, Any] = dict(document)
+        for field in TEXT_LIMITS:
+            normalized[field] = _required_text(document, field)
+    
+        hooks = document.get("hooks")
+        if not isinstance(hooks, list) or not hooks:
+            raise PilotError("pilot: research 'hooks' must be a non-empty list")
+        if len(hooks) > MAX_HOOKS:
+            raise PilotError(f"pilot: research 'hooks' has more than {MAX_HOOKS} entries")
+        normalized_hooks: list[str] = []
+        seen_hooks: set[str] = set()
+        for position, item in enumerate(hooks, start=1):
+            if not isinstance(item, str) or not item.strip():
+                raise PilotError(f"pilot: hook alternative {position} must be a non-empty string")
+            value = item.strip()
+            if len(value) > TEXT_LIMITS["hook"]:
+                raise PilotError(f"pilot: hook alternative {position} is too long")
+            key = _norm(value)
+            if key in seen_hooks:
+                raise PilotError(f"pilot: hook alternative {position} duplicates another hook")
+            seen_hooks.add(key)
+            normalized_hooks.append(value)
+        if len(normalized_hooks) < MIN_HOOKS:
+            raise PilotError(f"pilot: research needs at least {MIN_HOOKS} distinct hooks")
+        if _norm(normalized["hook"]) not in seen_hooks:
+            raise PilotError("pilot: the chosen hook must be one of the hook alternatives")
+        normalized["hooks"] = normalized_hooks
+    
+        sources = document.get("sources")
+        if not isinstance(sources, list):
+            raise PilotError("pilot: research 'sources' must be a list of URLs")
+        unique_sources: list[str] = []
+        for position, url in enumerate(sources, start=1):
+            if not _source_ok(url):
+>               raise PilotError(
+                    f"pilot: source {position} is not a public HTTPS URL on the allowed research "
+                    f"domains: {url!r}"
+                )
+E               contentfactory.pilot.PilotError: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+
+src/contentfactory/pilot.py:243: PilotError
+_______ test_validate_research_refuses_evidence_outside_the_source_pack ________
+
+>   ???
+
+tests/test_cf_pilot.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'angle': 'politeness is the bottleneck, not distance', 'candidates': [{'topic': 'Wi-Fi airtime', 'why': 'queue is inv...excerpt': 'y', 'url': 'https://invented.example/fake'}], 'hook': 'Your Wi-Fi is slow because it is being polite.', ...}
+
+    def validate_research(document: Any) -> dict[str, Any]:
+        if not isinstance(document, Mapping):
+            raise PilotError("pilot: research must be a JSON object")
+        unknown = sorted(set(document) - RESEARCH_KEYS)
+        if unknown:
+            raise PilotError(f"pilot: research has unknown field(s): {', '.join(unknown)}")
+        normalized: dict[str, Any] = dict(document)
+        for field in TEXT_LIMITS:
+            normalized[field] = _required_text(document, field)
+    
+        hooks = document.get("hooks")
+        if not isinstance(hooks, list) or not hooks:
+            raise PilotError("pilot: research 'hooks' must be a non-empty list")
+        if len(hooks) > MAX_HOOKS:
+            raise PilotError(f"pilot: research 'hooks' has more than {MAX_HOOKS} entries")
+        normalized_hooks: list[str] = []
+        seen_hooks: set[str] = set()
+        for position, item in enumerate(hooks, start=1):
+            if not isinstance(item, str) or not item.strip():
+                raise PilotError(f"pilot: hook alternative {position} must be a non-empty string")
+            value = item.strip()
+            if len(value) > TEXT_LIMITS["hook"]:
+                raise PilotError(f"pilot: hook alternative {position} is too long")
+            key = _norm(value)
+            if key in seen_hooks:
+                raise PilotError(f"pilot: hook alternative {position} duplicates another hook")
+            seen_hooks.add(key)
+            normalized_hooks.append(value)
+        if len(normalized_hooks) < MIN_HOOKS:
+            raise PilotError(f"pilot: research needs at least {MIN_HOOKS} distinct hooks")
+        if _norm(normalized["hook"]) not in seen_hooks:
+            raise PilotError("pilot: the chosen hook must be one of the hook alternatives")
+        normalized["hooks"] = normalized_hooks
+    
+        sources = document.get("sources")
+        if not isinstance(sources, list):
+            raise PilotError("pilot: research 'sources' must be a list of URLs")
+        unique_sources: list[str] = []
+        for position, url in enumerate(sources, start=1):
+            if not _source_ok(url):
+>               raise PilotError(
+                    f"pilot: source {position} is not a public HTTPS URL on the allowed research "
+                    f"domains: {url!r}"
+                )
+E               contentfactory.pilot.PilotError: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+
+src/contentfactory/pilot.py:243: PilotError
+
+During handling of the above exception, another exception occurred:
+
+>   ???
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'evidence'
+E     Actual message: "pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'"
+
+tests/test_cf_pilot.py:276: AssertionError
+___________ test_validate_research_refuses_an_empty_evidence_excerpt ___________
+
+            {"url": "https://example.com/a", "excerpt": "x"},
+        ])
+        with pytest.raises(pilot.PilotError, match="source"):
+            pilot.validate_research(document)
+    
+    
+>   def test_validate_research_refuses_evidence_outside_the_source_pack():
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'angle': 'politeness is the bottleneck, not distance', 'candidates': [{'topic': 'Wi-Fi airtime', 'why': 'queue is inv...pt': 'y', 'url': 'https://example.org/80211-fairness'}], 'hook': 'Your Wi-Fi is slow because it is being polite.', ...}
+
+    def validate_research(document: Any) -> dict[str, Any]:
+        if not isinstance(document, Mapping):
+            raise PilotError("pilot: research must be a JSON object")
+        unknown = sorted(set(document) - RESEARCH_KEYS)
+        if unknown:
+            raise PilotError(f"pilot: research has unknown field(s): {', '.join(unknown)}")
+        normalized: dict[str, Any] = dict(document)
+        for field in TEXT_LIMITS:
+            normalized[field] = _required_text(document, field)
+    
+        hooks = document.get("hooks")
+        if not isinstance(hooks, list) or not hooks:
+            raise PilotError("pilot: research 'hooks' must be a non-empty list")
+        if len(hooks) > MAX_HOOKS:
+            raise PilotError(f"pilot: research 'hooks' has more than {MAX_HOOKS} entries")
+        normalized_hooks: list[str] = []
+        seen_hooks: set[str] = set()
+        for position, item in enumerate(hooks, start=1):
+            if not isinstance(item, str) or not item.strip():
+                raise PilotError(f"pilot: hook alternative {position} must be a non-empty string")
+            value = item.strip()
+            if len(value) > TEXT_LIMITS["hook"]:
+                raise PilotError(f"pilot: hook alternative {position} is too long")
+            key = _norm(value)
+            if key in seen_hooks:
+                raise PilotError(f"pilot: hook alternative {position} duplicates another hook")
+            seen_hooks.add(key)
+            normalized_hooks.append(value)
+        if len(normalized_hooks) < MIN_HOOKS:
+            raise PilotError(f"pilot: research needs at least {MIN_HOOKS} distinct hooks")
+        if _norm(normalized["hook"]) not in seen_hooks:
+            raise PilotError("pilot: the chosen hook must be one of the hook alternatives")
+        normalized["hooks"] = normalized_hooks
+    
+        sources = document.get("sources")
+        if not isinstance(sources, list):
+            raise PilotError("pilot: research 'sources' must be a list of URLs")
+        unique_sources: list[str] = []
+        for position, url in enumerate(sources, start=1):
+            if not _source_ok(url):
+>               raise PilotError(
+                    f"pilot: source {position} is not a public HTTPS URL on the allowed research "
+                    f"domains: {url!r}"
+                )
+E               contentfactory.pilot.PilotError: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+
+src/contentfactory/pilot.py:243: PilotError
+
+During handling of the above exception, another exception occurred:
+
+>   ???
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'evidence'
+E     Actual message: "pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'"
+
+tests/test_cf_pilot.py:285: AssertionError
+______________ test_validate_research_requires_a_candidate_trail _______________
+
+    def test_validate_research_refuses_an_empty_evidence_excerpt():
+        document = dict(RESEARCH, evidence=[
+            {"url": RESEARCH["sources"][0], "excerpt": " "},
+>           {"url": RESEARCH["sources"][1], "excerpt": "y"},
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ])
+
+tests/test_cf_pilot.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'angle': 'politeness is the bottleneck, not distance', 'candidates': [], 'evidence': [{'excerpt': 'Airtime is shared ... frame.', 'url': 'https://example.org/80211-fairness'}], 'hook': 'Your Wi-Fi is slow because it is being polite.', ...}
+
+    def validate_research(document: Any) -> dict[str, Any]:
+        if not isinstance(document, Mapping):
+            raise PilotError("pilot: research must be a JSON object")
+        unknown = sorted(set(document) - RESEARCH_KEYS)
+        if unknown:
+            raise PilotError(f"pilot: research has unknown field(s): {', '.join(unknown)}")
+        normalized: dict[str, Any] = dict(document)
+        for field in TEXT_LIMITS:
+            normalized[field] = _required_text(document, field)
+    
+        hooks = document.get("hooks")
+        if not isinstance(hooks, list) or not hooks:
+            raise PilotError("pilot: research 'hooks' must be a non-empty list")
+        if len(hooks) > MAX_HOOKS:
+            raise PilotError(f"pilot: research 'hooks' has more than {MAX_HOOKS} entries")
+        normalized_hooks: list[str] = []
+        seen_hooks: set[str] = set()
+        for position, item in enumerate(hooks, start=1):
+            if not isinstance(item, str) or not item.strip():
+                raise PilotError(f"pilot: hook alternative {position} must be a non-empty string")
+            value = item.strip()
+            if len(value) > TEXT_LIMITS["hook"]:
+                raise PilotError(f"pilot: hook alternative {position} is too long")
+            key = _norm(value)
+            if key in seen_hooks:
+                raise PilotError(f"pilot: hook alternative {position} duplicates another hook")
+            seen_hooks.add(key)
+            normalized_hooks.append(value)
+        if len(normalized_hooks) < MIN_HOOKS:
+            raise PilotError(f"pilot: research needs at least {MIN_HOOKS} distinct hooks")
+        if _norm(normalized["hook"]) not in seen_hooks:
+            raise PilotError("pilot: the chosen hook must be one of the hook alternatives")
+        normalized["hooks"] = normalized_hooks
+    
+        sources = document.get("sources")
+        if not isinstance(sources, list):
+            raise PilotError("pilot: research 'sources' must be a list of URLs")
+        unique_sources: list[str] = []
+        for position, url in enumerate(sources, start=1):
+            if not _source_ok(url):
+>               raise PilotError(
+                    f"pilot: source {position} is not a public HTTPS URL on the allowed research "
+                    f"domains: {url!r}"
+                )
+E               contentfactory.pilot.PilotError: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+
+src/contentfactory/pilot.py:243: PilotError
+
+During handling of the above exception, another exception occurred:
+
+    def test_validate_research_refuses_an_empty_evidence_excerpt():
+        document = dict(RESEARCH, evidence=[
+>           {"url": RESEARCH["sources"][0], "excerpt": " "},
+            {"url": RESEARCH["sources"][1], "excerpt": "y"},
+        ])
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'candidate'
+E         Actual message: "pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'"
+
+tests/test_cf_pilot.py:297: AssertionError
+_________________ test_review_accepts_a_complete_pilot_episode _________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_review_accepts_a_complete0')
+
+    qa = {
+        "schema": 1,
+>       "file": "artifacts/final.mp4",
+        "overall": "pass",
+        "video_sha256": digest,
+        "measured": {"duration_s": 40.0},
+    }
+E   assert ["sources.jso...k stage', ...] == []
+E     
+E     Left contains 7 more items, first extra item: "sources.json contains an unvalidated URL: 'https://example.com/wifi-airtime'"
+E     Use -v to get more diff
+
+tests/test_cf_pilot.py:413: AssertionError
+__________ test_cli_pilot_writes_validated_inputs_and_a_local_request __________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_writes_validate0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_writes_validate0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ba9db80>
+capsys = <_pytest.capture.CaptureFixture object at 0x10ba9f3b0>
+
+        assert any("quote" in problem for problem in problems)
+    
+    
+    def test_review_holds_a_hook_missing_from_the_ledger(tmp_path):
+        episode = write_review_fixture(tmp_path)
+        factcheck = json.loads((episode / "factcheck.json").read_text(encoding="utf-8"))
+        factcheck["claims"] = [claim for claim in factcheck["claims"] if claim["id"] != "hook"]
+        (episode / "factcheck.json").write_text(json.dumps(factcheck), encoding="utf-8")
+        problems = pilot.review_episode(episode, RESEARCH)
+>       assert any("hook" in problem and "fact-checked" in problem for problem in problems)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+E         
+E       assert 3 == 0
+
+tests/test_cf_pilot.py:520: AssertionError
+__________ test_cli_pilot_reuses_a_completed_episode_and_rechecks_it ___________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_reuses_a_comple0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_reuses_a_comple0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10baef170>
+capsys = <_pytest.capture.CaptureFixture object at 0x10baec980>
+
+    try:
+        executed = [row["stage"] for row in store.history("demo") if row["status"] == "done"]
+        assert executed == ["script", "factcheck", "storyboard", "narrate", "captions", "compose", "render", "verify"]
+>       assert "approval" not in executed and "publish" not in executed and "learn" not in executed
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x107241b20>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_reuses_a_comple0/research.json'])
+E        +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:551: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+_____ test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning ______
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_regenerates_a_m0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_regenerates_a_m0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10baeeab0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10baeede0>
+
+>   ???
+E   AssertionError: assert 3 == 0
+E    +  where 3 = <function main at 0x107241b20>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_regenerates_a_m0/research.json'])
+E    +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:574: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+_____ test_cli_pilot_refuses_changed_research_without_touching_the_episode _____
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_changed0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_changed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11fac8cb0>
+capsys = <_pytest.capture.CaptureFixture object at 0x11fac8aa0>
+
+    
+    def test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning(factory, tmp_path, monkeypatch, capsys):
+        calls = install_fake_stages(monkeypatch)
+>       source = research_file(tmp_path)
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x107241b20>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_changed0/research.json'])
+E        +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:588: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+___________________ test_cli_pilot_refuses_a_duplicate_topic ___________________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_a_dupli0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_a_dupli0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b33b590>
+capsys = <_pytest.capture.CaptureFixture object at 0x10b4097f0>
+
+    
+    def test_cli_pilot_refuses_a_nonpilot_episode(factory, tmp_path, monkeypatch, capsys):
+        store = open_store()
+>       try:
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x107241b20>(['pilot', 'alpha', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_a_dupli0/research.json'])
+E        +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:617: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+___________ test_cli_pilot_refuses_corrupt_stored_research_on_resume ___________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_corrupt0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_corrupt0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11fac8950>
+capsys = <_pytest.capture.CaptureFixture object at 0x11facb770>
+
+    incomplete.pop("payoff")
+    source = research_file(tmp_path, incomplete)
+    
+>   rc = cli.main(["pilot", "demo", "--research", str(source)])
+E   AssertionError: assert 3 == 0
+E    +  where 3 = <function main at 0x107241b20>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_refuses_corrupt0/research.json'])
+E    +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:647: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+___________ test_cli_pilot_holds_when_a_cached_verify_pass_is_stale ____________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_holds_when_a_ca0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_holds_when_a_ca0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10baedee0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10baec080>
+
+            store.close()
+    
+    
+>   def test_cli_pilot_refuses_corrupt_stored_research_on_resume(factory, tmp_path, monkeypatch, capsys):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 3 == 0
+E    +  where 3 = <function main at 0x107241b20>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_cli_pilot_holds_when_a_ca0/research.json'])
+E    +    where <function main at 0x107241b20> = cli.main
+
+tests/test_cf_pilot.py:659: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: source 1 is not a public HTTPS URL on the allowed research domains: 'https://example.com/wifi-airtime'
+_ test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_pilot_factcheck_judges_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11faf51f0>
+
+    def test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff(tmp_path, monkeypatch):
+        llm = JudgeLLM([judge(sources=["https://example.com/wifi"]) for _ in range(3)])
+        ctx = fact_context(tmp_path, llm, pilot_episode=True, monkeypatch=monkeypatch)
+    
+>       result = factcheck.run(ctx)
+                 ^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot_stages.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/stages/factcheck.py:634: in run
+    claims = _pilot_claims(ctx, script, claims)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = StageContext(episode_dir=PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/tes... fact_context.<locals>.<lambda> at 0x11fa80900>, llm=<test_cf_pilot_stages.JudgeLLM object at 0x11fa95880>, store=None)
+script = {'beats': [{'id': 'beat-01', 'narration': 'Airtime is shared among all clients on the same channel.'}], 'claims': [{'i...ok': 'Your Wi-Fi is slow because it is being polite.', 'payoff': 'Airtime is the real currency, not signal bars.', ...}
+base = [{'id': 'claim-01', 'kind': 'mechanism', 'query': 'Airtime is shared among all clients on the same channel.', 'text': 'Airtime is shared among all clients on the same channel.'}]
+
+    def _pilot_claims(
+        ctx: StageContext, script: Mapping[str, Any], base: list[dict[str, str]]
+    ) -> list[dict[str, str]]:
+        anchors = _anchors(script)
+        digest = _line_digest(script)
+        if not digest:
+            raise StageError("factcheck: script has no lines to check")
+        prompt = (
+            "Extract every atomic, checkable factual claim from this short-video script. "
+            "Cover its title, its hook, every beat's narration and on-screen text, and its payoff. "
+            "One assertion per claim. Classify each claim kind as number, date, mechanism or statement. "
+            'For every claim, set "line" to "title", "hook", "payoff" or the beat id it appears in. '
+            'Return JSON exactly as {"claims": [{"text": "...", "kind": "number|date|mechanism|statement", "line": "beat-01"}]}.\n\n'
+            f"SCRIPT:\n{digest}"
+        )
+        response = _llm_json(ctx, prompt, EXTRACT_SCHEMA, EXTRACT_SYSTEM, temperature=0.2)
+        raw = response.get("claims") if isinstance(response, Mapping) else response
+        extracted = _normalize_claims(raw, prefix="x")
+        if not extracted:
+>           raise StageError("factcheck: the independent extraction found no claims")
+E           contentfactory.contracts.StageError: factcheck: the independent extraction found no claims
+
+src/contentfactory/stages/factcheck.py:313: StageError
+____ test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim ____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_a_number_in_the_hook_is_g0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11faf6c30>
+
+    def test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim(tmp_path, monkeypatch):
+        script_doc = {
+            "title": "Fast Wi-Fi",
+            "hook": "Wi-Fi 6 tops out at 96 Gbps.",
+            "payoff": PAYOFF,
+            "beats": [{"id": "beat-01", "narration": "The queue decides who speaks next."}],
+            "claims": [],
+        }
+        llm = JudgeLLM([
+            {"claims": []},
+            judge(verdict="unsupported", quote=""),
+            judge(verdict="not_checkable", quote=""),
+        ])
+        ctx = fact_context(tmp_path, llm, pilot_episode=True, script_doc=script_doc, monkeypatch=monkeypatch)
+    
+>       result = factcheck.run(ctx)
+                 ^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot_stages.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/stages/factcheck.py:634: in run
+    claims = _pilot_claims(ctx, script, claims)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = StageContext(episode_dir=PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/tes... fact_context.<locals>.<lambda> at 0x10bafa660>, llm=<test_cf_pilot_stages.JudgeLLM object at 0x11fa94680>, store=None)
+script = {'beats': [{'id': 'beat-01', 'narration': 'The queue decides who speaks next.'}], 'claims': [], 'hook': 'Wi-Fi 6 tops out at 96 Gbps.', 'payoff': 'Airtime is the real currency, not signal bars.', ...}
+base = []
+
+    def _pilot_claims(
+        ctx: StageContext, script: Mapping[str, Any], base: list[dict[str, str]]
+    ) -> list[dict[str, str]]:
+        anchors = _anchors(script)
+        digest = _line_digest(script)
+        if not digest:
+            raise StageError("factcheck: script has no lines to check")
+        prompt = (
+            "Extract every atomic, checkable factual claim from this short-video script. "
+            "Cover its title, its hook, every beat's narration and on-screen text, and its payoff. "
+            "One assertion per claim. Classify each claim kind as number, date, mechanism or statement. "
+            'For every claim, set "line" to "title", "hook", "payoff" or the beat id it appears in. '
+            'Return JSON exactly as {"claims": [{"text": "...", "kind": "number|date|mechanism|statement", "line": "beat-01"}]}.\n\n'
+            f"SCRIPT:\n{digest}"
+        )
+        response = _llm_json(ctx, prompt, EXTRACT_SCHEMA, EXTRACT_SYSTEM, temperature=0.2)
+        raw = response.get("claims") if isinstance(response, Mapping) else response
+        extracted = _normalize_claims(raw, prefix="x")
+        if not extracted:
+>           raise StageError("factcheck: the independent extraction found no claims")
+E           contentfactory.contracts.StageError: factcheck: the independent extraction found no claims
+
+src/contentfactory/stages/factcheck.py:313: StageError
+_______________ test_wikipedia_extracts_are_capped_per_candidate _______________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Why_WiFi_slows_down_with_more_result_0', 'https://en.wikipedia.org/wiki/SS...site:en.wikipedia.org SSD write speed collapse after half', 'site:arxiv.org SSD write speed collapse after half'], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-107/test_wikipedia_extracts_are_ca0')
+
+    def test_wikipedia_extracts_are_capped_per_candidate(io, tmp_path):
+        io["hits"] = []
+        io["pages"] = {}
+    
+        def handler(url, params):
+            if "rest.php/v1/search/page" in url:
+                query = str(params.get("q") or "")
+                titles = [f"{query} result {index}" for index in range(4)]
+                for title in titles:
+                    io["pages"][_wiki_url(title)] = _page(title, "Nothing relevant here.")
+                return FakeResponse(payload={"pages": [{"title": title} for title in titles]})
+            return FakeResponse(status=404, payload={})
+    
+        io["research"] = handler
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no evidence"):
+            scout.discover(_channel(), _config(tmp_path), llm, [])
+    
+        article_fetches = [url for url in io["fetched"] if url.startswith("https://en.wikipedia.org/wiki/")]
+>       assert len(article_fetches) == 4
+E       AssertionError: assert 2 == 4
+E        +  where 2 = len(['https://en.wikipedia.org/wiki/Why_WiFi_slows_down_with_more_result_0', 'https://en.wikipedia.org/wiki/SSD_write_speed_collapse_after_half_result_0'])
+
+tests/test_cf_scout.py:599: AssertionError
+____________________ test_fetch_source_bounds_the_download _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ba9fe90>
+
+    def test_fetch_source_bounds_the_download(monkeypatch):
+        pad = b"a" * (scout.SOURCE_MAX_BYTES + 5000)
+        body = b"<html><head><title>Long</title></head><body><p>" + pad + b"</p></body></html>"
+        monkeypatch.setattr(scout, "_source_get", lambda url: (200, {"Content-Type": "text/html"}, body), raising=False)
+    
+        document = scout.fetch_source("https://en.wikipedia.org/wiki/Long")
+    
+>       assert len(document["text"]) <= scout.SOURCE_MAX_BYTES
+E       AssertionError: assert 2005005 <= 2000000
+E        +  where 2005005 = len('Long aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+E        +  and   2000000 = scout.SOURCE_MAX_BYTES
+
+tests/test_cf_scout.py:875: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot.py::test_validate_research_accepts_a_complete_document
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_evidence_outside_the_source_pack
+FAILED tests/test_cf_pilot.py::test_validate_research_refuses_an_empty_evidence_excerpt
+FAILED tests/test_cf_pilot.py::test_validate_research_requires_a_candidate_trail
+FAILED tests/test_cf_pilot.py::test_review_accepts_a_complete_pilot_episode
+FAILED tests/test_cf_pilot.py::test_cli_pilot_writes_validated_inputs_and_a_local_request
+FAILED tests/test_cf_pilot.py::test_cli_pilot_reuses_a_completed_episode_and_rechecks_it
+FAILED tests/test_cf_pilot.py::test_cli_pilot_regenerates_a_missing_sources_file_without_rerunning
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_changed_research_without_touching_the_episode
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_a_duplicate_topic - Ass...
+FAILED tests/test_cf_pilot.py::test_cli_pilot_refuses_corrupt_stored_research_on_resume
+FAILED tests/test_cf_pilot.py::test_cli_pilot_holds_when_a_cached_verify_pass_is_stale
+FAILED tests/test_cf_pilot_stages.py::test_pilot_factcheck_judges_the_declared_claims_and_the_spoken_hook_and_payoff
+FAILED tests/test_cf_pilot_stages.py::test_a_number_in_the_hook_is_gated_even_when_the_script_lists_no_claim
+FAILED tests/test_cf_scout.py::test_wikipedia_extracts_are_capped_per_candidate
+FAILED tests/test_cf_scout.py::test_fetch_source_bounds_the_download - Assert...
+16 failed, 872 passed in 60.79s (0:01:00)

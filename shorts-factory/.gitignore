@@ -1,0 +1,7 @@
+episodes/
+logs/
+__pycache__/
+*.part
+.DS_Store
+MORNING.md
+parked/

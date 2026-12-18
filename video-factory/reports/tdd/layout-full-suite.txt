@@ -1,0 +1,29 @@
+# FULL SUITE on the shared tree
+
+Runtime: Hermes Agent on macOS 27.2.1, provider custom, model deepseek-v4.1-flash, CLI session 2026-12-12T15:54:33-05:00.
+Tree: /Volumes/Auxilary/Hermes/video-factory (shared; two other workers were landing changes meanwhile).
+
+command:
+. scripts/env.sh; export TMPDIR=$PWD/.cache; env -u PYTHONPATH python3 -m pytest tests -o addopts='' -q
+final run (started 2026-12-12T20:52:49Z): exit 0 — 889 passed, 0 failed (90.35s)
+earlier observations, same session: 20:47Z 888 passed/0 failed; 20:52Z 1 failed (tests/test_cf_pilot_integration.py::
+test_cli_pilot_refuses_an_envelope_captured_for_another_channel) while src/contentfactory/pilot.py was being edited
+(mtime 15:52:08 EST); 20:39Z 70 failed/818 passed while the scout and factcheck work was mid-flight. The failures were
+all in other workers' files; this worker's modules appear 0 times in those logs.
+
+Raw output follows.
+
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 89%]
+........................................................................ [ 97%]
+.........................                                                [100%]
+889 passed in 90.35s (0:01:30)

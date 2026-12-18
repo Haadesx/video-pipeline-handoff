@@ -1,0 +1,31 @@
+verify: fail (12 pass, 1 fail, 0 skipped)
+STAGE_RESULT overall= {'overall': 'fail', 'checks': 13, 'failed': 1, 'skipped': 0}
+VIDEO_SHA256= a1ab7a45df4358f5c88856877cbc1e63fabbce9b0f1f4f8fedfdb440afcbc6bc match_original_copy= True
+OVERALL= fail FAILED= ['text_collisions'] SKIPPED= []
+  pass     duration             measured=39.879 detail=
+  pass     resolution           measured=1080x1920 detail=
+  pass     fps                  measured=30.0 detail=
+  pass     pixel_format         measured=yuv420p detail=
+  pass     audio_stream         measured=48000 Hz aac detail=
+  pass     loudness             measured=-14.67 detail=
+  pass     true_peak            measured=-2.17 detail=
+  pass     av_offset            measured=0.012 detail=video 39.867s, audio 39.879s
+  pass     caption_coverage     measured=1.0 detail=
+  pass     black_frames         measured=0.0 detail=0 run(s) detected
+  pass     subtitle_sidecar     measured={'cues': 19, 'duration_s': 39.867, 'relative_scenes': [], 'path': 'qa/captions.srt'} detail=
+  fail     text_collisions      measured={'samples': 734, 'max_text_fragments': 26, 'result': 'qa/collision-gate.json'} detail=252 failure(s) ['TEXT_OVERLAP']; rc=1
+  pass     contact_sheet        measured=qa/contact-sheet.jpg detail=
+SRT_EXISTS= True bytes= 1270
+SRT_HEAD:
+1
+00:00:00,000 --> 00:00:02,433
+At 8pm your video call freezes while
+
+2
+00:00:02,433 --> 00:00:04,867
+the speed test still reads full bars.
+
+3
+00:00:04,867 --> 00:00:07,400
+Your router shares one 5 GHz channel
+

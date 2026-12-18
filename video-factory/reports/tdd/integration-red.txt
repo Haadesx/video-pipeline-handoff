@@ -1,0 +1,924 @@
+$ env -u PYTHONPATH python3 -m pytest tests/test_cf_pilot_integration.py -o addopts='' -q
+FFFFFFFFFFFF.FFFFFFFFFFFF.FFFFFFFFFFF                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_load_research_accepts_a_provenance_envelope _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_accepts_a_p0')
+
+    def test_load_research_accepts_a_provenance_envelope(tmp_path):
+>       research = pilot.load_research(envelope_file(tmp_path))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pilot_integration.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+_ test_load_research_refuses_an_envelope_missing_a_provenance_field[captured_at] _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_0')
+field = 'captured_at'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+        with pytest.raises(pilot.PilotError, match=field):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', 'past_topics': ['Why your Wi-Fi slows down when everyone else is streaming'], ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_0')
+field = 'captured_at'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'captured_at'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:313: AssertionError
+__ test_load_research_refuses_an_envelope_missing_a_provenance_field[channel] __
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_1')
+field = 'channel'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+        with pytest.raises(pilot.PilotError, match=field):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'model': 'deepseek-v4.1-flash', 'past_topics': ['Why your Wi-Fi slows down when everyone else is streaming'], ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_1')
+field = 'channel'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'channel'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:313: AssertionError
+_ test_load_research_refuses_an_envelope_missing_a_provenance_field[provider] __
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_2')
+field = 'provider'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+        with pytest.raises(pilot.PilotError, match=field):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_2')
+field = 'provider'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'provider'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:313: AssertionError
+___ test_load_research_refuses_an_envelope_missing_a_provenance_field[model] ___
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_3')
+field = 'model'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+        with pytest.raises(pilot.PilotError, match=field):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'past_topics': ['Why your Wi-Fi slows down when everyone else is streaming'], ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_3')
+field = 'model'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'model'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:313: AssertionError
+__ test_load_research_refuses_an_envelope_missing_a_provenance_field[result] ___
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_4')
+field = 'result'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+        with pytest.raises(pilot.PilotError, match=field):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_4')
+field = 'result'
+
+    @pytest.mark.parametrize("field", ["captured_at", "channel", "provider", "model", "result"])
+    def test_load_research_refuses_an_envelope_missing_a_provenance_field(tmp_path, field):
+        document = dict(ENVELOPE)
+        document.pop(field)
+>       with pytest.raises(pilot.PilotError, match=field):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'result'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:313: AssertionError
+________ test_load_research_refuses_an_envelope_with_an_empty_provider _________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_5')
+
+    def test_load_research_refuses_an_envelope_with_an_empty_provider(tmp_path):
+        document = dict(ENVELOPE, provider="   ")
+        with pytest.raises(pilot.PilotError, match="provider"):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_5')
+
+    def test_load_research_refuses_an_envelope_with_an_empty_provider(tmp_path):
+        document = dict(ENVELOPE, provider="   ")
+>       with pytest.raises(pilot.PilotError, match="provider"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'provider'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:319: AssertionError
+_________________ test_load_research_refuses_a_mixed_envelope __________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_a_m0')
+
+    def test_load_research_refuses_a_mixed_envelope(tmp_path):
+        document = dict(ENVELOPE, topic=RESEARCH["topic"])
+        with pytest.raises(pilot.PilotError, match="mix"):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'angle'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'angle' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_a_m0')
+
+    def test_load_research_refuses_a_mixed_envelope(tmp_path):
+        document = dict(ENVELOPE, topic=RESEARCH["topic"])
+>       with pytest.raises(pilot.PilotError, match="mix"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'mix'
+E         Actual message: "pilot: research field 'angle' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:325: AssertionError
+______ test_load_research_refuses_a_bare_document_with_provenance_fields _______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_a_b0')
+
+    def test_load_research_refuses_a_bare_document_with_provenance_fields(tmp_path):
+        document = dict(RESEARCH, provider="opencode-go")
+>       with pytest.raises(pilot.PilotError, match="mix"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:331: Failed
+_____ test_load_research_refuses_an_envelope_result_that_is_not_an_object ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_6')
+
+    def test_load_research_refuses_an_envelope_result_that_is_not_an_object(tmp_path):
+        document = dict(ENVELOPE, result="a string")
+        with pytest.raises(pilot.PilotError, match="result"):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_6')
+
+    def test_load_research_refuses_an_envelope_result_that_is_not_an_object(tmp_path):
+        document = dict(ENVELOPE, result="a string")
+>       with pytest.raises(pilot.PilotError, match="result"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'result'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:337: AssertionError
+__________ test_load_research_refuses_an_envelope_with_unknown_fields __________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_7')
+
+    def test_load_research_refuses_an_envelope_with_unknown_fields(tmp_path):
+        document = dict(ENVELOPE, extra="x")
+        with pytest.raises(pilot.PilotError, match="unknown|extra"):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'extra': 'x', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_an_7')
+
+    def test_load_research_refuses_an_envelope_with_unknown_fields(tmp_path):
+        document = dict(ENVELOPE, extra="x")
+>       with pytest.raises(pilot.PilotError, match="unknown|extra"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'unknown|extra'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:343: AssertionError
+______ test_load_research_refuses_a_result_that_embeds_provenance_fields _______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_a_r0')
+
+    def test_load_research_refuses_a_result_that_embeds_provenance_fields(tmp_path):
+        document = dict(ENVELOPE, result=dict(RESEARCH, provider="opencode-go"))
+        with pytest.raises(pilot.PilotError, match="mix"):
+>           pilot.load_research(envelope_file(tmp_path, document))
+
+tests/test_cf_pilot_integration.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = {'billing': 'metered (no pricing entry -> cost recorded as 0)', 'captured_at': '2026-12-12T20:12:33+00:00', 'channel': 'tech-explainers', 'model': 'deepseek-v4.1-flash', ...}
+field = 'topic'
+
+    def _required_text(document: Mapping[str, Any], field: str) -> str:
+        value = document.get(field)
+        if not isinstance(value, str) or not value.strip():
+>           raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E           contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+
+src/contentfactory/pilot.py:119: PilotError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_load_research_refuses_a_r0')
+
+    def test_load_research_refuses_a_result_that_embeds_provenance_fields(tmp_path):
+        document = dict(ENVELOPE, result=dict(RESEARCH, provider="opencode-go"))
+>       with pytest.raises(pilot.PilotError, match="mix"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'mix'
+E         Actual message: "pilot: research field 'topic' must be a non-empty string"
+
+tests/test_cf_pilot_integration.py:349: AssertionError
+______________ test_validate_research_requires_three_unique_hooks ______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_validate_research_require0')
+
+    def test_validate_research_requires_three_unique_hooks(tmp_path):
+        document = dict(RESEARCH, hooks=[HOOK, "The router is not out of range; it is out of turns."])
+>       with pytest.raises(pilot.PilotError, match="hook"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:365: Failed
+________________ test_validate_research_refuses_duplicate_hooks ________________
+
+    def test_validate_research_refuses_duplicate_hooks():
+        document = dict(RESEARCH, hooks=[HOOK, "Another hook line here.", HOOK])
+>       with pytest.raises(pilot.PilotError, match="hook"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:371: Failed
+______ test_validate_research_requires_the_chosen_hook_among_alternatives ______
+
+    def test_validate_research_requires_the_chosen_hook_among_alternatives():
+        document = dict(RESEARCH, hooks=["One hook line here.", "Another hook line here.", "A third hook line here."])
+>       with pytest.raises(pilot.PilotError, match="chosen"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:377: Failed
+_____ test_validate_research_refuses_a_source_outside_the_scout_allowlist ______
+
+    def test_validate_research_refuses_a_source_outside_the_scout_allowlist():
+        document = dict(
+            RESEARCH,
+            sources=["https://example.com/wifi", NIST],
+            evidence=[
+                {"url": "https://example.com/wifi", "excerpt": "x"},
+                {"url": NIST, "excerpt": NIST_EXCERPT},
+            ],
+            candidates=[
+                dict(RESEARCH["candidates"][0], source_hosts=["example.com", "www.nist.gov"]),
+                RESEARCH["candidates"][1],
+            ],
+        )
+>       with pytest.raises(pilot.PilotError, match="allowed|source"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:394: Failed
+_____________ test_validate_research_requires_distinct_publishers ______________
+
+    def test_validate_research_requires_distinct_publishers():
+        other = "https://de.wikipedia.org/wiki/Wi-Fi"
+        document = dict(
+            RESEARCH,
+            sources=[WIKI, other],
+            evidence=[
+                {"url": WIKI, "excerpt": WIKI_EXCERPT},
+                {"url": other, "excerpt": "Ein weiterer Ausschnitt."},
+            ],
+            candidates=[
+                dict(RESEARCH["candidates"][0], source_hosts=["en.wikipedia.org", "de.wikipedia.org"]),
+                RESEARCH["candidates"][1],
+            ],
+        )
+>       with pytest.raises(pilot.PilotError, match="publisher|independent"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:412: Failed
+____________ test_validate_research_requires_one_selected_candidate ____________
+
+    def test_validate_research_requires_one_selected_candidate():
+        document = dict(
+            RESEARCH,
+            candidates=[dict(RESEARCH["candidates"][0], selected=False), RESEARCH["candidates"][1]],
+        )
+>       with pytest.raises(pilot.PilotError, match="selected"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:421: Failed
+____________ test_validate_research_refuses_two_selected_candidates ____________
+
+    def test_validate_research_refuses_two_selected_candidates():
+        document = dict(
+            RESEARCH,
+            candidates=[
+                RESEARCH["candidates"][0],
+                dict(RESEARCH["candidates"][0], id="c2", title="A second pick"),
+            ],
+        )
+>       with pytest.raises(pilot.PilotError, match="selected"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:433: Failed
+_____ test_validate_research_requires_the_selected_trail_to_match_sources ______
+
+    def test_validate_research_requires_the_selected_trail_to_match_sources():
+        document = dict(
+            RESEARCH,
+            candidates=[
+                dict(RESEARCH["candidates"][0], source_hosts=["en.wikipedia.org", "example.org"]),
+                RESEARCH["candidates"][1],
+            ],
+        )
+>       with pytest.raises(pilot.PilotError, match="trail|host"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.pilot.PilotError'>
+
+tests/test_cf_pilot_integration.py:445: Failed
+____ test_script_prompt_carries_the_research_evidence_as_untrusted_context _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_script_prompt_carries_the0')
+
+    def test_script_prompt_carries_the_research_evidence_as_untrusted_context(tmp_path):
+        llm = ScriptedLLM()
+        episode_dir = tmp_path / "episodes" / "demo"
+        episode_dir.mkdir(parents=True)
+        write_json(episode_dir / "strategy.json", pilot._strategy_document(RESEARCH, "hyperframes"))
+        write_json(episode_dir / "research.json", RESEARCH)
+        ctx = StageContext(
+            episode_dir=episode_dir,
+            slug="demo",
+            channel={"format": {"min_seconds": 32, "max_seconds": 58, "words_per_second": 2.7}, "script": {"beats_min": 4, "beats_max": 7}},
+            config={},
+            stage="script",
+            llm=llm,
+            log=lambda _message: None,
+        )
+    
+        script.run(ctx)
+    
+        prompt = llm.calls[0]["prompt"]
+>       assert "untrusted" in prompt
+E       assert 'untrusted' in 'Return the script JSON object now. The spoken hook is fixed to "Your Wi-Fi is slow because it is being polite."; beat...ding a queue of devices". The closing beat must deliver this payoff: "Airtime is the real currency, not signal bars.".'
+
+tests/test_cf_pilot_integration.py:471: AssertionError
+_________ test_pilot_factcheck_quotes_must_come_from_the_cited_source __________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_quotes_mu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a419760>
+
+    def test_pilot_factcheck_quotes_must_come_from_the_cited_source(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        judgments = dict(JUDGMENTS)
+        judgments[CLAIM_LEGACY] = {"verdict": "supported", "reason": "misread", "evidence_quote": CLAIM_AIRTIME, "sources": [NIST]}
+        llm = ScriptedLLM(judgments=judgments)
+        ctx = stage_context(tmp_path, llm, research=RESEARCH)
+    
+        result = factcheck.run(ctx)
+    
+>       assert result.metrics["pass"] is False
+E       assert True is False
+
+tests/test_cf_pilot_integration.py:489: AssertionError
+_____ test_pilot_factcheck_supported_without_a_citation_is_not_substituted _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_supported0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3ff8f0>
+
+    def test_pilot_factcheck_supported_without_a_citation_is_not_substituted(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        judgments = dict(JUDGMENTS)
+        judgments[CLAIM_LEGACY] = {"verdict": "supported", "reason": "unsourced", "evidence_quote": CLAIM_LEGACY, "sources": []}
+        llm = ScriptedLLM(judgments=judgments)
+        ctx = stage_context(tmp_path, llm, research=RESEARCH)
+    
+        result = factcheck.run(ctx)
+    
+>       assert result.metrics["pass"] is False
+E       assert True is False
+
+tests/test_cf_pilot_integration.py:504: AssertionError
+____ test_pilot_factcheck_gates_a_not_checkable_mechanism_with_its_line_id _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_gates_a_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3fe3c0>
+
+    def test_pilot_factcheck_gates_a_not_checkable_mechanism_with_its_line_id(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        judgments = dict(JUDGMENTS)
+        judgments[CLAIM_LEGACY] = {"verdict": "not_checkable", "reason": "no page", "evidence_quote": "", "sources": []}
+        llm = ScriptedLLM(judgments=judgments)
+        ctx = stage_context(tmp_path, llm, research=RESEARCH)
+    
+        result = factcheck.run(ctx)
+    
+>       assert result.metrics["pass"] is False
+E       assert True is False
+
+tests/test_cf_pilot_integration.py:519: AssertionError
+______ test_pilot_factcheck_extracts_beyond_the_writer_list_and_on_screen ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_extracts_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3a7d70>
+
+    def test_pilot_factcheck_extracts_beyond_the_writer_list_and_on_screen(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        judgments = dict(JUDGMENTS)
+        judgments[CLAIM_WIFI6] = {"verdict": "not_checkable", "reason": "no page", "evidence_quote": "", "sources": []}
+        llm = ScriptedLLM(judgments=judgments)
+        ctx = stage_context(tmp_path, llm, research=RESEARCH)
+    
+        result = factcheck.run(ctx)
+    
+>       assert result.metrics["pass"] is False
+E       assert True is False
+
+tests/test_cf_pilot_integration.py:543: AssertionError
+________ test_pilot_factcheck_requires_nonempty_independent_extraction _________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_requires_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3a6ba0>
+
+    def test_pilot_factcheck_requires_nonempty_independent_extraction(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        ctx = stage_context(tmp_path, ScriptedLLM(extraction={"claims": []}), research=RESEARCH)
+    
+>       with pytest.raises(StageError, match="extraction"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_integration.py:557: Failed
+___ test_pilot_factcheck_refuses_an_extracted_claim_with_a_nonexistent_line ____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_refuses_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3a4890>
+
+    def test_pilot_factcheck_refuses_an_extracted_claim_with_a_nonexistent_line(tmp_path, monkeypatch):
+        install_fake_scout(monkeypatch)
+        extraction = {"claims": [{"text": CLAIM_LEGACY, "kind": "mechanism", "line": "beat-99"}]}
+        ctx = stage_context(tmp_path, ScriptedLLM(extraction=extraction), research=RESEARCH)
+    
+>       with pytest.raises(StageError, match="line"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_integration.py:566: Failed
+____________ test_pilot_factcheck_refuses_a_stale_research_excerpt _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_refuses_a1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3a43e0>
+
+    def test_pilot_factcheck_refuses_a_stale_research_excerpt(tmp_path, monkeypatch):
+        stale = dict(PAGES)
+        stale[WIKI] = {"url": WIKI, "title": "Wi-Fi", "text": "The page has changed completely."}
+        install_fake_scout(monkeypatch, pages=stale)
+        ctx = stage_context(tmp_path, ScriptedLLM(), research=RESEARCH)
+    
+>       with pytest.raises(StageError, match="stale"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_integration.py:576: Failed
+_______________ test_pilot_factcheck_refuses_a_redirected_source _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_refuses_a2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109c62ba0>
+
+    def test_pilot_factcheck_refuses_a_redirected_source(tmp_path, monkeypatch):
+        redirected = dict(PAGES)
+        redirected[WIKI] = {"url": "https://de.wikipedia.org/wiki/Wi-Fi", "title": "Wi-Fi", "text": WIKI_EXCERPT}
+        install_fake_scout(monkeypatch, pages=redirected)
+        ctx = stage_context(tmp_path, ScriptedLLM(), research=RESEARCH)
+    
+>       with pytest.raises(StageError, match="substitut|redirect"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_integration.py:586: Failed
+____________ test_pilot_factcheck_requires_two_independent_sources _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_requires_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109c61250>
+
+    def test_pilot_factcheck_requires_two_independent_sources(tmp_path, monkeypatch):
+        pages = dict(PAGES)
+        pages[NIST] = None
+        install_fake_scout(monkeypatch, pages=pages)
+        ctx = stage_context(tmp_path, ScriptedLLM(), research=RESEARCH)
+    
+>       with pytest.raises(StageError, match="two independent"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pilot_integration.py:596: Failed
+_______ test_pilot_factcheck_fetches_each_source_once_and_never_searches _______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_pilot_factcheck_fetches_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3ff590>
+
+    def test_pilot_factcheck_fetches_each_source_once_and_never_searches(tmp_path, monkeypatch):
+        scout = install_fake_scout(monkeypatch)
+        llm = ScriptedLLM()
+        ctx = stage_context(tmp_path, llm, research=RESEARCH)
+    
+        factcheck.run(ctx)
+    
+>       assert scout["fetches"] == [WIKI, NIST]
+E       AssertionError: assert [] == ['https://en....wifi-airtime']
+E         
+E         Right contains 2 more items, first extra item: 'https://en.wikipedia.org/wiki/Wi-Fi'
+E         Use -v to get more diff
+
+tests/test_cf_pilot_integration.py:607: AssertionError
+__ test_cli_pilot_accepts_the_provenance_envelope_and_writes_a_local_request ___
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_accepts_the_pro0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_accepts_the_pro0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3fe1b0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10a3fd190>
+
+    def test_cli_pilot_accepts_the_provenance_envelope_and_writes_a_local_request(factory, tmp_path, monkeypatch, capsys):
+        calls, scout, llm, source = happy_pilot(factory, tmp_path, monkeypatch)
+    
+        rc = cli.main(["pilot", "demo", "--research", str(source)])
+    
+>       assert rc == 0, capsys.readouterr().err
+E       AssertionError: error: pilot: research field 'topic' must be a non-empty string
+E         
+E       assert 3 == 0
+
+tests/test_cf_pilot_integration.py:631: AssertionError
+____ test_cli_pilot_holds_without_narration_when_the_pilot_factcheck_fails _____
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_holds_without_n0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_holds_without_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a467590>
+capsys = <_pytest.capture.CaptureFixture object at 0x10a467260>
+
+    def test_cli_pilot_holds_without_narration_when_the_pilot_factcheck_fails(factory, tmp_path, monkeypatch, capsys):
+        judgments = dict(JUDGMENTS)
+        judgments[CLAIM_LEGACY] = {"verdict": "unsupported", "reason": "not stated", "evidence_quote": "", "sources": []}
+        calls, scout, llm, source = happy_pilot(factory, tmp_path, monkeypatch, facts=ScriptedLLM(judgments=judgments))
+    
+        rc = cli.main(["pilot", "demo", "--research", str(source)])
+    
+        err = capsys.readouterr().err
+>       assert rc == 2
+E       assert 3 == 2
+
+tests/test_cf_pilot_integration.py:652: AssertionError
+__________ test_cli_pilot_rejects_a_changed_quote_on_a_skipped_resume __________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_rejects_a_chang0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_rejects_a_chang0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a4670b0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10a467b00>
+
+    def test_cli_pilot_rejects_a_changed_quote_on_a_skipped_resume(factory, tmp_path, monkeypatch, capsys):
+        calls, scout, llm, source = happy_pilot(factory, tmp_path, monkeypatch)
+>       assert cli.main(["pilot", "demo", "--research", str(source)]) == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x109e774c0>(['pilot', 'demo', '--research', '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_rejects_a_chang0/capture.json'])
+E        +    where <function main at 0x109e774c0> = cli.main
+
+tests/test_cf_pilot_integration.py:664: AssertionError
+----------------------------- Captured stderr call -----------------------------
+error: pilot: research field 'topic' must be a non-empty string
+____ test_cli_pilot_refuses_a_malformed_envelope_before_creating_an_episode ____
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_refuses_a_malfo0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-91/test_cli_pilot_refuses_a_malfo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3f5040>
+capsys = <_pytest.capture.CaptureFixture object at 0x10a3f5cd0>
+
+    def test_cli_pilot_refuses_a_malformed_envelope_before_creating_an_episode(factory, tmp_path, monkeypatch, capsys):
+        install_llm(monkeypatch, ScriptedLLM())
+        document = dict(ENVELOPE)
+        document.pop("model")
+        source = envelope_file(tmp_path, document, name="broken.json")
+    
+        rc = cli.main(["pilot", "demo", "--research", str(source)])
+    
+        assert rc == 3
+>       assert "model" in capsys.readouterr().err
+E       assert 'model' in "error: pilot: research field 'topic' must be a non-empty string\n"
+E        +  where "error: pilot: research field 'topic' must be a non-empty string\n" = CaptureResult(out='', err="error: pilot: research field 'topic' must be a non-empty string\n").err
+E        +    where CaptureResult(out='', err="error: pilot: research field 'topic' must be a non-empty string\n") = readouterr()
+E        +      where readouterr = <_pytest.capture.CaptureFixture object at 0x10a3f5cd0>.readouterr
+
+tests/test_cf_pilot_integration.py:694: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot_integration.py::test_load_research_accepts_a_provenance_envelope
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_missing_a_provenance_field[captured_at]
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_missing_a_provenance_field[channel]
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_missing_a_provenance_field[provider]
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_missing_a_provenance_field[model]
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_missing_a_provenance_field[result]
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_with_an_empty_provider
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_a_mixed_envelope
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_a_bare_document_with_provenance_fields
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_result_that_is_not_an_object
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_an_envelope_with_unknown_fields
+FAILED tests/test_cf_pilot_integration.py::test_load_research_refuses_a_result_that_embeds_provenance_fields
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_requires_three_unique_hooks
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_refuses_duplicate_hooks
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_requires_the_chosen_hook_among_alternatives
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_refuses_a_source_outside_the_scout_allowlist
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_requires_distinct_publishers
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_requires_one_selected_candidate
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_refuses_two_selected_candidates
+FAILED tests/test_cf_pilot_integration.py::test_validate_research_requires_the_selected_trail_to_match_sources
+FAILED tests/test_cf_pilot_integration.py::test_script_prompt_carries_the_research_evidence_as_untrusted_context
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_quotes_must_come_from_the_cited_source
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_supported_without_a_citation_is_not_substituted
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_gates_a_not_checkable_mechanism_with_its_line_id
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_extracts_beyond_the_writer_list_and_on_screen
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_requires_nonempty_independent_extraction
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_refuses_an_extracted_claim_with_a_nonexistent_line
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_refuses_a_stale_research_excerpt
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_refuses_a_redirected_source
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_requires_two_independent_sources
+FAILED tests/test_cf_pilot_integration.py::test_pilot_factcheck_fetches_each_source_once_and_never_searches
+FAILED tests/test_cf_pilot_integration.py::test_cli_pilot_accepts_the_provenance_envelope_and_writes_a_local_request
+FAILED tests/test_cf_pilot_integration.py::test_cli_pilot_holds_without_narration_when_the_pilot_factcheck_fails
+FAILED tests/test_cf_pilot_integration.py::test_cli_pilot_rejects_a_changed_quote_on_a_skipped_resume
+FAILED tests/test_cf_pilot_integration.py::test_cli_pilot_refuses_a_malformed_envelope_before_creating_an_episode
+35 failed, 2 passed in 0.56s
+EXIT=1

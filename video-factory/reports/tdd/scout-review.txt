@@ -1,0 +1,91 @@
+[protocol] REVIEW — self-review loop (theo-loop pattern)
+  Project: /Volumes/Auxilary/Hermes/video-factory
+[review] Project root: /Volumes/Auxilary/Hermes/video-factory
+[review] Project type: python
+[review] Changed files: 11
+[review] Diff size: 66394 chars
+[review] Linting: python3 -m ruff check .
+[review] ⚠️  Lint found issues (exit 1)
+E401 [*] Multiple imports on one line
+ --> reports/tdd/visual-proof-build-fixture.py:1:1
+  |
+1 | import json, shutil, sys
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+2 | from pathlib import Path
+  |
+help: Split imports
+
+E402 Module level import not at top of file
+ --> reports/tdd/visual-proof-build-fixture.py:6:1
+  |
+4 | ROOT = Path("/Volumes/Auxilary/Hermes/video-factory")
+5 | sys.path.insert(0, str(ROOT / "src"))
+6 | from videofactory.render.compose import compose_episode
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | PROOF = ROOT / ".cache" / "visual-proof"
+  |
+
+F541 [*] f-string without any placeholders
+  --> src/contentfactory/hindsight.py:47:38
+   |
+45 |         if tags:
+46 |             item["tags"] = [str(tag) for tag in tags]
+47 |         return self._request("POST", f"/memories", {"items": [item]})
+   |                                      ^^^^^^^^^^^^
+48 |
+49 |     def recall(self, query: str, tags: Sequence[str] | None = None, limit: int = 5) -> list[dict[str, Any]]:
+   |
+help: Remove extraneous `f` prefix
+
+F841 Local variable `tick_font` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1183:5
+     |
+1181 |     label_font = load_font(max(10, int(20 * s)), "sans")
+1182 |     note_font = load_font(max(10, int(19 * s)), "sans")
+1183 |     tick_font = load_font(max(9, int(17 * s)), "mono")
+     |     ^^^^^^^^^
+1184 |
+1185 |     layer = Image.new("RGBA", canvas.image.size, (0, 0, 0, 0))
+     |
+help: Remove assignment to unused variable `tick_font`
+
+F841 Local variable `last_error` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1466:5
+     |
+1464 |         stderr=subprocess.PIPE,
+1465 |     )
+1466 |     last_error = ""
+     |     ^^^^^^^^^^
+1467 |     try:
+1468 |         for frame_index in range(plan.total_frames):
+     |
+help: Remove assignment to unused variable `last_error`
+
+F401 [*] `typing.Any` imported but unused
+  --> src/contentfactory/stages/trend.py:10:20
+   |
+ 9 | from pathlib import Pa
+[review] Running: python3 -m pytest -x -q --tb=short
+[review] ✅ All tests passed (55.2s)
+{
+  "verdict": "pass",
+  "diff_size": 66394,
+  "files_changed": 11,
+  "tests": {
+    "command": "python3 -m pytest -x -q --tb=short",
+    "passed": true,
+    "elapsed_s": 55.2
+  },
+  "lint": {
+    "command": [
+      "python3",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "passed": false
+  }
+}
+RC=0

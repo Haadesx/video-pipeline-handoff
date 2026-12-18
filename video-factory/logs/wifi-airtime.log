@@ -1,0 +1,7 @@
+compose: 6 scene(s), 39.90s, check clean
+hyperframes: npx --yes hyperframes@0.7.63 render --quality high --output /Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/video.mp4
+render: final.mp4 1080x1920 39.88s 8157018 bytes
+verify: pass_with_skips (11 pass, 0 fail, 1 skipped)
+executed: compose, render, verify, approval, learn
+skipped:  publish, analytics
+cost:     $0.0000

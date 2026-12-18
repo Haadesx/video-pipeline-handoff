@@ -1,0 +1,4 @@
+$ env -u PYTHONPATH python3 -m pytest tests/test_cf_pilot_integration.py::test_cli_pilot_refuses_an_envelope_captured_for_another_channel -o addopts='' -q
+.                                                                        [100%]
+1 passed in 0.19s
+RC=0

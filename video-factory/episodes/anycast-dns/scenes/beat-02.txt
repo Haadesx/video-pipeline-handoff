@@ -1,0 +1,1 @@
+Traceroute 1.1.1.1 from Berlin, then from Dallas. Both traces finish in about twenty milliseconds, and neither one crosses an ocean.

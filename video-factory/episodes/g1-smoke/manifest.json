@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "slug": "g1-smoke",
+  "created_at": "2026-11-06T17:19:36Z",
+  "topic": "smoke test",
+  "spec": {
+    "duration_s": 75,
+    "aspect": "16:9",
+    "fps": 30,
+    "preset": "final"
+  },
+  "stages": {
+    "INGEST": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "PLAN": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "NARRATE": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "COMPOSE": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "RENDER": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "VERIFY": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    },
+    "REVIEW": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "artifact": null,
+      "sha256": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "provider": null,
+      "inputs": {},
+      "outputs": {},
+      "error": null,
+      "scene_id": null,
+      "audio_samples": null,
+      "sample_rate": null,
+      "start_frame": null,
+      "duration_frames": null
+    }
+  },
+  "plan": {
+    "generated_at": "2026-11-06T17:19:41Z",
+    "preset": "final",
+    "quality": "high",
+    "estimated_cost_usd": 0.0,
+    "stages": [
+      {
+        "stage": "INGEST",
+        "provider": "local",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "PLAN",
+        "provider": "local",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "NARRATE",
+        "provider": "kokoro",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "COMPOSE",
+        "provider": "local",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "RENDER",
+        "provider": "hyperframes",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "VERIFY",
+        "provider": "whisper-cpp",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      },
+      {
+        "stage": "REVIEW",
+        "provider": "human",
+        "estimated_cost_usd": 0.0,
+        "action": "run",
+        "reason": "pending"
+      }
+    ]
+  }
+}

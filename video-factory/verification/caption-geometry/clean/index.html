@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>retry-loop-pilot</title>
+    <link rel="stylesheet" href="./vendor/fonts/local.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #0B0D10;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #F2F5F8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+/* A timed scene. The fill lives on this child, never on the composition root:
+   the producer's frame compositing drops a root-level background. */
+.clip { position: absolute; inset: 0; }
+.vf-bg {
+  position: absolute; inset: 0;
+  background-color: #0B0D10;
+  background-image: linear-gradient(180deg, #0E1218 0%, #0B0D10 62%);
+}
+.vf-bg::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, rgba(76,194,255,0.55) 0%, rgba(42,49,58,0) 55%);
+}
+
+/* Ordinary component layer: the 96 px outer margin. */
+.vf-layer { position: absolute; inset: 96px 96px 250px 96px; padding: 0; display: flex; }
+.vf-layer--primary { z-index: 1; }
+/* Extra layers sit above the primary, in the band above the caption plate. */
+.vf-layer--extra { inset: 96px 96px 250px 96px; padding: 0; z-index: 2; }
+/* Captions sit on the frame itself, above every content layer. */
+.vf-layer--caption { position: absolute; inset: 0; padding: 0; z-index: 3; pointer-events: none; }
+
+/* A component fills its layer. */
+.vf-c { position: relative; width: 100%; height: 100%; display: flex; }
+
+.vf-c--term { flex-direction: row; align-items: stretch; gap: 72px; }
+.vf-term-window {
+  flex: 0 0 63%; display: flex; flex-direction: column;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 20px; overflow: hidden;
+}
+.vf-term-bar { display: flex; align-items: center; gap: 20px; padding: 20px 28px;
+  border-bottom: 1px solid #2A313A; }
+.vf-term-dots { display: flex; gap: 10px; }
+.vf-term-dots i { display: block; width: 14px; height: 14px; border-radius: 50%;
+  background: #2A313A; }
+.vf-term-title { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-shell { margin-left: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px;
+  color: #9AA7B4; }
+.vf-term-body { padding: 26px 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.vf-term-line { display: flex; align-items: baseline; gap: 18px; }
+.vf-term-time { flex: 0 0 auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-mark { flex: 0 0 12px; display: block; width: 12px; height: 12px;
+  border-radius: 3px; background: #9AA7B4; transform: translateY(-2px); }
+.vf-term-line[data-kind="ok"] .vf-term-mark { background: #54D6A0; }
+.vf-term-line[data-kind="fail"] .vf-term-mark { background: #FF6B6B; }
+.vf-term-line[data-kind="warn"] .vf-term-mark { background: #FFB454; }
+.vf-term-line[data-kind="info"] .vf-term-mark { background: #4CC2FF; }
+.vf-term-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px;
+  color: #F2F5F8; letter-spacing: -0.01em; }
+.vf-term-aside { flex: 1 1 auto; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start; gap: 12px; }
+.vf-term-counter-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #9AA7B4; }
+.vf-term-counter { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 200px; font-weight: 700;
+  line-height: 0.95; letter-spacing: -0.05em; color: #4CC2FF;
+  font-variant-numeric: tabular-nums; }
+.vf-term-counter-rule { width: 168px; height: 4px; border-radius: 2px;
+  background: #2A313A; }
+
+.vf-c--chart { flex-direction: column; gap: 18px; }
+.vf-chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+.vf-chart-titles { display: flex; flex-direction: column; gap: 10px; }
+.vf-chart-title { font-size: 56px; font-weight: 600; letter-spacing: -0.02em;
+  color: #F2F5F8; }
+.vf-chart-legend { display: flex; gap: 30px; list-style: none; }
+.vf-chart-key { display: flex; align-items: center; gap: 12px; font-size: 38px;
+  color: #9AA7B4; }
+.vf-chart-key i { display: block; width: 24px; height: 6px; border-radius: 3px; }
+.vf-chart-body { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+.vf-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vf-chart-rule { stroke: #2A313A; stroke-width: 2; }
+.vf-chart-tick { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; fill: #9AA7B4; }
+.vf-chart-value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px; font-weight: 600;
+  font-variant-numeric: tabular-nums; }
+.vf-chart-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.vf-chart-x { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; color: #9AA7B4; }
+.vf-chart-note { font-size: 38px; color: #9AA7B4; }
+
+.vf-c--flow { position: relative; }
+.vf-flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vf-flow-connectors { opacity: 0; visibility: hidden; }
+.vf-flow-node {
+  position: absolute; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 8px; padding: 18px 24px;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 16px;
+}
+.vf-flow-index { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 24px; letter-spacing: 0.14em;
+  color: #9AA7B4; }
+.vf-flow-label { font-size: 44px; font-weight: 600; letter-spacing: -0.015em;
+  line-height: 1.1; color: #F2F5F8; }
+.vf-flow-node--terminal { border-color: #FFB454; border-width: 2px; }
+.vf-flow-badge { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #FFB454; }
+.vf-flow-edge { fill: none; stroke: #3B444F; stroke-width: 6; stroke-linecap: round; stroke-opacity: 0.85; }
+.vf-flow-edge-label { font-size: 34px; fill: #F2F5F8; fill-opacity: 0.75; }
+
+.vf-c--ktext { flex-direction: column; justify-content: center; align-items: flex-start; }
+.vf-c--ktext--extra { justify-content: flex-end; align-items: center; }
+.vf-ktext-lines { display: flex; flex-direction: column; gap: 20px; max-width: 100%; }
+.vf-ktext-line { font-size: 132px; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.06; color: #F2F5F8; }
+.vf-ktext-line:last-child { color: #4CC2FF; }
+.vf-ktext--n1 .vf-ktext-line { font-size: 132px; }
+.vf-ktext--n2 .vf-ktext-line { font-size: 104px; }
+.vf-ktext--n3 .vf-ktext-line { font-size: 84px; }
+.vf-ktext-word { display: inline-block; }
+
+/* Caption band — composition coordinates, safe box x 240..1680, y 820..984. */
+.vf-caption {
+  position: absolute; left: 240px; width: 1440px;
+  bottom: 96px; height: 164px;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+}
+.vf-cue {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: max-content; max-width: 100%; max-height: 164px; overflow: hidden;
+  padding: 16px 24px;
+  border-radius: 14px;
+  background: rgba(8, 13, 24, 0.88);
+  opacity: 0; visibility: hidden;
+  text-align: center;
+}
+.vf-cue-text {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden; max-height: 113.3px;
+}
+.vf-cue-line {
+  display: block; white-space: nowrap;
+  font-size: 48px; font-weight: 600; line-height: 1.18;
+  color: #F6F8FC;
+}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920"
+      data-height="1080" data-duration="65.8333" data-fps="30">
+      <section id="clip-scene-01" class="clip" data-start="0" data-duration="21.0667" data-track-index="1">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--term" id="scene-01-0-root" data-component="TerminalPanel">
+            <div class="vf-term-window" id="scene-01-0-window">
+              <div class="vf-term-bar">
+                <span class="vf-term-dots"><i></i><i></i><i></i></span>
+                <span class="vf-term-title">agent.log — run 8f2c</span>
+                <span class="vf-term-shell">bash</span>
+              </div>
+              <div class="vf-term-body">
+              <div class="vf-term-line" id="scene-01-0-line-0" data-kind="fail">
+                <span class="vf-term-time">09:00:01</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 429</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-1" data-kind="fail">
+                <span class="vf-term-time">09:00:09</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 429</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-2" data-kind="fail">
+                <span class="vf-term-time">09:00:32</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 500</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-3" data-kind="info">
+                <span class="vf-term-time">09:01:05</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">prompt resent — 8,000 tokens</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-4" data-kind="fail">
+                <span class="vf-term-time">09:01:41</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">retry 14 — backoff 8s</span>
+              </div>
+              </div>
+            </div>
+            <div class="vf-term-aside" id="scene-01-0-aside">
+              <div class="vf-term-counter-label">retries</div>
+              <span class="vf-term-counter" id="scene-01-0-counter" data-counter-to="14"
+                style="font-size: 200px">14</span>
+              <div class="vf-term-counter-rule"></div>
+            </div>
+          </div>
+        </div>
+              </section>
+      <section id="clip-scene-02" class="clip" data-start="21.0667" data-duration="22.5" data-track-index="2">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--chart" id="scene-02-0-root" data-component="MetricLineChart">
+            <div class="vf-chart-head">
+              <div class="vf-chart-titles">
+                <h2 class="vf-chart-title">spend vs completed work</h2>
+                <span class="vf-chart-note" id="scene-02-0-note">illustrative data, not a measured run</span>
+              </div>
+              <ul class="vf-chart-legend">
+            <li class="vf-chart-key" data-key="0" style="color: #9AA7B4"><i style="background: #FF6B6B"></i>spend ($)</li>
+            <li class="vf-chart-key" data-key="1" style="color: #9AA7B4"><i style="background: #9AA7B4"></i>completed</li>
+              </ul>
+            </div>
+            <div class="vf-chart-body">
+              <svg class="vf-chart-svg" viewBox="0 0 1728 520"
+                preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <line class="vf-chart-rule" x1="96" y1="46.00" x2="1538" y2="46.00" />
+              <text class="vf-chart-tick" x="72" y="54.00" text-anchor="end">18.2</text>
+              <line class="vf-chart-rule" x1="96" y1="194.00" x2="1538" y2="194.00" />
+              <text class="vf-chart-tick" x="72" y="202.00" text-anchor="end">12.2</text>
+              <line class="vf-chart-rule" x1="96" y1="342.00" x2="1538" y2="342.00" />
+              <text class="vf-chart-tick" x="72" y="350.00" text-anchor="end">6.1</text>
+              <line class="vf-chart-rule" x1="96" y1="490.00" x2="1538" y2="490.00" />
+              <text class="vf-chart-tick" x="72" y="498.00" text-anchor="end">0.0</text>
+              <polyline class="vf-chart-line" id="scene-02-0-line-0" data-series="0" points="96.00,490.00 240.20,480.26 384.40,463.22 528.60,436.45 672.80,402.37 817.00,365.86 961.20,319.61 1105.40,266.05 1249.60,202.76 1393.80,134.61 1538.00,100.53" fill="none" stroke="#FF6B6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1503.72" stroke-dashoffset="1503.72" />
+              <polyline class="vf-chart-line" id="scene-02-0-line-1" data-series="1" points="96.00,490.00 240.20,490.00 384.40,490.00 528.60,490.00 672.80,490.00 817.00,490.00 961.20,490.00 1105.40,490.00 1249.60,490.00 1393.80,490.00 1538.00,490.00" fill="none" stroke="#9AA7B4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1442.00" stroke-dashoffset="1442.00" />
+              <text class="vf-chart-value" id="scene-02-0-value-0" x="1564.00" y="112.53" fill="#FF6B6B" text-anchor="start">16.0</text>
+              <text class="vf-chart-value" id="scene-02-0-value-1" x="1564.00" y="502.00" fill="#9AA7B4" text-anchor="start">0.0</text>
+              </svg>
+            </div>
+            <div class="vf-chart-foot">
+              <span class="vf-chart-x">attempts</span>
+            </div>
+          </div>
+        </div>
+              </section>
+      <section id="clip-scene-03" class="clip" data-start="43.5667" data-duration="22.2667" data-track-index="3">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="scene-03-0-root" data-component="FlowDiagram"
+            data-terminal="stop">
+            <svg class="vf-flow-svg" viewBox="0 0 1728 888"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="scene-03-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="scene-03-0-connectors">
+              <path class="vf-flow-edge" id="scene-03-0-edge-0" d="M 281.60 372.96 C 305.60 328.96, 337.60 328.96, 361.60 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-1" d="M 643.20 372.96 C 667.20 328.96, 699.20 328.96, 723.20 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-2" d="M 502.40 284.96 C 502.40 188.96, 1225.60 188.96, 1225.60 284.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="762.36" stroke-dashoffset="762.36" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-3" d="M 1225.60 460.96 C 1225.60 556.96, 502.40 556.96, 502.40 460.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="762.36" stroke-dashoffset="762.36" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-4" d="M 1366.40 372.96 C 1390.40 328.96, 1422.40 328.96, 1446.40 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-1" x="683.20" y="244.96" text-anchor="middle">ok</text>
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-2" x="864.00" y="222.96" text-anchor="middle">failed</text>
+
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-4" x="1406.40" y="244.96" text-anchor="middle">limit hit</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="scene-03-0-node-0" data-node="job" style="left: 0.00px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label">job starts</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-1" data-node="try" style="left: 361.60px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label">attempt — retry ≤ 3</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-2" data-node="ok" style="left: 723.20px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label">success — done</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-3" data-node="cap" style="left: 1084.80px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">04</span>
+              <span class="vf-flow-label">budget ≤ $5</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="scene-03-0-node-4" data-node="stop" style="left: 1446.40px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">05</span>
+              <span class="vf-flow-label">stop &amp; escalate</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--extra" data-vf-layer="1">
+          <div class="vf-c vf-c--ktext vf-ktext--n1 vf-c--ktext--extra" id="scene-03-1-root"
+            data-component="KineticText">
+            <div class="vf-ktext-lines">
+              <div class="vf-ktext-line" id="scene-03-1-line-0" aria-label="Bounded. Visible. Cheap."><span class="vf-ktext-word">Bounded.</span> <span class="vf-ktext-word">Visible.</span> <span class="vf-ktext-word">Cheap.</span></div>
+            </div>
+          </div>
+        </div>
+              </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+
+        tl.from("#scene-01-0-window", { y: 26, duration: 0.55, ease: "power3.out" }, 0.05);
+        tl.from("#scene-01-0-aside", { y: 18, duration: 0.55, ease: "power3.out" }, 0.15);
+        tl.from("#scene-01-0-line-0", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+        tl.from("#scene-01-0-line-1", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.52);
+        tl.from("#scene-01-0-line-2", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.74);
+        tl.from("#scene-01-0-line-3", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.96);
+        tl.from("#scene-01-0-line-4", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 1.18);
+        var vf_scene_01_0_counter = { v: 0 };
+        tl.fromTo(vf_scene_01_0_counter, { v: 0 }, { v: 14, duration: 1.6, ease: "power2.out", onUpdate: function () { document.getElementById("scene-01-0-counter").textContent = String(Math.round(vf_scene_01_0_counter.v)); } }, 0.45);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 1 }, 0);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 0 }, 2.0667);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 1 }, 2.0667);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 0 }, 4.5333);
+        tl.set("#scene-01-0-cue-2", { autoAlpha: 1 }, 4.5333);
+        tl.set("#scene-01-0-cue-2", { autoAlpha: 0 }, 6.76);
+        tl.set("#scene-01-0-cue-3", { autoAlpha: 1 }, 6.7667);
+        tl.set("#scene-01-0-cue-3", { autoAlpha: 0 }, 9.8333);
+        tl.set("#scene-01-0-cue-4", { autoAlpha: 1 }, 9.8333);
+        tl.set("#scene-01-0-cue-4", { autoAlpha: 0 }, 11.8);
+        tl.set("#scene-01-0-cue-5", { autoAlpha: 1 }, 11.8);
+        tl.set("#scene-01-0-cue-5", { autoAlpha: 0 }, 13.5333);
+        tl.set("#scene-01-0-cue-6", { autoAlpha: 1 }, 13.5333);
+        tl.set("#scene-01-0-cue-6", { autoAlpha: 0 }, 17.32);
+        tl.set("#scene-01-0-cue-7", { autoAlpha: 1 }, 17.3333);
+        tl.set("#scene-01-0-cue-7", { autoAlpha: 0 }, 19.12);
+        tl.set("#scene-01-0-cue-8", { autoAlpha: 1 }, 19.1333);
+        tl.set("#scene-01-0-cue-8", { autoAlpha: 0 }, 21.056);
+        tl.fromTo("#scene-02-0-line-0", { strokeDashoffset: 1503.72 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 21.4167);
+        var vf_scene_02_0_value_0 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_0, { v: 0 }, { v: 16, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-0").textContent = (vf_scene_02_0_value_0.v).toFixed(1); } }, 21.4167);
+        tl.fromTo("#scene-02-0-line-1", { strokeDashoffset: 1442.00 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 21.5967);
+        var vf_scene_02_0_value_1 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_1, { v: 0 }, { v: 0, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-1").textContent = (vf_scene_02_0_value_1.v).toFixed(1); } }, 21.5967);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 1 }, 21.0667);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 0 }, 22.9);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 1 }, 22.9);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 0 }, 24.2667);
+        tl.set("#scene-02-0-cue-2", { autoAlpha: 1 }, 24.2667);
+        tl.set("#scene-02-0-cue-2", { autoAlpha: 0 }, 26.5);
+        tl.set("#scene-02-0-cue-3", { autoAlpha: 1 }, 26.5);
+        tl.set("#scene-02-0-cue-3", { autoAlpha: 0 }, 28.5);
+        tl.set("#scene-02-0-cue-4", { autoAlpha: 1 }, 28.5);
+        tl.set("#scene-02-0-cue-4", { autoAlpha: 0 }, 29.8);
+        tl.set("#scene-02-0-cue-5", { autoAlpha: 1 }, 29.8);
+        tl.set("#scene-02-0-cue-5", { autoAlpha: 0 }, 32.2333);
+        tl.set("#scene-02-0-cue-6", { autoAlpha: 1 }, 32.2333);
+        tl.set("#scene-02-0-cue-6", { autoAlpha: 0 }, 35.5);
+        tl.set("#scene-02-0-cue-7", { autoAlpha: 1 }, 35.5);
+        tl.set("#scene-02-0-cue-7", { autoAlpha: 0 }, 39.7867);
+        tl.set("#scene-02-0-cue-8", { autoAlpha: 1 }, 39.8);
+        tl.set("#scene-02-0-cue-8", { autoAlpha: 0 }, 41.8267);
+        tl.set("#scene-02-0-cue-9", { autoAlpha: 1 }, 41.8333);
+        tl.set("#scene-02-0-cue-9", { autoAlpha: 0 }, 43.5667);
+        tl.from("#scene-03-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.6267);
+        tl.from("#scene-03-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.7467);
+        tl.from("#scene-03-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.8667);
+        tl.from("#scene-03-0-node-3", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.9867);
+        tl.from("#scene-03-0-node-4", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 44.1067);
+        tl.set("#scene-03-0-connectors", { autoAlpha: 1 }, 44.5467);
+        tl.fromTo("#scene-03-0-edge-0", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.6067);
+        tl.from("#scene-03-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 44.6467);
+        tl.fromTo("#scene-03-0-edge-1", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.7867);
+        tl.from("#scene-03-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 44.8267);
+        tl.fromTo("#scene-03-0-edge-2", { strokeDashoffset: 762.36 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.9667);
+        tl.from("#scene-03-0-edge-label-2", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.0067);
+        tl.fromTo("#scene-03-0-edge-3", { strokeDashoffset: 762.36 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 45.1467);
+        tl.from("#scene-03-0-edge-label-3", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.1867);
+        tl.fromTo("#scene-03-0-edge-4", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 45.3267);
+        tl.from("#scene-03-0-edge-label-4", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.3667);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 1 }, 43.5667);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 0 }, 45.2867);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 1 }, 45.3);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 0 }, 47.9267);
+        tl.set("#scene-03-0-cue-2", { autoAlpha: 1 }, 47.9333);
+        tl.set("#scene-03-0-cue-2", { autoAlpha: 0 }, 50.5267);
+        tl.set("#scene-03-0-cue-3", { autoAlpha: 1 }, 50.5333);
+        tl.set("#scene-03-0-cue-3", { autoAlpha: 0 }, 53.1667);
+        tl.set("#scene-03-0-cue-4", { autoAlpha: 1 }, 53.1667);
+        tl.set("#scene-03-0-cue-4", { autoAlpha: 0 }, 54.8867);
+        tl.set("#scene-03-0-cue-5", { autoAlpha: 1 }, 54.9);
+        tl.set("#scene-03-0-cue-5", { autoAlpha: 0 }, 58.2333);
+        tl.set("#scene-03-0-cue-6", { autoAlpha: 1 }, 58.2333);
+        tl.set("#scene-03-0-cue-6", { autoAlpha: 0 }, 60.5667);
+        tl.set("#scene-03-0-cue-7", { autoAlpha: 1 }, 60.5667);
+        tl.set("#scene-03-0-cue-7", { autoAlpha: 0 }, 64.4);
+        tl.set("#scene-03-0-cue-8", { autoAlpha: 1 }, 64.4);
+        tl.set("#scene-03-0-cue-8", { autoAlpha: 0 }, 65.8173);
+        tl.from("#scene-03-1-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 43.6867);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

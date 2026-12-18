@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "historyId": "90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "7760693dcdca6a31fffd9ed53b7fe9b4d7877089b1778edc5a5de0cb4bac517d",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/77/7760693dcdca6a31fffd9ed53b7fe9b4d7877089b1778edc5a5de0cb4bac517d"
+    },
+    "index.html": {
+      "hash": "69dbd0e83946d88e9a209114d620ec3ccbd6ae012954a10afece0807e7a31ba6",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/69/69dbd0e83946d88e9a209114d620ec3ccbd6ae012954a10afece0807e7a31ba6"
+    },
+    "package.json": {
+      "hash": "f1057d51dd216b37c835e82ae3fcc5a173dd1d1e8a5a1e701e9bde773814db4a",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/f1/f1057d51dd216b37c835e82ae3fcc5a173dd1d1e8a5a1e701e9bde773814db4a"
+    },
+    "vendor/fonts/Inter-latin.woff2": {
+      "hash": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/c9/c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    "vendor/fonts/JetBrainsMono-latin.woff2": {
+      "hash": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/2c/2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    "vendor/fonts/google.css": {
+      "hash": "4793f913822df66c85f66290e4c0de1c16fb780905b7a2d506c621151c03c04d",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/47/4793f913822df66c85f66290e4c0de1c16fb780905b7a2d506c621151c03c04d"
+    },
+    "vendor/fonts/local.css": {
+      "hash": "639d8faa18cf08e791fe64860908eb69fca04e35964020e15794d923f7243b2c",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/63/639d8faa18cf08e791fe64860908eb69fca04e35964020e15794d923f7243b2c"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/Users/vareshpatel/.cache/hyperframes/history/90cbd3ca-1e60-4c4e-ad8e-8f329b3a8796/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "e19849ad-838b-4e86-a89c-b78a2a00df02"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "e19849ad-838b-4e86-a89c-b78a2a00df02",
+        "scope": "project",
+        "report": "/Volumes/Auxilary/Hermes/video-factory/verification/g1-candidate-0919/.hyperframes/artifacts/checks/e19849ad-838b-4e86-a89c-b78a2a00df02.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793985265387,
+        "contentHash": "a7983147c1093ff0df8001e86ac4acc824722c39ae5c68260d7607fe2ce8883c",
+        "revision": null,
+        "inputFingerprint": "1cc632ce5bf3ca846aa375473a92feff678c0ad15226b9aea58b3ba0440555d8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "a87ebb05-4da2-4958-be90-df3d53d0fedf",
+      "completedAt": 1793985313468,
+      "output": "/Volumes/Auxilary/Hermes/video-factory/verification/g1-candidate-0919/c-b.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

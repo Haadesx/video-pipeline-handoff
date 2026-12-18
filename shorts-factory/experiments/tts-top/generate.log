@@ -1,0 +1,27 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+[load] device=mps dtype=bfloat16 in 3.4s
+[speakers] ['aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian']
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] aiden: speaker=Aiden instruct=False device=mps audio_dur=14.72s gen_time=18.1s mp3=231KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-aiden.mp3
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] ryan: speaker=Ryan instruct=False device=mps audio_dur=16.72s gen_time=20.5s mp3=263KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-ryan.mp3
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] serena: speaker=Serena instruct=False device=mps audio_dur=13.60s gen_time=16.6s mp3=214KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-serena.mp3
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] vivian: speaker=Vivian instruct=False device=mps audio_dur=15.84s gen_time=19.4s mp3=249KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-vivian.mp3
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] aiden-instruct: speaker=Aiden instruct=True device=mps audio_dur=13.36s gen_time=16.5s mp3=210KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-aiden-instruct.mp3
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[ok] ryan-instruct: speaker=Ryan instruct=True device=mps audio_dur=14.24s gen_time=17.4s mp3=224KiB -> /Volumes/Auxilary/Hermes/shorts-factory/experiments/tts-top/samples/qwen3tts-ryan-instruct.mp3
+
+=== SUMMARY ===
+('aiden', 'Aiden', False, 'mps', 14.72, 18.089685916900635, 236973)
+('ryan', 'Ryan', False, 'mps', 16.72, 20.494076251983643, 268845)
+('serena', 'Serena', False, 'mps', 13.6, 16.61819100379944, 218925)
+('vivian', 'Vivian', False, 'mps', 15.84, 19.3505220413208, 254637)
+('aiden-instruct', 'Aiden', True, 'mps', 13.36, 16.515299081802368, 215085)
+('ryan-instruct', 'Ryan', True, 'mps', 14.24, 17.416190147399902, 229293)

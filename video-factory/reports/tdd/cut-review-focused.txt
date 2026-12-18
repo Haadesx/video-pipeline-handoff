@@ -1,0 +1,6 @@
+FOCUSED RUN — 32 tests, all passed
+command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cut_review.py -q
+exit: 0
+collected: 32 (tests/test_cf_cut_review.py)
+---
+................................                                         [100%]

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "episode": "retry-loop-pilot",
+  "aspect": "16:9",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "component": "TerminalPanel",
+      "narration": "scenes/scene-01.txt",
+      "props": {
+        "title": "agent.log — run 8f2c",
+        "lines": [
+          {
+            "time": "09:00:01",
+            "kind": "fail",
+            "text": "POST /v1/chat/completions 429"
+          },
+          {
+            "time": "09:00:09",
+            "kind": "fail",
+            "text": "POST /v1/chat/completions 429"
+          },
+          {
+            "time": "09:00:32",
+            "kind": "fail",
+            "text": "POST /v1/chat/completions 500"
+          },
+          {
+            "time": "09:01:05",
+            "kind": "info",
+            "text": "prompt resent — 8,000 tokens"
+          },
+          {
+            "time": "09:01:41",
+            "kind": "fail",
+            "text": "retry 14 — backoff 8s"
+          }
+        ],
+        "counter": {
+          "label": "retries",
+          "to": 14
+        }
+      }
+    },
+    {
+      "id": "scene-02",
+      "component": "MetricLineChart",
+      "narration": "scenes/scene-02.txt",
+      "props": {
+        "title": "spend vs completed work",
+        "x_label": "attempts",
+        "series": [
+          {
+            "name": "spend ($)",
+            "color_key": "danger",
+            "points": [
+              0,
+              0.4,
+              1.1,
+              2.2,
+              3.6,
+              5.1,
+              7.0,
+              9.2,
+              11.8,
+              14.6,
+              16.0
+            ]
+          },
+          {
+            "name": "completed",
+            "color_key": "muted",
+            "points": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "note": "illustrative data, not a measured run"
+      }
+    },
+    {
+      "id": "scene-03",
+      "component": "FlowDiagram",
+      "narration": "scenes/scene-03.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "job",
+            "label": "job starts"
+          },
+          {
+            "id": "try",
+            "label": "attempt — retry ≤ 3"
+          },
+          {
+            "id": "ok",
+            "label": "success — done"
+          },
+          {
+            "id": "cap",
+            "label": "budget ≤ $5"
+          },
+          {
+            "id": "stop",
+            "label": "stop & escalate"
+          }
+        ],
+        "edges": [
+          {
+            "from": "job",
+            "to": "try",
+            "label": ""
+          },
+          {
+            "from": "try",
+            "to": "ok",
+            "label": "ok"
+          },
+          {
+            "from": "try",
+            "to": "cap",
+            "label": "failed"
+          },
+          {
+            "from": "cap",
+            "to": "try",
+            "label": ""
+          },
+          {
+            "from": "cap",
+            "to": "stop",
+            "label": "limit hit"
+          }
+        ]
+      },
+      "extras": [
+        {
+          "component": "KineticText",
+          "props": {
+            "lines": [
+              "Bounded. Visible. Cheap."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

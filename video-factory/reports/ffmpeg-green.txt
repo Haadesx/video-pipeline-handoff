@@ -1,0 +1,92 @@
+# FFmpeg renderer — GREEN (implementation complete)
+# date: 2026-12-03T02:27:47Z
+# unit command: env -u PYTHONPATH /usr/local/bin/python3 -m pytest tests/test_cf_ffmpeg.py -v
+# python: Python 3.12.10 | Pillow 12.3.0
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0
+rootdir: /Volumes/Auxilary/Hermes/video-factory
+configfile: pyproject.toml
+plugins: anyio-4.14.0, langsmith-0.7.1, timeout-2.4.0, typeguard-4.5.1, asyncio-1.3.0, hydra-core-1.3.2, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 31 items
+
+tests/test_cf_ffmpeg.py ...............................                  [100%]
+
+============================== 31 passed in 5.73s ==============================
+
+# module: src/contentfactory/renderers/ffmpeg.py (    1553 lines)
+# registry: contentfactory.renderers.get('ffmpeg') resolves to _FFmpegRenderer()
+# full repo suite: env -u PYTHONPATH /usr/local/bin/python3 -m pytest -> 589 passed in 30.70s
+
+# SMOKE COMMAND:
+#   cd /Volumes/Auxilary/Hermes/video-factory
+#   env -u PYTHONPATH /usr/local/bin/python3 episodes/_renderer-smoke/smoke_render.py
+# SMOKE OUTPUT (final idle-host run):
+available: True :: /Users/vareshpatel/.hermes/tools/ffmpeg-9.0.1-darwin-arm64/ffmpeg (ffmpeg version 9.0.1-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers); libass=yes; Pillow=12.3.0
+RESULT video=/Volumes/Auxilary/Hermes/video-factory/episodes/_renderer-smoke/ffmpeg-smoke.mp4
+RESULT engine=ffmpeg
+RESULT details={"audio": "silent-aac", "binary": "/Users/vareshpatel/.hermes/tools/ffmpeg-9.0.1-darwin-arm64/ffmpeg", "captions": 3, "crf": 18, "duration_s": 4.0, "elapsed_s": 6.668, "encoder": "libx264", "fps": 30, "frames": 120, "height": 1920, "scenes": 3, "width": 1080}
+RESULT wall_seconds=6.672
+RESULT bytes=1948350
+CHECK video_stream=PASS
+CHECK codec_h264=PASS
+CHECK size_1080x1920=PASS
+CHECK fps_30=PASS
+CHECK pix_fmt_yuv420p=PASS
+CHECK frames_120=PASS
+CHECK duration_4s=PASS
+CHECK silent_aac=PASS
+SMOKE PASSED
+
+# FFPROBE:
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "4.000000",
+            "nb_frames": "120"
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "duration": "4.000000",
+            "nb_frames": "189"
+        }
+    ],
+    "format": {
+        "duration": "4.000000",
+        "size": "1948350"
+    }
+}
+
+# --- re-verification 2026-12-03T02:29:44Z (after final alias edit) ---
+# pytest tests/test_cf_ffmpeg.py -> 31 passed in 5.25s
+# pytest (repo)               -> 589 passed in 30.26s
+# smoke rerun                 -> SMOKE PASSED, 120 frames in 4.57s, ffmpeg-smoke.mp4 1948350 bytes
+CHECK video_stream=PASS
+CHECK codec_h264=PASS
+CHECK size_1080x1920=PASS
+CHECK fps_30=PASS
+CHECK pix_fmt_yuv420p=PASS
+CHECK frames_120=PASS
+CHECK duration_4s=PASS
+CHECK silent_aac=PASS

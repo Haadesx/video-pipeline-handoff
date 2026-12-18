@@ -1,0 +1,1 @@
+That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it.

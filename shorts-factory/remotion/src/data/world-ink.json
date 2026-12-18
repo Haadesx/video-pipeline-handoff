@@ -1,0 +1,79 @@
+{
+ "style": "ink-silhouette",
+ "title": "THE TOWER WALKS",
+ "fps": 24,
+ "shots": [
+  {
+   "n": 1,
+   "file": "ink/s1.png",
+   "frames": 17,
+   "kind": "macro insert",
+   "beat": "An elephant's eye fills the frame \u2014 the animal is the weapon, and it is already awake.",
+   "clip": "ink/clips/s1.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 2,
+   "file": "ink/s2.png",
+   "frames": 24,
+   "kind": "icon poster",
+   "beat": "Head-on, the elephant stands squared with a wooden tower strapped to its back \u2014 the whole machine in one emblem.",
+   "clip": "ink/clips/s2.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 3,
+   "file": "ink/s3.png",
+   "frames": 34,
+   "kind": "wide horde",
+   "beat": "The scale reveal: thirty towered elephants move as one column across open plain.",
+   "clip": "ink/clips/s3.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 4,
+   "file": "ink/s4.png",
+   "frames": 14,
+   "kind": "macro insert",
+   "beat": "Macro detail of the lashing: how the tower is bound to the beast before the march.",
+   "clip": "ink/clips/s4.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 5,
+   "file": "ink/s5.png",
+   "frames": 26,
+   "kind": "action diagonal",
+   "beat": "Action diagonal: the tower climbs the siege ramp, tilting with every step.",
+   "clip": "ink/clips/s5.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 6,
+   "file": "ink/s6.png",
+   "frames": 19,
+   "kind": "icon poster",
+   "beat": "The tower itself, exploded into a symmetric emblem: box, beams, ladder, rail.",
+   "clip": "ink/clips/s6.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 7,
+   "file": "ink/s7.png",
+   "frames": 31,
+   "kind": "payoff tableau",
+   "beat": "Payoff: the tower breaches the gate, its archers level with the battlements.",
+   "clip": "ink/clips/s7.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 8,
+   "file": "ink/s8.png",
+   "frames": 34,
+   "kind": "payoff tableau",
+   "beat": "Payoff tableau: the beast stands alone in the breach, the tower still intact on its back.",
+   "clip": "ink/clips/s8.mp4",
+   "clipStart": 0
+  }
+ ]
+}

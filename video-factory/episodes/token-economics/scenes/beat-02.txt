@@ -1,0 +1,1 @@
+Not because the words changed, but because the model did not re-read them. It kept the prefix and started from there.

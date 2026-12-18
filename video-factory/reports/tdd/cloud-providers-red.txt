@@ -1,0 +1,70 @@
+# RED — direct-route provider config and pricing (written before implementation)
+# date: 2026-12-12T23:02:46Z
+# HEAD: 8e90d90abfcceacb2a49ea172827e9939810abf9
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_providers.py -q --tb=short -rA
+
+FF.FFFFF...                                                              [100%]
+=================================== FAILURES ===================================
+________________ test_go_remains_the_default_subscription_route ________________
+tests/test_cf_cloud_providers.py:108: in test_go_remains_the_default_subscription_route
+    assert go.get("billing") == "subscription"
+E   AssertionError: assert None == 'subscription'
+E    +  where None = <built-in method get of dict object at 0x111584c80>('billing')
+E    +    where <built-in method get of dict object at 0x111584c80> = {'base_url': 'https://opencode.ai/zen/go/v1', 'extra_headers': {'User-Agent': 'HermesAgent/0.23.4', 'x-opencode-plugin...share/opencode-console/cli/opencode-console token --json --harness HermesAgent/0.23.4', 'model': 'deepseek-v4.1-flash'}.get
+____________ test_direct_deepseek_route_uses_the_live_catalog_model ____________
+tests/test_cf_cloud_providers.py:114: in test_direct_deepseek_route_uses_the_live_catalog_model
+    assert deepseek["model"] == "deepseek-flash"
+E   AssertionError: assert 'deepseek-v4.1-flash' == 'deepseek-flash'
+E     
+E     - deepseek-flash
+E     + deepseek-v4.1-flash
+E     ?          +++++
+______________ test_prices_yaml_pins_the_published_flash_maximum _______________
+tests/test_cf_cloud_providers.py:131: in test_prices_yaml_pins_the_published_flash_maximum
+    assert rates["input_per_1m"] == pytest.approx(0.30)
+E   assert 0.27 == 0.3 ± 3.0e-07
+E     
+E     comparison failed
+E     Obtained: 0.27
+E     Expected: 0.3 ± 3.0e-07
+____________ test_config_loader_attaches_prices_to_the_direct_route ____________
+tests/test_cf_cloud_providers.py:138: in test_config_loader_attaches_prices_to_the_direct_route
+    assert deepseek["pricing"] == {
+           ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'pricing'
+________ test_direct_route_estimate_is_positive_and_not_marked_unpriced ________
+tests/test_cf_cloud_providers.py:149: in test_direct_route_estimate_is_positive_and_not_marked_unpriced
+    assert cost == pytest.approx(1.50)
+E   assert 0.0 == 1.5 ± 1.5e-06
+E     
+E     comparison failed
+E     Obtained: 0.0
+E     Expected: 1.5 ± 1.5e-06
+___________________ test_subscription_call_records_zero_cost ___________________
+tests/test_cf_cloud_providers.py:163: in test_subscription_call_records_zero_cost
+    assert llm.last_cost_estimated is False
+E   assert True is False
+E    +  where True = <contentfactory.llm.LLM object at 0x1114cb440>.last_cost_estimated
+_____________ test_direct_call_records_the_estimated_positive_cost _____________
+tests/test_cf_cloud_providers.py:175: in test_direct_call_records_the_estimated_positive_cost
+    assert row["model"] == "deepseek-flash"
+E   AssertionError: assert 'deepseek-v4.1-flash' == 'deepseek-flash'
+E     
+E     - deepseek-flash
+E     + deepseek-v4.1-flash
+E     ?          +++++
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cf_cloud_providers.py::test_no_automatic_fallback_route_is_configured
+PASSED tests/test_cf_cloud_providers.py::test_go_provider_error_is_not_retried
+PASSED tests/test_cf_cloud_providers.py::test_missing_credentials_raise_before_any_request
+PASSED tests/test_cf_cloud_providers.py::test_provider_without_a_model_is_rejected
+FAILED tests/test_cf_cloud_providers.py::test_go_remains_the_default_subscription_route
+FAILED tests/test_cf_cloud_providers.py::test_direct_deepseek_route_uses_the_live_catalog_model
+FAILED tests/test_cf_cloud_providers.py::test_prices_yaml_pins_the_published_flash_maximum
+FAILED tests/test_cf_cloud_providers.py::test_config_loader_attaches_prices_to_the_direct_route
+FAILED tests/test_cf_cloud_providers.py::test_direct_route_estimate_is_positive_and_not_marked_unpriced
+FAILED tests/test_cf_cloud_providers.py::test_subscription_call_records_zero_cost
+FAILED tests/test_cf_cloud_providers.py::test_direct_call_records_the_estimated_positive_cost
+
+# exit: 1

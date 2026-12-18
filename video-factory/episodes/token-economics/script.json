@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "title": "The same tokens, fifty times cheaper",
+  "hook": "Send the same 8,000 tokens twice and the second send can cost fifty times less.",
+  "beats": [
+    {
+      "id": "beat-01",
+      "narration": "Send the same 8,000 tokens twice and the second send can cost fifty times less.",
+      "on_screen": "Same tokens. Fifty times cheaper.",
+      "visual": "Two identical prompt blocks; the second price counter drops by 98 percent",
+      "seconds_estimate": 6.0
+    },
+    {
+      "id": "beat-02",
+      "narration": "Not because the words changed, but because the model did not re-read them. It kept the prefix and started from there.",
+      "on_screen": "It doesn't re-read. It resumes.",
+      "visual": "A prompt bar with the first half shaded as a saved prefix, the second call skipping it",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-03",
+      "narration": "The cache is a prefix, not a summary. It matches from the first token.",
+      "on_screen": "Prefix only. Exact match.",
+      "visual": "A cursor stepping token by token; the match stops at the first changed character",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-04",
+      "narration": "DeepSeek's flash model charges thirty cents per million uncached input tokens. A cache hit costs six-tenths of a cent per million.",
+      "on_screen": "$0.30 vs $0.006 / 1M input",
+      "visual": "A price table with the cached row fifty times shorter than the uncached row",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-05",
+      "narration": "Output is the expensive side: one dollar twenty per million. That's four times the uncached input price.",
+      "on_screen": "Output: $1.20 / 1M",
+      "visual": "A bar chart: output bar towers over the input bar",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-06",
+      "narration": "Change one character at the very start and the prefix stops matching. All 8,000 tokens bill as fresh input again.",
+      "on_screen": "One early edit. Full price.",
+      "visual": "One letter changes; the shaded prefix flashes red and the cost bar snaps back to full height",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-07",
+      "narration": "So put the stable instructions first and the changing question last. The order of your prompt is the discount.",
+      "on_screen": "Stable first. Variable last.",
+      "visual": "A prompt split into a frozen block at the top and a small changing block at the bottom",
+      "seconds_estimate": 7.0
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "DeepSeek Flash charges $0.30 per million uncached input tokens at peak.",
+      "kind": "number"
+    },
+    {
+      "id": "claim-02",
+      "text": "A cache hit costs $0.006 per million input tokens at peak, fifty times less than an uncached token.",
+      "kind": "number"
+    },
+    {
+      "id": "claim-03",
+      "text": "Output costs $1.20 per million tokens at peak, four times the uncached input price.",
+      "kind": "number"
+    },
+    {
+      "id": "claim-04",
+      "text": "A cache hit requires the prefix to match exactly from the first token forward.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-05",
+      "text": "Changing a character early in the prompt invalidates that cached prefix.",
+      "kind": "mechanism"
+    }
+  ],
+  "total_words": 128,
+  "revision": 6
+}

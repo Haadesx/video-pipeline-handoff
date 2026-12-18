@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "episode": "token-economics",
+  "aspect": "9:16",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "beat-01",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-01.txt",
+      "props": {
+        "title": "Same 8,000 tokens, two sends",
+        "lines": [
+          {
+            "time": "00:00",
+            "kind": "info",
+            "text": "send #1: 8,000 tokens"
+          },
+          {
+            "time": "00:01",
+            "kind": "warn",
+            "text": "relative cost: 50"
+          },
+          {
+            "time": "00:02",
+            "kind": "info",
+            "text": "send #2: same 8,000 tokens"
+          },
+          {
+            "time": "00:03",
+            "kind": "ok",
+            "text": "relative cost: 1 — 50× less"
+          }
+        ],
+        "counter": {
+          "label": "tokens per send",
+          "to": 8000
+        }
+      }
+    },
+    {
+      "id": "beat-02",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-02.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "prefix",
+            "label": "Same prefix"
+          },
+          {
+            "id": "cache",
+            "label": "Kept in cache"
+          },
+          {
+            "id": "resume",
+            "label": "Starts from there"
+          }
+        ],
+        "edges": [
+          {
+            "from": "prefix",
+            "to": "cache",
+            "label": "already read"
+          },
+          {
+            "from": "cache",
+            "to": "resume",
+            "label": "no re-read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat-03",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-03.txt",
+      "props": {
+        "title": "prefix-cache · match trace",
+        "lines": [
+          {
+            "time": "00:00.001",
+            "kind": "info",
+            "text": "lookup key: token prefix, not summary"
+          },
+          {
+            "time": "00:00.002",
+            "kind": "ok",
+            "text": "token 0: match — reuse cached KV"
+          },
+          {
+            "time": "00:00.003",
+            "kind": "ok",
+            "text": "next tokens: keep matching while prefix is identical"
+          },
+          {
+            "time": "00:00.004",
+            "kind": "warn",
+            "text": "first mismatch: truncate and recompute remainder"
+          },
+          {
+            "time": "00:00.005",
+            "kind": "fail",
+            "text": "summary text: no prefix match, full prefill"
+          }
+        ],
+        "counter": {
+          "label": "match starts at token",
+          "to": 0
+        }
+      }
+    },
+    {
+      "id": "beat-04",
+      "component": "KineticText",
+      "narration": "scenes/beat-04.txt",
+      "props": {
+        "lines": [
+          "DeepSeek flash: 30¢ per million uncached input tokens",
+          "Cache hit: 0.6¢ per million",
+          "Same tokens. One-fiftieth the price."
+        ]
+      }
+    },
+    {
+      "id": "beat-05",
+      "component": "MetricLineChart",
+      "narration": "scenes/beat-05.txt",
+      "props": {
+        "title": "Output costs 4× uncached input",
+        "x_label": "Tokens (millions)",
+        "note": "Output $1.20 per 1M vs $0.30 per 1M uncached input — a 4× gap",
+        "series": [
+          {
+            "name": "Output",
+            "color_key": "danger",
+            "points": [
+              1.2,
+              2.4,
+              4.8
+            ]
+          },
+          {
+            "name": "Input (uncached)",
+            "color_key": "accent",
+            "points": [
+              0.3,
+              0.6,
+              1.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat-06",
+      "component": "TerminalPanel",
+      "narration": "scenes/beat-06.txt",
+      "props": {
+        "title": "prefix cache: one character breaks the match",
+        "lines": [
+          {
+            "time": "00:00",
+            "kind": "info",
+            "text": "request A: 8,000-token prompt, prefix cached"
+          },
+          {
+            "time": "00:01",
+            "kind": "ok",
+            "text": "prefix matched — 8,000 tokens reused"
+          },
+          {
+            "time": "00:02",
+            "kind": "warn",
+            "text": "edit: character 1 of the prompt changed"
+          },
+          {
+            "time": "00:03",
+            "kind": "fail",
+            "text": "prefix no longer matches — cache key invalid"
+          },
+          {
+            "time": "00:04",
+            "kind": "fail",
+            "text": "all 8,000 tokens bill as fresh input"
+          }
+        ],
+        "counter": {
+          "label": "tokens re-billed",
+          "to": 8000
+        }
+      }
+    },
+    {
+      "id": "beat-07",
+      "component": "FlowDiagram",
+      "narration": "scenes/beat-07.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "stable-context",
+            "label": "Stable context"
+          },
+          {
+            "id": "cached-prefix",
+            "label": "Cached prefix"
+          },
+          {
+            "id": "changing-question",
+            "label": "Changing question"
+          }
+        ],
+        "edges": [
+          {
+            "from": "stable-context",
+            "to": "cached-prefix",
+            "label": "cache hit"
+          },
+          {
+            "from": "cached-prefix",
+            "to": "changing-question",
+            "label": "discount"
+          }
+        ]
+      }
+    }
+  ]
+}

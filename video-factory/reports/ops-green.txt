@@ -1,0 +1,51 @@
+TDD GREEN — approval / Hindsight / publish / analytics / learn
+Captured 2026-12-02 after implementation (video-factory, no git commit).
+Command:
+  env -u PYTHONPATH /usr/local/bin/python3 -m pytest \
+    tests/test_cf_approval.py tests/test_cf_hindsight.py \
+    tests/test_cf_publish.py tests/test_cf_learn.py -q
+Result: exit 0
+
+.....................................                                    [100%]
+38 passed
+
+JUnit totals: tests=38 failures=0 errors=0 skipped=0 (6.3s)
+
+Coverage of the required cases:
+- approval: pending -> approved -> rejected transitions; decision carries the
+  requested video sha256; missing video refused; missing Telegram token returns
+  exactly {'sent': False, 'detail': 'CF_TELEGRAM_BOT_TOKEN not configured'};
+  multipart sendVideo to a localhost mock Bot API with Approve/Edit inline
+  keyboard; HTTP 500 fail-closed; no getUpdates request; sendDocument threshold.
+- hindsight: retain posts {"items":[{content, context, tags}]}; recall posts
+  query+tags and slices to the requested limit; health/stats; retry once on 503;
+  4xx raises HindsightError with the response body; unreachable raises.
+- publish: refusal order SKIPPED_BY_POLICY -> APPROVAL_REQUIRED -> CredentialError
+  -> APPROVAL_STALE; rejected decision is APPROVAL_REQUIRED; changed bytes are
+  stale; READY plan never invokes upload; upload() raises NotImplementedError.
+- analytics: NO_PUBLISHED_VIDEOS, CREDENTIALS_MISSING, ANALYTICS_DISABLED,
+  NO_DATA (no report written), and a mocked public-stats report with totals.
+- learn: local insight written before the network call; retain+recall called with
+  channel + episode tags and the production-outcome context; recalled ids stored;
+  unreachable Hindsight keeps the episode green with hindsight.ok=false; absent
+  bench/report.json defaults tokens/cost/production_seconds to zero; the shipped
+  verify report shape (overall + list checks + measured.duration_s) is normalized
+  instead of being misread as a failure.
+- approval stage: real verify-shaped qa/report.json yields the measured duration
+  in request.json and factcheck_pass from the claim ledger.
+
+Live read-only Hindsight probe (no writes, bank hermes-shared):
+  health: {'status': 'healthy', 'database': 'connected', ...}
+  stats: nodes=2572 documents=83 by_type={'experience': 316, 'observation': 1612, 'world': 644} pending_ops=0
+  recall("content factory production outcome", tags=["channel:tech-explainers"], limit=3):
+    count=3 ids=['9a4d0022-016d-4d73-aaa9-6b9495951997',
+                 'a408218c-7c61-41d8-9e52-2eb3a615e9b3',
+                 '570bbc39-7c2e-4e64-a4d5-c05389e725cf'] types=['observation','observation','observation']
+
+Full repository suite at capture: 589 tests, 0 failures, 0 errors, 0 skipped
+(59.6s). All 38 tests in this workstream pass.
+
+Note: `make test` stops earlier in the legacy verification/verify_gates.py gate
+with KeyError 'narration' on episodes/_renderer-smoke/scenes.json (another
+workstream's smoke artifact, outside these owned files). Direct pytest of the
+full suite is green.

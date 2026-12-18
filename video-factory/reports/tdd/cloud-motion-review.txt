@@ -1,0 +1,99 @@
+# review — ~/.hermes/hermes_protocol.sh review (final)
+# date: 2026-12-12T23:44:31Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 ~/.hermes/hermes_protocol.sh review
+
+[protocol] REVIEW — self-review loop (theo-loop pattern)
+  Project: /Volumes/Auxilary/Hermes/video-factory
+[review] Project root: /Volumes/Auxilary/Hermes/video-factory
+[review] Project type: python
+[review] Changed files: 17
+[review] Diff size: 130327 chars
+[review] Linting: python3 -m ruff check .
+[review] ⚠️  Lint found issues (exit 1)
+E402 Module level import not at top of file
+  --> reports/tdd/consent-probe.py:12:1
+   |
+10 | spec.loader.exec_module(m)
+11 |
+12 | from contentfactory import youtube
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | for name, value in m.ENV.items():
+   |
+
+F541 [*] f-string without any placeholders
+  --> src/contentfactory/hindsight.py:47:38
+   |
+45 |         if tags:
+46 |             item["tags"] = [str(tag) for tag in tags]
+47 |         return self._request("POST", f"/memories", {"items": [item]})
+   |                                      ^^^^^^^^^^^^
+48 |
+49 |     def recall(self, query: str, tags: Sequence[str] | None = None, limit: int = 5) -> list[dict[str, Any]]:
+   |
+help: Remove extraneous `f` prefix
+
+F841 Local variable `tick_font` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1183:5
+     |
+1181 |     label_font = load_font(max(10, int(20 * s)), "sans")
+1182 |     note_font = load_font(max(10, int(19 * s)), "sans")
+1183 |     tick_font = load_font(max(9, int(17 * s)), "mono")
+     |     ^^^^^^^^^
+1184 |
+1185 |     layer = Image.new("RGBA", canvas.image.size, (0, 0, 0, 0))
+     |
+help: Remove assignment to unused variable `tick_font`
+
+F841 Local variable `last_error` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1466:5
+     |
+1464 |         stderr=subprocess.PIPE,
+1465 |     )
+1466 |     last_error = ""
+     |     ^^^^^^^^^^
+1467 |     try:
+1468 |         for frame_index in range(plan.total_frames):
+     |
+help: Remove assignment to unused variable `last_error`
+
+F401 [*] `typing.Any` imported but unused
+  --> src/contentfactory/stages/trend.py:10:20
+   |
+ 9 | from pathlib import Path
+10 | from typing import Any, Mapping
+   |                    ^^^
+11 |
+12 | from .. import trend
+   |
+help: Remove unused import: `typing.Any`
+
+F841 Local variable `precision` is assigned to but never used
+    --> src/videofactory/audio/captions.py:1232:9
+     |
+1230 |         scene_id = str(scene.get("scene_id", ""))
+
+[review] Running: python3 -m pytest -x -q --tb=short
+[review] ✅ All tests passed (86.8s)
+{
+  "verdict": "pass",
+  "diff_size": 130327,
+  "files_changed": 17,
+  "tests": {
+    "command": "python3 -m pytest -x -q --tb=short",
+    "passed": true,
+    "elapsed_s": 86.8
+  },
+  "lint": {
+    "command": [
+      "python3",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "passed": false
+  }
+}
+
+# exit: 0

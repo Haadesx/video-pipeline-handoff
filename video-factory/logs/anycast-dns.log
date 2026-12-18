@@ -1,0 +1,18 @@
+captions: whisper beat-01 (20 script words)
+captions: whisper beat-02 (20 script words)
+captions: whisper beat-03 (22 script words)
+captions: whisper beat-04 (29 script words)
+captions: whisper beat-05 (34 script words)
+captions: 26 cue(s), coverage 1.000, text 1.000 (phrase)
+ffmpeg: 1321 frames, 5 scenes, 1080x1920@30, captions=captions.ass, audio=silent-aac
+ffmpeg: frame 265/1321
+ffmpeg: frame 529/1321
+ffmpeg: frame 793/1321
+ffmpeg: frame 1057/1321
+ffmpeg: frame 1321/1321
+ffmpeg: wrote /Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/video.mp4 in 116.60s
+render: final.mp4 1080x1920 44.01s 18361679 bytes
+verify: pass_with_skips (11 pass, 0 fail, 1 skipped)
+executed: captions, render, verify, approval, learn
+skipped:  compose, publish, analytics
+cost:     $0.0000

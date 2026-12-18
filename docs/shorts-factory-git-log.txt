@@ -1,0 +1,84 @@
+748ae26 2026-12-17 wip: ink long-cut variant — RIFE 32fps 1080 tiers for all 8 clips (98 f each), InkLongFilm (whole clips, 8-frame cross-dissolve, 728 f @ 32 fps) + ink_long.py builder; render + 161f long-clip test stopped on user request
+c243332 2026-12-17 ink film: Wan 2.2 i2v clip per shot (8/8 OK) + motion-window trim (ink_animate.py) + <Sequence> fix so OffthreadVideo plays; INK animated 8.29 s, motion 1.4-9.4 per shot, vision 8.0/10, effect motion QC 5/10
+86de4d8 2026-12-17 ink pipeline end to end: style_plan.py (qwen4 shot list) -> ink_episode.py (Krea2 batch) -> InkFilm (hard cuts) — THE TOWER WALKS 8 shots / 8.29 s, vision 7.5/10
+02be0bd 2026-12-17 style system: STYLE-SYSTEM design (4 refs -> 3 styles), styles/cutaway-2.5d.json + ink-silhouette.json; Krea2 ink test hits 9/10 style match
+f527e11 2026-12-17 experiments: ref reel @codex_401 (Kaali ma) — contact sheet + analysis: flat 2D ink-silhouette tritone poster animation, red-disc motif, ~30 cuts/43 s, stepped AI-i2v motion
+03e5fb8 2026-12-17 world pilot: 2.5D cutaway WorldFilm (Krea2 world -> Depth Anything V2 6-layer split -> camera path, callouts, captions, pulse; 10 s proof)
+dbf5c75 2026-12-17 experiments: ref reel Battle Physics (34.7M views) — contact sheet + analysis: stylized 3D CGI explainer, 16 camera setups/61 s, mannequin pilots not anatomy, pill date labels, yellow-keyword subtitles
+995b97e 2026-12-17 experiments: reference reel (NoMargin chimney short) — 16-frame contact sheet + analysis: 2.5D illustrated cutaway explainer, flat 2D characters, parallax diorama, callout tags, day-to-night palette
+34c9840 2026-12-17 blender-lab: scene_v5 (qwen4 with attached renders) — moat->AO + 22% pad squash, rim light-linked (wash), glow tightened; vision 6.4/10 — plateau 6.4-7.0 across 5 rounds
+08b9d87 2026-12-17 blender-lab: scene_v4 (qwen3.8-flash-next, vision-attached loop) — contact registered to cell, cell glow, glass stack, furrows/nail; CPU render 25.8s/frame (engine held GPU); vision 6.6/10 vs v3 7.0
+4b582a2 2026-12-17 blender-lab: scene_v3 per guidelines v2 — true scale, Skin-modifier hand from frame edge, nail geometry, solid glass, clamp/bounce fix, Fog Glow; 4 fix rounds, 3.0 s @64spp, vision 7/10
+98e9ca4 2026-12-17 docs: Blender LLM guide v2 + 4 sourced research memos (hard-surface, hands/skin, glass/render, LLM-codegen); fixes v1 SSS/auto_smooth/scale errors
+dd4c071 2026-12-17 blender-lab: scene_v2 — qwen4 worker built the scene from BLENDER-LLM-GUIDELINES (Skin-modifier finger, wire grid under glass, contact glow); 9 runs, 2.5 s @64spp; vision 6.5/10 (was 4.5)
+80c8e57 2026-12-17 docs: BLENDER-LLM-GUIDELINES — sourced rules for a local LLM writing bpy scenes (API gotchas, Skin modifier not metaballs, Principled/pbr, area lights, Cycles OptiX, preview loop)
+6206ec3 2026-12-17 experiments: contained Blender 5.3.1 lab on the rig (single dir, HOME-redirected, teardown.sh) + first Cycles pilot still (2.5 s/frame @64 spp, vision 4.5/10)
+3910a47 2026-12-17 feat(remotion): AnimatedFilm — 9 Wan 2.2 I2V clips (49 f, hover-start keyframes), RIFE 32fps 1080 tiers, playbackRate fit; motion measure recorded
+83a10ee 2026-12-17 docs: illustrated_episode.py render path verified (24.2 MB, 52.181 s)
+d40e19d 2026-12-17 tools: illustrated_episode.py — one-command illustrated episode (prompts -> Krea2 on rig -> Remotion IllustratedFilm)
+6b0d6b5 2026-12-17 IllustratedFilm: regenerate s1/s2/s7 (no stray label, straight grid, natural fingertip); 8.5/10 vision recheck
+815c059 2026-12-17 docs: overnight 05:00 — illustrated film route proven (7-7.5/10)
+a002554 2026-12-17 feat(remotion): IllustratedFilm — 9 Krea2 illustrations + Remotion motion (52.18 s, 1080x1920) + krea2 illustration tool
+3111afe 2026-12-17 docs: overnight state 04:15 — R3+R4 done, quality gap open
+ffc248f 2026-12-17 feat(remotion): Film composition — 9-shot touch-display episode (R4)
+3c0b1ad 2026-12-17 feat(remotion): automated motion QC tool qc.py (stage R3)
+fe9ef28 2026-12-17 docs: overnight state 03:50 — R1+R2 done, R3+R4 dispatched
+46c5b5c 2026-12-17 feat(remotion): shot-kit v1 — anatomy-correct Finger kit, TouchHeroV2 render, QC harness (R2)
+417ba76 2026-12-17 docs: overnight build plan 2026-12-17 (video-quality pipeline)
+d132718 2026-12-17 docs: sourced animation standards (compiled from research A-D) + superseded banner on v1 + A-classic evidence file
+d0849ec 2026-12-17 docs(research): animation-D anatomy+appeal evidence file (cited, 44 sources)
+df3eb66 2026-12-17 docs(research): animation-B design-system motion guidelines evidence file (M3, Apple HIG, Carbon, NN/g, Spectrum)
+bd95527 2026-12-17 docs: research C — published video-pacing numbers (givemotion, showtime, explainer studies, Shorts retention) with citation tiers
+72ebfd1 2026-12-17 docs: animation quality guidelines — 12 principles mapped to Remotion, finger anatomy, likeability, 12-point critic checklist
+740ad85 2026-12-17 Model: back to Qwen4-35B on ai-rig (11 min film vs 21-34 on Flash-Next); parallel 4, vision probe 200
+ef5f54a 2026-12-17 Voice: owner picks Vivian — warm, curious young woman leaning in close
+20d8090 2026-12-17 Voice: Qwen3-TTS 1.7B speaker Serena + storyteller instruct replaces Kokoro; speaks check; atempo for tone speeds
+ddd535b 2026-12-17 Writer prompt: more human voice — rhythm rules, two reactions + one question per film, read-aloud check, flat-vs-human example
+022e913 2026-12-17 Music bed: a quiet synthesised pad under the narration
+48d9105 2026-12-16 Continuity: animator sees the shot before's last frame; a redo keeps the shots that improved
+9d413d5 2026-12-16 three-proof: three.js WebGL hero shot through the recorder (6/6 checks, 0.444 s/frame)
+36d3920 2026-12-16 Animation quality experiment: 5 takes + 5 repair rounds, two worked examples from the 7/10 touch-lamp shots; Danny Why monetization notes
+4c62fd5 2026-12-16 Writer + package rules: game-style tutorial hook, small payoffs along the way, title/cover promise the film keeps (Danny Why lessons)
+66be18e 2026-12-16 Add YouTube view tracker for the Hades X channel
+764f7c6 2026-12-16 Qwen4-35B trial: model door swapped to the local Basalt engine on ai-rig
+781e2e9 2026-12-16 README: the nightly timer is switched off, the owner schedules it again
+a8b7ced 2026-12-16 Nightly: at most 8 requests at once, one way to place a hand, no picture in the picture
+349be36 2026-12-16 A loose lid no longer shrinks the object, hands touch what they press, and a reader holds the finished pictures against reality
+e8c81f2 2026-12-16 A plan is kept as it grows, so an outage or a restart no longer costs the quarter of an hour before it
+c577e47 2026-12-16 The plan check sees every jump between shots and what the fact checker says, while the plan can still be repaired
+e533258 2026-12-16 The plan is checked before anything is drawn, and the stage enforces it
+fa07833 2026-12-16 The fact checker sees where the handles stand while the director still plans
+4548572 2026-12-16 What independent judges saw is now impossible or measured: handles end where the next shot begins, only handles move the object, order of events, size on a phone, labels that point at their part
+0b58d09 2026-12-16 A thing cut open still stands in its place
+28e42dc 2026-12-16 One helper for what no stage can heal; a drawing nobody could judge is still a drawing; README describes handles and the painted place
+7f50798 2026-12-16 Handles are tried at the film's real moments; new drawings get three careful attempts and two good examples; fourteen repairs after a review
+f15adfe 2026-12-16 Drawings with handles, one painted place, shots that only direct (first version, not yet filmed)
+176326a 2026-12-16 Close-ups are camera moves into one drawing; a redrawn object is a measured fault; critic and viewer look before they judge; one place per film; room tone
+6b37225 2026-12-16 Two films made from nothing by the timer: hard drive (passes), clock (three false pictures, does not pass)
+ff98a04 2026-12-16 A charge to the owner's balance blocks every later run until the owner clears it; a run that waited for another keeps its own end time
+d8f6918 2026-12-16 Repairs after simulated nights: failed films count, one-row answers are read, the timer waits for a running film, the morning note is true in every case
+3b065eb 2026-12-16 Repairs after three independent reviews
+d3e3500 2026-12-16 Count what the provider really charges, never touch the balance, start no film at double price, limit a bad night
+c30b0b3 2026-12-15 README in step with the code
+0112455 2026-12-15 Every shot keeps its best take on disk; viewer's redos run side by side; timed-out calls are paid for; small seams
+f7a0b16 2026-12-15 Merge ../.fix-art
+19c7c6e 2026-12-15 Merge ../.fix-story
+9b0630d 2026-12-15 Final build: an interrupted film is known by its folder
+b1df5ab 2026-12-15 Join the three fixes: reloaded shots number on, a busy provider means wait
+a75f3d7 2026-12-15 Merge ../.fix-run
+42f8f3d 2026-12-15 Repair asks for the rejected lines only and ignores extra ones instead of asking again
+72c36d8 2026-12-15 The night survives outages, kills, torn files and a full disk without losing paid work
+3a31b3f 2026-12-15 Only the hero prop is drawn without a thinking take
+a067161 2026-12-15 Merge ../.fix-art
+b623d8d 2026-12-15 Each shot runs its own takes, judge and repairs; props drawn without thinking takes
+94e4606 2026-12-15 Fact check settles: proven lines stay proven, only changed lines are judged, style is asked once alongside
+5039f14 2026-12-15 Clocks on the shelf, artists' handling notes, research looks three times, clearer missing-tool message, live morning note
+982ebbf 2026-12-15 A shelf of 44 drawn props, five worked example shots, topics that star them
+b117df7 2026-12-15 Drop the squashed bicycle prop
+0834bba 2026-12-15 Read the script aloud before drawing it; never squash an object to fit; one-cause topics
+db41ee4 2026-12-15 Drop a prop from before the naming rule
+61e8ca2 2026-12-15 A prop nobody can name never passes; the hero is drawn first and its cutaway matches it
+9742143 2026-12-15 Calmer narration, steadier word timing, free reopening, no stray frames
+8be2cd1 2026-12-15 Calibrated viewer, ready bar, morning note, iconic heroes, time limit on thinking takes, self-check, README
+1688b24 2026-12-15 Fix 22 defects found in review; thinking takes; upright staging; staging fact check
+9bac527 2026-12-15 Lean Shorts factory: research, story, voice, art, film, package

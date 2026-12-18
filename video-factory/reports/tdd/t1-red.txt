@@ -1,0 +1,48 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:8: in <module>
+    from videofactory import cli
+E   ImportError: cannot import name 'cli' from 'videofactory' (unknown location)
+____________________ ERROR collecting tests/test_config.py _____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_config.py:9: in <module>
+    from videofactory import config as cfgmod
+E   ImportError: cannot import name 'config' from 'videofactory' (unknown location)
+___________________ ERROR collecting tests/test_manifest.py ____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_manifest.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_manifest.py:10: in <module>
+    from videofactory import manifest as mf
+E   ImportError: cannot import name 'manifest' from 'videofactory' (unknown location)
+____________________ ERROR collecting tests/test_stages.py _____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_stages.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stages.py:10: in <module>
+    from videofactory import manifest as mf
+E   ImportError: cannot import name 'manifest' from 'videofactory' (unknown location)
+=========================== short test summary info ============================
+ERROR tests/test_cli.py
+ERROR tests/test_config.py
+ERROR tests/test_manifest.py
+ERROR tests/test_stages.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!

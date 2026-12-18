@@ -1,0 +1,227 @@
+# RED — portrait text geometry, coverage honesty, pilot number grounding
+
+Runtime: Hermes Agent on macOS 27.2.1, provider custom, model deepseek-v4.1-flash, CLI session 2026-12-12T15:36:54-05:00.
+Tree: /Volumes/Auxilary/Hermes/video-factory main, no implementation of these behaviours was present.
+Fixture reproduces the reported defect from the real episode's measured timings and captions
+(episodes/wifi-airtime/build/timings.json, captions.json copied verbatim) — see layout-build-fixture.py.
+
+command: . scripts/env.sh; export TMPDIR=$PWD/.cache; env -u PYTHONPATH python3 -m pytest tests/test_cf_visual_layout.py -o addopts='' -q
+status: exit 1 — 7 failed, 7 passed
+
+Raw output follows.
+
+F.FFF...F.F..F                                                           [100%]
+=================================== FAILURES ===================================
+___________ test_kinetic_line_leading_clears_the_measured_glyph_box ____________
+
+    def test_kinetic_line_leading_clears_the_measured_glyph_box():
+        css = comp.kinetic_text({"lines": list(KINETIC_WRAPPING)}, PORTRAIT_CTX).css
+        line_height = _ktext_line_height(css)
+        for count in (1, 2, 3):
+            font_px = _ktext_font_px(css, count)
+>           assert _leading_is_legible(font_px, line_height), (
+                f"{font_px:g}px lines with line-height {line_height:g} put the glyph box "
+                f"({font_px * 1.2445:.1f}px) across the next line's box"
+            )
+E           AssertionError: 132px lines with line-height 1.18 put the glyph box (164.3px) across the next line's box
+E           assert False
+E            +  where False = _leading_is_legible(132.0, 1.18)
+
+tests/test_cf_visual_layout.py:74: AssertionError
+_____________ test_terminal_line_boxes_size_to_their_wrapped_text ______________
+
+    def test_terminal_line_boxes_size_to_their_wrapped_text():
+        css = comp.terminal_panel(TERMINAL_WRAPPING, PORTRAIT_CTX).css
+        rule = re.search(r"\.vf-term-line\s*\{[^}]*\}", css).group(0)
+>       assert re.search(r"height:\s*(calc|\d)", rule) is None, (
+            "a fixed per-line height cannot hold a bullet that wraps onto a second line; "
+            f"it runs into the next bullet's box: {rule}"
+        )
+E       AssertionError: a fixed per-line height cannot hold a bullet that wraps onto a second line; it runs into the next bullet's box: .vf-term-line { display: flex; align-items: baseline; gap: 18px;
+E           height: calc(100% / var(--vf-lines, 8)); min-height: 0; }
+E       assert <re.Match object; span=(67, 79), match='height: calc'> is None
+E        +  where <re.Match object; span=(67, 79), match='height: calc'> = <function search at 0x100f731a0>('height:\\s*(calc|\\d)', '.vf-term-line { display: flex; align-items: baseline; gap: 18px;\n  height: calc(100% / var(--vf-lines, 8)); min-height: 0; }')
+E        +    where <function search at 0x100f731a0> = re.search
+
+tests/test_cf_visual_layout.py:90: AssertionError
+___________ test_portrait_kinetic_text_wrapped_lines_do_not_collide ____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_portrait_kinetic_text_wra0')
+
+    def test_portrait_kinetic_text_wrapped_lines_do_not_collide(tmp_path):
+        project = _compose(tmp_path, [scene("scene-01", "KineticText", {"lines": list(KINETIC_WRAPPING)})])
+        report = _gate(project.index_html, tmp_path / "kinetic.json")
+>       assert "TEXT_OVERLAP" not in _codes(report), json.dumps(report["failures"][:4], indent=1)
+E       AssertionError: [
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 0,
+E           "detail": {
+E            "a": "At",
+E            "b": "freezes",
+E            "owner_a": "vf-c vf-c--ktext vf-ktext--n3",
+E            "owner_b": "vf-c vf-c--ktext vf-ktext--n3",
+E            "overlap_px": 168
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 0,
+E           "detail": {
+E            "a": "8pm",
+E            "b": "freezes",
+E            "owner_a": "vf-c vf-c--ktext vf-ktext--n3",
+E            "owner_b": "vf-c vf-c--ktext vf-ktext--n3",
+E            "overlap_px": 350
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 0,
+E           "detail": {
+E            "a": "while",
+E            "b": "reads",
+E            "owner_a": "vf-c vf-c--ktext vf-ktext--n3",
+E            "owner_b": "vf-c vf-c--ktext vf-ktext--n3",
+E            "overlap_px": 407
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 1,
+E           "detail": {
+E            "a": "At",
+E            "b": "freezes",
+E            "owner_a": "vf-c vf-c--ktext vf-ktext--n3",
+E            "owner_b": "vf-c vf-c--ktext vf-ktext--n3",
+E            "overlap_px": 168
+E           }
+E          }
+E         ]
+E       assert 'TEXT_OVERLAP' not in {'TEXT_OVERLAP': 50}
+E        +  where {'TEXT_OVERLAP': 50} = _codes({'composition': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_portrait_kinetic_t...eezes', 'overlap_px': 168, 'owner_a': 'vf-c vf-c--ktext vf-ktext--n3', ...}, 't': 1.5}, ...], 'gate': 'collision', ...})
+
+tests/test_cf_visual_layout.py:127: AssertionError
+__________ test_portrait_terminal_panel_wrapped_lines_do_not_collide ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_portrait_terminal_panel_w0')
+
+    def test_portrait_terminal_panel_wrapped_lines_do_not_collide(tmp_path):
+        project = _compose(tmp_path, [scene("scene-01", "TerminalPanel", TERMINAL_WRAPPING)])
+        report = _gate(project.index_html, tmp_path / "terminal.json")
+>       assert not {"TEXT_OVERLAP", "TEXT_CLIPPED", "OWNER_OVERFLOW"} & set(_codes(report)), json.dumps(
+            report["failures"][:4], indent=1
+        )
+E       AssertionError: [
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 0,
+E           "detail": {
+E            "a": "only one radio can talk at a time",
+E            "b": "your turn waits for the queue to drain",
+E            "owner_a": "vf-c vf-c--term",
+E            "owner_b": "vf-c vf-c--term",
+E            "overlap_px": 2071
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 0.5,
+E           "detail": {
+E            "a": "only one radio can talk at a time",
+E            "b": "your turn waits for the queue to drain",
+E            "owner_a": "vf-c vf-c--term",
+E            "owner_b": "vf-c vf-c--term",
+E            "overlap_px": 2071
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 1,
+E           "detail": {
+E            "a": "only one radio can talk at a time",
+E            "b": "your turn waits for the queue to drain",
+E            "owner_a": "vf-c vf-c--term",
+E            "owner_b": "vf-c vf-c--term",
+E            "overlap_px": 1523
+E           }
+E          },
+E          {
+E           "code": "TEXT_OVERLAP",
+E           "t": 1.5,
+E           "detail": {
+E            "a": "only one radio can talk at a time",
+E            "b": "your turn waits for the queue to drain",
+E            "owner_a": "vf-c vf-c--term",
+E            "owner_b": "vf-c vf-c--term",
+E            "overlap_px": 2059
+E           }
+E          }
+E         ]
+E       assert not ({'OWNER_OVERFLOW', 'TEXT_CLIPPED', 'TEXT_OVERLAP'} & {'TEXT_OVERLAP'})
+E        +  where {'TEXT_OVERLAP'} = set({'TEXT_OVERLAP': 18})
+E        +    where {'TEXT_OVERLAP': 18} = _codes({'composition': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_portrait_terminal_...the queue to drain', 'overlap_px': 2071, 'owner_a': 'vf-c vf-c--term', ...}, 't': 2.5}, ...], 'gate': 'collision', ...})
+
+tests/test_cf_visual_layout.py:134: AssertionError
+______ test_research_backed_terminal_counter_must_come_from_the_narration ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_research_backed_terminal_0')
+
+    def test_research_backed_terminal_counter_must_come_from_the_narration(tmp_path):
+        llm = FakeLLM([{"component": "TerminalPanel"}, TERMINAL_INVENTED, TERMINAL_INVENTED])
+        ctx = _ctx(tmp_path, llm, research=RESEARCH)
+        _script(ctx, "Your router waits behind a dozen neighbours.")
+    
+>       with pytest.raises(StageError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_visual_layout.py:228: Failed
+----------------------------- Captured stdout call -----------------------------
+storyboard: 1 scenes via hyperframes
+________ test_research_backed_chart_points_must_come_from_the_narration ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_research_backed_chart_poi0')
+
+    def test_research_backed_chart_points_must_come_from_the_narration(tmp_path):
+        llm = FakeLLM([{"component": "MetricLineChart"}, CHART_INVENTED, CHART_INVENTED])
+        ctx = _ctx(tmp_path, llm, research=RESEARCH)
+        _script(ctx, "The bars stay full while the call freezes.")
+    
+>       with pytest.raises(StageError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_visual_layout.py:252: Failed
+----------------------------- Captured stdout call -----------------------------
+storyboard: 1 scenes via hyperframes
+_____ test_visual_proof_builder_refuses_to_reuse_an_existing_scratch_path ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_visual_proof_builder_refu0')
+
+    def test_visual_proof_builder_refuses_to_reuse_an_existing_scratch_path(tmp_path):
+        sandbox = tmp_path / "visual"
+        _sandbox_episode(sandbox)
+        marker = sandbox / ".cache" / "visual-proof" / "episodes" / "wifi-airtime-visual" / "keep.txt"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("existing proof\n", encoding="utf-8")
+        builder = _copy_builder(ROOT / "reports" / "tdd" / "visual-proof-build-fixture.py", sandbox)
+    
+        proc = _run_builder(builder, sandbox)
+    
+        assert proc.returncode != 0
+>       assert marker.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-86/test_visual_proof_builder_refu0/visual/.cache/visual-proof/episodes/wifi-airtime-visual/keep.txt').is_file
+
+tests/test_cf_visual_layout.py:322: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_visual_layout.py::test_kinetic_line_leading_clears_the_measured_glyph_box
+FAILED tests/test_cf_visual_layout.py::test_terminal_line_boxes_size_to_their_wrapped_text
+FAILED tests/test_cf_visual_layout.py::test_portrait_kinetic_text_wrapped_lines_do_not_collide
+FAILED tests/test_cf_visual_layout.py::test_portrait_terminal_panel_wrapped_lines_do_not_collide
+FAILED tests/test_cf_visual_layout.py::test_research_backed_terminal_counter_must_come_from_the_narration
+FAILED tests/test_cf_visual_layout.py::test_research_backed_chart_points_must_come_from_the_narration
+FAILED tests/test_cf_visual_layout.py::test_visual_proof_builder_refuses_to_reuse_an_existing_scratch_path
+7 failed, 7 passed in 3.87s

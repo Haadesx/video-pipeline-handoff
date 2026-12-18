@@ -1,0 +1,1 @@
+An autonomous agent can enter a costly retry loop. The first request fails, so it retries. The second fails too, and the loop begins. Each attempt resends the same 8,000-token prompt. At $2.00 per million tokens, one thousand retries costs about $16.00. Work completed: zero. The fix is a hard cap of three retries, and a $5.00 budget ceiling per job.

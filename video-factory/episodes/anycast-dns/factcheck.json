@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "The resolver IP you type into your router can answer from two cities at once because it is not one server.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence states that anycast lets one IP address apply to many servers in multiple locations, so DNS queries to that resolver IP can be answered by different DNS resolvers/data centers rather than one specific server.",
+      "evidence_quote": "In Anycast, one IP address can apply to many servers. Anycast DNS means that any one of a number of DNS servers can respond to DNS queries, and typically the one that is geographically closest will provide the response.",
+      "sources": [
+        "https://www.cloudflare.com/learning/dns/what-is-anycast-dns/"
+      ]
+    },
+    {
+      "id": "claim-02",
+      "text": "Anycast lets hundreds of separate networks announce one address, and every router keeps only the closest copy",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence says a single IP address can be shared by servers in multiple locations and that routers direct packets to the nearest location. It does not establish that hundreds of separate networks announce one address, nor that every router keeps only the closest copy.",
+      "evidence_quote": "Anycast is a network addressing and routing methodology in which a single IP address is shared by devices (generally servers) in multiple locations. Routers direct packets addressed to this destination to the location nearest the sender, using their normal decision-making algorithms , typically the lowest number of BGP network hops .",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anycast"
+      ]
+    },
+    {
+      "id": "claim-03",
+      "text": "Anycast",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly uses and defines the term \"Anycast,\" establishing it as the name/concept in question.",
+      "evidence_quote": "In Anycast, one IP address can apply to many servers.",
+      "sources": [
+        "https://www.cloudflare.com/learning/dns/what-is-anycast-dns/"
+      ]
+    },
+    {
+      "id": "claim-04",
+      "text": "1.1.1.1",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence discusses Anycast DNS, IP addresses, and Cloudflare DNS resolving, but it does not mention or establish the specific claim '1.1.1.1'.",
+      "evidence_quote": "In Anycast, one IP address can apply to many servers.",
+      "sources": [
+        "https://www.cloudflare.com/learning/dns/what-is-anycast-dns/"
+      ]
+    },
+    {
+      "id": "claim-05",
+      "text": "That is why a routing change can silently move your session to another copy—and your download, login or game drops mid-stream even though the IP never changed.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly describes the mechanism: a long-lived connection can be re-routed to a different anycast instance mid-connection due to routing or topology changes, and the new instance lacks the previous TCP connection state. It also notes that anycast uses a single shared IP address, matching the claim that the IP did not change. The evidence does caution that such failures were rarely observed in practice, but it still establishes the claimed mechanism as possible.",
+      "evidence_quote": "In concept, a long-lived connection, such as an FTP file transfer (which can take hours to complete for large files) might be re-routed to a different anycast instance in mid-connection due to changes in network topology or routing, with the result that the server changes mid-connection, and the new server is not aware of the connection and does not possess the TCP connection state of the previous anycast instance.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anycast"
+      ]
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Anycast",
+    "https://www.cloudflare.com/learning/dns/what-is-anycast-dns/"
+  ],
+  "checked_at": "2026-12-03T05:15:59+00:00"
+}

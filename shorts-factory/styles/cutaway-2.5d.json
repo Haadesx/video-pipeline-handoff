@@ -1,0 +1,52 @@
+{
+ "id": "cutaway-2.5d",
+ "name": "2.5D illustrated cutaway",
+ "medium": "2.5d-cutaway",
+ "renderer": "WorldFilm",
+ "reference": "NoMargin chimneys \u2014 experiments/ref-reel-T05yxD8eE3M",
+ "palette": {
+  "bg": "#04060e",
+  "cyan": "#7dfefc",
+  "amber": "#ffb347",
+  "paper": "#f4f8ff",
+  "caption": "#ffffff",
+  "accent": "#ffd84d"
+ },
+ "motif": "glow seam at the working part",
+ "prompt_suffix": "Stylized cutaway illustration, exploded layers seen at a three-quarter angle, deep navy studio background, teal glow, warm amber highlights, clean editorial explainer illustration, bold simplified shapes with painted texture, crisp edges, cinematic lighting, high detail, no text",
+ "negative": "text, letters, words, watermark, logo, photorealistic photo, blurry, low quality, deformed, extra fingers, signature, ui, screen",
+ "type": {
+  "captions": "keyword-bold",
+  "callout": "tag+leader",
+  "pills": "none",
+  "caption_bottom_px": 232
+ },
+ "motion": {
+  "grammar": [
+   "push",
+   "tilt",
+   "truck"
+  ],
+  "cut_every_s": [
+   8,
+   14
+  ],
+  "step_fps": 30,
+  "i2v": false
+ },
+ "shots": {
+  "min": 10,
+  "max": 14,
+  "grammar": [
+   "wide establishing",
+   "push into layer",
+   "macro of the working part",
+   "label reveal",
+   "payoff tableau"
+  ]
+ },
+ "world": {
+  "layers": 6,
+  "split": "depth-quantile"
+ }
+}

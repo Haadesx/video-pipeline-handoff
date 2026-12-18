@@ -1,0 +1,15 @@
+=== start 2026-11-06T17:12:36Z ===
+PYTHON=/Volumes/Auxilary/Hermes/video-factory/.venvs/tts/bin/python
+CACHE=/Volumes/Auxilary/Hermes/video-factory/.cache/hyperframes
+{"ok":true,"voice":"af_heart","speed":1,"lang":"en-us","langApplied":true,"durationSeconds":26.752,"outputPath":"/Volumes/Auxilary/Hermes/video-factory/verification/g2/narration-test.wav"}
+real 12.61
+user 34.67
+sys 1.44
+=== files ===
+total 2528
+drwxr-xr-x@ 5 vareshpatel  staff      160 Nov  6 12:12 .
+drwxr-xr-x@ 9 vareshpatel  staff      288 Nov  6 12:12 ..
+-rw-r--r--@ 1 vareshpatel  staff  1284140 Nov  6 12:12 narration-test.wav
+-rw-r--r--@ 1 vareshpatel  staff      352 Nov  6 12:12 tts-script.txt
+-rw-r--r--@ 1 vareshpatel  staff      401 Nov  6 12:12 tts.log
+=== tts cache ===

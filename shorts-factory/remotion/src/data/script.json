@@ -1,0 +1,81 @@
+{
+ "title": "Why won't your phone read ski gloves?",
+ "shots": [
+  {
+   "say": "Inside this glass, your finger is leaking electricity.",
+   "tone": "hook",
+   "show": "Extreme close-up inside a phone: a fingertip presses the outer glass, and a hair-thin clear crossing beneath it flickers as a faint glow drains into the skin.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "Under that glass sits a grid of hair-thin clear wires, crossing again and again.",
+   "tone": "normal",
+   "show": "The phone's outer glass lifts away, revealing a dense grid of hair-thin clear wires crossing beneath it.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "The top sheet's clear, so the picture still reaches you.",
+   "tone": "normal",
+   "show": "Close-up on the blank upper sheet: hairline clear wires cross over a bright photo below, and the colors shine straight up through them.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "Zoom in where wires cross. A tiny charge waits there for your skin.",
+   "tone": "normal",
+   "show": "The camera pushes into one wire crossing, where a small stored glow sits steady until a fingertip approaches.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "Press there, and the stored charge shifts. A chip reads that shift.",
+   "tone": "normal",
+   "show": "A fingertip presses one spot; the glow at that crossing changes shape and brightness, while nearby wires stay bright.",
+   "facts": [
+    "F6",
+    "F8"
+   ]
+  },
+  {
+   "say": "Your skin carries electricity too. That's what makes the grid notice you.",
+   "tone": "reveal",
+   "show": "Extreme close-up of a fingertip on the glass; a faint glow crawls from the crossing up into the skin of the finger, and the fingertip's outline lights up.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "A chip scans the grid many times a second, then finds your touch.",
+   "tone": "normal",
+   "show": "Light pulses race across the wire grid; two dim crossings are picked out and held bright while the rest keep scanning.",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "say": "Two fingertips land, two points glow, and the phone knows both.",
+   "tone": "normal",
+   "show": "Two fingertips land at once, two crossings dim separately, and the image on the screen splits and zooms apart under them.",
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "say": "Ever sworn at your phone in thick gloves? The glove keeps your charge off that grid.",
+   "tone": "reveal",
+   "show": "A thick gloved hand presses the glass and nothing changes; a bare finger presses the same spot and one crossing shifts.",
+   "facts": [
+    "F6",
+    "F10"
+   ]
+  }
+ ]
+}

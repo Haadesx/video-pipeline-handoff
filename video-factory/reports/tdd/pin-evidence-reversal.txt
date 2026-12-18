@@ -1,0 +1,455 @@
+# reversal: current code, then (a) pass no longer requires pinned-choice support and (b) the fallback raises immediately
+# command: env -u PYTHONPATH /usr/local/bin/python3 -m pytest tests/test_cf_pin_evidence.py -o addopts='' -q
+# copy: /Volumes/Auxilary/Hermes/video-factory/.cache/pin-reversal (production tree untouched)
+
+FF.....FF....F..                                                         [100%]
+=================================== FAILURES ===================================
+_____________________ test_pass_without_support_is_refused _____________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_pass_without_support_is_r0')
+
+    def test_pass_without_support_is_refused(io, tmp_path):
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), {"verdict": "pass", "problems": []}])
+    
+>       with pytest.raises(StageError, match="support|quoted source"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:255: Failed
+_______________ test_pass_missing_the_payoff_support_is_refused ________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_pass_missing_the_payoff_s0')
+
+    def test_pass_missing_the_payoff_support_is_refused(io, tmp_path):
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support(WIFI_SUPPORT[:2])])
+    
+>       with pytest.raises(StageError, match="payoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:262: Failed
+________ test_unsupported_premise_falls_back_to_one_grounded_alternate _________
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel'}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsuppor...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsupported_premise_falls0')}
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128d0e90>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+        research = _research(channel)
+        past = [topic for topic in (past_topics or []) if isinstance(topic, str) and topic.strip()]
+        past_keys = {topic_key(topic) for topic in past}
+        min_sources = _int(research, "min_sources")
+        excluded = []
+    
+        candidates, trend_errors = _measured(channel, config, research, past, past_keys, excluded)
+        candidates = _cap(candidates, research)
+        primary = list(candidates)
+        pages = {}
+        if candidates:
+            _apply_queries(llm, config, candidates)
+        _gather(candidates, research, pages)
+        grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            for candidate in primary:
+                excluded.insert(
+                    0,
+                    {"title": candidate["title"], "signal": candidate["signal"], "excluded": "insufficient-sources"},
+                )
+            candidates = _cap(_evergreen(research, past, past_keys, excluded), research)
+            if candidates:
+                _apply_queries(llm, config, candidates)
+            _gather(candidates, research, pages)
+            grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            if not primary and not candidates:
+                detail = "; ".join(trend_errors[:3]) or (
+                    "no fresh outlier survived the filters and no evergreen topic is configured"
+                )
+                raise StageError(f"scout: no data: {detail}")
+            raise StageError(
+                f"scout: no evidence: no candidate has {min_sources} distinct relevant https sources"
+            )
+    
+        selection = _ask(
+            llm,
+            config,
+            "scout",
+            _selection_system(channel, past, min_sources),
+            _selection_prompt(candidates, min_sources),
+            SELECTION_SCHEMA,
+            700,
+        )
+        selected = _select(selection, candidates, past, past_keys, min_sources)
+        attempts = 0
+        while True:
+            try:
+>               hooks, picked = _pin(llm, config, selection, selected, research)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/contentfactory/scout.py:1377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:1323: in _pin
+    return hooks, _guard_pick(llm, config, selection, hooks, candidate["evidence"], picked, research)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128d0e90>
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsuppor...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsupported_premise_falls0')}
+selection = {'angle': 'one slow device slows the whole room', 'candidate_id': 'c1', 'tension': 'It looks like bandwidth, but it is airtime contention', 'topic': 'Wi-Fi airtime is shared', ...}
+hooks = ['One shared resource decides who waits', 'The queue you cannot see sets the pace', 'A hidden hand moves your data first']
+evidence = [{'excerpt': 'WiFi airtime is shared among clients; more devices slows throughput for everyone.', 'host': 'en.wikipedi...d for the same channel.', 'host': 'arxiv.org', 'title': 'Airtime fairness', 'url': 'https://arxiv.org/abs/2401.00001'}]
+picked = {'hook': 'One shared resource decides who waits', 'opening_visual': 'a router with three phones stacked beside it', 'p... 'the hidden queue decides the real speed', 'rationale': 'names a cost the viewer has felt and promises the mechanism'}
+research = {}
+
+    def _guard_pick(llm, config, selection, hooks, evidence, picked, research):
+        source_text = _normalize(" ".join(item["excerpt"] for item in evidence))
+        problems = _pick_problems(hooks, picked, source_text, research)
+        corrected = bool(problems)
+        if problems:
+            picked = _revise(llm, config, selection, hooks, picked, evidence, problems)
+            problems = _pick_problems(hooks, picked, source_text, research)
+            if problems:
+                raise ScoutUnsupported(f"scout: pick: {problems[0]}")
+        document = _editorial(llm, config, selection, hooks, picked, evidence)
+        verdict, issues = _editorial_verdict(document, evidence)
+        if verdict == "pass":
+            return picked
+        premise = next((issue for issue in issues if issue["field"] in PREMISE_FIELDS), None)
+        if premise is not None:
+>           raise ScoutUnsupported(
+                f"scout: editorial: the premise {premise['field']!r} is not supported: {premise['fix']}"
+            )
+E           contentfactory.scout.ScoutUnsupported: scout: editorial: the premise 'tension' is not supported: state the shared airtime
+
+src/contentfactory/scout.py:1280: ScoutUnsupported
+
+The above exception was the direct cause of the following exception:
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsupported_premise_falls0')
+
+    def test_unsupported_premise_falls_back_to_one_grounded_alternate(io, tmp_path):
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic="Wi-Fi airtime is shared"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension"),
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _support(SSD_SUPPORT),
+            ]
+        )
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pin_evidence.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel'}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsuppor...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_unsupported_premise_falls0')}
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128d0e90>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+        research = _research(channel)
+        past = [topic for topic in (past_topics or []) if isinstance(topic, str) and topic.strip()]
+        past_keys = {topic_key(topic) for topic in past}
+        min_sources = _int(research, "min_sources")
+        excluded = []
+    
+        candidates, trend_errors = _measured(channel, config, research, past, past_keys, excluded)
+        candidates = _cap(candidates, research)
+        primary = list(candidates)
+        pages = {}
+        if candidates:
+            _apply_queries(llm, config, candidates)
+        _gather(candidates, research, pages)
+        grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            for candidate in primary:
+                excluded.insert(
+                    0,
+                    {"title": candidate["title"], "signal": candidate["signal"], "excluded": "insufficient-sources"},
+                )
+            candidates = _cap(_evergreen(research, past, past_keys, excluded), research)
+            if candidates:
+                _apply_queries(llm, config, candidates)
+            _gather(candidates, research, pages)
+            grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            if not primary and not candidates:
+                detail = "; ".join(trend_errors[:3]) or (
+                    "no fresh outlier survived the filters and no evergreen topic is configured"
+                )
+                raise StageError(f"scout: no data: {detail}")
+            raise StageError(
+                f"scout: no evidence: no candidate has {min_sources} distinct relevant https sources"
+            )
+    
+        selection = _ask(
+            llm,
+            config,
+            "scout",
+            _selection_system(channel, past, min_sources),
+            _selection_prompt(candidates, min_sources),
+            SELECTION_SCHEMA,
+            700,
+        )
+        selected = _select(selection, candidates, past, past_keys, min_sources)
+        attempts = 0
+        while True:
+            try:
+                hooks, picked = _pin(llm, config, selection, selected, research)
+                break
+            except ScoutUnsupported as exc:
+                attempts += 1
+                selected["excluded"] = "editorial-unsupported"
+                selected["reason"] = " ".join(str(exc).split())[:240]
+                alternate = next(
+                    (item for item in grounded if item is not selected and not item.get("excluded")),
+                    None,
+                )
+                if True or alternate is None:
+>                   raise StageError(str(exc)) from exc
+E                   contentfactory.contracts.StageError: scout: editorial: the premise 'tension' is not supported: state the shared airtime
+
+src/contentfactory/scout.py:1388: StageError
+___________________ test_fallback_that_also_fails_is_refused ___________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback_that_also_fails_0')
+
+    def test_fallback_that_also_fails_is_refused(io, tmp_path):
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic="Wi-Fi airtime is shared"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension"),
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension", quote_text=SSD_QUOTE),
+            ]
+        )
+    
+        with pytest.raises(StageError, match="premise"):
+            scout.discover(_channel(), _config(tmp_path), llm, [])
+    
+>       assert llm.stages().count("scout_editorial") == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <built-in method count of list object at 0x112c025c0>('scout_editorial')
+E        +    where <built-in method count of list object at 0x112c025c0> = ['scout_queries', 'scout', 'scout_hooks', 'scout_pick', 'scout_editorial'].count
+E        +      where ['scout_queries', 'scout', 'scout_hooks', 'scout_pick', 'scout_editorial'] = stages()
+E        +        where stages = <test_cf_pin_evidence.FakeLLM object at 0x1128d39b0>.stages
+
+tests/test_cf_pin_evidence.py:364: AssertionError
+___________ test_fallback_result_is_accepted_by_the_pilot_validator ____________
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel'}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback_result_is_accept0')}
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128df590>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+        research = _research(channel)
+        past = [topic for topic in (past_topics or []) if isinstance(topic, str) and topic.strip()]
+        past_keys = {topic_key(topic) for topic in past}
+        min_sources = _int(research, "min_sources")
+        excluded = []
+    
+        candidates, trend_errors = _measured(channel, config, research, past, past_keys, excluded)
+        candidates = _cap(candidates, research)
+        primary = list(candidates)
+        pages = {}
+        if candidates:
+            _apply_queries(llm, config, candidates)
+        _gather(candidates, research, pages)
+        grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            for candidate in primary:
+                excluded.insert(
+                    0,
+                    {"title": candidate["title"], "signal": candidate["signal"], "excluded": "insufficient-sources"},
+                )
+            candidates = _cap(_evergreen(research, past, past_keys, excluded), research)
+            if candidates:
+                _apply_queries(llm, config, candidates)
+            _gather(candidates, research, pages)
+            grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            if not primary and not candidates:
+                detail = "; ".join(trend_errors[:3]) or (
+                    "no fresh outlier survived the filters and no evergreen topic is configured"
+                )
+                raise StageError(f"scout: no data: {detail}")
+            raise StageError(
+                f"scout: no evidence: no candidate has {min_sources} distinct relevant https sources"
+            )
+    
+        selection = _ask(
+            llm,
+            config,
+            "scout",
+            _selection_system(channel, past, min_sources),
+            _selection_prompt(candidates, min_sources),
+            SELECTION_SCHEMA,
+            700,
+        )
+        selected = _select(selection, candidates, past, past_keys, min_sources)
+        attempts = 0
+        while True:
+            try:
+>               hooks, picked = _pin(llm, config, selection, selected, research)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/contentfactory/scout.py:1377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:1323: in _pin
+    return hooks, _guard_pick(llm, config, selection, hooks, candidate["evidence"], picked, research)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128df590>
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback_result_is_accept0')}
+selection = {'angle': 'one slow device slows the whole room', 'candidate_id': 'c1', 'tension': 'It looks like bandwidth, but it is airtime contention', 'topic': 'Wi-Fi airtime is shared', ...}
+hooks = ['One shared resource decides who waits', 'The queue you cannot see sets the pace', 'A hidden hand moves your data first']
+evidence = [{'excerpt': 'WiFi airtime is shared among clients; more devices slows throughput for everyone.', 'host': 'en.wikipedi...d for the same channel.', 'host': 'arxiv.org', 'title': 'Airtime fairness', 'url': 'https://arxiv.org/abs/2401.00001'}]
+picked = {'hook': 'One shared resource decides who waits', 'opening_visual': 'a router with three phones stacked beside it', 'p... 'the hidden queue decides the real speed', 'rationale': 'names a cost the viewer has felt and promises the mechanism'}
+research = {}
+
+    def _guard_pick(llm, config, selection, hooks, evidence, picked, research):
+        source_text = _normalize(" ".join(item["excerpt"] for item in evidence))
+        problems = _pick_problems(hooks, picked, source_text, research)
+        corrected = bool(problems)
+        if problems:
+            picked = _revise(llm, config, selection, hooks, picked, evidence, problems)
+            problems = _pick_problems(hooks, picked, source_text, research)
+            if problems:
+                raise ScoutUnsupported(f"scout: pick: {problems[0]}")
+        document = _editorial(llm, config, selection, hooks, picked, evidence)
+        verdict, issues = _editorial_verdict(document, evidence)
+        if verdict == "pass":
+            return picked
+        premise = next((issue for issue in issues if issue["field"] in PREMISE_FIELDS), None)
+        if premise is not None:
+>           raise ScoutUnsupported(
+                f"scout: editorial: the premise {premise['field']!r} is not supported: {premise['fix']}"
+            )
+E           contentfactory.scout.ScoutUnsupported: scout: editorial: the premise 'tension' is not supported: state the shared airtime
+
+src/contentfactory/scout.py:1280: ScoutUnsupported
+
+The above exception was the direct cause of the following exception:
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback_result_is_accept0')
+
+    def test_fallback_result_is_accepted_by_the_pilot_validator(io, tmp_path):
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic="Wi-Fi airtime is shared"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension"),
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _support(SSD_SUPPORT),
+            ]
+        )
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pin_evidence.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel'}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-176/test_fallback_result_is_accept0')}
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1128df590>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+        research = _research(channel)
+        past = [topic for topic in (past_topics or []) if isinstance(topic, str) and topic.strip()]
+        past_keys = {topic_key(topic) for topic in past}
+        min_sources = _int(research, "min_sources")
+        excluded = []
+    
+        candidates, trend_errors = _measured(channel, config, research, past, past_keys, excluded)
+        candidates = _cap(candidates, research)
+        primary = list(candidates)
+        pages = {}
+        if candidates:
+            _apply_queries(llm, config, candidates)
+        _gather(candidates, research, pages)
+        grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            for candidate in primary:
+                excluded.insert(
+                    0,
+                    {"title": candidate["title"], "signal": candidate["signal"], "excluded": "insufficient-sources"},
+                )
+            candidates = _cap(_evergreen(research, past, past_keys, excluded), research)
+            if candidates:
+                _apply_queries(llm, config, candidates)
+            _gather(candidates, research, pages)
+            grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            if not primary and not candidates:
+                detail = "; ".join(trend_errors[:3]) or (
+                    "no fresh outlier survived the filters and no evergreen topic is configured"
+                )
+                raise StageError(f"scout: no data: {detail}")
+            raise StageError(
+                f"scout: no evidence: no candidate has {min_sources} distinct relevant https sources"
+            )
+    
+        selection = _ask(
+            llm,
+            config,
+            "scout",
+            _selection_system(channel, past, min_sources),
+            _selection_prompt(candidates, min_sources),
+            SELECTION_SCHEMA,
+            700,
+        )
+        selected = _select(selection, candidates, past, past_keys, min_sources)
+        attempts = 0
+        while True:
+            try:
+                hooks, picked = _pin(llm, config, selection, selected, research)
+                break
+            except ScoutUnsupported as exc:
+                attempts += 1
+                selected["excluded"] = "editorial-unsupported"
+                selected["reason"] = " ".join(str(exc).split())[:240]
+                alternate = next(
+                    (item for item in grounded if item is not selected and not item.get("excluded")),
+                    None,
+                )
+                if True or alternate is None:
+>                   raise StageError(str(exc)) from exc
+E                   contentfactory.contracts.StageError: scout: editorial: the premise 'tension' is not supported: state the shared airtime
+
+src/contentfactory/scout.py:1388: StageError
+=========================== short test summary info ============================
+FAILED tests/test_cf_pin_evidence.py::test_pass_without_support_is_refused - ...
+FAILED tests/test_cf_pin_evidence.py::test_pass_missing_the_payoff_support_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_unsupported_premise_falls_back_to_one_grounded_alternate
+FAILED tests/test_cf_pin_evidence.py::test_fallback_that_also_fails_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_fallback_result_is_accepted_by_the_pilot_validator
+5 failed, 11 passed in 0.24s
+
+# exit code: 1

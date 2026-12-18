@@ -1,0 +1,28 @@
+$ reversal: terminal modifier forced back to "sink is terminal" (implementation exists; proves the assertion bites)
+
+$ . scripts/env.sh && env -u PYTHONPATH python3 -m pytest tests/test_cf_visual_direction.py::test_stop_badge_only_marks_a_real_terminal_stage -o addopts="" -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_stop_badge_only_marks_a_real_terminal_stage _______________
+
+    def test_stop_badge_only_marks_a_real_terminal_stage():
+        rendered = comp.flow_diagram(flow_props(), ctx())
+        assert "vf-flow-badge" not in rendered.html
+        assert ">stop<" not in rendered.html
+>       assert "vf-flow-node--terminal" not in rendered.html
+E       assert 'vf-flow-node--terminal' not in '      <div ...      </div>'
+E         
+E         'vf-flow-node--terminal' is contained here:
+E           -portrait vf-flow-node--terminal" id="scene-01-0-node-1" data-node="5ghz-channel" data-symbol="channel" style="left: 0.00px; top: 658.00px; width: 972.00px; height: 300.00px; padding: 20px 24px">
+E         ?           ++++++++++++++++++++++
+E                     <div class="vf-flow-symbol" style="height: 190.00px; width: 190.00px">
+E                       <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect x="14" y="40" width="68" height="22" rx="11"/><path d="M26 51 H70" stroke-dasharray="7 7"/><path d="M22 30 V22"/><path d="M48 30 V18"/><path d="M74 30 V22"/></svg>
+E                     </div>...
+E         
+E         ...Full output truncated (16 lines hidden), use '-vv' to show
+
+tests/test_cf_visual_direction.py:334: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_visual_direction.py::test_stop_badge_only_marks_a_real_terminal_stage
+1 failed in 0.06s
+exit=1

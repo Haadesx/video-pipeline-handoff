@@ -1,0 +1,21 @@
+{
+  "video": "episodes/retry-loop-pilot/artifacts/final.mp4",
+  "duration_s": 63.5,
+  "per_minute": {
+    "cut": 0.0,
+    "layout": 0.0,
+    "element": 51.02,
+    "element_and_above": 51.02,
+    "micro": 171.97,
+    "bursts": 120.94
+  },
+  "share": {
+    "still": 0.628,
+    "moving_above_0.4pct": 0.202
+  },
+  "hold_s": {
+    "median": 1.6,
+    "p90": 2.1,
+    "longest": 3.4
+  }
+}

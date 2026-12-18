@@ -1,0 +1,69 @@
+{
+  "_type": "playlist",
+  "id": "UCalpha00000000000000001/videos",
+  "entries": [
+    {
+      "id": "vidA1",
+      "title": "Why Wi-Fi airtime beats bandwidth",
+      "url": "https://www.youtube.com/watch?v=vidA1",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 40.0,
+      "view_count": 1000
+    },
+    {
+      "id": "vidA2",
+      "title": "The hidden cost of a shared medium",
+      "url": "https://www.youtube.com/watch?v=vidA2",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 44.0,
+      "view_count": 1100
+    },
+    {
+      "id": "vidA3",
+      "title": "One router, forty devices",
+      "url": "https://www.youtube.com/watch?v=vidA3",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 52.0,
+      "view_count": 1200
+    },
+    {
+      "id": "vidA4",
+      "title": "Wi-Fi 6 is not faster for one device",
+      "url": "https://www.youtube.com/watch?v=vidA4",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 47.0,
+      "view_count": 1300
+    },
+    {
+      "id": "vidA5",
+      "title": "Airtime, measured",
+      "url": "https://www.youtube.com/watch?v=vidA5",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 50.0,
+      "view_count": 5000
+    },
+    {
+      "id": "vidAlong",
+      "title": "The full forty minute interview",
+      "url": "https://www.youtube.com/watch?v=vidAlong",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 300.0,
+      "view_count": 999999
+    },
+    {
+      "id": "vidAnull",
+      "title": "Live stream with unknown duration",
+      "url": "https://www.youtube.com/watch?v=vidAnull",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": null,
+      "view_count": 888888
+    }
+  ]
+}

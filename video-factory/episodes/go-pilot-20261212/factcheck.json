@@ -1,0 +1,384 @@
+{
+  "schema": 2,
+  "quote_checked": true,
+  "pass": false,
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "A full drive's write stall is a cleaner shuffling valid data first.",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence describes a cleaning process that moves valid data and may cause long delays, but it does not establish that a full drive's write stall is specifically caused by a cleaner shuffling valid data first.",
+      "evidence_quote": "It moves valid data selectively. This cleaning job may cause unexpected long delays",
+      "sources": [],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-02",
+      "text": "Unlike magnetic drives, early SSDs got slower as they were used more; trimming lets the SSD clear unneeded data that would otherwise slow future writes.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that early SSDs became slower with use due to different technology from magnetic hard drives, and that trimming lets the SSD clear unneeded data that would otherwise slow future writes.",
+      "evidence_quote": "Because SSDs use different technology from earlier magnetic hard drives, the preexisting techniques for storing data caused early SSDs to become slower as they were used more. [ 3 ] With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-03",
+      "text": "Before trimming, reset tools could restore a fresh state, but they deleted all data, making them impractical for ongoing optimization.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that pre-trimming reset tools restored a fresh state but deleted all drive data, making them impractical for ongoing optimization.",
+      "evidence_quote": "Although tools to \"reset\" some drives to a fresh state were already available before the introduction of trimming, they also delete all data on the drive, which makes them impractical to use for ongoing optimization.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-04",
+      "text": "It chooses a victim segment using a segment usage table.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation directly states that a victim segment is selected by referencing the segment usage table, matching the claim's mechanism.",
+      "evidence_quote": "A victim segment is selected through referencing segment usage table.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-05",
+      "text": "Then it loads the parent index structures for that victim and checks cross-references between data and its parent index.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that after selecting a victim segment, it loads the parent index structures for all data in the victim and checks the cross-reference between the data and its parent index structure, matching the claimed mechanism.",
+      "evidence_quote": "It loads parent index structures of all the data in the victim identified by segment summary blocks. It checks the cross-reference between the data and its parent index structure.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-06",
+      "text": "Only valid data is moved selectively; obsolete data can be reclaimed.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that obsolete blocks are reclaimed during cleaning, and that the cleaning process moves valid data selectively.",
+      "evidence_quote": "In order to serve new empty log space, it needs to reclaim these obsolete blocks seamlessly to users. This job is called as a cleaning process. The process consists of three operations as follows. A victim segment is selected through referencing segment usage table. It loads parent index structures of all the data in the victim identified by segment summary blocks. It checks the cross-reference between the data and its parent index structure. It moves valid data selectively.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-07",
+      "text": "This is why free-looking space can still need work before new writes land.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that serving new empty log space requires reclaiming obsolete blocks through a cleaning process, which directly supports the claim that apparently free space may require work before new writes can land.",
+      "evidence_quote": "In order to serve new empty log space, it needs to reclaim these obsolete blocks seamlessly to users. This job is called as a cleaning process.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-08",
+      "text": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation directly describes the cleaning process as selecting a victim segment, loading parent index structures, checking cross-references, selectively moving valid data, and notes this may cause unexpected long delays.",
+      "evidence_quote": "A victim segment is selected through referencing segment usage table. It loads parent index structures of all the data in the victim identified by segment summary blocks. It checks the cross-reference between the data and its parent index structure. It moves valid data selectively. This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "x1",
+      "text": "Cleanup stalls a full SSD.",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence says F2FS cleaning may cause unexpected long delays, but it does not establish that cleanup stalls a full SSD specifically.",
+      "evidence_quote": "This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users.",
+      "sources": [],
+      "kind": "mechanism",
+      "line": "title"
+    },
+    {
+      "id": "x2",
+      "text": "A full drive's write stall is caused by a cleaner shuffling valid data first.",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence shows that F2FS cleaning moves valid data and may cause long delays, but it does not establish that a full drive's write stall is caused by the cleaner shuffling valid data first.",
+      "evidence_quote": "It moves valid data selectively. This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users.",
+      "sources": [],
+      "kind": "mechanism",
+      "line": "hook"
+    },
+    {
+      "id": "x3",
+      "text": "When a photo is deleted, its data becomes unneeded.",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence discusses clearing unneeded or obsolete data in SSD/filesystem contexts, but it does not directly establish that deleting a photo makes its data unneeded.",
+      "evidence_quote": "With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations.",
+      "sources": [],
+      "kind": "mechanism",
+      "line": "beat-01"
+    },
+    {
+      "id": "x4",
+      "text": "Trimming lets the SSD clear unneeded data.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that with trimming, the SSD can efficiently clear unneeded data.",
+      "evidence_quote": "With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "mechanism",
+      "line": "beat-01"
+    },
+    {
+      "id": "x5",
+      "text": "Unneeded data would otherwise slow future writes.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that trimming clears unneeded data that would otherwise slow future write operations.",
+      "evidence_quote": "With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "mechanism",
+      "line": "beat-01"
+    },
+    {
+      "id": "x6",
+      "text": "A deleted photo leaves unneeded data.",
+      "verdict": "unsupported",
+      "severity": "medium",
+      "reason": "The evidence discusses clearing unneeded or obsolete data in SSD/filesystem contexts, but it does not mention deleted photos or establish that deleting a photo leaves unneeded data.",
+      "evidence_quote": "With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations.",
+      "sources": [],
+      "kind": "statement",
+      "line": "beat-01"
+    },
+    {
+      "id": "x7",
+      "text": "Unlike magnetic drives, early SSDs got slower as they were used more.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that early SSDs became slower as they were used more, contrasting SSDs' technology with earlier magnetic hard drives.",
+      "evidence_quote": "Because SSDs use different technology from earlier magnetic hard drives, the preexisting techniques for storing data caused early SSDs to become slower as they were used more.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "statement",
+      "line": "beat-02"
+    },
+    {
+      "id": "x8",
+      "text": "Early SSDs slowed with use.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that early SSDs became slower as they were used more due to preexisting data-storage techniques.",
+      "evidence_quote": "Because SSDs use different technology from earlier magnetic hard drives, the preexisting techniques for storing data caused early SSDs to become slower as they were used more.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "statement",
+      "line": "beat-02"
+    },
+    {
+      "id": "x9",
+      "text": "It loads the parent index structures for that victim.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that during cleaning it loads parent index structures of all the data in the victim segment.",
+      "evidence_quote": "It loads parent index structures of all the data in the victim identified by segment summary blocks.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-03"
+    },
+    {
+      "id": "x10",
+      "text": "It checks cross-references between data and its parent index.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS cleaning process description explicitly states that it checks the cross-reference between the data and its parent index structure.",
+      "evidence_quote": "It checks the cross-reference between the data and its parent index structure.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-03"
+    },
+    {
+      "id": "x11",
+      "text": "Parent indexes get checked.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that during the cleaning process it checks the cross-reference between data and its parent index structure, directly establishing that parent indexes are checked.",
+      "evidence_quote": "It checks the cross-reference between the data and its parent index structure.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-03"
+    },
+    {
+      "id": "x12",
+      "text": "As of 2010, many SSDs had internal garbage collection for filesystems such as FAT and NTFS.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "The evidence directly states that as of 2010, many SSDs had internal garbage collection mechanisms for certain filesystems such as FAT and NTFS.",
+      "evidence_quote": "As of 2010, many SSDs and many flash removable storage devices had internal garbage collection mechanisms for certain filesystem(s) (such as FAT and NTFS ) that worked independently of trimming.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "date",
+      "line": "beat-04"
+    },
+    {
+      "id": "x13",
+      "text": "As of 2010, many flash removable storage devices had internal garbage collection for filesystems such as FAT and NTFS.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "Evidence [1] directly states that as of 2010 many flash removable storage devices had internal garbage collection mechanisms for filesystems such as FAT and NTFS.",
+      "evidence_quote": "As of 2010, many SSDs and many flash removable storage devices had internal garbage collection mechanisms for certain filesystem(s) (such as FAT and NTFS ) that worked independently of trimming.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "date",
+      "line": "beat-04"
+    },
+    {
+      "id": "x14",
+      "text": "Internal garbage collection worked independently of trimming.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence directly states that many SSDs and flash removable storage devices had internal garbage collection mechanisms that worked independently of trimming.",
+      "evidence_quote": "As of 2010, many SSDs and many flash removable storage devices had internal garbage collection mechanisms for certain filesystem(s) (such as FAT and NTFS ) that worked independently of trimming.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "mechanism",
+      "line": "beat-04"
+    },
+    {
+      "id": "x15",
+      "text": "FAT and NTFS are filesystems.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The evidence explicitly refers to FAT and NTFS as examples of filesystems.",
+      "evidence_quote": "certain filesystem(s) (such as FAT and NTFS )",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "statement",
+      "line": "beat-04"
+    },
+    {
+      "id": "x16",
+      "text": "Internal garbage collection existed as of 2010.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "The evidence states that as of 2010, many SSDs and flash removable storage devices had internal garbage collection mechanisms, directly supporting the claim.",
+      "evidence_quote": "As of 2010, many SSDs and many flash removable storage devices had internal garbage collection mechanisms for certain filesystem(s) (such as FAT and NTFS ) that worked independently of trimming.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trim_(computing)"
+      ],
+      "kind": "date",
+      "line": "beat-04"
+    },
+    {
+      "id": "x17",
+      "text": "A cleaning process selects a victim segment.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that the cleaning process includes selecting a victim segment via the segment usage table.",
+      "evidence_quote": "This job is called as a cleaning process. The process consists of three operations as follows. A victim segment is selected through referencing segment usage table.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-05"
+    },
+    {
+      "id": "x18",
+      "text": "A cleaning process loads its parent indexes.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that during the cleaning process, parent index structures are loaded for the data in the victim segment.",
+      "evidence_quote": "It loads parent index structures of all the data in the victim identified by segment summary blocks.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-05"
+    },
+    {
+      "id": "x19",
+      "text": "A cleaning process checks cross-references.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation describes the cleaning process and explicitly states that it checks the cross-reference between the data and its parent index structure.",
+      "evidence_quote": "It checks the cross-reference between the data and its parent index structure.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-05"
+    },
+    {
+      "id": "x20",
+      "text": "A cleaning process selectively moves valid data.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation explicitly states that the cleaning process moves valid data selectively.",
+      "evidence_quote": "It moves valid data selectively.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-05"
+    },
+    {
+      "id": "x21",
+      "text": "This can cause unexpected long delays.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation directly states that the cleaning job may cause unexpected long delays.",
+      "evidence_quote": "This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "mechanism",
+      "line": "beat-05"
+    },
+    {
+      "id": "x22",
+      "text": "Unexpected long delays occur.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The F2FS documentation states that the cleaning job may cause unexpected long delays.",
+      "evidence_quote": "This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users.",
+      "sources": [
+        "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+      ],
+      "kind": "statement",
+      "line": "beat-05"
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Trim_(computing)",
+    "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+  ],
+  "checked_at": "2026-12-12T21:22:22+00:00"
+}

@@ -1,0 +1,49 @@
+SCOUT RED 3 — year tokens and the half-the-terms relevance floor (written before the fix)
+command: . scripts/env.sh ; export TMPDIR=$PWD/.cache ; env -u PYTHONPATH python3 -m pytest tests/test_cf_scout.py -o addopts='' -q
+exit code: 1
+counts: 2 failed, 27 passed
+failures (both real assertions, no collection error):
+  test_year_tokens_are_not_topic_terms
+    AssertionError: assert '2025' not in ['printing', 'united', '2025', 'konica', 'minolta', 'highlights']
+  test_relevance_needs_half_the_topic_terms
+    AssertionError on _relevant(thin page with title anchor but only 2 of 5 terms) is False
+Why these exist: the first live run selected a story whose second "source" was an unrelated ePrint
+(arXiv 2509.19861, an NLP lab paper) that passed the old rule on the year token "2025" plus one other
+term. The live artifact in .cache/scout-20261212.json is superseded by the re-run after this fix.
+
+--- raw pytest output below (unmodified) ---
+...........FF................                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_year_tokens_are_not_topic_terms _____________________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-57/test_year_tokens_are_not_topic0')
+
+    def test_year_tokens_are_not_topic_terms(io, tmp_path):
+        tokens = scout._tokens("Printing United 2025 | Konica Minolta (Highlights)")
+    
+>       assert "2025" not in tokens
+E       AssertionError: assert '2025' not in ['printing', 'united', '2025', 'konica', 'minolta', 'highlights']
+
+tests/test_cf_scout.py:444: AssertionError
+__________________ test_relevance_needs_half_the_topic_terms ___________________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-57/test_relevance_needs_half_the_0')
+
+    def test_relevance_needs_half_the_topic_terms(io, tmp_path):
+        tokens = scout._tokens("Printing United 2025 | Konica Minolta (Highlights)")
+        thin = "United printing output rose this year."
+    
+>       assert scout._relevant(thin, "Printing news", tokens, set()) is False
+E       AssertionError: assert True is False
+E        +  where True = <function _relevant at 0x107c3f1a0>('United printing output rose this year.', 'Printing news', ['printing', 'united', '2025', 'konica', 'minolta', 'highlights'], set())
+E        +    where <function _relevant at 0x107c3f1a0> = scout._relevant
+E        +    and   set() = set()
+
+tests/test_cf_scout.py:452: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_scout.py::test_year_tokens_are_not_topic_terms - Asserti...
+FAILED tests/test_cf_scout.py::test_relevance_needs_half_the_topic_terms - As...
+2 failed, 27 passed in 0.14s
+RC=1

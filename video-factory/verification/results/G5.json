@@ -1,0 +1,47 @@
+{
+  "gate": "G5",
+  "name": "Encoded output verification",
+  "at": "2026-11-06T18:12Z",
+  "status": "PASS",
+  "file": "episodes/retry-loop-pilot/artifacts/final.mp4",
+  "measured": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "video_duration_s": 63.6,
+    "audio_duration_s": 63.594,
+    "container_duration_s": 63.6,
+    "audio_sample_rate": 48000,
+    "audio_channels": 1,
+    "size_bytes": 13701958,
+    "bit_rate_kbps": 1724,
+    "black_frame_runs": [],
+    "loudness": {
+      "input_i": -15.24,
+      "input_tp": -2.37,
+      "input_lra": 2.1
+    },
+    "keyframes": [
+      "verification/keyframes/pilot-t03.0.png",
+      "verification/keyframes/pilot-t25.0.png",
+      "verification/keyframes/pilot-t48.0.png",
+      "verification/keyframes/pilot-t61.0.png"
+    ]
+  },
+  "checks": {
+    "resolution_1920x1080": true,
+    "fps_30": true,
+    "codec_h264": true,
+    "pix_fmt_yuv420p": true,
+    "duration_in_range": true,
+    "audio_present_48k": true,
+    "av_timestamp_agreement": true,
+    "no_black_frames": true,
+    "loudness_in_spec": true,
+    "keyframes_extracted": true
+  },
+  "negative_controls_reference": "clipped/undersized/contrast and resolution controls are exercised in G5-negative.json",
+  "blockers": []
+}

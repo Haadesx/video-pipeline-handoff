@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin:0; background:#0B0D10; width:1920px; height:1080px; overflow:hidden; }
+  .wrap { position:absolute; inset:0; }
+  .label { position:absolute; font: 600 72px/1.3 system-ui, sans-serif; color:#fff; }
+  .a { left:300px; top:300px; }
+  .b { left:360px; top:360px; }   /* deliberately on top of .a */
+</style></head>
+<body>
+<div class="wrap">
+  <div class="label a">retries climbing</div>
+  <div class="label b">sixteen dollars</div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+  // A 2 s timeline so the gate has something to seek; the overlap is static.
+  const tl = gsap.timeline();
+  tl.to(".a", { opacity: 1, duration: 2, ease: "none" }, 0);
+</script>
+</body></html>

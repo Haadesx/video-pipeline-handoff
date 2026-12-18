@@ -1,0 +1,4 @@
+/* Local font faces (latin subset) — vendored for offline, deterministic renders.
+   Google serves variable fonts: one file per family, weight range declared here. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: block; src: url('Inter-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('JetBrainsMono-latin.woff2') format('woff2'); }

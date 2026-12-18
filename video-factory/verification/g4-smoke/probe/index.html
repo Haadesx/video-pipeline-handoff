@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>g4-smoke</title>
+    <link rel="stylesheet" href="./vendor/fonts/local.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #0B0D10;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #F2F5F8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+/* A timed scene. The fill lives on this child, never on the composition root:
+   the producer's frame compositing drops a root-level background. */
+.clip { position: absolute; inset: 0; }
+.vf-bg {
+  position: absolute; inset: 0;
+  background-color: #0B0D10;
+  background-image: linear-gradient(180deg, #0E1218 0%, #0B0D10 62%);
+}
+.vf-bg::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, rgba(76,194,255,0.55) 0%, rgba(42,49,58,0) 55%);
+}
+
+/* Ordinary component layer: the 96 px outer margin. */
+.vf-layer { position: absolute; inset: 0; padding: 96px; display: flex; }
+.vf-layer--primary { z-index: 1; }
+/* Extra layers sit above the primary, in the band above the caption plate. */
+.vf-layer--extra { inset: 96px 96px 250px 96px; padding: 0; z-index: 2; }
+
+/* A component fills its layer. */
+.vf-c { position: relative; width: 100%; height: 100%; display: flex; }
+
+.vf-c--term { flex-direction: row; align-items: stretch; gap: 72px; }
+.vf-term-window {
+  flex: 0 0 63%; display: flex; flex-direction: column;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 20px; overflow: hidden;
+}
+.vf-term-bar { display: flex; align-items: center; gap: 20px; padding: 20px 28px;
+  border-bottom: 1px solid #2A313A; }
+.vf-term-dots { display: flex; gap: 10px; }
+.vf-term-dots i { display: block; width: 14px; height: 14px; border-radius: 50%;
+  background: #2A313A; }
+.vf-term-title { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-shell { margin-left: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px;
+  color: #9AA7B4; }
+.vf-term-body { padding: 26px 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.vf-term-line { display: flex; align-items: baseline; gap: 18px; }
+.vf-term-time { flex: 0 0 auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-mark { flex: 0 0 12px; display: block; width: 12px; height: 12px;
+  border-radius: 3px; background: #9AA7B4; transform: translateY(-2px); }
+.vf-term-line[data-kind="ok"] .vf-term-mark { background: #54D6A0; }
+.vf-term-line[data-kind="fail"] .vf-term-mark { background: #FF6B6B; }
+.vf-term-line[data-kind="warn"] .vf-term-mark { background: #FFB454; }
+.vf-term-line[data-kind="info"] .vf-term-mark { background: #4CC2FF; }
+.vf-term-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px;
+  color: #F2F5F8; letter-spacing: -0.01em; }
+.vf-term-aside { flex: 1 1 auto; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start; gap: 12px; }
+.vf-term-counter-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #9AA7B4; }
+.vf-term-counter { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 200px; font-weight: 700;
+  line-height: 0.95; letter-spacing: -0.05em; color: #4CC2FF;
+  font-variant-numeric: tabular-nums; }
+.vf-term-counter-rule { width: 168px; height: 4px; border-radius: 2px;
+  background: #2A313A; }
+
+.vf-c--chart { flex-direction: column; gap: 18px; }
+.vf-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.vf-chart-title { font-size: 56px; font-weight: 600; letter-spacing: -0.02em;
+  color: #F2F5F8; }
+.vf-chart-legend { display: flex; gap: 30px; list-style: none; }
+.vf-chart-key { display: flex; align-items: center; gap: 12px; font-size: 38px;
+  color: #9AA7B4; }
+.vf-chart-key i { display: block; width: 24px; height: 6px; border-radius: 3px; }
+.vf-chart-body { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+.vf-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vf-chart-rule { stroke: #2A313A; stroke-width: 2; }
+.vf-chart-tick { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; fill: #9AA7B4; }
+.vf-chart-value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px; font-weight: 600;
+  font-variant-numeric: tabular-nums; }
+.vf-chart-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.vf-chart-x { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; color: #9AA7B4; }
+.vf-chart-note { font-size: 38px; color: #9AA7B4; }
+
+.vf-c--flow { position: relative; }
+.vf-flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vf-flow-node {
+  position: absolute; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 8px; padding: 18px 24px;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 16px;
+}
+.vf-flow-index { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 24px; letter-spacing: 0.14em;
+  color: #9AA7B4; }
+.vf-flow-label { font-size: 44px; font-weight: 600; letter-spacing: -0.015em;
+  line-height: 1.1; color: #F2F5F8; }
+.vf-flow-node--terminal { border-color: #FFB454; border-width: 2px; }
+.vf-flow-badge { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #FFB454; }
+.vf-flow-edge { fill: none; stroke: #3B444F; stroke-width: 4; stroke-linecap: round; }
+.vf-flow-edge-label { font-size: 30px; fill: #9AA7B4; }
+
+.vf-c--ktext { flex-direction: column; justify-content: center; align-items: flex-start; }
+.vf-c--ktext--extra { justify-content: flex-end; align-items: center; }
+.vf-ktext-lines { display: flex; flex-direction: column; gap: 20px; max-width: 100%; }
+.vf-ktext-line { font-size: 132px; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.06; color: #F2F5F8; }
+.vf-ktext-line:last-child { color: #4CC2FF; }
+.vf-ktext--n1 .vf-ktext-line { font-size: 132px; }
+.vf-ktext--n2 .vf-ktext-line { font-size: 104px; }
+.vf-ktext--n3 .vf-ktext-line { font-size: 84px; }
+.vf-ktext-word { display: inline-block; }
+
+.vf-caption {
+  position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px 40px; border-radius: 14px;
+  background: rgba(11, 13, 16, 0.82); border: 1px solid #2A313A;
+}
+.vf-cue {
+  opacity: 0; visibility: hidden;
+  font-size: 44px; font-weight: 500; line-height: 1.25;
+  color: #F2F5F8; text-align: center; max-width: 1400px;
+}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920"
+      data-height="1080" data-duration="6" data-fps="30">
+      <section id="clip-scene-01" class="clip" data-start="0" data-duration="2" data-track-index="1">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--term" id="scene-01-0-root" data-component="TerminalPanel">
+            <div class="vf-term-window" id="scene-01-0-window">
+              <div class="vf-term-bar">
+                <span class="vf-term-dots"><i></i><i></i><i></i></span>
+                <span class="vf-term-title">agent-runner — retry log</span>
+                <span class="vf-term-shell">bash</span>
+              </div>
+              <div class="vf-term-body">
+              <div class="vf-term-line" id="scene-01-0-line-0" data-kind="ok">
+                <span class="vf-term-time">00:01.0</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">attempt 1 finished in 240 ms</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-1" data-kind="warn">
+                <span class="vf-term-time">00:02.4</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">attempt 2 timed out after 2.0 s</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-2" data-kind="fail">
+                <span class="vf-term-time">00:04.9</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">attempt 3 returned 503</span>
+              </div>
+              </div>
+            </div>
+            <div class="vf-term-aside" id="scene-01-0-aside">
+              <div class="vf-term-counter-label">retries this hour</div>
+              <span class="vf-term-counter" id="scene-01-0-counter" data-counter-to="47"
+                style="font-size: 200px">47</span>
+              <div class="vf-term-counter-rule"></div>
+            </div>
+          </div>
+          <div class="vf-caption" id="scene-01-0-caption">
+            <div class="vf-cue" id="scene-01-0-cue-0">The job fails.</div>
+            <div class="vf-cue" id="scene-01-0-cue-1">It tries again.</div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-scene-02" class="clip" data-start="2" data-duration="2" data-track-index="2">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--chart" id="scene-02-0-root" data-component="MetricLineChart">
+            <div class="vf-chart-head">
+              <h2 class="vf-chart-title">Cost per finished job</h2>
+              <ul class="vf-chart-legend">
+            <li class="vf-chart-key" data-key="0" style="color: #9AA7B4"><i style="background: #FF6B6B"></i>unbounded retry</li>
+            <li class="vf-chart-key" data-key="1" style="color: #9AA7B4"><i style="background: #54D6A0"></i>bounded retry</li>
+              </ul>
+            </div>
+            <div class="vf-chart-body">
+              <svg class="vf-chart-svg" viewBox="0 0 1728 520"
+                preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <line class="vf-chart-rule" x1="96" y1="46.00" x2="1538" y2="46.00" />
+              <text class="vf-chart-tick" x="72" y="54.00" text-anchor="end">20.6</text>
+              <line class="vf-chart-rule" x1="96" y1="194.00" x2="1538" y2="194.00" />
+              <text class="vf-chart-tick" x="72" y="202.00" text-anchor="end">13.3</text>
+              <line class="vf-chart-rule" x1="96" y1="342.00" x2="1538" y2="342.00" />
+              <text class="vf-chart-tick" x="72" y="350.00" text-anchor="end">5.9</text>
+              <line class="vf-chart-rule" x1="96" y1="490.00" x2="1538" y2="490.00" />
+              <text class="vf-chart-tick" x="72" y="498.00" text-anchor="end">-1.4</text>
+              <polyline class="vf-chart-line" id="scene-02-0-line-0" data-series="0" points="96.00,441.44 456.50,409.17 817.00,332.53 1177.50,223.63 1538.00,94.56" fill="none" stroke="#FF6B6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1490.00" stroke-dashoffset="0" data-old="1490.00" />
+              <polyline class="vf-chart-line" id="scene-02-0-line-1" data-series="1" points="96.00,441.44 456.50,439.42 817.00,438.41 1177.50,437.40 1538.00,437.81" fill="none" stroke="#54D6A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1442.01" stroke-dashoffset="0" data-old="1442.01" />
+              <text class="vf-chart-value" id="scene-02-0-value-0" x="1564.00" y="106.56" fill="#FF6B6B" text-anchor="start">18.2</text>
+              <text class="vf-chart-value" id="scene-02-0-value-1" x="1564.00" y="449.81" fill="#54D6A0" text-anchor="start">1.2</text>
+              </svg>
+            </div>
+            <div class="vf-chart-foot">
+              <span class="vf-chart-x">hours since deploy</span>
+              <span class="vf-chart-note" id="scene-02-0-note">illustrative data — not measured</span>
+            </div>
+          </div>
+          <div class="vf-caption" id="scene-02-0-caption">
+            <div class="vf-cue" id="scene-02-0-cue-0">Every retry is billed.</div>
+            <div class="vf-cue" id="scene-02-0-cue-1">Nobody is watching.</div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-scene-03" class="clip" data-start="4" data-duration="2" data-track-index="3">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="scene-03-0-root" data-component="FlowDiagram"
+            data-terminal="stop">
+            <svg class="vf-flow-svg" viewBox="0 0 1728 888"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="scene-03-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <path class="vf-flow-edge" id="scene-03-0-edge-0" d="M 372.00 372.96 C 396.00 328.96, 428.00 328.96, 452.00 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="0" data-old="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-1" d="M 824.00 372.96 C 848.00 328.96, 880.00 328.96, 904.00 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="0" data-old="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-2" d="M 1276.00 372.96 C 1300.00 328.96, 1332.00 328.96, 1356.00 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="0" data-old="108.64" />
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-0" x="412.00" y="244.96" text-anchor="middle">on failure</text>
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-1" x="864.00" y="244.96" text-anchor="middle">each attempt billed</text>
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-2" x="1316.00" y="244.96" text-anchor="middle">cap hit</text>
+            </svg>
+            <div class="vf-flow-node" id="scene-03-0-node-0" data-node="attempt" style="left: 0.00px; top: 284.96px; width: 372.00px; height: 176.00px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label">attempt</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-1" data-node="retry" style="left: 452.00px; top: 284.96px; width: 372.00px; height: 176.00px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label">bounded retry</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-2" data-node="spend" style="left: 904.00px; top: 284.96px; width: 372.00px; height: 176.00px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label">spend limit</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="scene-03-0-node-3" data-node="stop" style="left: 1356.00px; top: 284.96px; width: 372.00px; height: 176.00px">
+              <span class="vf-flow-index">04</span>
+              <span class="vf-flow-label">stop / escalate</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+          </div>
+          <div class="vf-caption" id="scene-03-0-caption">
+            <div class="vf-cue" id="scene-03-0-cue-0">Bounds stop the loop.</div>
+            <div class="vf-cue" id="scene-03-0-cue-1">Then it escalates.</div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--extra" data-vf-layer="1">
+          <div class="vf-c vf-c--ktext vf-ktext--n1 vf-c--ktext--extra" id="scene-03-1-root"
+            data-component="KineticText">
+            <div class="vf-ktext-lines">
+              <div class="vf-ktext-line" id="scene-03-1-line-0" aria-label="Bounded. Visible. Cheap."><span class="vf-ktext-word">Bounded.</span> <span class="vf-ktext-word">Visible.</span> <span class="vf-ktext-word">Cheap.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+
+        tl.from("#scene-01-0-window", { y: 26, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+        tl.from("#scene-01-0-aside", { y: 18, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.15);
+        tl.from("#scene-01-0-line-0", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+        tl.from("#scene-01-0-line-1", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.52);
+        tl.from("#scene-01-0-line-2", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.74);
+        var vf_scene_01_0_counter = { v: 0 };
+        tl.fromTo(vf_scene_01_0_counter, { v: 0 }, { v: 47, duration: 1.2, ease: "power2.out", onUpdate: function () { document.getElementById("scene-01-0-counter").textContent = String(Math.round(vf_scene_01_0_counter.v)); } }, 0.45);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 1 }, 0.2);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 0 }, 1);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 1 }, 1);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 0 }, 1.9);
+        tl.fromTo("#scene-02-0-line-0", { strokeDashoffset: 1490.00 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 2.35);
+        var vf_scene_02_0_value_0 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_0, { v: 0 }, { v: 18.2, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-0").textContent = (vf_scene_02_0_value_0.v).toFixed(1); } }, 2.35);
+        tl.fromTo("#scene-02-0-line-1", { strokeDashoffset: 1442.01 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 2.53);
+        var vf_scene_02_0_value_1 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_1, { v: 0 }, { v: 1.18, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-1").textContent = (vf_scene_02_0_value_1.v).toFixed(1); } }, 2.53);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 1 }, 2.2);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 0 }, 3);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 1 }, 3);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 0 }, 3.9);
+        tl.from("#scene-03-0-node-0", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, 4.05);
+        tl.from("#scene-03-0-node-1", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, 4.39);
+        tl.from("#scene-03-0-node-2", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, 4.73);
+        tl.from("#scene-03-0-node-3", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, 5.07);
+                tl.from("#scene-03-0-edge-label-0", { y: 10, duration: 0.35, ease: "power2.out" }, 4.34);
+                tl.from("#scene-03-0-edge-label-1", { y: 10, duration: 0.35, ease: "power2.out" }, 4.68);
+                tl.from("#scene-03-0-edge-label-2", { y: 10, duration: 0.35, ease: "power2.out" }, 5.02);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 1 }, 4.2);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 0 }, 5);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 1 }, 5);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 0 }, 5.9);
+        tl.from("#scene-03-1-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 4.12);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

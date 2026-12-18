@@ -1,0 +1,62 @@
+{
+  "model": {
+    "name": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "key_cmd": [
+      "echo",
+      "{\"access_token\": \"REDACTED\"}"
+    ],
+    "headers": {
+      "x-opencode-session": "shorts-factory",
+      "x-opencode-plugin": "opencode-console/0.1.16",
+      "User-Agent": "HermesAgent/0.23.4"
+    },
+    "parallel": 8,
+    "double_price": {
+      "utc_hours": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "days": "Monday to Friday",
+      "source": "opencode.ai/zen/go/v1/models, cost.multipliers, read 2026-12-16"
+    },
+    "usd_per_million": {
+      "input": 0.15,
+      "cached": 0.003,
+      "output": 0.6,
+      "source": "models.dev, opencode-go, deepseek-v4.1-flash, read 2026-12-15"
+    }
+  },
+  "usd_per_film": 0.5,
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.88,
+    "python": "/Volumes/Auxilary/Hermes/video-factory/.venvs/tts/bin/python",
+    "model": "/Volumes/Auxilary/Hermes/video-factory/.cache/hyperframes/tts/models/kokoro-v1.0.onnx",
+    "voices": "/Volumes/Auxilary/Hermes/video-factory/.cache/hyperframes/tts/voices/voices-v1.0.bin",
+    "whisper": "/opt/homebrew/bin/whisper-cli",
+    "whisper_model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin"
+  },
+  "search": {
+    "python": "/Users/vareshpatel/.hermes/hermes-agent/venv/bin/python",
+    "hermes": "/Users/vareshpatel/.hermes/hermes-agent",
+    "engines": [
+      "exa",
+      "parallel",
+      "keenable",
+      "firecrawl"
+    ]
+  },
+  "art": {
+    "takes": 3,
+    "rounds": 3,
+    "good": 8,
+    "browsers": 4
+  },
+  "ready_at": 7
+}

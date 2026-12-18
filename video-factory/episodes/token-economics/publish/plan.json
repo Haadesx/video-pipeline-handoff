@@ -1,0 +1,8 @@
+{
+  "status": "SKIPPED_BY_POLICY",
+  "reason": "SKIPPED_BY_POLICY: publishing disabled for channel",
+  "channel": "tech-explainers",
+  "slug": "token-economics",
+  "upload": false,
+  "planned_at": "2026-12-03T05:32:32+00:00"
+}

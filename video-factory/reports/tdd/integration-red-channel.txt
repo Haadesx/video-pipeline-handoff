@@ -1,0 +1,36 @@
+$ env -u PYTHONPATH python3 -m pytest tests/test_cf_pilot_integration.py::test_cli_pilot_refuses_an_envelope_captured_for_another_channel -o addopts='' -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_cli_pilot_refuses_an_envelope_captured_for_another_channel ________
+
+factory = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-134/test_cli_pilot_refuses_an_enve0/factory')
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-134/test_cli_pilot_refuses_an_enve0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1107bbfb0>
+capsys = <_pytest.capture.CaptureFixture object at 0x1107d0230>
+
+    def test_cli_pilot_refuses_an_envelope_captured_for_another_channel(factory, tmp_path, monkeypatch, capsys):
+        calls, scout, llm, source = happy_pilot(
+            factory, tmp_path, monkeypatch, document=dict(ENVELOPE, channel="another-channel")
+        )
+    
+        rc = cli.main(["pilot", "demo", "--research", str(source)])
+    
+>       assert rc == 3
+E       assert 0 == 3
+
+tests/test_cf_pilot_integration.py:705: AssertionError
+----------------------------- Captured stdout call -----------------------------
+script: 5 beats, 90 words
+factcheck: independently extracted 3 claims
+factcheck: re-fetched 2 research source(s)
+factcheck: claim-01 -> supported
+factcheck: hook -> not_checkable
+factcheck: payoff -> not_checkable
+factcheck: x2 -> supported
+factcheck: x3 -> supported
+pilot demo: 8 executed, 0 reused
+request: /Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-134/test_cli_pilot_refuses_an_enve0/factory/episodes/demo/approval/request.json
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot_integration.py::test_cli_pilot_refuses_an_envelope_captured_for_another_channel
+1 failed in 0.17s
+EXIT=1

@@ -1,0 +1,466 @@
+RED artifact — tests written before src/contentfactory/cut_review.py existed
+command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cut_review.py -q
+exit: 1
+capture: 27 failed, 3 passed, 0 skipped (30 collected)
+first real assertion failure: tests/test_cf_cut_review.py:317
+    assert completed.returncode == 0, completed.stderr
+    AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+    assert 1 == 0
+admission: the module under test did not exist at capture time, so these are consumer-path
+assertion failures whose message is the missing module. That proves the tests bite on the
+real command path. It does not prove authorship order beyond the module being absent from
+the tree when this file was produced.
+---
+FFFFFFFFFFFFFFFFFFFFFFFFFFF....                                          [100%]
+=================================== FAILURES ===================================
+_____________ test_clear_case_writes_report_sheets_and_exits_zero ______________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_clear_case_writes_repo.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_clear_case_writes_report_0/episode/qa/review.json'))
+
+    def test_clear_case_writes_report_sheets_and_exits_zero(cleared):
+        episode, beat_ids, review_path = cleared
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:317: AssertionError
+_____________ test_beat_table_attaches_script_visual_and_narration _____________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_beat_table_attaches_sc.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_beat_table_attaches_scrip0/episode/qa/review.json'))
+
+    def test_beat_table_attaches_script_visual_and_narration(cleared):
+        episode, beat_ids, review_path = cleared
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:339: AssertionError
+_________________ test_missing_review_file_holds_and_exits_two _________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_missing_review_file_ho.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_missing_review_file_holds0/episode/qa/review.json'))
+
+    def test_missing_review_file_holds_and_exits_two(cleared):
+        episode, beat_ids, review_path = cleared
+        review_path.unlink()
+        completed = run_cli(episode)
+>       assert completed.returncode == 2, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:356: AssertionError
+___________________ test_default_review_location_is_honoured ___________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_default_review_locatio.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_default_review_location_i0/episode/qa/review.json'))
+
+    def test_default_review_location_is_honoured(cleared):
+        episode, beat_ids, review_path = cleared
+        shutil.move(review_path, episode / "qa" / "cut-review-review.json")
+        completed = run_cli(episode)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:364: AssertionError
+_______________________ test_malformed_review_json_holds _______________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_malformed_review_json_.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_malformed_review_json_hol0/episode/qa/review.json'))
+
+    def test_malformed_review_json_holds(cleared):
+        episode, beat_ids, review_path = cleared
+        review_path.write_text('{"schema": 1, "beats": [', encoding="utf-8")
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:372: AssertionError
+___________________ test_partial_review_missing_a_beat_holds ___________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_partial_review_missing.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_partial_review_missing_a_0/episode/qa/review.json'))
+
+    def test_partial_review_missing_a_beat_holds(cleared):
+        episode, beat_ids, review_path = cleared
+        write_json(review_path, build_review(episode, beat_ids, drop=("beat-02",)))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:380: AssertionError
+_________________ test_review_bound_to_other_video_bytes_holds _________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_review_bound_to_other_.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_review_bound_to_other_vid0/episode/qa/review.json'))
+
+    def test_review_bound_to_other_video_bytes_holds(cleared):
+        episode, beat_ids, review_path = cleared
+        payload = build_review(episode, beat_ids)
+        payload["video_sha256"] = "0" * 64
+        write_json(review_path, payload)
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:392: AssertionError
+___________________ test_review_bound_to_other_inputs_holds ____________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_review_bound_to_other_.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_review_bound_to_other_inp0/episode/qa/review.json'))
+
+    def test_review_bound_to_other_inputs_holds(cleared):
+        episode, beat_ids, review_path = cleared
+        payload = build_review(episode, beat_ids)
+        payload["inputs_sha256"] = "f" * 64
+        write_json(review_path, payload)
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:402: AssertionError
+_______________________ test_reviewer_hold_verdict_holds _______________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_reviewer_hold_verdict_.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_reviewer_hold_verdict_hol0/episode/qa/review.json'))
+
+    def test_reviewer_hold_verdict_holds(cleared):
+        episode, beat_ids, review_path = cleared
+        write_json(review_path, build_review(episode, beat_ids, verdict="hold"))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:410: AssertionError
+______________________ test_replaced_video_after_qa_holds ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_replaced_video_after_qa_h0')
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_replaced_video_after_q.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_replaced_video_after_qa_h0/episode/qa/review.json'))
+
+    def test_replaced_video_after_qa_holds(tmp_path, cleared):
+        episode, beat_ids, review_path = cleared
+        make_clip(episode / "artifacts" / "final.mp4", seconds=2.4, lufs=-13.0)
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:418: AssertionError
+_____________________ test_failed_required_qa_check_holds ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_failed_required_qa_check_0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_failed_required_qa_check_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        build_qa(episode, statuses={"loudness": "fail"})
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:430: AssertionError
+________ test_collision_skip_with_verified_compose_evidence_is_accepted ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_collision_skip_with_verif0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_collision_skip_with_verified_compose_evidence_is_accepted(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        build_qa(episode, skipped=("text_collisions",))
+        write_json(episode / "qa" / "collision-gate.json", {
+            "gate": "collision", "status": "PASS", "samples": 120,
+            "max_text_fragments": 26, "failures": [],
+        })
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:444: AssertionError
+__________________ test_collision_skip_without_evidence_holds __________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_collision_skip_without_ev0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_collision_skip_without_evidence_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        build_qa(episode, skipped=("text_collisions",))
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:454: AssertionError
+__________________ test_failed_fact_holds_but_stays_editorial __________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_failed_fact_holds_but_sta0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_failed_fact_holds_but_stays_editorial(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        write_json(episode / "factcheck.json", {
+            "pass": False,
+            "claims": [{"id": "claim-01", "text": "a claim", "verdict": "unsupported"}],
+            "sources": [],
+        })
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:468: AssertionError
+_________________________ test_misaligned_timings_hold _________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_misaligned_timings_hold0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_misaligned_timings_hold(tmp_path, base_clip):
+        def mutate(timings):
+            timings["scenes"][1]["start_frame"] = 25
+    
+        episode, beat_ids = write_episode(tmp_path, base_clip, timings_mutate=mutate)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:483: AssertionError
+_____________________ test_scene_without_script_beat_holds _____________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_scene_without_script_beat0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_scene_without_script_beat_holds(tmp_path, base_clip):
+        def mutate(scenes):
+            scenes["scenes"].append({
+                "id": "beat-04",
+                "component": "KineticText",
+                "narration": "scenes/beat-04.txt",
+                "props": {"lines": ["stray"]},
+            })
+    
+        episode, beat_ids = write_episode(tmp_path, base_clip, scenes_mutate=mutate)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:500: AssertionError
+_________________________ test_missing_factcheck_holds _________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_missing_factcheck_holds0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_missing_factcheck_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        (episode / "factcheck.json").unlink()
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:510: AssertionError
+______________________ test_missing_narration_audio_holds ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_missing_narration_audio_h0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_missing_narration_audio_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip, narration_files=True)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:519: AssertionError
+___________________________ test_wrong_aspect_holds ____________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_wrong_aspect_holds0')
+
+    def test_wrong_aspect_holds(tmp_path):
+        clip = make_clip(tmp_path / "landscape.mp4", width=480, height=270)
+        episode, beat_ids = write_episode(tmp_path, clip)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:529: AssertionError
+_____________________________ test_wrong_fps_holds _____________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_wrong_fps_holds0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_wrong_fps_holds(tmp_path, base_clip):
+        clip = make_clip(tmp_path / "fps24.mp4", fps=24)
+        episode, beat_ids = write_episode(tmp_path, clip, fps=30)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:539: AssertionError
+___________________________ test_missing_audio_holds ___________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_missing_audio_holds0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_missing_audio_holds(tmp_path, base_clip):
+        clip = make_clip(tmp_path / "silent.mp4", audio=False)
+        episode, beat_ids = write_episode(tmp_path, clip)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:549: AssertionError
+___________________________ test_blank_opening_holds ___________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_blank_opening_holds0')
+
+    def test_blank_opening_holds(tmp_path):
+        clip = make_clip(tmp_path / "black-lead.mp4", lead_black=0.5)
+        episode, beat_ids = write_episode(tmp_path, clip)
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:559: AssertionError
+______________________ test_qa_measurement_mismatch_holds ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_qa_measurement_mismatch_h0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_qa_measurement_mismatch_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        build_qa(episode, measured={"fps": 24.0, "width": 720})
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:569: AssertionError
+_____________________ test_unsupported_aspect_value_holds ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_unsupported_aspect_value_0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_unsupported_aspect_value_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip, aspect="4:3")
+        review_path = episode / "qa" / "review.json"
+        write_json(review_path, build_review(episode, beat_ids))
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:578: AssertionError
+______________ test_empty_episode_dir_holds_with_missing_evidence ______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_empty_episode_dir_holds_w0')
+
+    def test_empty_episode_dir_holds_with_missing_evidence(tmp_path):
+        episode = tmp_path / "empty"
+        episode.mkdir()
+        completed = run_cli(episode)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:586: AssertionError
+________________________ test_invalid_json_input_holds _________________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_invalid_json_input_holds0')
+base_clip = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/cut-review-clip0/final.mp4')
+
+    def test_invalid_json_input_holds(tmp_path, base_clip):
+        episode, beat_ids = write_episode(tmp_path, base_clip)
+        (episode / "build" / "timings.json").write_text("{not json", encoding="utf-8")
+        review_path = episode / "qa" / "review.json"
+        review_path.write_text("{}", encoding="utf-8")
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:598: AssertionError
+_____________________ test_muted_sheet_masks_caption_band ______________________
+
+cleared = (PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_muted_sheet_masks_capt.../Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-221/test_muted_sheet_masks_caption0/episode/qa/review.json'))
+
+    def test_muted_sheet_masks_caption_band(cleared):
+        episode, beat_ids, review_path = cleared
+        completed = run_cli(episode, review_path)
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '-m', 'contentfactory.cut_rev..., stderr='/Library/Frameworks/Python.framework/Versions/3.12/bin/python3: No module named contentfactory.cut_review\n').returncode
+
+tests/test_cf_cut_review.py:605: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_cut_review.py::test_clear_case_writes_report_sheets_and_exits_zero
+FAILED tests/test_cf_cut_review.py::test_beat_table_attaches_script_visual_and_narration
+FAILED tests/test_cf_cut_review.py::test_missing_review_file_holds_and_exits_two
+FAILED tests/test_cf_cut_review.py::test_default_review_location_is_honoured
+FAILED tests/test_cf_cut_review.py::test_malformed_review_json_holds - Assert...
+FAILED tests/test_cf_cut_review.py::test_partial_review_missing_a_beat_holds
+FAILED tests/test_cf_cut_review.py::test_review_bound_to_other_video_bytes_holds
+FAILED tests/test_cf_cut_review.py::test_review_bound_to_other_inputs_holds
+FAILED tests/test_cf_cut_review.py::test_reviewer_hold_verdict_holds - Assert...
+FAILED tests/test_cf_cut_review.py::test_replaced_video_after_qa_holds - Asse...
+FAILED tests/test_cf_cut_review.py::test_failed_required_qa_check_holds - Ass...
+FAILED tests/test_cf_cut_review.py::test_collision_skip_with_verified_compose_evidence_is_accepted
+FAILED tests/test_cf_cut_review.py::test_collision_skip_without_evidence_holds
+FAILED tests/test_cf_cut_review.py::test_failed_fact_holds_but_stays_editorial
+FAILED tests/test_cf_cut_review.py::test_misaligned_timings_hold - AssertionE...
+FAILED tests/test_cf_cut_review.py::test_scene_without_script_beat_holds - As...
+FAILED tests/test_cf_cut_review.py::test_missing_factcheck_holds - AssertionE...
+FAILED tests/test_cf_cut_review.py::test_missing_narration_audio_holds - Asse...
+FAILED tests/test_cf_cut_review.py::test_wrong_aspect_holds - AssertionError:...
+FAILED tests/test_cf_cut_review.py::test_wrong_fps_holds - AssertionError: as...
+FAILED tests/test_cf_cut_review.py::test_missing_audio_holds - AssertionError...
+FAILED tests/test_cf_cut_review.py::test_blank_opening_holds - AssertionError...
+FAILED tests/test_cf_cut_review.py::test_qa_measurement_mismatch_holds - Asse...
+FAILED tests/test_cf_cut_review.py::test_unsupported_aspect_value_holds - Ass...
+FAILED tests/test_cf_cut_review.py::test_empty_episode_dir_holds_with_missing_evidence
+FAILED tests/test_cf_cut_review.py::test_invalid_json_input_holds - Assertion...
+FAILED tests/test_cf_cut_review.py::test_muted_sheet_masks_caption_band - Ass...

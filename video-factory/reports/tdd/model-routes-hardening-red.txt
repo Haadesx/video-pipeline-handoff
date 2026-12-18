@@ -1,0 +1,33 @@
+# RED - non-string llm.routes keys (hardening test, added after the first GREEN)
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_model_routes.py -o addopts='' -q -k "non_string" --tb=short
+# exit code: 1
+# failure: TypeError: sequence item 0: expected str instance, int found (unsupported override join)
+# then fixed by stringifying unknown keys; focused suite re-run green afterwards.
+
+--- raw pytest output below (unmodified) ---
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_plan_rejects_non_string_stage_keys ____________________
+tests/test_cf_model_routes.py:315: in test_plan_rejects_non_string_stage_keys
+    model_routes.plan(cfg)
+src/contentfactory/model_routes.py:241: in plan
+    _check_table(table)
+src/contentfactory/model_routes.py:102: in _check_table
+    f"llm.routes: unknown stage key(s) {', '.join(unknown)}; "
+                                        ^^^^^^^^^^^^^^^^^^
+E   TypeError: sequence item 0: expected str instance, int found
+___________________ test_plan_rejects_non_string_route_keys ____________________
+tests/test_cf_model_routes.py:321: in test_plan_rejects_non_string_route_keys
+    model_routes.plan(cfg)
+src/contentfactory/model_routes.py:241: in plan
+    _check_table(table)
+src/contentfactory/model_routes.py:106: in _check_table
+    _check_entry(str(key), value)
+src/contentfactory/model_routes.py:80: in _check_entry
+    f"llm.routes.{key}: unsupported override(s) {', '.join(unsupported)}; "
+                                                 ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: sequence item 0: expected str instance, int found
+=========================== short test summary info ============================
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_non_string_stage_keys
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_non_string_route_keys
+2 failed, 48 deselected in 0.15s

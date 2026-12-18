@@ -1,0 +1,1 @@
+An agent starts a job at nine. The first call fails, so it retries. The second fails, then the third. Nothing in the loop checks whether retrying can succeed. No error is ever terminal. The loop has no exit. Every attempt resends the same 8,000 token prompt. The retry counter climbs. Completed work stays at zero.

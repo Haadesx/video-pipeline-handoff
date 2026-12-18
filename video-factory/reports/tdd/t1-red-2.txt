@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_an_old_interrupted_stage_still_requires_force ______________
+
+config = Config(root=PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-8/test_an... 0, 'est_completion_tokens': 0}, 'REVIEW': {'provider': 'human', 'est_prompt_tokens': 0, 'est_completion_tokens': 0}}})
+episode = (PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-8/test_an_old_interr...14:29Z', 'schema': 1, 'slug': 'demo', 'spec': {'aspect': '16:9', 'duration_s': 75, 'fps': 30, 'preset': 'final'}, ...})
+fakes = <test_stages.FakeStages object at 0x108183fb0>
+
+    def test_an_old_interrupted_stage_still_requires_force(config, episode, fakes):
+        path, manifest = episode
+        mf.begin(path, manifest, "RENDER", provider="hyperframes")
+        manifest["stages"]["RENDER"]["started_at"] = "2020-01-01T00:00:00Z"
+        mf.save_manifest(path, manifest)
+        fakes.calls.clear()
+    
+>       with pytest.raises(st.IncompleteRun) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'videofactory.stages.IncompleteRun'>
+
+tests/test_stages.py:281: Failed
+=========================== short test summary info ============================
+FAILED tests/test_stages.py::test_an_old_interrupted_stage_still_requires_force

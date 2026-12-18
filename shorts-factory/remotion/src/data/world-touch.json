@@ -1,0 +1,182 @@
+{
+  "id": "touch-cutaway",
+  "title": "How a touchscreen feels your finger \u2014 cutaway world",
+  "fps": 30,
+  "durationFrames": 300,
+  "stage": [
+    1080,
+    1920
+  ],
+  "source": [
+    1152,
+    2048
+  ],
+  "baseScale": 0.9375,
+  "layers": [
+    {
+      "file": "world/touch/layer_0.png",
+      "center": 0.0123
+    },
+    {
+      "file": "world/touch/layer_1.png",
+      "center": 0.1802
+    },
+    {
+      "file": "world/touch/layer_2.png",
+      "center": 0.3582
+    },
+    {
+      "file": "world/touch/layer_3.png",
+      "center": 0.4599
+    },
+    {
+      "file": "world/touch/layer_4.png",
+      "center": 0.5786
+    },
+    {
+      "file": "world/touch/layer_5.png",
+      "center": 0.7727
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "from": 0,
+      "to": 108,
+      "cam": {
+        "from": {
+          "cx": 540,
+          "cy": 960,
+          "z": 1.0,
+          "px": 0,
+          "py": 0
+        },
+        "to": {
+          "cx": 540,
+          "cy": 950,
+          "z": 1.1,
+          "px": -36,
+          "py": 16
+        }
+      },
+      "callouts": [
+        {
+          "label": "COVER GLASS",
+          "anchor": [
+            550,
+            705
+          ],
+          "k": 0.75,
+          "at": 30,
+          "lx": 66,
+          "ly": 470
+        }
+      ],
+      "captions": [
+        {
+          "from": 10,
+          "to": 106,
+          "text": "A touchscreen is a stack of glass and light",
+          "em": "a stack"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": 108,
+      "to": 204,
+      "cam": {
+        "from": {
+          "cx": 540,
+          "cy": 950,
+          "z": 1.1,
+          "px": -36,
+          "py": 16
+        },
+        "to": {
+          "cx": 487,
+          "cy": 853,
+          "z": 1.45,
+          "px": -64,
+          "py": 28
+        }
+      },
+      "callouts": [
+        {
+          "label": "ELECTRODE GRID",
+          "anchor": [
+            350,
+            1100
+          ],
+          "k": 0.94,
+          "at": 16,
+          "lx": 70,
+          "ly": 1250
+        }
+      ],
+      "captions": [
+        {
+          "from": 2,
+          "to": 94,
+          "text": "The electrode grid senses your finger through the glass",
+          "em": "electrode grid"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": 204,
+      "to": 300,
+      "cam": {
+        "from": {
+          "cx": 487,
+          "cy": 853,
+          "z": 1.45,
+          "px": -64,
+          "py": 28
+        },
+        "to": {
+          "cx": 492,
+          "cy": 630,
+          "z": 1.58,
+          "px": 10,
+          "py": -10
+        }
+      },
+      "callouts": [
+        {
+          "label": "TOUCH = CHARGE",
+          "anchor": [
+            517,
+            607
+          ],
+          "k": 0.84,
+          "at": 12,
+          "lx": 636,
+          "ly": 430
+        }
+      ],
+      "captions": [
+        {
+          "from": 2,
+          "to": 94,
+          "text": "Your finger steals a little charge \u2014 the grid knows where",
+          "em": "charge"
+        }
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "type": "pulse",
+      "anchor": [
+        517,
+        607
+      ],
+      "k": 0.84,
+      "from": 216,
+      "to": 294,
+      "period": 26
+    }
+  ]
+}

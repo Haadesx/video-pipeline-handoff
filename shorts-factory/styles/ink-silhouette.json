@@ -1,0 +1,43 @@
+{
+ "id": "ink-silhouette",
+ "name": "Ink silhouette poster",
+ "medium": "2d-ink",
+ "renderer": "InkFilm",
+ "reference": "@codex_401 Kaali ma \u2014 experiments/ref-reel-ig-DhCm2Mrs5wp",
+ "palette": {
+  "paper": "#EFE7D4",
+  "ink": "#0E0C0B",
+  "accent": "#C63A22"
+ },
+ "motif": "red sun disc",
+ "prompt_suffix": "Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+ "negative": "text, letters, words, watermark, logo, grey tones, gradient, photorealistic, 3d, blurry, signature",
+ "type": {
+  "captions": "none",
+  "callout": "none",
+  "pills": "none"
+ },
+ "motion": {
+  "grammar": [
+   "cut",
+   "i2v-step"
+  ],
+  "cut_every_s": [
+   0.5,
+   1.5
+  ],
+  "step_fps": 12,
+  "i2v": true
+ },
+ "shots": {
+  "min": 18,
+  "max": 30,
+  "grammar": [
+   "macro insert",
+   "icon poster",
+   "wide horde",
+   "action diagonal",
+   "payoff tableau"
+  ]
+ }
+}

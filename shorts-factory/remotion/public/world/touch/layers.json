@@ -1,0 +1,52 @@
+{
+ "size": [
+  1152,
+  2048
+ ],
+ "n": 6,
+ "depth": "world/touch/depth.png",
+ "layers": [
+  {
+   "file": "world/touch/layer_0.png",
+   "lo": 0.0,
+   "hi": 0.034,
+   "center": 0.0123,
+   "cover": 0.147
+  },
+  {
+   "file": "world/touch/layer_1.png",
+   "lo": 0.034,
+   "hi": 0.2959,
+   "center": 0.1802,
+   "cover": 0.086
+  },
+  {
+   "file": "world/touch/layer_2.png",
+   "lo": 0.2959,
+   "hi": 0.4123,
+   "center": 0.3582,
+   "cover": 0.105
+  },
+  {
+   "file": "world/touch/layer_3.png",
+   "lo": 0.4123,
+   "hi": 0.5147,
+   "center": 0.4599,
+   "cover": 0.107
+  },
+  {
+   "file": "world/touch/layer_4.png",
+   "lo": 0.5147,
+   "hi": 0.6448,
+   "center": 0.5786,
+   "cover": 0.11
+  },
+  {
+   "file": "world/touch/layer_5.png",
+   "lo": 0.6448,
+   "hi": 1.0,
+   "center": 0.7727,
+   "cover": 0.099
+  }
+ ]
+}

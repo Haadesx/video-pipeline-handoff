@@ -1,0 +1,42 @@
+{
+  "_type": "playlist",
+  "id": "UCbeta000000000000000002/videos",
+  "entries": [
+    {
+      "id": "vidB1",
+      "title": "Bits are not bits",
+      "url": "https://www.youtube.com/watch?v=vidB1",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 30.0,
+      "view_count": 200
+    },
+    {
+      "id": "vidB2",
+      "title": "The 40 MHz myth",
+      "url": "https://www.youtube.com/watch?v=vidB2",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 35.0,
+      "view_count": 300
+    },
+    {
+      "id": "vidB3",
+      "title": "Airtime fairness in practice",
+      "url": "https://www.youtube.com/watch?v=vidB3",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 42.0,
+      "view_count": 400
+    },
+    {
+      "id": "vidB4",
+      "title": "Why your mesh node lies",
+      "url": "https://www.youtube.com/watch?v=vidB4",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 38.0,
+      "view_count": 1000
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "_type": "playlist",
+  "id": "ytsearch25:alpha query",
+  "title": "alpha query",
+  "entries": [
+    {
+      "id": "vidA1",
+      "title": "Why Wi-Fi airtime beats bandwidth",
+      "url": "https://www.youtube.com/watch?v=vidA1",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 40.0,
+      "view_count": 1200
+    },
+    {
+      "id": "vidA2",
+      "title": "The hidden cost of a shared medium",
+      "url": "https://www.youtube.com/watch?v=vidA2",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 44.0,
+      "view_count": 1100
+    },
+    {
+      "id": "vidA3",
+      "title": "One router, forty devices",
+      "url": "https://www.youtube.com/watch?v=vidA3",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 52.0,
+      "view_count": 1300
+    },
+    {
+      "id": "vidA4",
+      "title": "Wi-Fi 6 is not faster for one device",
+      "url": "https://www.youtube.com/watch?v=vidA4",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 47.0,
+      "view_count": 1000
+    },
+    {
+      "id": "vidA5",
+      "title": "Airtime, measured",
+      "url": "https://www.youtube.com/watch?v=vidA5",
+      "channel": "Alpha Lab",
+      "channel_id": "UCalpha00000000000000001",
+      "duration": 300.0,
+      "view_count": 900000
+    },
+    {
+      "id": "vidB1",
+      "title": "Bits are not bits",
+      "url": "https://www.youtube.com/watch?v=vidB1",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 30.0,
+      "view_count": 200
+    },
+    {
+      "id": "vidB2",
+      "title": "The 40 MHz myth",
+      "url": "https://www.youtube.com/watch?v=vidB2",
+      "channel": "Beta Bits",
+      "channel_id": "UCbeta000000000000000002",
+      "duration": 35.0,
+      "view_count": 300
+    },
+    {
+      "id": "vidG1",
+      "title": "A three hundred second explainer",
+      "url": "https://www.youtube.com/watch?v=vidG1",
+      "channel": "Gamma Longform",
+      "channel_id": "UCgamma00000000000000003",
+      "duration": 300.0,
+      "view_count": 5000
+    },
+    {
+      "id": "vidD1",
+      "title": "Duration omitted by the extractor",
+      "url": "https://www.youtube.com/watch?v=vidD1",
+      "channel": "Delta Unknown",
+      "channel_id": "UCdelta00000000000000004",
+      "duration": null,
+      "view_count": 7000
+    }
+  ]
+}

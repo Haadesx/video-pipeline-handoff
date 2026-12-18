@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "videofactory/scenes.schema.json",
+  "title": "Video Factory scene spec",
+  "description": "One scenes.json per episode: the validated contract between the storyboard stage and the compose stage. `props` is discriminated by `component`; each component's shape lives in $defs.",
+  "type": "object",
+  "required": ["schema", "episode", "aspect", "fps", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "episode": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "aspect": {
+      "enum": ["16:9", "9:16"]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "#/$defs/scene" }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "component", "narration", "props"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+        },
+        "component": { "$ref": "#/$defs/componentId" },
+        "narration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "props": { "type": "object" },
+        "extras": {
+          "type": "array",
+          "description": "Additional component layers rendered inside the same clip, above the primary.",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/extra" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "TerminalPanel" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/terminalPanelProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "MetricLineChart" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/metricLineChartProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "FlowDiagram" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/flowDiagramProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "KineticText" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/kineticTextProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "MotionScene" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/motionSceneProps" } } }
+        }
+      ]
+    },
+    "extra": {
+      "type": "object",
+      "required": ["component", "props"],
+      "additionalProperties": false,
+      "properties": {
+        "component": { "$ref": "#/$defs/componentId" },
+        "props": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "TerminalPanel" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/terminalPanelProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "MetricLineChart" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/metricLineChartProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "FlowDiagram" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/flowDiagramProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "KineticText" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/kineticTextProps" } } }
+        },
+        {
+          "if": { "required": ["component"], "properties": { "component": { "const": "MotionScene" } } },
+          "then": { "properties": { "props": { "$ref": "#/$defs/motionSceneProps" } } }
+        }
+      ]
+    },
+    "componentId": {
+      "enum": ["TerminalPanel", "MetricLineChart", "FlowDiagram", "KineticText", "MotionScene"]
+    },
+    "terminalPanelProps": {
+      "type": "object",
+      "required": ["title", "lines", "counter"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["time", "kind", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "time": { "type": "string" },
+              "kind": { "enum": ["ok", "fail", "warn", "info"] },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "counter": {
+          "type": "object",
+          "required": ["label", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "to": { "type": "integer", "minimum": 0, "maximum": 999999 }
+          }
+        }
+      }
+    },
+    "metricLineChartProps": {
+      "type": "object",
+      "required": ["title", "x_label", "series", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "x_label": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 },
+        "series": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Exactly two series. Points are y values at evenly spaced x positions; both series share the x axis.",
+          "items": {
+            "type": "object",
+            "required": ["name", "color_key", "points"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "color_key": { "enum": ["accent", "danger", "success", "muted"] },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 64,
+                "items": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flowDiagramProps": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "terminal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Node id drawn as the stop/escalate terminal. Defaults to the sink (the node no edge leaves)."
+        }
+      }
+    },
+    "kineticTextProps": {
+      "type": "object",
+      "required": ["lines"],
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "motionSceneProps": {
+      "type": "object",
+      "description": "HyperFrames-only action scene: persistent subjects on a grid, an optional cursor and an ordered list of changes. No model HTML, paths, JS, URLs or CSS.",
+      "required": ["title", "grid", "subjects", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._%+:-]*$"
+        },
+        "grid": {
+          "type": "object",
+          "required": ["rows", "cols"],
+          "additionalProperties": false,
+          "properties": {
+            "rows": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "cols": { "type": "integer", "minimum": 2, "maximum": 8 }
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/motionSubject" }
+        },
+        "cursor": {
+          "type": "object",
+          "required": ["label", "row", "col"],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._%+:-]*$"
+            },
+            "row": { "type": "integer", "minimum": 0 },
+            "col": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/motionStep" }
+        }
+      }
+    },
+    "motionSubject": {
+      "type": "object",
+      "required": ["id", "label", "glyph", "row", "col", "tone"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,23}$" },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._%+:-]*$"
+        },
+        "glyph": { "enum": ["tile", "dot", "bar", "packet", "check", "cross"] },
+        "row": { "type": "integer", "minimum": 0 },
+        "col": { "type": "integer", "minimum": 0 },
+        "tone": { "enum": ["idle", "accent", "success", "danger", "warn"] }
+      }
+    },
+    "motionStep": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["cursor", "move", "tone"] },
+        "at": { "type": "number", "minimum": 0, "maximum": 30 },
+        "to": { "type": "string", "minLength": 1 },
+        "subject": { "type": "string", "minLength": 1 },
+        "to_cell": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "tone": { "enum": ["idle", "accent", "success", "danger", "warn"] }
+      }
+    }
+  }
+}

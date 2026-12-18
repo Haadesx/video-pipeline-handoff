@@ -1,0 +1,11 @@
+# GREEN — transform-based MotionScene motion under real GSAP seek in chrome-headless-shell
+# date: 2026-12-12T23:38:58Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_motion_seeks_with_transform_offsets_and_no_layout_motion -q --tb=short -rA
+# covers cursor (two moves) and move (two moves), x and y displacement, layout left/top frozen, transform changing.
+
+.                                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cf_cloud_motion.py::test_motion_seeks_with_transform_offsets_and_no_layout_motion
+
+# exit: 0

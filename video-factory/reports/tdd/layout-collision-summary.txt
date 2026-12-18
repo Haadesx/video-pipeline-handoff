@@ -1,0 +1,72 @@
+# Portrait layout — measured collision coverage before and after
+
+Runtime: Hermes Agent on macOS 27.2.1, provider custom, model deepseek-v4.1-flash, CLI session 2026-12-12 15:24–16:00 EST.
+Fixture: `.cache/layout-proof-20261212T1525/` (before) and `.cache/layout-proof-20261212T1540/` (after),
+built by `reports/tdd/layout-build-fixture.py` from `episodes/wifi-airtime/build/timings.json` and
+`build/captions.json` copied verbatim (real measured 39.9 s timeline, 1197 frames) plus the episode's own
+`scenes.json` and `scenes/`. Nothing in `episodes/` was modified.
+
+## Gate runs (verification/collision_gate.mjs, unchanged)
+
+| run | step | samples | max text fragments | failures | owners |
+|---|---|---|---|---|---|
+| busy legacy, before | 0.5 | 147 | 28 | TEXT_OVERLAP ×38 | kinetic text 26, terminal panel 12 |
+| busy legacy, before | 1.0 | 74 | 28 | TEXT_OVERLAP ×20 | kinetic text 14, terminal panel 6 |
+| busy legacy, after | 0.5 | 147 | 28 | none — PASS | — |
+| busy legacy, after | 1.0 | 74 | 28 | none — PASS | — |
+| clean short phrases, fitted (`--min-text 1`), before | 0.5 | 147 | 15 | none — PASS | — |
+| clean short phrases, fitted (`--min-text 1`), after | 0.5 | 147 | 15 | none — PASS | — |
+| clean short phrases, default floor 20, before | 0.5 | 147 | 15 | COVERAGE ×1 (15 < 20) | — |
+| clean short phrases, default floor 20, after | 0.5 | 147 | 15 | COVERAGE ×1 (15 < 20) | — |
+| 16:9 landscape, pre-correction rules patched back | 0.5 | 31 | 19 | none — PASS | — |
+| 16:9 landscape, after | 0.5 | 31 | 19 | none — PASS | — |
+
+The clean short-phrase storyboard keeps 15 text fragments. It was never padded with extra copy to clear the
+20-fragment floor: COVERAGE is reported on its own and stays red for a minimally worded screen.
+
+## The 38 intersections, named by the gate (busy legacy, step 0.5)
+
+Kinetic text — owner `vf-c vf-c--ktext vf-ktext--n3` (t 0.0–4.5 s):
+- `At` vs `freezes` 158–169 px²
+- `8pm` vs `freezes` 330–353 px²
+- `while` vs `reads` 384–411 px²
+
+Terminal panel — owner `vf-c vf-c--term` (t 19.0–24.5 s):
+- `only one radio can talk at a time` vs `your turn waits for the queue to drain` 1174–2071 px²
+
+At step 1.0 the same two owners produce 20 intersections (the brief's earlier scratch grid counted 19 on its
+own 5 s-per-scene fixture; identical defect, one extra sampled second).
+
+## Measured box model (reports/tdd/layout-geometry-{before,after}.txt)
+
+Kinetic text, 84 px display size, 1080×1920:
+- before: `line-height` 99.12 px (1.18); Range glyph box 104.54 px tall; wrapped visual lines advance
+  102.58 px → every wrapped line bleeds 1.96 px into the next.
+- after: `line-height` 107.52 px (1.28); same 104.54 px glyph box; advance 111.28 px → 6.75 px clearance.
+  Font sizes (84 / 104 / 132 px) unchanged.
+
+Terminal panel, 5 bullets in a 63 % window:
+- before: `.vf-term-line` pinned to `calc(100% / 5)` = 139.20 px while a wrapped bullet needs 174 px →
+  34.8 px of the second visual line runs into the next bullet; body scrollHeight 837 vs client 816.
+- after: line boxes are content-sized (116 px single line, 174 px wrapped); body 816/816, window 1614/1614,
+  no clipping and no overlap.
+
+## Negative controls (real gate fixtures, not modified by this work)
+
+| fixture | samples | max fragments | result |
+|---|---|---|---|
+| `verification/collision-fixtures/overlap` | 5 | 2 | FAIL TEXT_OVERLAP ×5 (`retries climbing` vs `sixteen dollars`, 10 786 px²) |
+| `verification/collision-fixtures/clip` | 5 | 2 | FAIL TEXT_CLIPPED ×1 + OWNER_OVERFLOW ×1 (owner `card`, over_x 296, over_y 62) |
+
+`make test`'s own collision gate also reports `PASS … 0 failure(s) over 206 samples` on the retry-loop-pilot
+composition with both controls biting (reports/tdd/layout-make-test.txt).
+
+## Raw files
+
+- reports/tdd/layout-collision-before.json, -before-step1.json
+- reports/tdd/layout-collision-after.json, -after-step1.json
+- reports/tdd/layout-collision-clean-before-fitted.json, -clean-after.json
+- reports/tdd/layout-collision-clean-before.json, -clean-coverage.json
+- reports/tdd/layout-collision-landscape-before.json, -landscape-after.json
+- reports/tdd/layout-negative-overlap.json, -negative-clip.json
+- reports/tdd/layout-geometry-before.txt, -geometry-after.txt

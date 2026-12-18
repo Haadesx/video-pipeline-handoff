@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "topic": "Why SSDs slow down as they fill up",
+  "angle": "Trace one deleted photo: its blocks are marked stale, then a background cleaner must shuffle still-valid data before new writes can land.",
+  "tension": "It looks like free space is simply waiting to be used, but it is actually a minefield of half-valid blocks the SSD must clean first, so writes stall when the drive is fullest.",
+  "why": "Most people have felt a drive crawl once it fills but assume it is just capacity; showing the invisible cleanup turns a familiar lag into a satisfying mechanism.",
+  "renderer": "hyperframes",
+  "topic_key": "why ssds slow down as they fill up",
+  "pinned": true,
+  "hook": "A full drive's write stall is a cleaner shuffling valid data first.",
+  "payoff": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+  "opening_visual": "A laptop's nearly full SSD capacity bar sits beside a file-copy dialog stuck at 99 percent."
+}

@@ -1,0 +1,70 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+.......................................FF............................... [ 69%]
+........................................................................ [ 81%]
+........................................................................ [ 93%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+_________ test_tiny_video_fails_the_gates_but_still_reports_everything _________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-2/test_tiny_video_fails_the_gate0')
+
+    def test_tiny_video_fails_the_gates_but_still_reports_everything(tmp_path):
+        episode = make_episode(tmp_path, seconds=2.0, width=1920, height=1080, lufs=None)
+    
+        result = stage.run(context(episode))
+    
+        report_path = episode / "qa" / "report.json"
+        assert report_path.is_file()
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    
+        assert report["overall"] == "fail"
+        assert result.artifact == "qa/report.json"
+        assert result.metrics["overall"] == "fail"
+        assert result.metrics["checks"] == len(report["checks"])
+    
+        checks = checks_by_name(report)
+        assert checks["duration"]["status"] == "fail"
+        assert checks["resolution"]["status"] == "fail"
+        assert checks["fps"]["status"] == "pass"
+>       assert checks["contact_sheet"]["status"] == "pass"
+E       AssertionError: assert 'fail' == 'pass'
+E         
+E         - pass
+E         + fail
+
+tests/test_cf_verify.py:163: AssertionError
+----------------------------- Captured stdout call -----------------------------
+verify: contact sheet failed:
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+verify: fail (6 pass, 5 fail, 1 skipped)
+_________________ test_spec_video_passes_every_executed_check __________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-2/test_spec_video_passes_every_e0')
+
+    def test_spec_video_passes_every_executed_check(tmp_path):
+        episode = make_episode(tmp_path, seconds=30.0, width=1080, height=1920, lufs=-14.0)
+        write_captions(episode, seconds=30.0)
+    
+        result = stage.run(context(episode))
+    
+        report = json.loads((episode / "qa" / "report.json").read_text(encoding="utf-8"))
+        checks = checks_by_name(report)
+    
+>       assert report["overall"] in {"pass", "pass_with_skips"}
+E       AssertionError: assert 'fail' in {'pass', 'pass_with_skips'}
+
+tests/test_cf_verify.py:196: AssertionError
+----------------------------- Captured stdout call -----------------------------
+verify: contact sheet failed:
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+verify: fail (10 pass, 1 fail, 1 skipped)
+=========================== short test summary info ============================
+FAILED tests/test_cf_verify.py::test_tiny_video_fails_the_gates_but_still_reports_everything
+FAILED tests/test_cf_verify.py::test_spec_video_passes_every_executed_check
+2 failed, 616 passed in 26.41s

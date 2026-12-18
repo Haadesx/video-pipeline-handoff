@@ -1,0 +1,1 @@
+Wi-Fi is a single radio channel, not a pipe. Only one device can transmit at a time, so routers listen, wait for silence, then talk.

@@ -1,0 +1,373 @@
+$ . scripts/env.sh && env -u PYTHONPATH python3 -m pytest tests/test_cf_visual_direction.py -o addopts="" -q
+
+FFFFFFFFFFFFF.FFFF...                                                    [100%]
+=================================== FAILURES ===================================
+________________ test_visual_direction_reaches_the_props_prompt ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_visual_direction_reaches_0')
+
+    def test_visual_direction_reaches_the_props_prompt(tmp_path):
+        llm = FakeLLM([{"component": "KineticText"}, {"lines": ["One channel", "A dozen routers"]}])
+        ctx = make_ctx(tmp_path, llm)
+        write_script(
+            ctx,
+            [
+                beat(
+                    "Your router shares one 5 GHz channel with every neighbour.",
+                    on_screen="One channel, a dozen routers",
+                    visual="Apartment block, every router on one shared line",
+                )
+            ],
+        )
+    
+        storyboard.run(ctx)
+    
+        assert len(llm.calls) == 2
+        props_prompt = llm.calls[1]["prompt"]
+>       assert "One channel, a dozen routers" in props_prompt
+E       AssertionError: assert 'One channel, a dozen routers' in 'Beat beat-01 (KineticText) narration:\nYour router shares one 5 GHz channel with every neighbour.\n\nReturn the props object for KineticText. Required keys: lines.'
+
+tests/test_cf_visual_direction.py:86: AssertionError
+----------------------------- Captured stdout call -----------------------------
+storyboard: 1 scenes via hyperframes
+_________ test_research_opening_visual_and_payoff_reach_the_storyboard _________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_research_opening_visual_a0')
+
+    def test_research_opening_visual_and_payoff_reach_the_storyboard(tmp_path):
+        research = {
+            "topic": "wifi queueing",
+            "opening_visual": "A frozen video call beside a full-bars speed test",
+            "hook": "Your video call freezes while the speed test reads full bars",
+            "payoff": "You bought a queue position, not speed",
+        }
+        llm = FakeLLM(
+            [
+                {"component": "KineticText"},
+                {"lines": ["Frozen call", "Full bars"]},
+                {"component": "KineticText"},
+                {"lines": ["A place in line", "Not speed"]},
+            ]
+        )
+        ctx = make_ctx(tmp_path, llm, research=research)
+        write_script(ctx, [beat("Your call freezes while the bars stay full.", "beat-01"), beat("You bought line position, not speed.", "beat-02")])
+    
+        storyboard.run(ctx)
+    
+>       assert "A frozen video call beside a full-bars speed test" in llm.calls[0]["prompt"]
+E       AssertionError: assert 'A frozen video call beside a full-bars speed test' in 'Beat beat-01 narration:\nYour call freezes while the bars stay full.\nOn screen: —\nPlanned visual: —\nChoose one component from: TerminalPanel, MetricLineChart, FlowDiagram, KineticText.'
+
+tests/test_cf_visual_direction.py:110: AssertionError
+----------------------------- Captured stdout call -----------------------------
+storyboard: 2 scenes via hyperframes
+__________ test_kinetic_text_rejects_a_duplicated_narration_paragraph __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_kinetic_text_rejects_a_du0')
+
+    def test_kinetic_text_rejects_a_duplicated_narration_paragraph(tmp_path):
+        narration = "At 8pm your video call freezes while the speed test still reads full bars."
+        llm = FakeLLM(
+            [
+                {"component": "KineticText"},
+                {"lines": [narration]},
+                {"lines": ["Frozen call", "Full bars"]},
+            ]
+        )
+        ctx = make_ctx(tmp_path, llm)
+        write_script(ctx, [beat(narration)])
+    
+        storyboard.run(ctx)
+    
+>       retry_prompt = llm.calls[2]["prompt"]
+                       ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_cf_visual_direction.py:129: IndexError
+----------------------------- Captured stdout call -----------------------------
+storyboard: 1 scenes via hyperframes
+_________ test_kinetic_text_rejects_a_number_the_narration_never_says __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_kinetic_text_rejects_a_nu0')
+
+    def test_kinetic_text_rejects_a_number_the_narration_never_says(tmp_path):
+        llm = FakeLLM(
+            [
+                {"component": "KineticText"},
+                {"lines": ["You lose 40% of every call"]},
+                {"lines": ["Full bars, frozen call"]},
+            ]
+        )
+        ctx = make_ctx(tmp_path, llm)
+        write_script(ctx, [beat("Your call freezes while the speed test reads full bars.")])
+    
+        storyboard.run(ctx)
+    
+>       retry_prompt = llm.calls[2]["prompt"]
+                       ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_cf_visual_direction.py:148: IndexError
+----------------------------- Captured stdout call -----------------------------
+storyboard: 1 scenes via hyperframes
+_______________ test_third_identical_component_is_asked_to_vary ________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_third_identical_component0')
+
+    def test_third_identical_component_is_asked_to_vary(tmp_path):
+        terminal = {
+            "title": "One shared channel",
+            "lines": [{"time": "20:00", "kind": "warn", "text": "one radio at a time"}],
+            "counter": {"label": "routers waiting", "to": 12},
+        }
+        llm = FakeLLM(
+            [
+                {"component": "KineticText"},
+                {"lines": ["One channel"]},
+                {"component": "KineticText"},
+                {"lines": ["A dozen routers"]},
+                {"component": "TerminalPanel"},
+                terminal,
+            ]
+        )
+        ctx = make_ctx(tmp_path, llm)
+        write_script(ctx, [beat("One channel.", "beat-01"), beat("A dozen routers.", "beat-02"), beat("Only one radio talks.", "beat-03")])
+    
+        storyboard.run(ctx)
+    
+        third_choice = llm.calls[4]["prompt"]
+>       assert "Variation rule" in third_choice
+E       AssertionError: assert 'Variation rule' in 'Beat beat-03 narration:\nOnly one radio talks.\nOn screen: —\nPlanned visual: —\nChoose one component from: TerminalPanel, MetricLineChart, FlowDiagram, KineticText.'
+
+tests/test_cf_visual_direction.py:177: AssertionError
+----------------------------- Captured stdout call -----------------------------
+storyboard: 3 scenes via hyperframes
+_____________ test_three_identical_components_stop_the_storyboard ______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_three_identical_component0')
+
+    def test_three_identical_components_stop_the_storyboard(tmp_path):
+        llm = FakeLLM(
+            [
+                {"component": "KineticText"},
+                {"lines": ["One channel"]},
+                {"component": "KineticText"},
+                {"lines": ["A dozen routers"]},
+                {"component": "KineticText"},
+                {"component": "KineticText"},
+            ]
+        )
+        ctx = make_ctx(tmp_path, llm)
+        write_script(ctx, [beat("One channel.", "beat-01"), beat("A dozen routers.", "beat-02"), beat("Only one radio talks.", "beat-03")])
+    
+        with pytest.raises(StageError, match="three consecutive KineticText"):
+>           storyboard.run(ctx)
+
+tests/test_cf_visual_direction.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/stages/storyboard.py:270: in run
+    ctx.llm.json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_cf_visual_direction.FakeLLM object at 0x107950d70>
+kwargs = {'max_tokens': 1800, 'prompt': 'Beat beat-03 (KineticText) narration:\nOnly one radio talks.\n\nReturn the props objec...urn corrected props only.', 'schema': {'required': ['lines'], 'types': {'lines': 'array'}}, 'stage': 'storyboard', ...}
+
+    def json(self, **kwargs):
+        self.calls.append(kwargs)
+        if not self.responses:
+>           raise AssertionError("FakeLLM ran out of responses")
+E           AssertionError: FakeLLM ran out of responses
+
+tests/test_cf_visual_direction.py:34: AssertionError
+______________ test_portrait_flow_rejects_an_overlong_node_label _______________
+
+    def test_portrait_flow_rejects_an_overlong_node_label():
+        props = {
+            "nodes": [
+                {"id": "a", "label": "Your router"},
+                {"id": "b", "label": "One shared 5 GHz channel"},
+                {"id": "c", "label": "Every neighbour in the building"},
+            ],
+            "edges": [{"from": "a", "to": "b", "label": "shares"}],
+        }
+        error = storyboard._portrait_error(props, "9:16", "FlowDiagram")
+>       assert error and "18 characters" in error
+E       assert (None)
+
+tests/test_cf_visual_direction.py:214: AssertionError
+______________ test_portrait_flow_stacks_large_stages_vertically _______________
+
+    def test_portrait_flow_stacks_large_stages_vertically():
+        rendered = comp.flow_diagram(flow_props(), ctx())
+        styles = node_styles(rendered.html)
+        assert len(styles) == 3
+        lefts = {left for left, _top, _width, _height in styles}
+        tops = [top for _left, top, _width, _height in styles]
+>       assert len(lefts) == 1, f"stages must share one column, got lefts {sorted(lefts)}"
+E       AssertionError: stages must share one column, got lefts [0.0, 337.33, 674.67]
+E       assert 3 == 1
+E        +  where 3 = len({0.0, 337.33, 674.67})
+
+tests/test_cf_visual_direction.py:261: AssertionError
+___________ test_portrait_flow_symbols_are_inline_and_label_specific ___________
+
+    def test_portrait_flow_symbols_are_inline_and_label_specific():
+        rendered = comp.flow_diagram(flow_props(), ctx())
+>       assert rendered.html.count('class="vf-flow-symbol"') == 3
+E       assert 0 == 3
+E        +  where 0 = <built-in method count of str object at 0x1209e5600>('class="vf-flow-symbol"')
+E        +    where <built-in method count of str object at 0x1209e5600> = '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="5ghz-cha...          <span class="vf-flow-label" style="font-size: 28px">Neighbour routers</span>\n        </div>\n\n      </div>'.count
+E        +      where '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="5ghz-cha...          <span class="vf-flow-label" style="font-size: 28px">Neighbour routers</span>\n        </div>\n\n      </div>' = Rendered(component='FlowDiagram', html='      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDi..., 'scene-01-0-node-2', 'scene-01-0-edge-0', 'scene-01-0-edge-1', 'scene-01-0-edge-label-0', 'scene-01-0-edge-label-1')).html
+
+tests/test_cf_visual_direction.py:270: AssertionError
+_____________ test_portrait_flow_edge_labels_never_share_an_anchor _____________
+
+    def test_portrait_flow_edge_labels_never_share_an_anchor():
+        cycle = {
+            "nodes": [
+                {"id": "streamer", "label": "Extra streamer"},
+                {"id": "queue", "label": "Shared queue"},
+                {"id": "router", "label": "Router waits"},
+            ],
+            "edges": [
+                {"from": "streamer", "to": "queue", "label": "adds frames"},
+                {"from": "queue", "to": "router", "label": "waits its turn"},
+                {"from": "router", "to": "queue", "label": "buys position, not speed"},
+            ],
+        }
+        for props in (flow_props(), cycle):
+            labels = edge_labels(comp.flow_diagram(props, ctx()).html)
+            assert len(labels) == len(props["edges"])
+            for first in range(len(labels)):
+                for second in range(first + 1, len(labels)):
+                    dx = abs(labels[first][0] - labels[second][0])
+                    dy = abs(labels[first][1] - labels[second][1])
+>                   assert dx >= 120 or dy >= 40, f"edge labels collide: {labels[first]} and {labels[second]}"
+E                   AssertionError: edge labels collide: (654.67, 626.04) and (654.67, 626.04)
+E                   assert (0.0 >= 120 or 0.0 >= 40)
+
+tests/test_cf_visual_direction.py:297: AssertionError
+______________ test_portrait_flow_carries_a_moving_signal_packet _______________
+
+    def test_portrait_flow_carries_a_moving_signal_packet():
+        props = flow_props()
+        rendered = comp.flow_diagram(props, ctx())
+>       assert rendered.html.count('class="vf-flow-packet"') == len(props["edges"])
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0x1209e7000>('class="vf-flow-packet"')
+E        +    where <built-in method count of str object at 0x1209e7000> = '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="5ghz-cha...          <span class="vf-flow-label" style="font-size: 28px">Neighbour routers</span>\n        </div>\n\n      </div>'.count
+E        +      where '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="5ghz-cha...          <span class="vf-flow-label" style="font-size: 28px">Neighbour routers</span>\n        </div>\n\n      </div>' = Rendered(component='FlowDiagram', html='      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDi..., 'scene-01-0-node-2', 'scene-01-0-edge-0', 'scene-01-0-edge-1', 'scene-01-0-edge-label-0', 'scene-01-0-edge-label-1')).html
+E        +  and   2 = len([{'from': 'your-router', 'label': 'shares', 'to': '5ghz-channel'}, {'from': 'neighbour-router', 'label': 'shares', 'to': '5ghz-channel'}])
+
+tests/test_cf_visual_direction.py:303: AssertionError
+___________________ test_portrait_flow_keeps_nonlinear_edges ___________________
+
+    def test_portrait_flow_keeps_nonlinear_edges():
+        props = {
+            "nodes": [
+                {"id": "bandwidth", "label": "Bandwidth paid"},
+                {"id": "queue", "label": "Place in line"},
+                {"id": "speed", "label": "Actual speed"},
+            ],
+            "edges": [
+                {"from": "bandwidth", "to": "queue", "label": "buys"},
+                {"from": "bandwidth", "to": "speed", "label": "not speed"},
+            ],
+        }
+        rendered = comp.flow_diagram(props, ctx())
+        assert rendered.html.count("marker-end=") == 2
+>       assert rendered.html.count('class="vf-flow-packet"') == 2
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0x138895200>('class="vf-flow-packet"')
+E        +    where <built-in method count of str object at 0x138895200> = '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="speed">\...t-size: 28px">Actual speed</span>\n            <span class="vf-flow-badge">stop</span>\n        </div>\n\n      </div>'.count
+E        +      where '      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDiagram"\n        data-terminal="speed">\...t-size: 28px">Actual speed</span>\n            <span class="vf-flow-badge">stop</span>\n        </div>\n\n      </div>' = Rendered(component='FlowDiagram', html='      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDi..., 'scene-01-0-node-2', 'scene-01-0-edge-0', 'scene-01-0-edge-1', 'scene-01-0-edge-label-0', 'scene-01-0-edge-label-1')).html
+
+tests/test_cf_visual_direction.py:323: AssertionError
+_______________ test_stop_badge_only_marks_a_real_terminal_stage _______________
+
+    def test_stop_badge_only_marks_a_real_terminal_stage():
+        rendered = comp.flow_diagram(flow_props(), ctx())
+>       assert "vf-flow-badge" not in rendered.html
+E       assert 'vf-flow-badge' not in '      <div ...      </div>'
+E         
+E         'vf-flow-badge' is contained here:
+E           an class="vf-flow-badge">stop</span>
+E         ?           +++++++++++++
+E                   </div>
+E                   <div class="vf-flow-node" id="scene-01-0-node-2" data-node="neighbour-router" style="left: 674.67px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+E                     <span class="vf-flow-index">03</span>...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests/test_cf_visual_direction.py:331: AssertionError
+__________ test_first_frame_of_the_episode_is_legible[TerminalPanel] ___________
+
+name = 'TerminalPanel'
+
+    @pytest.mark.parametrize("name", ["TerminalPanel", "MetricLineChart", "FlowDiagram", "KineticText"])
+    def test_first_frame_of_the_episode_is_legible(name):
+        rendered = comp.render_component(name, opening_props()[name], ctx(start=0.0))
+>       assert "opacity: 0.9" in rendered.js, f"{name} hides its content on the opening frame"
+E       AssertionError: TerminalPanel hides its content on the opening frame
+E       assert 'opacity: 0.9' in 'tl.from("#scene-01-0-window", { y: 26, duration: 0.55, ease: "power3.out" }, 0.05);\ntl.from("#scene-01-0-aside", { y...{ document.getElementById("scene-01-0-counter").textContent = String(Math.round(vf_scene_01_0_counter.v)); } }, 0.45);'
+E        +  where 'tl.from("#scene-01-0-window", { y: 26, duration: 0.55, ease: "power3.out" }, 0.05);\ntl.from("#scene-01-0-aside", { y...{ document.getElementById("scene-01-0-counter").textContent = String(Math.round(vf_scene_01_0_counter.v)); } }, 0.45);' = Rendered(component='TerminalPanel', html='      <div class="vf-c vf-c--term" id="scene-01-0-root" data-component="Term...er.v)); } }, 0.45);', element_ids=('scene-01-0-window', 'scene-01-0-aside', 'scene-01-0-counter', 'scene-01-0-line-0')).js
+
+tests/test_cf_visual_direction.py:401: AssertionError
+_________ test_first_frame_of_the_episode_is_legible[MetricLineChart] __________
+
+name = 'MetricLineChart'
+
+    @pytest.mark.parametrize("name", ["TerminalPanel", "MetricLineChart", "FlowDiagram", "KineticText"])
+    def test_first_frame_of_the_episode_is_legible(name):
+        rendered = comp.render_component(name, opening_props()[name], ctx(start=0.0))
+>       assert "opacity: 0.9" in rendered.js, f"{name} hides its content on the opening frame"
+E       AssertionError: MetricLineChart hides its content on the opening frame
+E       assert 'opacity: 0.9' in 'tl.fromTo("#scene-01-0-line-0", { strokeDashoffset: 1483.13 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.in...ion () { document.getElementById("scene-01-0-value-1").textContent = (vf_scene_01_0_value_1.v).toFixed(1); } }, 0.53);'
+E        +  where 'tl.fromTo("#scene-01-0-line-0", { strokeDashoffset: 1483.13 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.in...ion () { document.getElementById("scene-01-0-value-1").textContent = (vf_scene_01_0_value_1.v).toFixed(1); } }, 0.53);' = Rendered(component='MetricLineChart', html='      <div class="vf-c vf-c--chart" id="scene-01-0-root" data-component="M...-0-value-0', 'scene-01-0-value-1', 'scene-01-0-rule-0', 'scene-01-0-rule-1', 'scene-01-0-rule-2', 'scene-01-0-rule-3')).js
+
+tests/test_cf_visual_direction.py:401: AssertionError
+___________ test_first_frame_of_the_episode_is_legible[FlowDiagram] ____________
+
+name = 'FlowDiagram'
+
+    @pytest.mark.parametrize("name", ["TerminalPanel", "MetricLineChart", "FlowDiagram", "KineticText"])
+    def test_first_frame_of_the_episode_is_legible(name):
+        rendered = comp.render_component(name, opening_props()[name], ctx(start=0.0))
+>       assert "opacity: 0.9" in rendered.js, f"{name} hides its content on the opening frame"
+E       AssertionError: FlowDiagram hides its content on the opening frame
+E       assert 'opacity: 0.9' in 'tl.from("#scene-01-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.06);\ntl.from("#scene-01-0-...}, 1.22);\ntl.to("#scene-01-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 1 }, 1.22);'
+E        +  where 'tl.from("#scene-01-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.06);\ntl.from("#scene-01-0-...}, 1.22);\ntl.to("#scene-01-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 1 }, 1.22);' = Rendered(component='FlowDiagram', html='      <div class="vf-c vf-c--flow" id="scene-01-0-root" data-component="FlowDi..., 'scene-01-0-node-2', 'scene-01-0-edge-0', 'scene-01-0-edge-1', 'scene-01-0-edge-label-0', 'scene-01-0-edge-label-1')).js
+
+tests/test_cf_visual_direction.py:401: AssertionError
+___________ test_first_frame_of_the_episode_is_legible[KineticText] ____________
+
+name = 'KineticText'
+
+    @pytest.mark.parametrize("name", ["TerminalPanel", "MetricLineChart", "FlowDiagram", "KineticText"])
+    def test_first_frame_of_the_episode_is_legible(name):
+        rendered = comp.render_component(name, opening_props()[name], ctx(start=0.0))
+>       assert "opacity: 0.9" in rendered.js, f"{name} hides its content on the opening frame"
+E       AssertionError: KineticText hides its content on the opening frame
+E       assert 'opacity: 0.9' in 'tl.from("#scene-01-0-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 },...m("#scene-01-0-line-1 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0.46);'
+E        +  where 'tl.from("#scene-01-0-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 },...m("#scene-01-0-line-1 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0.46);' = Rendered(component='KineticText', html='      <div class="vf-c vf-c--ktext vf-ktext--n2" id="scene-01-0-root"\n       ...ase: "power4.out", stagger: 0.07 }, 0.46);', element_ids=('scene-01-0-root', 'scene-01-0-line-0', 'scene-01-0-line-1')).js
+
+tests/test_cf_visual_direction.py:401: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_visual_direction.py::test_visual_direction_reaches_the_props_prompt
+FAILED tests/test_cf_visual_direction.py::test_research_opening_visual_and_payoff_reach_the_storyboard
+FAILED tests/test_cf_visual_direction.py::test_kinetic_text_rejects_a_duplicated_narration_paragraph
+FAILED tests/test_cf_visual_direction.py::test_kinetic_text_rejects_a_number_the_narration_never_says
+FAILED tests/test_cf_visual_direction.py::test_third_identical_component_is_asked_to_vary
+FAILED tests/test_cf_visual_direction.py::test_three_identical_components_stop_the_storyboard
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_rejects_an_overlong_node_label
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_stacks_large_stages_vertically
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_symbols_are_inline_and_label_specific
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_edge_labels_never_share_an_anchor
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_carries_a_moving_signal_packet
+FAILED tests/test_cf_visual_direction.py::test_portrait_flow_keeps_nonlinear_edges
+FAILED tests/test_cf_visual_direction.py::test_stop_badge_only_marks_a_real_terminal_stage
+FAILED tests/test_cf_visual_direction.py::test_first_frame_of_the_episode_is_legible[TerminalPanel]
+FAILED tests/test_cf_visual_direction.py::test_first_frame_of_the_episode_is_legible[MetricLineChart]
+FAILED tests/test_cf_visual_direction.py::test_first_frame_of_the_episode_is_legible[FlowDiagram]
+FAILED tests/test_cf_visual_direction.py::test_first_frame_of_the_episode_is_legible[KineticText]
+17 failed, 4 passed in 0.34s
+exit=1

@@ -1,0 +1,11 @@
+# GREEN — actual composed timeline JavaScript parse (both cursor and move) after transform change
+# date: 2026-12-12T23:46:24Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript -q --tb=short -rA
+
+..                                                                       [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript[cursor-props0]
+PASSED tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript[move-props1]
+
+# exit: 0

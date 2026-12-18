@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "DeepSeek Flash charges $0.30 per million uncached input tokens at peak.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "The pricing table lists DeepSeek Flash's peak price for 1M cache-miss (uncached) input tokens as $0.3, matching the claim.",
+      "evidence_quote": "1M INPUT TOKENS (CACHE MISS) OFF-PEAK $0.15 $0.66 PEAK $0.3 $1.32",
+      "sources": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "id": "claim-02",
+      "text": "A cache hit costs $0.006 per million input tokens at peak, fifty times less than an uncached token.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "The pricing table shows a peak cache-hit input price of $0.006 per 1M tokens and a peak cache-miss input price of $0.3 per 1M tokens for deepseek-flash; $0.3 is fifty times $0.006.",
+      "evidence_quote": "1M INPUT TOKENS (CACHE HIT) OFF-PEAK $0.003 $0.022 PEAK $0.006 $0.044 1M INPUT TOKENS (CACHE MISS) OFF-PEAK $0.15 $0.66 PEAK $0.3 $1.32",
+      "sources": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "id": "claim-03",
+      "text": "Output costs $1.20 per million tokens at peak, four times the uncached input price.",
+      "verdict": "supported",
+      "severity": "high",
+      "reason": "The pricing table shows that for the deepseek-flash model, peak output is $1.2 per 1M tokens and peak cache-miss (uncached) input is $0.3 per 1M tokens. $1.2 is four times $0.3, so the claim is directly established for that model.",
+      "evidence_quote": "PRICING (2) 1M INPUT TOKENS (CACHE HIT) OFF-PEAK $0.003 $0.022 PEAK $0.006 $0.044 1M INPUT TOKENS (CACHE MISS) OFF-PEAK $0.15 $0.66 PEAK $0.3 $1.32 1M OUTPUT TOKENS OFF-PEAK $0.6 $1.98 PEAK $1.2 $3.96",
+      "sources": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "id": "claim-04",
+      "text": "A cache hit requires the prefix to match exactly from the first token forward.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The KV cache documentation states that a subsequent request can hit the cache only if it fully matches a cache prefix unit, which directly supports the requirement of an exact prefix match.",
+      "evidence_quote": "A subsequent request can only hit the cache if it fully matches a cache prefix unit .",
+      "sources": [
+        "https://api-docs.deepseek.com/guides/kv_cache/"
+      ]
+    },
+    {
+      "id": "claim-05",
+      "text": "Changing a character early in the prompt invalidates that cached prefix.",
+      "verdict": "supported",
+      "severity": "medium",
+      "reason": "The caching documentation states cache hits require a full match with a cached prefix unit, so changing an early character means the original prefix no longer fully matches and cannot be hit as the same cached prefix.",
+      "evidence_quote": "A subsequent request can only hit the cache if it fully matches a cache prefix unit .",
+      "sources": [
+        "https://api-docs.deepseek.com/guides/kv_cache/"
+      ]
+    }
+  ],
+  "sources": [
+    "https://api-docs.deepseek.com/guides/kv_cache/",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ],
+  "checked_at": "2026-12-03T05:17:07+00:00"
+}

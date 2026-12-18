@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "flags": [
+    "claim-01:unsupported",
+    "hook:unsupported",
+    "x3:not_checkable",
+    "beat-01:not_checkable"
+  ],
+  "verdict": "",
+  "written_at": "2026-12-12T21:17:51.818Z"
+}

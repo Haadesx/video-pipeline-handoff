@@ -1,0 +1,66 @@
+b2231b5 2026-12-16 WIP: VF motion-scene + unshackle work held at 2026-12-15 terminal-held checkpoint (0/2 shorts, candidate not deployable)
+17b09af 2026-12-16 Script prompt: tutorial hook, small payoffs along the way, title promise (Danny Why lessons)
+7d4a3ba 2026-12-12 Specify fresh provider-independent authoring and encoded-cut review requirements
+8e90d90 2026-12-12 Define subscription motion authoring and direct-route acceptance checks
+5dce661 2026-12-12 Use scoped Agent Intercom handoffs for coupled Video Factory workers
+caa51b3 2026-12-12 Require fresh approval on interrupted private video transfers
+d736bfe 2026-12-12 docs: specify Video Factory corrections after live discovery and replay checks
+16f5104 2026-12-12 docs: preserve five bounded Video Factory pilot briefs and test requirements
+0fad56c 2026-12-03 content factory: FFmpeg text reveals in 0.6s; split captions on punctuation
+d681be7 2026-12-03 content factory: Remotion renders MetricLineChart
+b56cd3e 2026-12-03 content factory: split over-long fallback captions into fitting cues
+479d13c 2026-12-03 content factory: keep the episode's pinned renderer in strategy
+820bd2d 2026-12-03 content factory: authoritative source packs for fact checks
+ea6f789 2026-12-02 content factory: separate long-edge labels from near-edge labels
+bda7f4d 2026-12-02 content factory: portrait storyboards use three-node flow diagrams
+1d320a1 2026-12-02 content factory: fit four portrait flow nodes in one row
+8ace7b1 2026-12-02 content factory: clip the ambient glow to portrait frames
+585bc9b 2026-12-02 content factory: taller portrait flow nodes for wrapped labels
+46b56ad 2026-12-02 content factory: portrait flow labels wrap instead of overflowing
+51b04dd 2026-12-02 content factory: fall back to script-timed cues when portrait segmentation fails
+935a2a6 2026-12-02 content factory: portrait captions, no ambient watermark, warning-level mechanisms
+d5551d5 2026-12-02 content factory: pin the beat count in script revisions
+62c8648 2026-12-02 content factory: do not count abbreviations as sentence boundaries
+0494fa4 2026-12-02 content factory: survive reasoning-model token exhaustion
+af15bbf 2026-12-02 content factory: use keyless Firecrawl search as the primary backend
+6e639e9 2026-12-02 content factory: fix script contract, storyboard token budget, factcheck queries
+e526a87 2026-12-02 content factory: send OpenCode edge headers (fix HTTP 403/1010)
+c0c2af0 2026-12-02 content factory: autonomous short-form pipeline with HyperFrames, Remotion and FFmpeg renderers
+0f2c191 2026-11-09 plan: incorporate adversarial consult review — claim-row engine demoted to an optional primitive, semantic storyboard added, conformance gate demoted, ablation before architecture
+419a225 2026-11-09 test the reference instrument itself: two-block clip yields exactly one cut and 5s holds; a 12%-of-frame patch is an element, not a cut
+0913700 2026-11-09 kai_metrics: grade a render on the reference channel's own instrument; plan: measurement shows we are 3-4x busier than Kai and have zero layout-level changes
+a87b93b 2026-11-09 flow: narration-derived callout plates (bounded hold, scene-relative times, exclude closing window); gate caught the unbounded plate (21,899 px2) and the absolute/scene-relative time bug
+9eb3895 2026-11-09 camera: per-shot framing from the shot plan (scale 0.98-1.04, offsets <=1.4%) — 23.58 -> 39.62 changes/min, coverage 0.697 -> 0.744, longest static 7.4 -> 7.2s
+f68504d 2026-11-09 shotplan: editorial layer between script and composition (cue-edge cuts, exact tiling, min shot length, bounded camera states) with tests
+067c97b 2026-11-06 beats inside components: flow nodes land on beats and a focus walk holds between them, terminal counter pulses on the later beats; 18.9 -> 23.6 changes/min, longest static 11.0 -> 7.4s
+5bb12f6 2026-11-06 collision gate: geometry-first text measure in headless Chrome (TEXT_OVERLAP / TEXT_CLIPPED / OWNER_OVERFLOW / COVERAGE) with two negative-control fixtures wired into make test; deletes the per-beat overlay layer that produced 131 collisions; caption line-height 1.18 -> 1.32 and plate auto-height after the gate measured glyph-box overlap; terminal counter and headline leading contained
+83e2727 2026-11-06 chart: beat-staged reveal (series 1 -> series 2 -> values -> highlight band), overlay labels removed where the chart stages itself; coverage 0.517 -> 0.574
+9d91861 2026-11-06 voice: adopt the 13-window coarse read (cache hit, zero re-synthesis); motion: beat labels on plates, slug contrast, AAC limiter in mux; tests: phrase invariant replaces a cue-count band
+38f912f 2026-11-06 motion v2: 23 beats from caption cues, per-beat actions (callout/spotlight), spotlight dim, slug moved; 13.5 -> 32.7 changes/min, longest static 11.8 -> 3.2s
+b888a05 2026-11-06 motion: ambient layer (drifting grid, glow, progress rail, slug) + beat resets from caption cues — 13.5 -> 32.7 changes/min, longest static 11.8 -> 4.4s
+6163da7 2026-11-06 voice: 13-window coarse variant for A/B; gates now validate performance manifests in experiment variants
+51db43a 2026-11-06 motion: density metric (13.5 changes/min, 11.8s longest static, 16.7% coverage) wired as a pre-spec floor
+c5a4660 2026-11-06 voice v3: directed Kokoro (31 chunks, per-sentence speed, inserted pauses), performable script, caption repairs (min-duration merge, max-word split, preset-driven loudness gate)
+171cac9 2026-11-06 gates: validate performance.json (scene ids, speed 0.8-1.2, pauses, chunk text) before synthesis can run
+d4294a2 2026-11-06 voice: consult archived, performable script v2, per-sentence performance manifest (speeds 0.88-1.08, pauses 90-620ms)
+3fadb5b 2026-11-06 voice: per-section dynamics measurement (the flat-delivery baseline)
+866e46a 2026-11-06 captions v2: semantic phrase captions (166 word cues -> 28 phrases), preset-driven phrase renderer, SRT export, pilot re-rendered
+caeb599 2026-11-06 captions: production preset v1.0, consult archive, and a lossless geometry gate with the 250px regression as a negative control
+8f2a4c6 2026-11-06 fix: captions anchored to the composition frame (were rendering mid-picture inside the inset content layer); regression tests
+c7a36fc 2026-11-06 docs: G4 pilot and G5 encoded QA recorded as PASS with the defects each caught
+a4e64ad 2026-11-06 untrack .cache (model+chrome binaries; belongs on disk, not in git)
+0a75648 2026-11-06 G4 pilot rendered: 65.8s 1080p30 explainer with Kokoro narration and word-level captions; G5 encoded QA passes
+46699f2 2026-11-06 gates: episode integrity checks (scenes, narration, timings, ledger coverage)
+1d1232a 2026-11-06 pilot: episode content — scenes.json, script with claim tags, source ledger, 1975-frame timing build
+52727d8 2026-11-06 G3 PASS: integer-frame timeline, word-level captions with exact-match gate, four negative controls detected
+2c3b8ec 2026-11-06 G3 harness: correct violation kinds; 10/11 checks green, duplicate-word control red pending fix
+6774b50 2026-11-06 G2 approved by operator; G3 scene narration (1975 frames, 65.83s) and ASR coverage evidence; env clears leaked PYTHONPATH
+658d482 2026-11-06 T1 accepted: doctor probes the real Kokoro model (95 tests); status note
+4024027 2026-11-06 verify_gates: parse-check every shell script, covering the g2_tts cache-path fix
+df0444e 2026-11-06 g2_tts: tolerate relocated cache path so the script cannot exit 1 on a successful synthesis
+7f76e9d 2026-11-06 make test: gate smoke + unit suite entry point; clear leaked PYTHONPATH
+fec9ba2 2026-11-06 config: v1 stage list and 48kHz/1600-sample timeline constants
+2bc3b0d 2026-11-06 docs: gate report and status after G1/G2; consult verdict recorded
+7ec47c5 2026-11-06 G2 machine pass: Kokoro TTS on external volume, loudness gate, negative controls; G1 candidate 0.9.19 evaluated
+4d93fbf 2026-11-06 G1 pass: deterministic 1080p30 render on pinned hyperframes 0.7.63; gate report, vendored assets, isolation evidence
+0783ff4 2026-11-06 bootstrap: profile, repo, factory config, docs, environment audit

@@ -1,0 +1,28 @@
+# Pinned price table for cost estimates (COST_POLICY.md, MODEL_PROVIDERS.md).
+#
+# Estimated cost = estimated tokens x pinned rate, in USD per 1M tokens.
+# This file is the only place prices may live; nothing here is a measured bill.
+# Local providers (kokoro, ffmpeg, hyperframes, whisper-cpp, human) are $0.
+version: 1
+currency: USD
+
+# Text reasoning model used by stages marked `provider: reasoning`.
+reasoning_provider: "deepseek:deepseek-flash"
+
+models:
+  "deepseek:deepseek-flash":
+    # Published maximum for DeepSeek Flash, not a measured bill.
+    input_per_1m: 0.30
+    output_per_1m: 1.20
+
+# Per-stage provider and token estimate. `reasoning` resolves against
+# providers.mode in factory.yaml: zero-paid -> local ($0), rig -> rig:local ($0),
+# deepseek/hybrid -> reasoning_provider at the rates above.
+stages:
+  INGEST:  {provider: local,       est_prompt_tokens: 0,    est_completion_tokens: 0}
+  PLAN:    {provider: reasoning,   est_prompt_tokens: 4000, est_completion_tokens: 2500}
+  NARRATE: {provider: kokoro,      est_prompt_tokens: 0,    est_completion_tokens: 0}
+  COMPOSE: {provider: local,       est_prompt_tokens: 0,    est_completion_tokens: 0}
+  RENDER:  {provider: hyperframes, est_prompt_tokens: 0,    est_completion_tokens: 0}
+  VERIFY:  {provider: whisper-cpp, est_prompt_tokens: 0,    est_completion_tokens: 0}
+  REVIEW:  {provider: human,       est_prompt_tokens: 0,    est_completion_tokens: 0}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "title": "The Cleanup That Stalls a Full SSD",
+  "hook": "A full drive's write stall is a cleaner shuffling valid data first.",
+  "beats": [
+    {
+      "id": "beat-01",
+      "narration": "A full drive's write stall is a cleaner shuffling valid data first. When a photo is deleted, its data becomes unneeded, and trimming lets the SSD clear unneeded data that would otherwise slow future writes.",
+      "on_screen": "Deleted photo leaves unneeded data",
+      "visual": "A laptop's nearly full SSD capacity bar sits beside a file-copy dialog stuck at 99 percent.",
+      "seconds_estimate": 13.0
+    },
+    {
+      "id": "beat-02",
+      "narration": "Unlike magnetic drives, early SSDs got slower as they were used more; trimming lets the SSD clear unneeded data that would otherwise slow future writes.",
+      "on_screen": "Early SSDs slowed with use",
+      "visual": "A simple timeline contrasts a magnetic drive with an early SSD, then shows unneeded data blocks being cleared.",
+      "seconds_estimate": 11.0
+    },
+    {
+      "id": "beat-03",
+      "narration": "Then it loads the parent index structures for that victim and checks cross-references between data and its parent index.",
+      "on_screen": "Parent indexes get checked",
+      "visual": "A diagram of parent index arrows being cross-checked against stored data.",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-04",
+      "narration": "As of 2010, many SSDs and many flash removable storage devices had internal garbage collection for filesystems such as FAT and NTFS, working independently of trimming.",
+      "on_screen": "2010: internal garbage collection",
+      "visual": "A 2010 timeline marker appears with FAT and NTFS labels and a background garbage-collection icon inside a drive.",
+      "seconds_estimate": 7.0
+    },
+    {
+      "id": "beat-05",
+      "narration": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+      "on_screen": "Unexpected long delays",
+      "visual": "A write timeline showing a long stall while the cleaner moves valid data.",
+      "seconds_estimate": 9.0
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "A full drive's write stall is a cleaner shuffling valid data first.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-02",
+      "text": "Unlike magnetic drives, early SSDs got slower as they were used more; trimming lets the SSD clear unneeded data that would otherwise slow future writes.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-03",
+      "text": "Before trimming, reset tools could restore a fresh state, but they deleted all data, making them impractical for ongoing optimization.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-04",
+      "text": "It chooses a victim segment using a segment usage table.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-05",
+      "text": "Then it loads the parent index structures for that victim and checks cross-references between data and its parent index.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-06",
+      "text": "Only valid data is moved selectively; obsolete data can be reclaimed.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-07",
+      "text": "This is why free-looking space can still need work before new writes land.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-08",
+      "text": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+      "kind": "mechanism"
+    }
+  ],
+  "total_words": 129,
+  "payoff": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+  "opening_visual": "A laptop's nearly full SSD capacity bar sits beside a file-copy dialog stuck at 99 percent.",
+  "revision": 3
+}

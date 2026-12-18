@@ -1,0 +1,70 @@
+...................................................................FF.F. [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_second_run_of_unchanged_stage_is_skipped _________________
+
+config = Config(root=PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_se... 0, 'est_completion_tokens': 0}, 'REVIEW': {'provider': 'human', 'est_prompt_tokens': 0, 'est_completion_tokens': 0}}})
+episode = (PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_second_run_of...13:50Z', 'schema': 1, 'slug': 'demo', 'spec': {'aspect': '16:9', 'duration_s': 75, 'fps': 30, 'preset': 'final'}, ...})
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_second_run_of_unchanged_s0')
+
+    def test_second_run_of_unchanged_stage_is_skipped(config, episode, tmp_path):
+        path, manifest = episode
+        counter = tmp_path / "calls.log"
+        calls: list[str] = []
+        runner = make_runner(counter, calls)
+    
+        assert st.run_stage(config, path, manifest, "PLAN", runner) == "executed"
+        reloaded = mf.load_manifest(path, schema=mf.load_schema(config.schema_path))
+>       assert st.run_stage(config, path, reloaded, "PLAN", runner) == "skipped"
+E       AssertionError: assert 'executed' == 'skipped'
+E         
+E         - skipped
+E         + executed
+
+tests/test_stages.py:77: AssertionError
+________________ test_full_run_then_second_run_executes_nothing ________________
+
+config = Config(root=PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_fu... 0, 'est_completion_tokens': 0}, 'REVIEW': {'provider': 'human', 'est_prompt_tokens': 0, 'est_completion_tokens': 0}}})
+episode = (PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_full_run_then...13:50Z', 'schema': 1, 'slug': 'demo', 'spec': {'aspect': '16:9', 'duration_s': 75, 'fps': 30, 'preset': 'final'}, ...})
+fakes = <test_stages.FakeStages object at 0x11189bbc0>
+
+    def test_full_run_then_second_run_executes_nothing(config, episode, fakes):
+        path, manifest = episode
+        first = st.run_episode(config, path, manifest, fakes.map)
+        assert first.executed == list(config.stages)
+        assert first.skipped == []
+    
+        reloaded = mf.load_manifest(path, schema=mf.load_schema(config.schema_path))
+        second = st.run_episode(config, path, reloaded, fakes.map)
+>       assert second.executed == []
+E       AssertionError: assert ['INGEST', 'P...'VERIFY', ...] == []
+E         
+E         Left contains 7 more items, first extra item: 'INGEST'
+E         Use -v to get more diff
+
+tests/test_stages.py:91: AssertionError
+__________ test_run_resumes_at_the_stale_stage_and_reruns_downstream ___________
+
+config = Config(root=PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_ru... 0, 'est_completion_tokens': 0}, 'REVIEW': {'provider': 'human', 'est_prompt_tokens': 0, 'est_completion_tokens': 0}}})
+episode = (PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-5/test_run_resumes_a...13:50Z', 'schema': 1, 'slug': 'demo', 'spec': {'aspect': '16:9', 'duration_s': 75, 'fps': 30, 'preset': 'final'}, ...})
+fakes = <test_stages.FakeStages object at 0x1118760c0>
+
+    def test_run_resumes_at_the_stale_stage_and_reruns_downstream(config, episode, fakes):
+        path, manifest = episode
+        st.run_episode(config, path, manifest, fakes.map)
+        fakes.calls.clear()
+    
+        (path / "plan.md").write_text("plan rewritten\n", encoding="utf-8")
+        report = st.run_episode(config, path, manifest, fakes.map)
+    
+>       assert report.executed[0] == "PLAN"
+E       AssertionError: assert 'INGEST' == 'PLAN'
+E         
+E         - PLAN
+E         + INGEST
+
+tests/test_stages.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_stages.py::test_second_run_of_unchanged_stage_is_skipped - ...
+FAILED tests/test_stages.py::test_full_run_then_second_run_executes_nothing
+FAILED tests/test_stages.py::test_run_resumes_at_the_stale_stage_and_reruns_downstream

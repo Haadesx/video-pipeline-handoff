@@ -1,0 +1,1 @@
+Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.

@@ -1,0 +1,314 @@
+# command: env -u PYTHONPATH /usr/local/bin/python3 -m pytest tests/test_cf_pin_evidence.py -o addopts='' -q
+# cwd: /Volumes/Auxilary/Hermes/video-factory
+# captured: 2026-12-12T21:32:17Z HEAD=5dce661
+
+FFFFFF.FF.FF.F.                                                          [100%]
+=================================== FAILURES ===================================
+_____________________ test_pass_without_support_is_refused _____________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_pass_without_support_is_r0')
+
+    def test_pass_without_support_is_refused(io, tmp_path):
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), {"verdict": "pass", "problems": []}])
+    
+>       with pytest.raises(StageError, match="support|quoted source"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:255: Failed
+_______________ test_pass_missing_the_payoff_support_is_refused ________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_pass_missing_the_payoff_s0')
+
+    def test_pass_missing_the_payoff_support_is_refused(io, tmp_path):
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support(WIFI_SUPPORT[:2])])
+    
+>       with pytest.raises(StageError, match="payoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:262: Failed
+________ test_support_quote_that_is_not_in_the_cited_excerpt_is_refused ________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_support_quote_that_is_not0')
+
+    def test_support_quote_that_is_not_in_the_cited_excerpt_is_refused(io, tmp_path):
+        invented = _support_entry(
+            "topic",
+            "the router guarantees zero latency for every single device",
+            0,
+            "the excerpt promises a guarantee",
+        )
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support([invented] + WIFI_SUPPORT[1:])])
+    
+>       with pytest.raises(StageError, match="not in the cited excerpt"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:275: Failed
+__________ test_support_quote_cited_under_the_wrong_source_is_refused __________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_support_quote_cited_under0')
+
+    def test_support_quote_cited_under_the_wrong_source_is_refused(io, tmp_path):
+        swapped = _support_entry(
+            "hook",
+            WIFI_ALT_QUOTE,
+            0,
+            "the excerpt says contention slows the shared channel",
+        )
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support([WIFI_SUPPORT[0], swapped, WIFI_SUPPORT[2]])])
+    
+>       with pytest.raises(StageError, match="not in the cited excerpt"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:288: Failed
+________ test_support_entry_without_an_entailment_statement_is_refused _________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_support_entry_without_an_0')
+
+    def test_support_entry_without_an_entailment_statement_is_refused(io, tmp_path):
+        bare = {"field": "topic", "quote": WIFI_QUOTE, "source": 0}
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support([bare] + WIFI_SUPPORT[1:])])
+    
+>       with pytest.raises(StageError, match="state what the quote establishes"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:296: Failed
+____________________ test_support_quote_must_be_nontrivial _____________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_support_quote_must_be_non0')
+
+    def test_support_quote_must_be_nontrivial(io, tmp_path):
+        thin = _support_entry("topic", "WiFi airtime", 0, "the excerpt says airtime is shared among clients")
+        llm = FakeLLM([_selection(), {"hooks": WIFI_HOOKS}, _pick(0), _support([thin] + WIFI_SUPPORT[1:])])
+    
+>       with pytest.raises(StageError, match="too short"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.StageError'>
+
+tests/test_cf_pin_evidence.py:304: Failed
+________ test_unsupported_premise_falls_back_to_one_grounded_alternate _________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_unsupported_premise_falls0')
+
+    def test_unsupported_premise_falls_back_to_one_grounded_alternate(io, tmp_path):
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic="Wi-Fi airtime is shared"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension"),
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _support(SSD_SUPPORT),
+            ]
+        )
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_pin_evidence.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:1281: in discover
+    picked = _guard_pick(llm, config, selection, hooks, selected["evidence"], picked, research)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+llm = <test_cf_pin_evidence.FakeLLM object at 0x1042962a0>
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_unsuppor...Path('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_unsupported_premise_falls0')}
+selection = {'angle': 'one slow device slows the whole room', 'candidate_id': 'c1', 'tension': 'It looks like bandwidth, but it is airtime contention', 'topic': 'Wi-Fi airtime is shared', ...}
+hooks = ['One shared resource decides who waits', 'The queue you cannot see sets the pace', 'A hidden hand moves your data first']
+evidence = [{'excerpt': 'WiFi airtime is shared among clients; more devices slows throughput for everyone.', 'host': 'en.wikipedi...d for the same channel.', 'host': 'arxiv.org', 'title': 'Airtime fairness', 'url': 'https://arxiv.org/abs/2401.00001'}]
+picked = {'hook': 'One shared resource decides who waits', 'opening_visual': 'a router with three phones stacked beside it', 'p... 'the hidden queue decides the real speed', 'rationale': 'names a cost the viewer has felt and promises the mechanism'}
+research = {}
+
+    def _guard_pick(llm, config, selection, hooks, evidence, picked, research):
+        source_text = _normalize(" ".join(item["excerpt"] for item in evidence))
+        problems = _pick_problems(hooks, picked, source_text, research)
+        corrected = bool(problems)
+        if problems:
+            picked = _revise(llm, config, selection, hooks, picked, evidence, problems)
+            problems = _pick_problems(hooks, picked, source_text, research)
+            if problems:
+                raise StageError(f"scout: pick: {problems[0]}")
+        document = _editorial(llm, config, selection, hooks, picked, evidence)
+        verdict, issues = _editorial_verdict(document, evidence)
+        if verdict == "pass":
+            return picked
+        premise = next((issue for issue in issues if issue["field"] in PREMISE_FIELDS), None)
+        if premise is not None:
+>           raise StageError(
+                f"scout: editorial: the premise {premise['field']!r} is not supported: {premise['fix']}"
+            )
+E           contentfactory.contracts.StageError: scout: editorial: the premise 'tension' is not supported: state the shared airtime
+
+src/contentfactory/scout.py:1193: StageError
+___________________ test_fallback_that_also_fails_is_refused ___________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Wi-Fi', 'https://arxiv.org/abs/2401.00001', 'https://en.wikipedia.org/wiki...': 'Write speed and collapse after the drive fills with old blocks.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_fallback_that_also_fails_0')
+
+    def test_fallback_that_also_fails_is_refused(io, tmp_path):
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c1", topic="Wi-Fi airtime is shared"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension"),
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                {"hooks": WIFI_HOOKS},
+                _pick(0),
+                _fail(field="tension", quote_text=SSD_QUOTE),
+            ]
+        )
+    
+        with pytest.raises(StageError, match="premise"):
+            scout.discover(_channel(), _config(tmp_path), llm, [])
+    
+>       assert llm.stages().count("scout_editorial") == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <built-in method count of list object at 0x107ca0700>('scout_editorial')
+E        +    where <built-in method count of list object at 0x107ca0700> = ['scout_queries', 'scout', 'scout_hooks', 'scout_pick', 'scout_editorial'].count
+E        +      where ['scout_queries', 'scout', 'scout_hooks', 'scout_pick', 'scout_editorial'] = stages()
+E        +        where stages = <test_cf_pin_evidence.FakeLLM object at 0x107991400>.stages
+
+tests/test_cf_pin_evidence.py:364: AssertionError
+_________________ test_history_topic_blocks_the_original_title _________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Solid-state_drive', 'https://www.nist.gov/ssd'], 'hits': [{'snippet': '', ...ites slower once empty blocks run out and cleanup moves valid data.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_history_topic_blocks_the_0')
+
+    def test_history_topic_blocks_the_original_title(io, tmp_path):
+        io["trend"] = _trend(outliers=[], checked=[])
+        io["hits"] = [_hit(SSD), _hit(NIST_SSD)]
+        io["pages"] = {SSD: _page("Solid-state drive", FULL_SSD_TEXT), NIST_SSD: _page("NIST SSD", FULL_SSD_ALT_TEXT)}
+        channel = _channel(evergreen_topics=["Why a full SSD writes slower than an empty one"])
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no data"):
+>           scout.discover(channel, _config(tmp_path), llm, ["Why SSDs slow down as they fill up"])
+
+tests/test_cf_pin_evidence.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:1269: in discover
+    selection = _ask(
+src/contentfactory/scout.py:711: in _ask
+    document = llm.json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_cf_pin_evidence.FakeLLM object at 0x1079f4410>, stage = 'scout'
+system = 'You choose which story one short vertical video will cover.\n\nChannel niche: the hidden mechanism behind everyday te... will stop scrolling.\n\nNever reuse a topic this channel has already published:\n- Why SSDs slow down as they fill up'
+prompt = '[c1] Why a full SSD writes slower than an empty one\nsignal: evergreen\ngrounded_sources: 2\n<<<SOURCE https://en.wik...tes slower once empty blocks run out and cleanup moves valid data.\n<<<END>>>\n\nReturn the selection JSON object now.'
+schema = {'required': ['candidate_id', 'topic', 'angle', 'tension', 'why'], 'types': {'angle': 'string', 'candidate_id': 'string', 'tension': 'string', 'topic': 'string', ...}}
+temperature = 0.2, max_tokens = 700
+
+    def json(self, stage, system, prompt, schema, temperature=None, max_tokens=None):
+        self.calls.append({"stage": stage, "system": system, "prompt": prompt, "schema": schema})
+        if stage == "scout_queries":
+            if self.queries is not None:
+                return self.queries
+            return {"queries": self._derived(prompt)}
+        if not self.replies:
+>           raise AssertionError(f"unexpected LLM call at stage {stage!r}")
+E           AssertionError: unexpected LLM call at stage 'scout'
+
+tests/test_cf_pin_evidence.py:117: AssertionError
+_____________ test_history_selected_title_blocks_a_new_paraphrase ______________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Solid-state_drive', 'https://www.nist.gov/ssd'], 'hits': [{'snippet': '', ...ites slower once empty blocks run out and cleanup moves valid data.', 'title': 'NIST SSD'}}, 'research_calls': [], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_history_selected_title_bl0')
+
+    def test_history_selected_title_blocks_a_new_paraphrase(io, tmp_path):
+        io["trend"] = _trend(outliers=[], checked=[])
+        io["hits"] = [_hit(SSD), _hit(NIST_SSD)]
+        io["pages"] = {SSD: _page("Solid-state drive", FULL_SSD_TEXT), NIST_SSD: _page("NIST SSD", FULL_SSD_ALT_TEXT)}
+        channel = _channel(evergreen_topics=["Why an SSD slows down once it is full"])
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no data"):
+>           scout.discover(channel, _config(tmp_path), llm, ["Why a full SSD writes slower than an empty one"])
+
+tests/test_cf_pin_evidence.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:1269: in discover
+    selection = _ask(
+src/contentfactory/scout.py:711: in _ask
+    document = llm.json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_cf_pin_evidence.FakeLLM object at 0x1079f4f20>, stage = 'scout'
+system = 'You choose which story one short vertical video will cover.\n\nChannel niche: the hidden mechanism behind everyday te...crolling.\n\nNever reuse a topic this channel has already published:\n- Why a full SSD writes slower than an empty one'
+prompt = '[c1] Why an SSD slows down once it is full\nsignal: evergreen\ngrounded_sources: 2\n<<<SOURCE https://en.wikipedia.or...tes slower once empty blocks run out and cleanup moves valid data.\n<<<END>>>\n\nReturn the selection JSON object now.'
+schema = {'required': ['candidate_id', 'topic', 'angle', 'tension', 'why'], 'types': {'angle': 'string', 'candidate_id': 'string', 'tension': 'string', 'topic': 'string', ...}}
+temperature = 0.2, max_tokens = 700
+
+    def json(self, stage, system, prompt, schema, temperature=None, max_tokens=None):
+        self.calls.append({"stage": stage, "system": system, "prompt": prompt, "schema": schema})
+        if stage == "scout_queries":
+            if self.queries is not None:
+                return self.queries
+            return {"queries": self._derived(prompt)}
+        if not self.replies:
+>           raise AssertionError(f"unexpected LLM call at stage {stage!r}")
+E           AssertionError: unexpected LLM call at stage 'scout'
+
+tests/test_cf_pin_evidence.py:117: AssertionError
+_______ test_pilot_history_uses_the_selected_title_and_not_alternatives ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-169/test_pilot_history_uses_the_se0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1079922a0>
+
+    def test_pilot_history_uses_the_selected_title_and_not_alternatives(tmp_path, monkeypatch):
+        directory = tmp_path / "episodes" / "old"
+        directory.mkdir(parents=True)
+        record = _research_document("Why a full SSD writes slower than an empty one")
+        record["candidates"].insert(
+            0,
+            {
+                "id": "c0",
+                "title": "Why GPS struggles between tall buildings",
+                "signal": "evergreen",
+                "score": 0.0,
+                "views": None,
+                "multiple": None,
+                "evidence": 2,
+                "source_hosts": ["en.wikipedia.org", "www.nist.gov"],
+                "selected": False,
+            },
+        )
+        (directory / "research.json").write_text(json.dumps(record), encoding="utf-8")
+        episode = {"slug": "old", "topic": "Why SSDs slow down as they fill up", "episode_dir": str(directory)}
+    
+        past = _pilot_discover(tmp_path, episode, monkeypatch)
+    
+        assert "Why SSDs slow down as they fill up" in past
+>       assert "Why a full SSD writes slower than an empty one" in past
+E       AssertionError: assert 'Why a full SSD writes slower than an empty one' in ['Why SSDs slow down as they fill up']
+
+tests/test_cf_pin_evidence.py:487: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_pin_evidence.py::test_pass_without_support_is_refused - ...
+FAILED tests/test_cf_pin_evidence.py::test_pass_missing_the_payoff_support_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_support_quote_that_is_not_in_the_cited_excerpt_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_support_quote_cited_under_the_wrong_source_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_support_entry_without_an_entailment_statement_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_support_quote_must_be_nontrivial
+FAILED tests/test_cf_pin_evidence.py::test_unsupported_premise_falls_back_to_one_grounded_alternate
+FAILED tests/test_cf_pin_evidence.py::test_fallback_that_also_fails_is_refused
+FAILED tests/test_cf_pin_evidence.py::test_history_topic_blocks_the_original_title
+FAILED tests/test_cf_pin_evidence.py::test_history_selected_title_blocks_a_new_paraphrase
+FAILED tests/test_cf_pin_evidence.py::test_pilot_history_uses_the_selected_title_and_not_alternatives
+11 failed, 4 passed in 0.24s
+
+# exit code: 1

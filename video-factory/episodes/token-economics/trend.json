@@ -1,0 +1,150 @@
+{
+  "captured_at": "2026-12-03T04:57:44+00:00",
+  "queries": [
+    "why does technology work this way",
+    "hidden reason everyday tech",
+    "how does it actually work tech",
+    "tech facts nobody tells you",
+    "computer myth busted"
+  ],
+  "channels_checked": [
+    {
+      "handle": "Aha, It Works!",
+      "median": 11,
+      "videos_seen": 1
+    },
+    {
+      "handle": "Cortena Advisors",
+      "median": 3.0,
+      "videos_seen": 4
+    },
+    {
+      "handle": "Dinesh Saboo, CFA",
+      "median": 35.5,
+      "videos_seen": 10
+    },
+    {
+      "handle": "Sarbjit Singh Grewal",
+      "median": 9,
+      "videos_seen": 23
+    }
+  ],
+  "outliers": [
+    {
+      "id": "zWhPFpkr0Eo",
+      "title": "Smart Restaurant Table Occupancy Tracking  Computer Vision Demo",
+      "url": "https://www.youtube.com/watch?v=zWhPFpkr0Eo",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 355,
+      "channel_median": 9,
+      "multiple": 39.44,
+      "duration": 33.0
+    },
+    {
+      "id": "O1tEqz9hpQ8",
+      "title": "AI Powered Smart Crosswalk Detection  Real Time Pedestrian Safety System",
+      "url": "https://www.youtube.com/watch?v=O1tEqz9hpQ8",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 197,
+      "channel_median": 9,
+      "multiple": 21.89,
+      "duration": 18.0
+    },
+    {
+      "id": "4OogGzFX9jo",
+      "title": "AI Retail Checkout Monitoring  Object Detection & Checkout Time Tracking",
+      "url": "https://www.youtube.com/watch?v=4OogGzFX9jo",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 88,
+      "channel_median": 9,
+      "multiple": 9.78,
+      "duration": 15.0
+    },
+    {
+      "id": "YSupupIfcVs",
+      "title": "3 Essential Skills You Need to Succeed in Your Career",
+      "url": "https://www.youtube.com/watch?v=YSupupIfcVs",
+      "channel": "Dinesh Saboo, CFA",
+      "views": 191,
+      "channel_median": 35.5,
+      "multiple": 5.38,
+      "duration": 69.0
+    },
+    {
+      "id": "p6P7FgV0kB4",
+      "title": "Autonomous Warehouse Robots in Action  Smart Sorting Automation",
+      "url": "https://www.youtube.com/watch?v=p6P7FgV0kB4",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 47,
+      "channel_median": 9,
+      "multiple": 5.22,
+      "duration": 24.0
+    },
+    {
+      "id": "z-FWjqSzuEQ",
+      "title": "Smart Robotic Traffic Cones in Action  Future of Road Safety Automation",
+      "url": "https://www.youtube.com/watch?v=z-FWjqSzuEQ",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 45,
+      "channel_median": 9,
+      "multiple": 5.0,
+      "duration": 15.0
+    },
+    {
+      "id": "ZzZBLMb0O7g",
+      "title": "Robot Dog with Wheels in Action  Future of Smart Mobility Robotics 🤖",
+      "url": "https://www.youtube.com/watch?v=ZzZBLMb0O7g",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 39,
+      "channel_median": 9,
+      "multiple": 4.33,
+      "duration": 24.0
+    },
+    {
+      "id": "hyc4iu6Nnzk",
+      "title": "Ground Control Robotics: All-Terrain Robot Crawling Through Rough Terrain 🤖",
+      "url": "https://www.youtube.com/watch?v=hyc4iu6Nnzk",
+      "channel": "Sarbjit Singh Grewal",
+      "views": 35,
+      "channel_median": 9,
+      "multiple": 3.89,
+      "duration": 53.0
+    },
+    {
+      "id": "F2BmKWFrhg8",
+      "title": "Learn Before You Lead: The Career Lesson Most Professionals Ignore",
+      "url": "https://www.youtube.com/watch?v=F2BmKWFrhg8",
+      "channel": "Dinesh Saboo, CFA",
+      "views": 128,
+      "channel_median": 35.5,
+      "multiple": 3.61,
+      "duration": 81.0
+    }
+  ],
+  "errors": [
+    "search result 9tI5xj6p-9k: missing channel metadata",
+    "search result YOqBdPvPNYo: missing channel metadata",
+    "search result tTvS3j7Q2ss: missing channel metadata",
+    "search result 8VGV81FkNKg: missing channel metadata",
+    "search result 26LYOwpL_qc: missing channel metadata",
+    "search result QCxY-Q6M6pg: missing channel metadata",
+    "search result USW8yf4L-R4: missing channel metadata",
+    "search result q35lxcMFsI0: missing channel metadata",
+    "search result hKh_wFcRHOY: missing channel metadata",
+    "search result sGiRSA_GWK8: missing channel metadata",
+    "search result arj7oStGLkU: missing channel metadata",
+    "search result 3fOL36u5dZQ: missing channel metadata",
+    "search result awjlMCCdqXw: missing channel metadata",
+    "search result z1ZCBHMnMKs: missing channel metadata",
+    "search result DhJu7_bwtE8: missing channel metadata",
+    "search result W1P_Hj7gSyw: missing channel metadata",
+    "search result ALDGeZCH8Oc: missing channel metadata",
+    "search result vrIboGJ67Js: missing channel metadata",
+    "search result 0xeNzqlycVg: missing channel metadata",
+    "search result vSQjk9jKarg: missing channel metadata",
+    "search result KY4SOgzhQjQ: missing channel metadata",
+    "search result eRarSLVuWXc: missing channel metadata",
+    "search result cialLfVZqm4: missing channel metadata",
+    "search result s9F5xkf1bjE: missing channel metadata"
+  ]
+}

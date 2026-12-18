@@ -1,0 +1,24 @@
+# GREEN — targeted suites (fresh run after the last edit)
+
+Runtime: Hermes Agent on macOS 27.2.1, provider custom, model deepseek-v4.1-flash, CLI session 2026-12-12T15:54:33-05:00.
+Tree: /Volumes/Auxilary/Hermes/video-factory (shared; two other workers were landing changes meanwhile).
+
+command:
+. scripts/env.sh; export TMPDIR=$PWD/.cache; env -u PYTHONPATH python3 -m pytest tests/test_cf_visual_layout.py tests/test_cf_visual_direction.py tests/test_render_components.py tests/test_render_compose.py tests/test_render_preset.py tests/test_render_motion.py tests/test_cf_stages_write.py tests/test_cf_flow_portrait.py -o addopts='' -q
+status: exit 0 — 128 passed in 4.12s (run started 2026-12-12T20:52:49Z)
+
+Raw output follows.
+
+........................................................................ [ 56%]
+........................................................                 [100%]
+128 passed in 4.12s
+
+## Direct re-check (no pipe, no redirect) — 2026-12-12T15:57:44-05:00
+
+  env -u PYTHONPATH python3 -m pytest tests/test_cf_visual_layout.py -o addopts='' -q
+    exit 0 — 14 passed in 11.96s
+  env -u PYTHONPATH python3 -m pytest tests -o addopts='' -q
+    exit 0 — 889 passed in 73.42s
+  make test
+    exit 2 — only the known pre-existing gate `FAIL profile: plugins empty`; collision gate PASS
+    [0 failure(s) [] over 206 samples]; both negative controls bite

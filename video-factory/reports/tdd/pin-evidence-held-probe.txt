@@ -1,0 +1,15 @@
+# read-only probe against the held example (no network, no writes to the episode)
+# command: env -u PYTHONPATH /usr/local/bin/python3 .cache/pin-held-probe.py
+
+stored_topic: Why SSDs slow down as they fill up
+selected_titles: ['Why a full SSD writes slower than an empty one']
+pilot._selected_title: Why a full SSD writes slower than an empty one
+paraphrase(selected_title, [stored]): Why SSDs slow down as they fill up
+paraphrase(selected_title, [stored, selected[0]]): Why SSDs slow down as they fill up
+paraphrase('Why GPS struggles between tall buildings', [stored, selected[0]]): ''
+paraphrase('Why a phone battery reports full before it is full', [stored, selected[0]]): ''
+hook: A full drive's write stall is a cleaner shuffling valid data first.
+payoff: A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.
+facts: ['https://en.wikipedia.org/wiki/Trim_(computing)', 'https://www.kernel.org/doc/html/latest/filesystems/f2fs.html']
+
+# exit code: 0

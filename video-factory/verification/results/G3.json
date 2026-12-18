@@ -1,0 +1,192 @@
+{
+  "gate": "G3",
+  "name": "Sample-accurate sync and caption reconciliation",
+  "at": "2026-11-06T17:48Z",
+  "status": "PASS",
+  "measured": {
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "audio_samples": 1010688,
+        "duration_frames": 632,
+        "start_frame": 0,
+        "residual_samples": -512
+      },
+      {
+        "scene_id": "scene-02",
+        "audio_samples": 1080320,
+        "duration_frames": 675,
+        "start_frame": 632,
+        "residual_samples": 320
+      },
+      {
+        "scene_id": "scene-03",
+        "audio_samples": 1068032,
+        "duration_frames": 668,
+        "start_frame": 1307,
+        "residual_samples": -768
+      }
+    ],
+    "total_frames": 1975,
+    "total_seconds": 65.833,
+    "caption_precision": "word",
+    "coverage_per_scene": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cue_count": 166,
+    "violations": [],
+    "diagnostics": [
+      {
+        "script_units": 56,
+        "asr_units": 56,
+        "matched_units": 56,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "reason": null,
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "start_frame": 0,
+        "duration_frames": 632
+      },
+      {
+        "script_units": 54,
+        "asr_units": 54,
+        "matched_units": 54,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "reason": null,
+        "clamped_cues": 1,
+        "snapped_cues": 1,
+        "start_frame": 632,
+        "duration_frames": 675
+      },
+      {
+        "script_units": 56,
+        "asr_units": 56,
+        "matched_units": 56,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "reason": null,
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "start_frame": 1307,
+        "duration_frames": 668
+      }
+    ]
+  },
+  "thresholds": {
+    "scene_boundary_tolerance_ms": 33.33,
+    "cumulative_drift_max_frames": 1,
+    "word_cue_tolerance_ms": 100,
+    "pilot_duration_s": "65-75"
+  },
+  "negative_controls": {
+    "shift_150ms_detected": {
+      "detected": true,
+      "violations": [
+        {
+          "kind": "bounds",
+          "scene_id": "scene-01",
+          "detail": "cue [20.810, 21.206]s is outside the scene [0.000, 21.056]s",
+          "cue_index": 55
+        },
+        {
+          "kind": "bounds",
+          "scene_id": "scene-01",
+          "detail": "frames [624, 636] outside [0, 632]",
+          "cue_index": 55
+        },
+        {
+          "kind": "bounds",
+          "scene_id": "scene-02",
+          "detail": "cue [43.047, 43.717]s is outside the scene [21.067, 43.567]s",
+          "cue_index": 53
+        },
+        {
+          "kind": "bounds",
+          "scene_id": "scene-02",
+          "detail": "frames [1291, 1312] outside [632, 1307]",
+          "cue_index": 53
+        },
+        {
+          "kind": "bounds",
+          "scene_id": "scene-03",
+          "detail": "cue [65.427, 65.967]s is outside the scene [43.567, 65.817]s",
+          "cue_index": 55
+        }
+      ]
+    },
+    "middle_scene_padding": {
+      "detected": true,
+      "scene03_shift_frames": 30,
+      "starts_before": [
+        0,
+        632,
+        1307
+      ],
+      "starts_after": [
+        0,
+        632,
+        1337
+      ]
+    },
+    "duplicate_word": {
+      "detected": true,
+      "precision": "phrase",
+      "reason": "asr_precision_below_threshold"
+    },
+    "decreasing_timestamps": {
+      "detected": true,
+      "violations": [
+        {
+          "kind": "frame_mismatch",
+          "scene_id": "scene-01",
+          "detail": "frame indices disagree with seconds",
+          "cue_index": 1
+        },
+        {
+          "kind": "monotonic",
+          "scene_id": "scene-01",
+          "detail": "start 0.570s precedes the previous start 2.160s",
+          "cue_index": 2
+        },
+        {
+          "kind": "overlap",
+          "scene_id": "scene-01",
+          "detail": "start 0.570s precedes the previous end 2.560s",
+          "cue_index": 2
+        }
+      ]
+    }
+  },
+  "checks": {
+    "total_frames_1975": true,
+    "starts_0_632_1307": true,
+    "durations_632_675_668": true,
+    "word_precision": true,
+    "coverage_all_1": true,
+    "no_validator_violations": true,
+    "cues_present": true,
+    "neg_shift_detected": true,
+    "neg_middle_scene_shifts_downstream": true,
+    "neg_duplicate_word_phrase_fallback": true,
+    "neg_decreasing_timestamps_detected": true
+  },
+  "artifacts": [
+    "verification/g3/build/timings.json",
+    "verification/g3/build/captions.json",
+    "verification/results/G3.json"
+  ],
+  "blockers": []
+}

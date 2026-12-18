@@ -1,0 +1,1 @@
+The fix is three rules. First, cap retries at three attempts. Second, set a budget ceiling for every job, here $5.00. Third, when either limit trips, stop and escalate to a human instead of retrying. The agent still fails sometimes. The difference is that failure is now bounded, visible, and cheap. That is the whole guardrail.

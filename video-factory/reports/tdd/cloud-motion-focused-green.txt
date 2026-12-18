@@ -1,0 +1,8 @@
+# GREEN — focused cloud-motion/provider tests (post prompt, JS syntax and transform fixes)
+# date: 2026-12-12T23:40:23Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py tests/test_cf_cloud_providers.py --tb=short
+
+..............................................                           [100%]
+46 passed in 2.03s
+
+# exit: 0

@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>retry-loop-pilot</title>
+    <link rel="stylesheet" href="./vendor/fonts/local.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #0B0D10;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #F2F5F8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+/* A timed scene. The fill lives on this child, never on the composition root:
+   the producer's frame compositing drops a root-level background. */
+.clip { position: absolute; inset: 0; }
+.vf-bg {
+  position: absolute; inset: 0;
+  background-color: #0B0D10;
+  background-image: linear-gradient(180deg, #0E1218 0%, #0B0D10 62%);
+}
+.vf-bg::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, rgba(76,194,255,0.55) 0%, rgba(42,49,58,0) 55%);
+}
+
+/* Ordinary component layer: the 96 px outer margin. */
+.vf-layer { position: absolute; inset: 96px 96px 250px 96px; padding: 0; display: flex; }
+.vf-layer--primary { z-index: 1; }
+/* Extra layers sit above the primary, in the band above the caption plate. */
+.vf-layer--extra { inset: 96px 96px 250px 96px; padding: 0; z-index: 2; }
+/* Captions sit on the frame itself, above every content layer. */
+.vf-layer--caption { position: absolute; inset: 96px 96px 250px 96px; padding: 0; z-index: 3; pointer-events: none; }
+
+/* A component fills its layer. */
+.vf-c { position: relative; width: 100%; height: 100%; display: flex; }
+
+.vf-c--term { flex-direction: row; align-items: stretch; gap: 72px; }
+.vf-term-window {
+  flex: 0 0 63%; display: flex; flex-direction: column;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 20px; overflow: hidden;
+}
+.vf-term-bar { display: flex; align-items: center; gap: 20px; padding: 20px 28px;
+  border-bottom: 1px solid #2A313A; }
+.vf-term-dots { display: flex; gap: 10px; }
+.vf-term-dots i { display: block; width: 14px; height: 14px; border-radius: 50%;
+  background: #2A313A; }
+.vf-term-title { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-shell { margin-left: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px;
+  color: #9AA7B4; }
+.vf-term-body { padding: 26px 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.vf-term-line { display: flex; align-items: baseline; gap: 18px; }
+.vf-term-time { flex: 0 0 auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-mark { flex: 0 0 12px; display: block; width: 12px; height: 12px;
+  border-radius: 3px; background: #9AA7B4; transform: translateY(-2px); }
+.vf-term-line[data-kind="ok"] .vf-term-mark { background: #54D6A0; }
+.vf-term-line[data-kind="fail"] .vf-term-mark { background: #FF6B6B; }
+.vf-term-line[data-kind="warn"] .vf-term-mark { background: #FFB454; }
+.vf-term-line[data-kind="info"] .vf-term-mark { background: #4CC2FF; }
+.vf-term-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px;
+  color: #F2F5F8; letter-spacing: -0.01em; }
+.vf-term-aside { flex: 1 1 auto; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start; gap: 12px; }
+.vf-term-counter-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #9AA7B4; }
+.vf-term-counter { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 200px; font-weight: 700;
+  line-height: 0.95; letter-spacing: -0.05em; color: #4CC2FF;
+  font-variant-numeric: tabular-nums; }
+.vf-term-counter-rule { width: 168px; height: 4px; border-radius: 2px;
+  background: #2A313A; }
+
+.vf-c--chart { flex-direction: column; gap: 18px; }
+.vf-chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+.vf-chart-titles { display: flex; flex-direction: column; gap: 10px; }
+.vf-chart-title { font-size: 56px; font-weight: 600; letter-spacing: -0.02em;
+  color: #F2F5F8; }
+.vf-chart-legend { display: flex; gap: 30px; list-style: none; }
+.vf-chart-key { display: flex; align-items: center; gap: 12px; font-size: 38px;
+  color: #9AA7B4; }
+.vf-chart-key i { display: block; width: 24px; height: 6px; border-radius: 3px; }
+.vf-chart-body { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+.vf-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vf-chart-rule { stroke: #2A313A; stroke-width: 2; }
+.vf-chart-tick { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; fill: #9AA7B4; }
+.vf-chart-value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px; font-weight: 600;
+  font-variant-numeric: tabular-nums; }
+.vf-chart-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.vf-chart-x { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; color: #9AA7B4; }
+.vf-chart-note { font-size: 38px; color: #9AA7B4; }
+
+.vf-c--flow { position: relative; }
+.vf-flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vf-flow-connectors { opacity: 0; visibility: hidden; }
+.vf-flow-node {
+  position: absolute; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 8px; padding: 18px 24px;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 16px;
+}
+.vf-flow-index { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 24px; letter-spacing: 0.14em;
+  color: #9AA7B4; }
+.vf-flow-label { font-size: 44px; font-weight: 600; letter-spacing: -0.015em;
+  line-height: 1.1; color: #F2F5F8; }
+.vf-flow-node--terminal { border-color: #FFB454; border-width: 2px; }
+.vf-flow-badge { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #FFB454; }
+.vf-flow-edge { fill: none; stroke: #3B444F; stroke-width: 6; stroke-linecap: round; stroke-opacity: 0.85; }
+.vf-flow-edge-label { font-size: 34px; fill: #F2F5F8; fill-opacity: 0.75; }
+
+.vf-c--ktext { flex-direction: column; justify-content: center; align-items: flex-start; }
+.vf-c--ktext--extra { justify-content: flex-end; align-items: center; }
+.vf-ktext-lines { display: flex; flex-direction: column; gap: 20px; max-width: 100%; }
+.vf-ktext-line { font-size: 132px; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.06; color: #F2F5F8; }
+.vf-ktext-line:last-child { color: #4CC2FF; }
+.vf-ktext--n1 .vf-ktext-line { font-size: 132px; }
+.vf-ktext--n2 .vf-ktext-line { font-size: 104px; }
+.vf-ktext--n3 .vf-ktext-line { font-size: 84px; }
+.vf-ktext-word { display: inline-block; }
+
+.vf-caption {
+  position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+  width: 1400px; height: 148px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 40px; border-radius: 14px;
+  background: rgba(11, 13, 16, 0.82);
+}
+.vf-cue {
+  position: absolute; left: 40px; right: 40px; top: 50%; transform: translateY(-50%);
+  opacity: 0; visibility: hidden;
+  font-size: 44px; font-weight: 500; line-height: 1.25;
+  color: #F2F5F8; text-align: center;
+}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920"
+      data-height="1080" data-duration="65.8333" data-fps="30">
+      <section id="clip-scene-01" class="clip" data-start="0" data-duration="21.0667" data-track-index="1">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--term" id="scene-01-0-root" data-component="TerminalPanel">
+            <div class="vf-term-window" id="scene-01-0-window">
+              <div class="vf-term-bar">
+                <span class="vf-term-dots"><i></i><i></i><i></i></span>
+                <span class="vf-term-title">agent.log — run 8f2c</span>
+                <span class="vf-term-shell">bash</span>
+              </div>
+              <div class="vf-term-body">
+              <div class="vf-term-line" id="scene-01-0-line-0" data-kind="fail">
+                <span class="vf-term-time">09:00:01</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 429</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-1" data-kind="fail">
+                <span class="vf-term-time">09:00:09</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 429</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-2" data-kind="fail">
+                <span class="vf-term-time">09:00:32</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">POST /v1/chat/completions 500</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-3" data-kind="info">
+                <span class="vf-term-time">09:01:05</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">prompt resent — 8,000 tokens</span>
+              </div>
+              <div class="vf-term-line" id="scene-01-0-line-4" data-kind="fail">
+                <span class="vf-term-time">09:01:41</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">retry 14 — backoff 8s</span>
+              </div>
+              </div>
+            </div>
+            <div class="vf-term-aside" id="scene-01-0-aside">
+              <div class="vf-term-counter-label">retries</div>
+              <span class="vf-term-counter" id="scene-01-0-counter" data-counter-to="14"
+                style="font-size: 200px">14</span>
+              <div class="vf-term-counter-rule"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="scene-01-0-caption">
+            <div class="vf-cue" id="scene-01-0-cue-0">An</div>
+            <div class="vf-cue" id="scene-01-0-cue-1">agent</div>
+            <div class="vf-cue" id="scene-01-0-cue-2">starts</div>
+            <div class="vf-cue" id="scene-01-0-cue-3">a</div>
+            <div class="vf-cue" id="scene-01-0-cue-4">job</div>
+            <div class="vf-cue" id="scene-01-0-cue-5">at</div>
+            <div class="vf-cue" id="scene-01-0-cue-6">nine.</div>
+            <div class="vf-cue" id="scene-01-0-cue-7">The</div>
+            <div class="vf-cue" id="scene-01-0-cue-8">first</div>
+            <div class="vf-cue" id="scene-01-0-cue-9">call</div>
+            <div class="vf-cue" id="scene-01-0-cue-10">fails,</div>
+            <div class="vf-cue" id="scene-01-0-cue-11">so</div>
+            <div class="vf-cue" id="scene-01-0-cue-12">it</div>
+            <div class="vf-cue" id="scene-01-0-cue-13">retries.</div>
+            <div class="vf-cue" id="scene-01-0-cue-14">The</div>
+            <div class="vf-cue" id="scene-01-0-cue-15">second</div>
+            <div class="vf-cue" id="scene-01-0-cue-16">fails,</div>
+            <div class="vf-cue" id="scene-01-0-cue-17">then</div>
+            <div class="vf-cue" id="scene-01-0-cue-18">the</div>
+            <div class="vf-cue" id="scene-01-0-cue-19">third.</div>
+            <div class="vf-cue" id="scene-01-0-cue-20">Nothing</div>
+            <div class="vf-cue" id="scene-01-0-cue-21">in</div>
+            <div class="vf-cue" id="scene-01-0-cue-22">the</div>
+            <div class="vf-cue" id="scene-01-0-cue-23">loop</div>
+            <div class="vf-cue" id="scene-01-0-cue-24">checks</div>
+            <div class="vf-cue" id="scene-01-0-cue-25">whether</div>
+            <div class="vf-cue" id="scene-01-0-cue-26">retrying</div>
+            <div class="vf-cue" id="scene-01-0-cue-27">can</div>
+            <div class="vf-cue" id="scene-01-0-cue-28">succeed.</div>
+            <div class="vf-cue" id="scene-01-0-cue-29">No</div>
+            <div class="vf-cue" id="scene-01-0-cue-30">error</div>
+            <div class="vf-cue" id="scene-01-0-cue-31">is</div>
+            <div class="vf-cue" id="scene-01-0-cue-32">ever</div>
+            <div class="vf-cue" id="scene-01-0-cue-33">terminal.</div>
+            <div class="vf-cue" id="scene-01-0-cue-34">The</div>
+            <div class="vf-cue" id="scene-01-0-cue-35">loop</div>
+            <div class="vf-cue" id="scene-01-0-cue-36">has</div>
+            <div class="vf-cue" id="scene-01-0-cue-37">no</div>
+            <div class="vf-cue" id="scene-01-0-cue-38">exit.</div>
+            <div class="vf-cue" id="scene-01-0-cue-39">Every</div>
+            <div class="vf-cue" id="scene-01-0-cue-40">attempt</div>
+            <div class="vf-cue" id="scene-01-0-cue-41">resends</div>
+            <div class="vf-cue" id="scene-01-0-cue-42">the</div>
+            <div class="vf-cue" id="scene-01-0-cue-43">same</div>
+            <div class="vf-cue" id="scene-01-0-cue-44">8,000</div>
+            <div class="vf-cue" id="scene-01-0-cue-45">token</div>
+            <div class="vf-cue" id="scene-01-0-cue-46">prompt.</div>
+            <div class="vf-cue" id="scene-01-0-cue-47">The</div>
+            <div class="vf-cue" id="scene-01-0-cue-48">retry</div>
+            <div class="vf-cue" id="scene-01-0-cue-49">counter</div>
+            <div class="vf-cue" id="scene-01-0-cue-50">climbs.</div>
+            <div class="vf-cue" id="scene-01-0-cue-51">Completed</div>
+            <div class="vf-cue" id="scene-01-0-cue-52">work</div>
+            <div class="vf-cue" id="scene-01-0-cue-53">stays</div>
+            <div class="vf-cue" id="scene-01-0-cue-54">at</div>
+            <div class="vf-cue" id="scene-01-0-cue-55">zero.</div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-scene-02" class="clip" data-start="21.0667" data-duration="22.5" data-track-index="2">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--chart" id="scene-02-0-root" data-component="MetricLineChart">
+            <div class="vf-chart-head">
+              <div class="vf-chart-titles">
+                <h2 class="vf-chart-title">spend vs completed work</h2>
+                <span class="vf-chart-note" id="scene-02-0-note">illustrative data, not a measured run</span>
+              </div>
+              <ul class="vf-chart-legend">
+            <li class="vf-chart-key" data-key="0" style="color: #9AA7B4"><i style="background: #FF6B6B"></i>spend ($)</li>
+            <li class="vf-chart-key" data-key="1" style="color: #9AA7B4"><i style="background: #9AA7B4"></i>completed</li>
+              </ul>
+            </div>
+            <div class="vf-chart-body">
+              <svg class="vf-chart-svg" viewBox="0 0 1728 520"
+                preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <line class="vf-chart-rule" x1="96" y1="46.00" x2="1538" y2="46.00" />
+              <text class="vf-chart-tick" x="72" y="54.00" text-anchor="end">18.2</text>
+              <line class="vf-chart-rule" x1="96" y1="194.00" x2="1538" y2="194.00" />
+              <text class="vf-chart-tick" x="72" y="202.00" text-anchor="end">12.2</text>
+              <line class="vf-chart-rule" x1="96" y1="342.00" x2="1538" y2="342.00" />
+              <text class="vf-chart-tick" x="72" y="350.00" text-anchor="end">6.1</text>
+              <line class="vf-chart-rule" x1="96" y1="490.00" x2="1538" y2="490.00" />
+              <text class="vf-chart-tick" x="72" y="498.00" text-anchor="end">0.0</text>
+              <polyline class="vf-chart-line" id="scene-02-0-line-0" data-series="0" points="96.00,490.00 240.20,480.26 384.40,463.22 528.60,436.45 672.80,402.37 817.00,365.86 961.20,319.61 1105.40,266.05 1249.60,202.76 1393.80,134.61 1538.00,100.53" fill="none" stroke="#FF6B6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1503.72" stroke-dashoffset="1503.72" />
+              <polyline class="vf-chart-line" id="scene-02-0-line-1" data-series="1" points="96.00,490.00 240.20,490.00 384.40,490.00 528.60,490.00 672.80,490.00 817.00,490.00 961.20,490.00 1105.40,490.00 1249.60,490.00 1393.80,490.00 1538.00,490.00" fill="none" stroke="#9AA7B4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1442.00" stroke-dashoffset="1442.00" />
+              <text class="vf-chart-value" id="scene-02-0-value-0" x="1564.00" y="112.53" fill="#FF6B6B" text-anchor="start">16.0</text>
+              <text class="vf-chart-value" id="scene-02-0-value-1" x="1564.00" y="502.00" fill="#9AA7B4" text-anchor="start">0.0</text>
+              </svg>
+            </div>
+            <div class="vf-chart-foot">
+              <span class="vf-chart-x">attempts</span>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="scene-02-0-caption">
+            <div class="vf-cue" id="scene-02-0-cue-0">By</div>
+            <div class="vf-cue" id="scene-02-0-cue-1">midnight</div>
+            <div class="vf-cue" id="scene-02-0-cue-2">the</div>
+            <div class="vf-cue" id="scene-02-0-cue-3">bill</div>
+            <div class="vf-cue" id="scene-02-0-cue-4">is</div>
+            <div class="vf-cue" id="scene-02-0-cue-5">real.</div>
+            <div class="vf-cue" id="scene-02-0-cue-6">This</div>
+            <div class="vf-cue" id="scene-02-0-cue-7">line</div>
+            <div class="vf-cue" id="scene-02-0-cue-8">is</div>
+            <div class="vf-cue" id="scene-02-0-cue-9">spending.</div>
+            <div class="vf-cue" id="scene-02-0-cue-10">It</div>
+            <div class="vf-cue" id="scene-02-0-cue-11">rises</div>
+            <div class="vf-cue" id="scene-02-0-cue-12">with</div>
+            <div class="vf-cue" id="scene-02-0-cue-13">every</div>
+            <div class="vf-cue" id="scene-02-0-cue-14">attempt.</div>
+            <div class="vf-cue" id="scene-02-0-cue-15">This</div>
+            <div class="vf-cue" id="scene-02-0-cue-16">flat</div>
+            <div class="vf-cue" id="scene-02-0-cue-17">line</div>
+            <div class="vf-cue" id="scene-02-0-cue-18">is</div>
+            <div class="vf-cue" id="scene-02-0-cue-19">finished</div>
+            <div class="vf-cue" id="scene-02-0-cue-20">work.</div>
+            <div class="vf-cue" id="scene-02-0-cue-21">It</div>
+            <div class="vf-cue" id="scene-02-0-cue-22">does</div>
+            <div class="vf-cue" id="scene-02-0-cue-23">not</div>
+            <div class="vf-cue" id="scene-02-0-cue-24">move.</div>
+            <div class="vf-cue" id="scene-02-0-cue-25">Cost</div>
+            <div class="vf-cue" id="scene-02-0-cue-26">grows,</div>
+            <div class="vf-cue" id="scene-02-0-cue-27">output</div>
+            <div class="vf-cue" id="scene-02-0-cue-28">does</div>
+            <div class="vf-cue" id="scene-02-0-cue-29">not.</div>
+            <div class="vf-cue" id="scene-02-0-cue-30">At</div>
+            <div class="vf-cue" id="scene-02-0-cue-31">$2.00</div>
+            <div class="vf-cue" id="scene-02-0-cue-32">per</div>
+            <div class="vf-cue" id="scene-02-0-cue-33">million</div>
+            <div class="vf-cue" id="scene-02-0-cue-34">tokens,</div>
+            <div class="vf-cue" id="scene-02-0-cue-35">one thousand</div>
+            <div class="vf-cue" id="scene-02-0-cue-36">retries</div>
+            <div class="vf-cue" id="scene-02-0-cue-37">costs</div>
+            <div class="vf-cue" id="scene-02-0-cue-38">about</div>
+            <div class="vf-cue" id="scene-02-0-cue-39">$16.00.</div>
+            <div class="vf-cue" id="scene-02-0-cue-40">That</div>
+            <div class="vf-cue" id="scene-02-0-cue-41">is</div>
+            <div class="vf-cue" id="scene-02-0-cue-42">not</div>
+            <div class="vf-cue" id="scene-02-0-cue-43">a</div>
+            <div class="vf-cue" id="scene-02-0-cue-44">failure</div>
+            <div class="vf-cue" id="scene-02-0-cue-45">of</div>
+            <div class="vf-cue" id="scene-02-0-cue-46">the</div>
+            <div class="vf-cue" id="scene-02-0-cue-47">model.</div>
+            <div class="vf-cue" id="scene-02-0-cue-48">It</div>
+            <div class="vf-cue" id="scene-02-0-cue-49">is</div>
+            <div class="vf-cue" id="scene-02-0-cue-50">a</div>
+            <div class="vf-cue" id="scene-02-0-cue-51">missing</div>
+            <div class="vf-cue" id="scene-02-0-cue-52">stop</div>
+            <div class="vf-cue" id="scene-02-0-cue-53">condition.</div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-scene-03" class="clip" data-start="43.5667" data-duration="22.2667" data-track-index="3">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="scene-03-0-root" data-component="FlowDiagram"
+            data-terminal="stop">
+            <svg class="vf-flow-svg" viewBox="0 0 1728 888"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="scene-03-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="scene-03-0-connectors">
+              <path class="vf-flow-edge" id="scene-03-0-edge-0" d="M 281.60 372.96 C 305.60 328.96, 337.60 328.96, 361.60 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-1" d="M 643.20 372.96 C 667.20 328.96, 699.20 328.96, 723.20 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-2" d="M 502.40 284.96 C 502.40 188.96, 1225.60 188.96, 1225.60 284.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="762.36" stroke-dashoffset="762.36" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-3" d="M 1225.60 460.96 C 1225.60 556.96, 502.40 556.96, 502.40 460.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="762.36" stroke-dashoffset="762.36" />
+              <path class="vf-flow-edge" id="scene-03-0-edge-4" d="M 1366.40 372.96 C 1390.40 328.96, 1422.40 328.96, 1446.40 372.96" marker-end="url(#scene-03-0-arrow)" stroke-dasharray="108.64" stroke-dashoffset="108.64" />
+
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-1" x="683.20" y="244.96" text-anchor="middle">ok</text>
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-2" x="864.00" y="222.96" text-anchor="middle">failed</text>
+
+              <text class="vf-flow-edge-label" id="scene-03-0-edge-label-4" x="1406.40" y="244.96" text-anchor="middle">limit hit</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="scene-03-0-node-0" data-node="job" style="left: 0.00px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label">job starts</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-1" data-node="try" style="left: 361.60px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label">attempt — retry ≤ 3</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-2" data-node="ok" style="left: 723.20px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label">success — done</span>
+            </div>
+            <div class="vf-flow-node" id="scene-03-0-node-3" data-node="cap" style="left: 1084.80px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">04</span>
+              <span class="vf-flow-label">budget ≤ $5</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="scene-03-0-node-4" data-node="stop" style="left: 1446.40px; top: 284.96px; width: 281.60px; height: 176.00px">
+              <span class="vf-flow-index">05</span>
+              <span class="vf-flow-label">stop &amp; escalate</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--extra" data-vf-layer="1">
+          <div class="vf-c vf-c--ktext vf-ktext--n1 vf-c--ktext--extra" id="scene-03-1-root"
+            data-component="KineticText">
+            <div class="vf-ktext-lines">
+              <div class="vf-ktext-line" id="scene-03-1-line-0" aria-label="Bounded. Visible. Cheap."><span class="vf-ktext-word">Bounded.</span> <span class="vf-ktext-word">Visible.</span> <span class="vf-ktext-word">Cheap.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="scene-03-0-caption">
+            <div class="vf-cue" id="scene-03-0-cue-0">The</div>
+            <div class="vf-cue" id="scene-03-0-cue-1">fix</div>
+            <div class="vf-cue" id="scene-03-0-cue-2">is</div>
+            <div class="vf-cue" id="scene-03-0-cue-3">three</div>
+            <div class="vf-cue" id="scene-03-0-cue-4">rules.</div>
+            <div class="vf-cue" id="scene-03-0-cue-5">First,</div>
+            <div class="vf-cue" id="scene-03-0-cue-6">cap</div>
+            <div class="vf-cue" id="scene-03-0-cue-7">retries</div>
+            <div class="vf-cue" id="scene-03-0-cue-8">at</div>
+            <div class="vf-cue" id="scene-03-0-cue-9">three</div>
+            <div class="vf-cue" id="scene-03-0-cue-10">attempts.</div>
+            <div class="vf-cue" id="scene-03-0-cue-11">Second,</div>
+            <div class="vf-cue" id="scene-03-0-cue-12">set</div>
+            <div class="vf-cue" id="scene-03-0-cue-13">a</div>
+            <div class="vf-cue" id="scene-03-0-cue-14">budget</div>
+            <div class="vf-cue" id="scene-03-0-cue-15">ceiling</div>
+            <div class="vf-cue" id="scene-03-0-cue-16">for</div>
+            <div class="vf-cue" id="scene-03-0-cue-17">every</div>
+            <div class="vf-cue" id="scene-03-0-cue-18">job,</div>
+            <div class="vf-cue" id="scene-03-0-cue-19">here</div>
+            <div class="vf-cue" id="scene-03-0-cue-20">$5.00.</div>
+            <div class="vf-cue" id="scene-03-0-cue-21">Third,</div>
+            <div class="vf-cue" id="scene-03-0-cue-22">when</div>
+            <div class="vf-cue" id="scene-03-0-cue-23">either</div>
+            <div class="vf-cue" id="scene-03-0-cue-24">limit</div>
+            <div class="vf-cue" id="scene-03-0-cue-25">trips,</div>
+            <div class="vf-cue" id="scene-03-0-cue-26">stop</div>
+            <div class="vf-cue" id="scene-03-0-cue-27">and</div>
+            <div class="vf-cue" id="scene-03-0-cue-28">escalate</div>
+            <div class="vf-cue" id="scene-03-0-cue-29">to</div>
+            <div class="vf-cue" id="scene-03-0-cue-30">a</div>
+            <div class="vf-cue" id="scene-03-0-cue-31">human</div>
+            <div class="vf-cue" id="scene-03-0-cue-32">instead</div>
+            <div class="vf-cue" id="scene-03-0-cue-33">of</div>
+            <div class="vf-cue" id="scene-03-0-cue-34">retrying.</div>
+            <div class="vf-cue" id="scene-03-0-cue-35">The</div>
+            <div class="vf-cue" id="scene-03-0-cue-36">agent</div>
+            <div class="vf-cue" id="scene-03-0-cue-37">still</div>
+            <div class="vf-cue" id="scene-03-0-cue-38">fails</div>
+            <div class="vf-cue" id="scene-03-0-cue-39">sometimes.</div>
+            <div class="vf-cue" id="scene-03-0-cue-40">The</div>
+            <div class="vf-cue" id="scene-03-0-cue-41">difference</div>
+            <div class="vf-cue" id="scene-03-0-cue-42">is</div>
+            <div class="vf-cue" id="scene-03-0-cue-43">that</div>
+            <div class="vf-cue" id="scene-03-0-cue-44">failure</div>
+            <div class="vf-cue" id="scene-03-0-cue-45">is</div>
+            <div class="vf-cue" id="scene-03-0-cue-46">now</div>
+            <div class="vf-cue" id="scene-03-0-cue-47">bounded,</div>
+            <div class="vf-cue" id="scene-03-0-cue-48">visible,</div>
+            <div class="vf-cue" id="scene-03-0-cue-49">and</div>
+            <div class="vf-cue" id="scene-03-0-cue-50">cheap.</div>
+            <div class="vf-cue" id="scene-03-0-cue-51">That</div>
+            <div class="vf-cue" id="scene-03-0-cue-52">is</div>
+            <div class="vf-cue" id="scene-03-0-cue-53">the</div>
+            <div class="vf-cue" id="scene-03-0-cue-54">whole</div>
+            <div class="vf-cue" id="scene-03-0-cue-55">guardrail.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+
+        tl.from("#scene-01-0-window", { y: 26, duration: 0.55, ease: "power3.out" }, 0.05);
+        tl.from("#scene-01-0-aside", { y: 18, duration: 0.55, ease: "power3.out" }, 0.15);
+        tl.from("#scene-01-0-line-0", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+        tl.from("#scene-01-0-line-1", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.52);
+        tl.from("#scene-01-0-line-2", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.74);
+        tl.from("#scene-01-0-line-3", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.96);
+        tl.from("#scene-01-0-line-4", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 1.18);
+        var vf_scene_01_0_counter = { v: 0 };
+        tl.fromTo(vf_scene_01_0_counter, { v: 0 }, { v: 14, duration: 1.6, ease: "power2.out", onUpdate: function () { document.getElementById("scene-01-0-counter").textContent = String(Math.round(vf_scene_01_0_counter.v)); } }, 0.45);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 1 }, 0.04);
+        tl.set("#scene-01-0-cue-0", { autoAlpha: 0 }, 0.16);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 1 }, 0.16);
+        tl.set("#scene-01-0-cue-1", { autoAlpha: 0 }, 0.57);
+        tl.set("#scene-01-0-cue-2", { autoAlpha: 1 }, 0.57);
+        tl.set("#scene-01-0-cue-2", { autoAlpha: 0 }, 1.06);
+        tl.set("#scene-01-0-cue-3", { autoAlpha: 1 }, 1.06);
+        tl.set("#scene-01-0-cue-3", { autoAlpha: 0 }, 1.14);
+        tl.set("#scene-01-0-cue-4", { autoAlpha: 1 }, 1.14);
+        tl.set("#scene-01-0-cue-4", { autoAlpha: 0 }, 1.38);
+        tl.set("#scene-01-0-cue-5", { autoAlpha: 1 }, 1.38);
+        tl.set("#scene-01-0-cue-5", { autoAlpha: 0 }, 1.54);
+        tl.set("#scene-01-0-cue-6", { autoAlpha: 1 }, 1.54);
+        tl.set("#scene-01-0-cue-6", { autoAlpha: 0 }, 2.16);
+        tl.set("#scene-01-0-cue-7", { autoAlpha: 1 }, 2.16);
+        tl.set("#scene-01-0-cue-7", { autoAlpha: 0 }, 2.33);
+        tl.set("#scene-01-0-cue-8", { autoAlpha: 1 }, 2.33);
+        tl.set("#scene-01-0-cue-8", { autoAlpha: 0 }, 2.62);
+        tl.set("#scene-01-0-cue-9", { autoAlpha: 1 }, 2.62);
+        tl.set("#scene-01-0-cue-9", { autoAlpha: 0 }, 2.85);
+        tl.set("#scene-01-0-cue-10", { autoAlpha: 1 }, 2.85);
+        tl.set("#scene-01-0-cue-10", { autoAlpha: 0 }, 3.28);
+        tl.set("#scene-01-0-cue-11", { autoAlpha: 1 }, 3.28);
+        tl.set("#scene-01-0-cue-11", { autoAlpha: 0 }, 3.51);
+        tl.set("#scene-01-0-cue-12", { autoAlpha: 1 }, 3.51);
+        tl.set("#scene-01-0-cue-12", { autoAlpha: 0 }, 3.66);
+        tl.set("#scene-01-0-cue-13", { autoAlpha: 1 }, 3.66);
+        tl.set("#scene-01-0-cue-13", { autoAlpha: 0 }, 4.62);
+        tl.set("#scene-01-0-cue-14", { autoAlpha: 1 }, 4.62);
+        tl.set("#scene-01-0-cue-14", { autoAlpha: 0 }, 4.83);
+        tl.set("#scene-01-0-cue-15", { autoAlpha: 1 }, 4.83);
+        tl.set("#scene-01-0-cue-15", { autoAlpha: 0 }, 5.25);
+        tl.set("#scene-01-0-cue-16", { autoAlpha: 1 }, 5.25);
+        tl.set("#scene-01-0-cue-16", { autoAlpha: 0 }, 5.74);
+        tl.set("#scene-01-0-cue-17", { autoAlpha: 1 }, 5.74);
+        tl.set("#scene-01-0-cue-17", { autoAlpha: 0 }, 6.02);
+        tl.set("#scene-01-0-cue-18", { autoAlpha: 1 }, 6.02);
+        tl.set("#scene-01-0-cue-18", { autoAlpha: 0 }, 6.23);
+        tl.set("#scene-01-0-cue-19", { autoAlpha: 1 }, 6.23);
+        tl.set("#scene-01-0-cue-19", { autoAlpha: 0 }, 6.84);
+        tl.set("#scene-01-0-cue-20", { autoAlpha: 1 }, 6.84);
+        tl.set("#scene-01-0-cue-20", { autoAlpha: 0 }, 7.23);
+        tl.set("#scene-01-0-cue-21", { autoAlpha: 1 }, 7.23);
+        tl.set("#scene-01-0-cue-21", { autoAlpha: 0 }, 7.34);
+        tl.set("#scene-01-0-cue-22", { autoAlpha: 1 }, 7.34);
+        tl.set("#scene-01-0-cue-22", { autoAlpha: 0 }, 7.5);
+        tl.set("#scene-01-0-cue-23", { autoAlpha: 1 }, 7.5);
+        tl.set("#scene-01-0-cue-23", { autoAlpha: 0 }, 7.72);
+        tl.set("#scene-01-0-cue-24", { autoAlpha: 1 }, 7.72);
+        tl.set("#scene-01-0-cue-24", { autoAlpha: 0 }, 8.09);
+        tl.set("#scene-01-0-cue-25", { autoAlpha: 1 }, 8.09);
+        tl.set("#scene-01-0-cue-25", { autoAlpha: 0 }, 8.3);
+        tl.set("#scene-01-0-cue-26", { autoAlpha: 1 }, 8.3);
+        tl.set("#scene-01-0-cue-26", { autoAlpha: 0 }, 9.03);
+        tl.set("#scene-01-0-cue-27", { autoAlpha: 1 }, 9.03);
+        tl.set("#scene-01-0-cue-27", { autoAlpha: 0 }, 9.16);
+        tl.set("#scene-01-0-cue-28", { autoAlpha: 1 }, 9.16);
+        tl.set("#scene-01-0-cue-28", { autoAlpha: 0 }, 9.92);
+        tl.set("#scene-01-0-cue-29", { autoAlpha: 1 }, 9.92);
+        tl.set("#scene-01-0-cue-29", { autoAlpha: 0 }, 10.08);
+        tl.set("#scene-01-0-cue-30", { autoAlpha: 1 }, 10.08);
+        tl.set("#scene-01-0-cue-30", { autoAlpha: 0 }, 10.49);
+        tl.set("#scene-01-0-cue-31", { autoAlpha: 1 }, 10.49);
+        tl.set("#scene-01-0-cue-31", { autoAlpha: 0 }, 10.64);
+        tl.set("#scene-01-0-cue-32", { autoAlpha: 1 }, 10.64);
+        tl.set("#scene-01-0-cue-32", { autoAlpha: 0 }, 10.96);
+        tl.set("#scene-01-0-cue-33", { autoAlpha: 1 }, 10.96);
+        tl.set("#scene-01-0-cue-33", { autoAlpha: 0 }, 11.88);
+        tl.set("#scene-01-0-cue-34", { autoAlpha: 1 }, 11.88);
+        tl.set("#scene-01-0-cue-34", { autoAlpha: 0 }, 12.15);
+        tl.set("#scene-01-0-cue-35", { autoAlpha: 1 }, 12.15);
+        tl.set("#scene-01-0-cue-35", { autoAlpha: 0 }, 12.51);
+        tl.set("#scene-01-0-cue-36", { autoAlpha: 1 }, 12.51);
+        tl.set("#scene-01-0-cue-36", { autoAlpha: 0 }, 12.78);
+        tl.set("#scene-01-0-cue-37", { autoAlpha: 1 }, 12.78);
+        tl.set("#scene-01-0-cue-37", { autoAlpha: 0 }, 12.96);
+        tl.set("#scene-01-0-cue-38", { autoAlpha: 1 }, 12.96);
+        tl.set("#scene-01-0-cue-38", { autoAlpha: 0 }, 13.62);
+        tl.set("#scene-01-0-cue-39", { autoAlpha: 1 }, 13.62);
+        tl.set("#scene-01-0-cue-39", { autoAlpha: 0 }, 13.96);
+        tl.set("#scene-01-0-cue-40", { autoAlpha: 1 }, 13.96);
+        tl.set("#scene-01-0-cue-40", { autoAlpha: 0 }, 14.46);
+        tl.set("#scene-01-0-cue-41", { autoAlpha: 1 }, 14.46);
+        tl.set("#scene-01-0-cue-41", { autoAlpha: 0 }, 14.9);
+        tl.set("#scene-01-0-cue-42", { autoAlpha: 1 }, 14.9);
+        tl.set("#scene-01-0-cue-42", { autoAlpha: 0 }, 15.1);
+        tl.set("#scene-01-0-cue-43", { autoAlpha: 1 }, 15.1);
+        tl.set("#scene-01-0-cue-43", { autoAlpha: 0 }, 15.61);
+        tl.set("#scene-01-0-cue-44", { autoAlpha: 1 }, 15.61);
+        tl.set("#scene-01-0-cue-44", { autoAlpha: 0 }, 16.5);
+        tl.set("#scene-01-0-cue-45", { autoAlpha: 1 }, 16.5);
+        tl.set("#scene-01-0-cue-45", { autoAlpha: 0 }, 16.74);
+        tl.set("#scene-01-0-cue-46", { autoAlpha: 1 }, 16.74);
+        tl.set("#scene-01-0-cue-46", { autoAlpha: 0 }, 17.4);
+        tl.set("#scene-01-0-cue-47", { autoAlpha: 1 }, 17.4);
+        tl.set("#scene-01-0-cue-47", { autoAlpha: 0 }, 17.62);
+        tl.set("#scene-01-0-cue-48", { autoAlpha: 1 }, 17.62);
+        tl.set("#scene-01-0-cue-48", { autoAlpha: 0 }, 17.97);
+        tl.set("#scene-01-0-cue-49", { autoAlpha: 1 }, 17.97);
+        tl.set("#scene-01-0-cue-49", { autoAlpha: 0 }, 18.5);
+        tl.set("#scene-01-0-cue-50", { autoAlpha: 1 }, 18.5);
+        tl.set("#scene-01-0-cue-50", { autoAlpha: 0 }, 19.2);
+        tl.set("#scene-01-0-cue-51", { autoAlpha: 1 }, 19.2);
+        tl.set("#scene-01-0-cue-51", { autoAlpha: 0 }, 19.86);
+        tl.set("#scene-01-0-cue-52", { autoAlpha: 1 }, 19.86);
+        tl.set("#scene-01-0-cue-52", { autoAlpha: 0 }, 20.18);
+        tl.set("#scene-01-0-cue-53", { autoAlpha: 1 }, 20.18);
+        tl.set("#scene-01-0-cue-53", { autoAlpha: 0 }, 20.55);
+        tl.set("#scene-01-0-cue-54", { autoAlpha: 1 }, 20.55);
+        tl.set("#scene-01-0-cue-54", { autoAlpha: 0 }, 20.66);
+        tl.set("#scene-01-0-cue-55", { autoAlpha: 1 }, 20.66);
+        tl.set("#scene-01-0-cue-55", { autoAlpha: 0 }, 21.056);
+        tl.fromTo("#scene-02-0-line-0", { strokeDashoffset: 1503.72 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 21.4167);
+        var vf_scene_02_0_value_0 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_0, { v: 0 }, { v: 16, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-0").textContent = (vf_scene_02_0_value_0.v).toFixed(1); } }, 21.4167);
+        tl.fromTo("#scene-02-0-line-1", { strokeDashoffset: 1442.00 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 21.5967);
+        var vf_scene_02_0_value_1 = { v: 0 };
+        tl.fromTo(vf_scene_02_0_value_1, { v: 0 }, { v: 0, duration: 0.9, ease: "power2.out", onUpdate: function () { document.getElementById("scene-02-0-value-1").textContent = (vf_scene_02_0_value_1.v).toFixed(1); } }, 21.5967);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 1 }, 21.1167);
+        tl.set("#scene-02-0-cue-0", { autoAlpha: 0 }, 21.1967);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 1 }, 21.1967);
+        tl.set("#scene-02-0-cue-1", { autoAlpha: 0 }, 21.8667);
+        tl.set("#scene-02-0-cue-2", { autoAlpha: 1 }, 21.8667);
+        tl.set("#scene-02-0-cue-2", { autoAlpha: 0 }, 22.0667);
+        tl.set("#scene-02-0-cue-3", { autoAlpha: 1 }, 22.0667);
+        tl.set("#scene-02-0-cue-3", { autoAlpha: 0 }, 22.3367);
+        tl.set("#scene-02-0-cue-4", { autoAlpha: 1 }, 22.3367);
+        tl.set("#scene-02-0-cue-4", { autoAlpha: 0 }, 22.4667);
+        tl.set("#scene-02-0-cue-5", { autoAlpha: 1 }, 22.4667);
+        tl.set("#scene-02-0-cue-5", { autoAlpha: 0 }, 22.9867);
+        tl.set("#scene-02-0-cue-6", { autoAlpha: 1 }, 22.9867);
+        tl.set("#scene-02-0-cue-6", { autoAlpha: 0 }, 23.2367);
+        tl.set("#scene-02-0-cue-7", { autoAlpha: 1 }, 23.2367);
+        tl.set("#scene-02-0-cue-7", { autoAlpha: 0 }, 23.4867);
+        tl.set("#scene-02-0-cue-8", { autoAlpha: 1 }, 23.4867);
+        tl.set("#scene-02-0-cue-8", { autoAlpha: 0 }, 23.6567);
+        tl.set("#scene-02-0-cue-9", { autoAlpha: 1 }, 23.6567);
+        tl.set("#scene-02-0-cue-9", { autoAlpha: 0 }, 24.3467);
+        tl.set("#scene-02-0-cue-10", { autoAlpha: 1 }, 24.3467);
+        tl.set("#scene-02-0-cue-10", { autoAlpha: 0 }, 24.5167);
+        tl.set("#scene-02-0-cue-11", { autoAlpha: 1 }, 24.5167);
+        tl.set("#scene-02-0-cue-11", { autoAlpha: 0 }, 25.0167);
+        tl.set("#scene-02-0-cue-12", { autoAlpha: 1 }, 25.0167);
+        tl.set("#scene-02-0-cue-12", { autoAlpha: 0 }, 25.2867);
+        tl.set("#scene-02-0-cue-13", { autoAlpha: 1 }, 25.2867);
+        tl.set("#scene-02-0-cue-13", { autoAlpha: 0 }, 25.7067);
+        tl.set("#scene-02-0-cue-14", { autoAlpha: 1 }, 25.7067);
+        tl.set("#scene-02-0-cue-14", { autoAlpha: 0 }, 26.5867);
+        tl.set("#scene-02-0-cue-15", { autoAlpha: 1 }, 26.5867);
+        tl.set("#scene-02-0-cue-15", { autoAlpha: 0 }, 26.8567);
+        tl.set("#scene-02-0-cue-16", { autoAlpha: 1 }, 26.8567);
+        tl.set("#scene-02-0-cue-16", { autoAlpha: 0 }, 27.1267);
+        tl.set("#scene-02-0-cue-17", { autoAlpha: 1 }, 27.1267);
+        tl.set("#scene-02-0-cue-17", { autoAlpha: 0 }, 27.3967);
+        tl.set("#scene-02-0-cue-18", { autoAlpha: 1 }, 27.3967);
+        tl.set("#scene-02-0-cue-18", { autoAlpha: 0 }, 27.5267);
+        tl.set("#scene-02-0-cue-19", { autoAlpha: 1 }, 27.5267);
+        tl.set("#scene-02-0-cue-19", { autoAlpha: 0 }, 28.0767);
+        tl.set("#scene-02-0-cue-20", { autoAlpha: 1 }, 28.0767);
+        tl.set("#scene-02-0-cue-20", { autoAlpha: 0 }, 28.5867);
+        tl.set("#scene-02-0-cue-21", { autoAlpha: 1 }, 28.5867);
+        tl.set("#scene-02-0-cue-21", { autoAlpha: 0 }, 28.7467);
+        tl.set("#scene-02-0-cue-22", { autoAlpha: 1 }, 28.7467);
+        tl.set("#scene-02-0-cue-22", { autoAlpha: 0 }, 29.0667);
+        tl.set("#scene-02-0-cue-23", { autoAlpha: 1 }, 29.0667);
+        tl.set("#scene-02-0-cue-23", { autoAlpha: 0 }, 29.3067);
+        tl.set("#scene-02-0-cue-24", { autoAlpha: 1 }, 29.3067);
+        tl.set("#scene-02-0-cue-24", { autoAlpha: 0 }, 29.8867);
+        tl.set("#scene-02-0-cue-25", { autoAlpha: 1 }, 29.8867);
+        tl.set("#scene-02-0-cue-25", { autoAlpha: 0 }, 30.2467);
+        tl.set("#scene-02-0-cue-26", { autoAlpha: 1 }, 30.2467);
+        tl.set("#scene-02-0-cue-26", { autoAlpha: 0 }, 30.8767);
+        tl.set("#scene-02-0-cue-27", { autoAlpha: 1 }, 30.8767);
+        tl.set("#scene-02-0-cue-27", { autoAlpha: 0 }, 31.7767);
+        tl.set("#scene-02-0-cue-28", { autoAlpha: 1 }, 31.7767);
+        tl.set("#scene-02-0-cue-28", { autoAlpha: 0 }, 31.8267);
+        tl.set("#scene-02-0-cue-29", { autoAlpha: 1 }, 31.8267);
+        tl.set("#scene-02-0-cue-29", { autoAlpha: 0 }, 32.3267);
+        tl.set("#scene-02-0-cue-30", { autoAlpha: 1 }, 32.3267);
+        tl.set("#scene-02-0-cue-30", { autoAlpha: 0 }, 32.5367);
+        tl.set("#scene-02-0-cue-31", { autoAlpha: 1 }, 32.5367);
+        tl.set("#scene-02-0-cue-31", { autoAlpha: 0 }, 34.1867);
+        tl.set("#scene-02-0-cue-32", { autoAlpha: 1 }, 34.1867);
+        tl.set("#scene-02-0-cue-32", { autoAlpha: 0 }, 34.2667);
+        tl.set("#scene-02-0-cue-33", { autoAlpha: 1 }, 34.2667);
+        tl.set("#scene-02-0-cue-33", { autoAlpha: 0 }, 34.9467);
+        tl.set("#scene-02-0-cue-34", { autoAlpha: 1 }, 34.9467);
+        tl.set("#scene-02-0-cue-34", { autoAlpha: 0 }, 35.5867);
+        tl.set("#scene-02-0-cue-35", { autoAlpha: 1 }, 35.5867);
+        tl.set("#scene-02-0-cue-35", { autoAlpha: 0 }, 36.8467);
+        tl.set("#scene-02-0-cue-36", { autoAlpha: 1 }, 36.8467);
+        tl.set("#scene-02-0-cue-36", { autoAlpha: 0 }, 37.5267);
+        tl.set("#scene-02-0-cue-37", { autoAlpha: 1 }, 37.5267);
+        tl.set("#scene-02-0-cue-37", { autoAlpha: 0 }, 37.9267);
+        tl.set("#scene-02-0-cue-38", { autoAlpha: 1 }, 37.9267);
+        tl.set("#scene-02-0-cue-38", { autoAlpha: 0 }, 38.3867);
+        tl.set("#scene-02-0-cue-39", { autoAlpha: 1 }, 38.3867);
+        tl.set("#scene-02-0-cue-39", { autoAlpha: 0 }, 39.8667);
+        tl.set("#scene-02-0-cue-40", { autoAlpha: 1 }, 39.8667);
+        tl.set("#scene-02-0-cue-40", { autoAlpha: 0 }, 40.1367);
+        tl.set("#scene-02-0-cue-41", { autoAlpha: 1 }, 40.1367);
+        tl.set("#scene-02-0-cue-41", { autoAlpha: 0 }, 40.2667);
+        tl.set("#scene-02-0-cue-42", { autoAlpha: 1 }, 40.2667);
+        tl.set("#scene-02-0-cue-42", { autoAlpha: 0 }, 40.5267);
+        tl.set("#scene-02-0-cue-43", { autoAlpha: 1 }, 40.5267);
+        tl.set("#scene-02-0-cue-43", { autoAlpha: 0 }, 40.5367);
+        tl.set("#scene-02-0-cue-44", { autoAlpha: 1 }, 40.5367);
+        tl.set("#scene-02-0-cue-44", { autoAlpha: 0 }, 40.9967);
+        tl.set("#scene-02-0-cue-45", { autoAlpha: 1 }, 40.9967);
+        tl.set("#scene-02-0-cue-45", { autoAlpha: 0 }, 41.1267);
+        tl.set("#scene-02-0-cue-46", { autoAlpha: 1 }, 41.1267);
+        tl.set("#scene-02-0-cue-46", { autoAlpha: 0 }, 41.3167);
+        tl.set("#scene-02-0-cue-47", { autoAlpha: 1 }, 41.3167);
+        tl.set("#scene-02-0-cue-47", { autoAlpha: 0 }, 41.9067);
+        tl.set("#scene-02-0-cue-48", { autoAlpha: 1 }, 41.9067);
+        tl.set("#scene-02-0-cue-48", { autoAlpha: 0 }, 42.0267);
+        tl.set("#scene-02-0-cue-49", { autoAlpha: 1 }, 42.0267);
+        tl.set("#scene-02-0-cue-49", { autoAlpha: 0 }, 42.1467);
+        tl.set("#scene-02-0-cue-50", { autoAlpha: 1 }, 42.1467);
+        tl.set("#scene-02-0-cue-50", { autoAlpha: 0 }, 42.2067);
+        tl.set("#scene-02-0-cue-51", { autoAlpha: 1 }, 42.2067);
+        tl.set("#scene-02-0-cue-51", { autoAlpha: 0 }, 42.6767);
+        tl.set("#scene-02-0-cue-52", { autoAlpha: 1 }, 42.6767);
+        tl.set("#scene-02-0-cue-52", { autoAlpha: 0 }, 42.8967);
+        tl.set("#scene-02-0-cue-53", { autoAlpha: 1 }, 42.8967);
+        tl.set("#scene-02-0-cue-53", { autoAlpha: 0 }, 43.5667);
+        tl.from("#scene-03-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.6267);
+        tl.from("#scene-03-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.7467);
+        tl.from("#scene-03-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.8667);
+        tl.from("#scene-03-0-node-3", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.9867);
+        tl.from("#scene-03-0-node-4", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 44.1067);
+        tl.set("#scene-03-0-connectors", { autoAlpha: 1 }, 44.5467);
+        tl.fromTo("#scene-03-0-edge-0", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.6067);
+        tl.from("#scene-03-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 44.6467);
+        tl.fromTo("#scene-03-0-edge-1", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.7867);
+        tl.from("#scene-03-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 44.8267);
+        tl.fromTo("#scene-03-0-edge-2", { strokeDashoffset: 762.36 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 44.9667);
+        tl.from("#scene-03-0-edge-label-2", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.0067);
+        tl.fromTo("#scene-03-0-edge-3", { strokeDashoffset: 762.36 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 45.1467);
+        tl.from("#scene-03-0-edge-label-3", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.1867);
+        tl.fromTo("#scene-03-0-edge-4", { strokeDashoffset: 108.64 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 45.3267);
+        tl.from("#scene-03-0-edge-label-4", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 45.3667);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 1 }, 43.5967);
+        tl.set("#scene-03-0-cue-0", { autoAlpha: 0 }, 43.8167);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 1 }, 43.8167);
+        tl.set("#scene-03-0-cue-1", { autoAlpha: 0 }, 44.0667);
+        tl.set("#scene-03-0-cue-2", { autoAlpha: 1 }, 44.0667);
+        tl.set("#scene-03-0-cue-2", { autoAlpha: 0 }, 44.2667);
+        tl.set("#scene-03-0-cue-3", { autoAlpha: 1 }, 44.2667);
+        tl.set("#scene-03-0-cue-3", { autoAlpha: 0 }, 44.6567);
+        tl.set("#scene-03-0-cue-4", { autoAlpha: 1 }, 44.6567);
+        tl.set("#scene-03-0-cue-4", { autoAlpha: 0 }, 45.3667);
+        tl.set("#scene-03-0-cue-5", { autoAlpha: 1 }, 45.3667);
+        tl.set("#scene-03-0-cue-5", { autoAlpha: 0 }, 45.8867);
+        tl.set("#scene-03-0-cue-6", { autoAlpha: 1 }, 45.8867);
+        tl.set("#scene-03-0-cue-6", { autoAlpha: 0 }, 46.1067);
+        tl.set("#scene-03-0-cue-7", { autoAlpha: 1 }, 46.1067);
+        tl.set("#scene-03-0-cue-7", { autoAlpha: 0 }, 46.5967);
+        tl.set("#scene-03-0-cue-8", { autoAlpha: 1 }, 46.5967);
+        tl.set("#scene-03-0-cue-8", { autoAlpha: 0 }, 47.1467);
+        tl.set("#scene-03-0-cue-9", { autoAlpha: 1 }, 47.1467);
+        tl.set("#scene-03-0-cue-9", { autoAlpha: 0 }, 47.2567);
+        tl.set("#scene-03-0-cue-10", { autoAlpha: 1 }, 47.2567);
+        tl.set("#scene-03-0-cue-10", { autoAlpha: 0 }, 48.0067);
+        tl.set("#scene-03-0-cue-11", { autoAlpha: 1 }, 48.0067);
+        tl.set("#scene-03-0-cue-11", { autoAlpha: 0 }, 48.4967);
+        tl.set("#scene-03-0-cue-12", { autoAlpha: 1 }, 48.4967);
+        tl.set("#scene-03-0-cue-12", { autoAlpha: 0 }, 48.7067);
+        tl.set("#scene-03-0-cue-13", { autoAlpha: 1 }, 48.7067);
+        tl.set("#scene-03-0-cue-13", { autoAlpha: 0 }, 48.7367);
+        tl.set("#scene-03-0-cue-14", { autoAlpha: 1 }, 48.7367);
+        tl.set("#scene-03-0-cue-14", { autoAlpha: 0 }, 49.1067);
+        tl.set("#scene-03-0-cue-15", { autoAlpha: 1 }, 49.1067);
+        tl.set("#scene-03-0-cue-15", { autoAlpha: 0 }, 49.8467);
+        tl.set("#scene-03-0-cue-16", { autoAlpha: 1 }, 49.8467);
+        tl.set("#scene-03-0-cue-16", { autoAlpha: 0 }, 49.8967);
+        tl.set("#scene-03-0-cue-17", { autoAlpha: 1 }, 49.8967);
+        tl.set("#scene-03-0-cue-17", { autoAlpha: 0 }, 50.3267);
+        tl.set("#scene-03-0-cue-18", { autoAlpha: 1 }, 50.3267);
+        tl.set("#scene-03-0-cue-18", { autoAlpha: 0 }, 50.6067);
+        tl.set("#scene-03-0-cue-19", { autoAlpha: 1 }, 50.6067);
+        tl.set("#scene-03-0-cue-19", { autoAlpha: 0 }, 51.1267);
+        tl.set("#scene-03-0-cue-20", { autoAlpha: 1 }, 51.1267);
+        tl.set("#scene-03-0-cue-20", { autoAlpha: 0 }, 53.2467);
+        tl.set("#scene-03-0-cue-21", { autoAlpha: 1 }, 53.2467);
+        tl.set("#scene-03-0-cue-21", { autoAlpha: 0 }, 53.6767);
+        tl.set("#scene-03-0-cue-22", { autoAlpha: 1 }, 53.6767);
+        tl.set("#scene-03-0-cue-22", { autoAlpha: 0 }, 53.9467);
+        tl.set("#scene-03-0-cue-23", { autoAlpha: 1 }, 53.9467);
+        tl.set("#scene-03-0-cue-23", { autoAlpha: 0 }, 54.3067);
+        tl.set("#scene-03-0-cue-24", { autoAlpha: 1 }, 54.3067);
+        tl.set("#scene-03-0-cue-24", { autoAlpha: 0 }, 54.6167);
+        tl.set("#scene-03-0-cue-25", { autoAlpha: 1 }, 54.6167);
+        tl.set("#scene-03-0-cue-25", { autoAlpha: 0 }, 54.9667);
+        tl.set("#scene-03-0-cue-26", { autoAlpha: 1 }, 54.9667);
+        tl.set("#scene-03-0-cue-26", { autoAlpha: 0 }, 55.2867);
+        tl.set("#scene-03-0-cue-27", { autoAlpha: 1 }, 55.2867);
+        tl.set("#scene-03-0-cue-27", { autoAlpha: 0 }, 55.5067);
+        tl.set("#scene-03-0-cue-28", { autoAlpha: 1 }, 55.5067);
+        tl.set("#scene-03-0-cue-28", { autoAlpha: 0 }, 56.1267);
+        tl.set("#scene-03-0-cue-29", { autoAlpha: 1 }, 56.1267);
+        tl.set("#scene-03-0-cue-29", { autoAlpha: 0 }, 56.2767);
+        tl.set("#scene-03-0-cue-30", { autoAlpha: 1 }, 56.2767);
+        tl.set("#scene-03-0-cue-30", { autoAlpha: 0 }, 56.3467);
+        tl.set("#scene-03-0-cue-31", { autoAlpha: 1 }, 56.3467);
+        tl.set("#scene-03-0-cue-31", { autoAlpha: 0 }, 56.8567);
+        tl.set("#scene-03-0-cue-32", { autoAlpha: 1 }, 56.8567);
+        tl.set("#scene-03-0-cue-32", { autoAlpha: 0 }, 57.2867);
+        tl.set("#scene-03-0-cue-33", { autoAlpha: 1 }, 57.2867);
+        tl.set("#scene-03-0-cue-33", { autoAlpha: 0 }, 57.4267);
+        tl.set("#scene-03-0-cue-34", { autoAlpha: 1 }, 57.4267);
+        tl.set("#scene-03-0-cue-34", { autoAlpha: 0 }, 58.3267);
+        tl.set("#scene-03-0-cue-35", { autoAlpha: 1 }, 58.3267);
+        tl.set("#scene-03-0-cue-35", { autoAlpha: 0 }, 58.5567);
+        tl.set("#scene-03-0-cue-36", { autoAlpha: 1 }, 58.5567);
+        tl.set("#scene-03-0-cue-36", { autoAlpha: 0 }, 59.0267);
+        tl.set("#scene-03-0-cue-37", { autoAlpha: 1 }, 59.0267);
+        tl.set("#scene-03-0-cue-37", { autoAlpha: 0 }, 59.3167);
+        tl.set("#scene-03-0-cue-38", { autoAlpha: 1 }, 59.3167);
+        tl.set("#scene-03-0-cue-38", { autoAlpha: 0 }, 59.6967);
+        tl.set("#scene-03-0-cue-39", { autoAlpha: 1 }, 59.6967);
+        tl.set("#scene-03-0-cue-39", { autoAlpha: 0 }, 60.6467);
+        tl.set("#scene-03-0-cue-40", { autoAlpha: 1 }, 60.6467);
+        tl.set("#scene-03-0-cue-40", { autoAlpha: 0 }, 60.8267);
+        tl.set("#scene-03-0-cue-41", { autoAlpha: 1 }, 60.8267);
+        tl.set("#scene-03-0-cue-41", { autoAlpha: 0 }, 61.3467);
+        tl.set("#scene-03-0-cue-42", { autoAlpha: 1 }, 61.3467);
+        tl.set("#scene-03-0-cue-42", { autoAlpha: 0 }, 61.4167);
+        tl.set("#scene-03-0-cue-43", { autoAlpha: 1 }, 61.4167);
+        tl.set("#scene-03-0-cue-43", { autoAlpha: 0 }, 61.6167);
+        tl.set("#scene-03-0-cue-44", { autoAlpha: 1 }, 61.6167);
+        tl.set("#scene-03-0-cue-44", { autoAlpha: 0 }, 62.0067);
+        tl.set("#scene-03-0-cue-45", { autoAlpha: 1 }, 62.0067);
+        tl.set("#scene-03-0-cue-45", { autoAlpha: 0 }, 62.3667);
+        tl.set("#scene-03-0-cue-46", { autoAlpha: 1 }, 62.3667);
+        tl.set("#scene-03-0-cue-46", { autoAlpha: 0 }, 62.5367);
+        tl.set("#scene-03-0-cue-47", { autoAlpha: 1 }, 62.5367);
+        tl.set("#scene-03-0-cue-47", { autoAlpha: 0 }, 63.0467);
+        tl.set("#scene-03-0-cue-48", { autoAlpha: 1 }, 63.0467);
+        tl.set("#scene-03-0-cue-48", { autoAlpha: 0 }, 63.7467);
+        tl.set("#scene-03-0-cue-49", { autoAlpha: 1 }, 63.7467);
+        tl.set("#scene-03-0-cue-49", { autoAlpha: 0 }, 63.8967);
+        tl.set("#scene-03-0-cue-50", { autoAlpha: 1 }, 63.8967);
+        tl.set("#scene-03-0-cue-50", { autoAlpha: 0 }, 64.4867);
+        tl.set("#scene-03-0-cue-51", { autoAlpha: 1 }, 64.4867);
+        tl.set("#scene-03-0-cue-51", { autoAlpha: 0 }, 64.7167);
+        tl.set("#scene-03-0-cue-52", { autoAlpha: 1 }, 64.7167);
+        tl.set("#scene-03-0-cue-52", { autoAlpha: 0 }, 64.8267);
+        tl.set("#scene-03-0-cue-53", { autoAlpha: 1 }, 64.8267);
+        tl.set("#scene-03-0-cue-53", { autoAlpha: 0 }, 64.9967);
+        tl.set("#scene-03-0-cue-54", { autoAlpha: 1 }, 64.9967);
+        tl.set("#scene-03-0-cue-54", { autoAlpha: 0 }, 65.2767);
+        tl.set("#scene-03-0-cue-55", { autoAlpha: 1 }, 65.2767);
+        tl.set("#scene-03-0-cue-55", { autoAlpha: 0 }, 65.8173);
+        tl.from("#scene-03-1-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 43.6867);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

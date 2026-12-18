@@ -1,0 +1,1 @@
+Your router shares one 5 GHz channel with every neighbour's router in the building.

@@ -1,0 +1,395 @@
+# RED (new portrait QA tests, before implementation)  2026-12-12T19:25:24Z
+# git: 16f5104
+# cmd: env -u PYTHONPATH python3 -m pytest tests/test_cf_portrait_qa.py -o addopts='' -q
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+______________ test_contact_sheet_renders_tile_on_current_ffmpeg _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_contact_sheet_renders_til0')
+
+    def test_contact_sheet_renders_tile_on_current_ffmpeg(tmp_path):
+        source = make_video(tmp_path / "clip.mp4", seconds=3.0)
+        output = tmp_path / "sheet.jpg"
+    
+>       ok = stage.contact_sheet(source, output, duration=3.0, fps=30.0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_portrait_qa.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_contact_sheet_renders_til0/clip.mp4')
+output = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_contact_sheet_renders_til0/sheet.jpg')
+
+    def contact_sheet(path: Path, output: Path, *, duration: float, fps: float) -> bool:
+        """Six evenly spaced frames tiled 3x2 (architecture §7 review aid)."""
+        output.parent.mkdir(parents=True, exist_ok=True)
+        total = max(CONTACT_FRAMES, int(round(duration * fps)))
+        picks = sorted(
+            {
+                min(total - 1, int(round((index + 0.5) * total / CONTACT_FRAMES)))
+                for index in range(CONTACT_FRAMES)
+            }
+        )
+        select = "+".join(f"eq(n\\,{frame})" for frame in picks)
+        rows = (CONTACT_FRAMES + CONTACT_COLUMNS - 1) // CONTACT_COLUMNS
+        completed = subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-y",
+                "-i", str(path),
+                "-vf", f"select='{select}',scale=360:-1,tile={CONTACT_COLUMNS}x{rows}",
+                "-vsync", "0",
+                "-frames:v", "1",
+                str(output),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=CONTACT_TIMEOUT_S,
+        )
+        if completed.returncode != 0:
+>           raise StageError(f"verify: contact sheet failed:\n{_tail(completed.stderr)}")
+E           contentfactory.contracts.StageError: verify: contact sheet failed:
+E           Unrecognized option 'vsync'.
+E           Error splitting the argument list: Option not found
+
+src/contentfactory/stages/verify.py:177: StageError
+_______________ test_report_records_video_sha256_of_encoded_file _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_report_records_video_sha20')
+
+    def test_report_records_video_sha256_of_encoded_file(tmp_path):
+        episode = make_episode(tmp_path, seconds=2.0)
+        final = episode / "artifacts" / "final.mp4"
+    
+        stage.run(context(episode))
+    
+        report = report_of(episode)
+>       assert report["video_sha256"] == hashlib.sha256(final.read_bytes()).hexdigest()
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'video_sha256'
+
+tests/test_cf_portrait_qa.py:182: KeyError
+----------------------------- Captured stdout call -----------------------------
+verify: contact sheet failed:
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+verify: fail (8 pass, 3 fail, 1 skipped)
+_____________ test_srt_sidecar_written_from_absolute_frame_offsets _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_srt_sidecar_written_from_0')
+
+    def test_srt_sidecar_written_from_absolute_frame_offsets(tmp_path):
+        episode = make_episode(tmp_path, seconds=30.0)
+        write_captions(episode, one_scene(30.0))
+    
+        stage.run(context(episode))
+    
+        srt = episode / "qa" / "captions.srt"
+>       assert srt.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_srt_sidecar_written_from_0/episode/qa/captions.srt').is_file
+
+tests/test_cf_portrait_qa.py:193: AssertionError
+----------------------------- Captured stdout call -----------------------------
+verify: contact sheet failed:
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+verify: fail (10 pass, 1 fail, 1 skipped)
+____________ test_export_srt_normalizes_scene_relative_cue_offsets _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_export_srt_normalizes_sce0')
+
+    def test_export_srt_normalizes_scene_relative_cue_offsets(tmp_path):
+        episode = make_episode(tmp_path, seconds=20.0)
+        write_captions(
+            episode,
+            [
+                {
+                    "scene_id": "scene-01",
+                    "start_frame": 0,
+                    "duration_frames": 300,
+                    "cues": [{"start_s": 0.0, "end_s": 10.0, "start_frame": 0, "end_frame": 300, "text": "First scene line"}],
+                },
+                {
+                    "scene_id": "scene-02",
+                    "start_frame": 300,
+                    "duration_frames": 300,
+                    "cues": [{"start_s": 0.0, "end_s": 10.0, "start_frame": 0, "end_frame": 300, "text": "Second scene line"}],
+                },
+            ],
+        )
+    
+>       info = stage.export_srt(episode, episode / "qa" / "captions.srt")
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'contentfactory.stages.verify' has no attribute 'export_srt'
+
+tests/test_cf_portrait_qa.py:222: AttributeError
+________ test_export_srt_refuses_inconsistent_frame_and_second_offsets _________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_export_srt_refuses_incons0')
+
+    def test_export_srt_refuses_inconsistent_frame_and_second_offsets(tmp_path):
+        episode = make_episode(tmp_path, seconds=20.0)
+        write_captions(
+            episode,
+            [
+                {
+                    "scene_id": "scene-01",
+                    "start_frame": 0,
+                    "duration_frames": 300,
+                    "cues": [{"start_s": 0.0, "end_s": 10.0, "start_frame": 0, "end_frame": 300, "text": "First scene line"}],
+                },
+                {
+                    "scene_id": "scene-02",
+                    "start_frame": 300,
+                    "duration_frames": 300,
+                    "cues": [{"start_s": 0.0, "end_s": 5.0, "start_frame": 300, "end_frame": 450, "text": "Second scene line"}],
+                },
+            ],
+        )
+    
+        with pytest.raises(StageError) as error:
+>           stage.export_srt(episode, episode / "qa" / "captions.srt")
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: module 'contentfactory.stages.verify' has no attribute 'export_srt'
+
+tests/test_cf_portrait_qa.py:257: AttributeError
+___________________ test_export_srt_refuses_overlapping_cues ___________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_export_srt_refuses_overla0')
+
+    def test_export_srt_refuses_overlapping_cues(tmp_path):
+        episode = make_episode(tmp_path, seconds=30.0)
+        write_captions(
+            episode,
+            [
+                {
+                    "scene_id": "scene-01",
+                    "start_frame": 0,
+                    "duration_frames": 900,
+                    "cues": [
+                        {"start_s": 0.0, "end_s": 10.0, "start_frame": 0, "end_frame": 300, "text": "first cue"},
+                        {"start_s": 9.0, "end_s": 20.0, "start_frame": 270, "end_frame": 600, "text": "second cue"},
+                    ],
+                }
+            ],
+        )
+    
+        with pytest.raises(StageError) as error:
+>           stage.export_srt(episode, episode / "qa" / "captions.srt")
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: module 'contentfactory.stages.verify' has no attribute 'export_srt'
+
+tests/test_cf_portrait_qa.py:280: AttributeError
+________ test_stage_fails_and_writes_no_sidecar_on_overlapping_captions ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_stage_fails_and_writes_no0')
+
+    def test_stage_fails_and_writes_no_sidecar_on_overlapping_captions(tmp_path):
+        episode = make_episode(tmp_path, seconds=2.0)
+        write_captions(
+            episode,
+            [
+                {
+                    "scene_id": "scene-01",
+                    "start_frame": 0,
+                    "duration_frames": 900,
+                    "cues": [
+                        {"start_s": 0.0, "end_s": 10.0, "start_frame": 0, "end_frame": 300, "text": "first cue"},
+                        {"start_s": 9.0, "end_s": 20.0, "start_frame": 270, "end_frame": 600, "text": "second cue"},
+                    ],
+                }
+            ],
+        )
+    
+        stage.run(context(episode))
+    
+        report = report_of(episode)
+        assert report["overall"] == "fail"
+>       assert checks_by_name(report)["subtitle_sidecar"]["status"] == "fail"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'subtitle_sidecar'
+
+tests/test_cf_portrait_qa.py:306: KeyError
+----------------------------- Captured stdout call -----------------------------
+verify: contact sheet failed:
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+verify: fail (9 pass, 2 fail, 1 skipped)
+______________ test_collision_gate_absent_composition_is_skipped _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_absent_com0')
+
+    def test_collision_gate_absent_composition_is_skipped(tmp_path):
+        episode = make_episode(tmp_path, seconds=2.0)
+    
+>       check = stage.collision_check(episode, episode / "qa" / "collision-gate.json", renderer="ffmpeg")
+                ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'contentfactory.stages.verify' has no attribute 'collision_check'
+
+tests/test_cf_portrait_qa.py:313: AttributeError
+___________________ test_collision_gate_passes_clean_report ____________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_passes_cle0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f00ce0>
+
+    def test_collision_gate_passes_clean_report(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, {
+            "gate": "collision", "status": "PASS", "samples": 120,
+            "max_text_fragments": 26, "failures": [],
+        })
+
+tests/test_cf_portrait_qa.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f00ce0>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_passes_cle0')
+payload = {'failures': [], 'gate': 'collision', 'max_text_fragments': 26, 'samples': 120, ...}
+rc = 0
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+________________ test_collision_gate_fails_on_actual_collisions ________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_on_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f02f30>
+
+    def test_collision_gate_fails_on_actual_collisions(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, {
+            "gate": "collision", "status": "FAIL", "samples": 120, "max_text_fragments": 26,
+            "failures": [{"code": "TEXT_OVERLAP", "t": 0.8, "detail": {"a": "At", "b": "freezes"}}],
+        }, rc=1)
+
+tests/test_cf_portrait_qa.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f02f30>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_on_a0')
+payload = {'failures': [{'code': 'TEXT_OVERLAP', 'detail': {'a': 'At', 'b': 'freezes'}, 't': 0.8}], 'gate': 'collision', 'max_text_fragments': 26, 'samples': 120, ...}
+rc = 1
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+_________________ test_collision_gate_fails_on_empty_coverage __________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_on_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f57710>
+
+    def test_collision_gate_fails_on_empty_coverage(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, {
+            "gate": "collision", "status": "PASS", "samples": 120,
+            "max_text_fragments": 0, "failures": [],
+        })
+
+tests/test_cf_portrait_qa.py:353: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f57710>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_on_e0')
+payload = {'failures': [], 'gate': 'collision', 'max_text_fragments': 0, 'samples': 120, ...}
+rc = 0
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+_______________ test_collision_gate_fails_when_result_is_missing _______________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_when0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f54f50>
+
+    def test_collision_gate_fails_when_result_is_missing(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0)
+
+tests/test_cf_portrait_qa.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f54f50>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_when0')
+payload = None, rc = 0
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+__________________ test_collision_gate_fails_when_gate_errors __________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_when1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f576b0>
+
+    def test_collision_gate_fails_when_gate_errors(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, payload=None, rc=3)
+
+tests/test_cf_portrait_qa.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f576b0>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_collision_gate_fails_when1')
+payload = None, rc = 3
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+___________ test_full_stage_fails_when_present_composition_collides ____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_full_stage_fails_when_pre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f54410>
+
+    def test_full_stage_fails_when_present_composition_collides(tmp_path, monkeypatch):
+        episode = make_episode(tmp_path, seconds=2.0)
+        add_composition(episode)
+>       use_fake_gate(monkeypatch, tmp_path, {
+            "gate": "collision", "status": "FAIL", "samples": 120, "max_text_fragments": 26,
+            "failures": [{"code": "TEXT_OVERLAP", "t": 0.8, "detail": {"a": "At", "b": "freezes"}}],
+        }, rc=1)
+
+tests/test_cf_portrait_qa.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f54410>
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-5/test_full_stage_fails_when_pre0')
+payload = {'failures': [{'code': 'TEXT_OVERLAP', 'detail': {'a': 'At', 'b': 'freezes'}, 't': 0.8}], 'gate': 'collision', 'max_text_fragments': 26, 'samples': 120, ...}
+rc = 1
+
+    def use_fake_gate(monkeypatch, tmp_path, payload=None, rc=0):
+>       monkeypatch.setattr(stage, "NODE", sys.executable)
+E       AttributeError: <module 'contentfactory.stages.verify' from '/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/stages/verify.py'> has no attribute 'NODE'
+
+tests/test_cf_portrait_qa.py:149: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_cf_portrait_qa.py::test_contact_sheet_renders_tile_on_current_ffmpeg
+FAILED tests/test_cf_portrait_qa.py::test_report_records_video_sha256_of_encoded_file
+FAILED tests/test_cf_portrait_qa.py::test_srt_sidecar_written_from_absolute_frame_offsets
+FAILED tests/test_cf_portrait_qa.py::test_export_srt_normalizes_scene_relative_cue_offsets
+FAILED tests/test_cf_portrait_qa.py::test_export_srt_refuses_inconsistent_frame_and_second_offsets
+FAILED tests/test_cf_portrait_qa.py::test_export_srt_refuses_overlapping_cues
+FAILED tests/test_cf_portrait_qa.py::test_stage_fails_and_writes_no_sidecar_on_overlapping_captions
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_absent_composition_is_skipped
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_passes_clean_report
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_fails_on_actual_collisions
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_fails_on_empty_coverage
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_fails_when_result_is_missing
+FAILED tests/test_cf_portrait_qa.py::test_collision_gate_fails_when_gate_errors
+FAILED tests/test_cf_portrait_qa.py::test_full_stage_fails_when_present_composition_collides
+14 failed in 5.91s
+rc=1

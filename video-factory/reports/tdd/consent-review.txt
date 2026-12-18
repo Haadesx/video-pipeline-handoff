@@ -1,0 +1,113 @@
+COMMAND: ~/.hermes/hermes_protocol.sh review
+RUNTIME: 2026-12-12T20:38:12Z
+[protocol] REVIEW — self-review loop (theo-loop pattern)
+  Project: /Volumes/Auxilary/Hermes/video-factory
+[review] Project root: /Volumes/Auxilary/Hermes/video-factory
+[review] Project type: python
+[review] Changed files: 11
+[review] Diff size: 69208 chars
+[review] Linting: python3 -m ruff check .
+[review] ⚠️  Lint found issues (exit 1)
+E402 Module level import not at top of file
+  --> reports/tdd/consent-probe.py:12:1
+   |
+10 | spec.loader.exec_module(m)
+11 |
+12 | from contentfactory import youtube
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | for name, value in m.ENV.items():
+   |
+
+E402 Module level import not at top of file
+  --> reports/tdd/layout-build-fixture.py:10:1
+   |
+ 8 | PROOF = Path(os.environ.get("VF_LAYOUT_PROOF", ROOT / ".cache" / "layout-proof"))
+ 9 | sys.path.insert(0, str(ROOT / "src"))
+10 | from videofactory.render.compose import compose_episode
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 |
+12 | LEGACY = PROOF / "episodes" / "wifi-airtime-layout"
+   |
+
+F541 [*] f-string without any placeholders
+  --> src/contentfactory/hindsight.py:47:38
+   |
+45 |         if tags:
+46 |             item["tags"] = [str(tag) for tag in tags]
+47 |         return self._request("POST", f"/memories", {"items": [item]})
+   |                                      ^^^^^^^^^^^^
+48 |
+49 |     def recall(self, query: str, tags: Sequence[str] | None = None, limit: int = 5) -> list[dict[str, Any]]:
+   |
+help: Remove extraneous `f` prefix
+
+F841 Local variable `tick_font` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1183:5
+     |
+1181 |     label_font = load_font(max(10, int(20 * s)), "sans")
+1182 |     note_font = load_font(max(10, int(19 * s)), "sans")
+1183 |     tick_font = load_font(max(9, int(17 * s)), "mono")
+     |     ^^^^^^^^^
+1184 |
+1185 |     layer = Image.new("RGBA", canvas.image.size, (0, 0, 0, 0))
+     |
+help: Remove assignment to unused variable `tick_font`
+
+F841 Local variable `last_error` is assigned to but never used
+    --> src/contentfactory/renderers/ffmpeg.py:1466:5
+     |
+1464 |         stderr=subprocess.PIPE,
+1465 |     )
+1466 |     last_error = ""
+     |     ^^^^^^^^^^
+1467 |     try:
+1468 |         for frame_index in range(plan.total_frames):
+     |
+help: Remove assignment to unused variable `last_error`
+
+F401 [*] `typing.Any` impor
+[review] Running: python3 -m pytest -x -q --tb=short
+[review] ❌ Tests failed (exit 1, 44.6s)
+[review] Failures detected: 1
+[review] Last 50 lines of test output:
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+............................................F
+=================================== FAILURES ===================================
+_______________ test_load_research_accepts_a_provenance_envelope _______________
+tests/test_cf_pilot_integration.py:303: in test_load_research_accepts_a_provenance_envelope
+    research = pilot.load_research(envelope_file(tmp_path))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:238: in load_research
+    return validate_research(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:132: in validate_research
+    normalized[field] = _required_text(document, field)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/pilot.py:119: in _required_text
+    raise PilotError(f"pilot: research field {field!r} must be a non-empty string")
+E   contentfactory.pilot.PilotError: pilot: research field 'topic' must be a non-empty string
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot_integration.py::test_load_research_accepts_a_provenance_envelope
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+{
+  "verdict": "fail",
+  "diff_size": 69208,
+  "files_changed": 11,
+  "tests": {
+    "command": "python3 -m pytest -x -q --tb=short",
+    "passed": false,
+    "exit_code": 1,
+    "elapsed_s": 44.6
+  },
+  "failures": [
+    {
+      "type": "test_failure",
+      "line": "FAILED tests/test_cf_pilot_integration.py::test_load_research_accepts_a_provenance_envelope"
+    }
+  ]
+}
+REVIEW_EXIT=0

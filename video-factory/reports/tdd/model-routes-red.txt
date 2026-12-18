@@ -1,0 +1,414 @@
+# RED - llm.routes model-neutral harness (tests written before implementation)
+# date: 2026-12-12T23:13:11Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_model_routes.py -q --tb=short -rA
+# exit code: 1
+# tree state at capture: src/contentfactory/model_routes.py held PUBLIC SIGNATURES AND IMPORTS ONLY
+#   (constants, Route dataclass, no-op functions); plan(), effective_route(), render_plan(), complete(),
+#   upper_bound_usd() had no logic. llm.py had no route dispatch and pipeline.config_slice had no route
+#   identity. No feature behavior existed in the tree.
+# first real assertion failure: test_plan_lists_effective_routes_without_network_or_auth -> assert None == 'alpha'
+# subsequent failures include: CLI plan exits 1; every negative plan case DID NOT RAISE; four-protocol
+#   endpoint/auth assertions hit the legacy /chat/completions path; budget/accounting/cache-identity
+#   assertions fail. 42 failed, 12 passed.
+
+--- raw pytest output below (unmodified) ---
+FFFFFFFFFFFFF..FFFFFFFFFFFFFFFFFF.FF.FFFFFF.FF.F                         [100%]
+=================================== FAILURES ===================================
+___________ test_plan_lists_effective_routes_without_network_or_auth ___________
+tests/test_cf_model_routes.py:211: in test_plan_lists_effective_routes_without_network_or_auth
+    assert strategy.get("provider") == "alpha"
+E   AssertionError: assert None == 'alpha'
+E    +  where None = <built-in method get of dict object at 0x111d8f8c0>('provider')
+E    +    where <built-in method get of dict object at 0x111d8f8c0> = {}.get
+__________________ test_plan_command_runs_without_credentials __________________
+tests/test_cf_model_routes.py:242: in test_plan_command_runs_without_credentials
+    assert completed.returncode == 0, completed.stderr
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/usr/local/bin/python3', '-m', 'contentfactory.model_routes'], returncode=1, stdout='', stderr='').returncode
+______________ test_plan_reports_provider_default_when_no_routes _______________
+tests/test_cf_model_routes.py:251: in test_plan_reports_provider_default_when_no_routes
+    assert document["fallback"]["provider"] == "legacy"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'provider'
+_____________________ test_plan_rejects_unknown_stage_key ______________________
+tests/test_cf_model_routes.py:256: in test_plan_rejects_unknown_stage_key
+    with pytest.raises(model_routes.RouteError, match="unknown stage"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+______________________ test_plan_rejects_unknown_provider ______________________
+tests/test_cf_model_routes.py:261: in test_plan_rejects_unknown_provider
+    with pytest.raises(model_routes.RouteError, match="unknown provider"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+______________________ test_plan_rejects_unknown_protocol ______________________
+tests/test_cf_model_routes.py:266: in test_plan_rejects_unknown_protocol
+    with pytest.raises(model_routes.RouteError, match="protocol"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+_______________________ test_plan_rejects_missing_model ________________________
+tests/test_cf_model_routes.py:271: in test_plan_rejects_missing_model
+    with pytest.raises(model_routes.RouteError, match="model"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+_________________ test_plan_rejects_unsupported_route_override _________________
+tests/test_cf_model_routes.py:276: in test_plan_rejects_unsupported_route_override
+    with pytest.raises(model_routes.RouteError, match="override"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+________________ test_plan_rejects_metered_route_without_price _________________
+tests/test_cf_model_routes.py:285: in test_plan_rejects_metered_route_without_price
+    with pytest.raises(model_routes.RouteError, match="price"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+_____________ test_plan_rejects_provider_without_explicit_billing ______________
+tests/test_cf_model_routes.py:290: in test_plan_rejects_provider_without_explicit_billing
+    with pytest.raises(model_routes.RouteError, match="billing"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+__________ test_plan_rejects_conflicting_route_and_provider_protocol ___________
+tests/test_cf_model_routes.py:299: in test_plan_rejects_conflicting_route_and_provider_protocol
+    with pytest.raises(model_routes.RouteError, match="conflict"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+_______________ test_plan_rejects_routes_that_are_not_a_mapping ________________
+tests/test_cf_model_routes.py:305: in test_plan_rejects_routes_that_are_not_a_mapping
+    with pytest.raises(model_routes.RouteError, match="mapping"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.model_routes.RouteError'>
+_______ test_exact_stage_beats_default_and_scout_covers_prefixed_stages ________
+tests/test_cf_model_routes.py:320: in test_exact_stage_beats_default_and_scout_covers_prefixed_stages
+    assert model_routes.effective_route(cfg, "scout_hooks").provider == "alpha"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'provider'
+_______________ test_unknown_route_key_refuses_before_transport ________________
+tests/test_cf_model_routes.py:344: in test_unknown_route_key_refuses_before_transport
+    with pytest.raises(LLMError, match="unknown stage"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_______ test_chat_route_posts_route_model_with_bearer_and_extra_headers ________
+tests/test_cf_model_routes.py:366: in test_chat_route_posts_route_model_with_bearer_and_extra_headers
+    assert request["headers"]["authorization"] == "Bearer alpha-secret"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'authorization'
+________________ test_chat_route_preserves_key_cmd_credentials _________________
+tests/test_cf_model_routes.py:388: in test_chat_route_preserves_key_cmd_credentials
+    assert proxy.requests[0]["headers"]["authorization"] == "Bearer cmd-token"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'authorization'
+_______ test_chat_route_joins_multipart_text_and_never_returns_thoughts ________
+tests/test_cf_model_routes.py:412: in test_chat_route_joins_multipart_text_and_never_returns_thoughts
+    reply = LLM(config(routes={"strategy": {"provider": "alpha"}})).text("strategy", "s", "p")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:322: in _complete
+    raise LLMError(f"{provider_name}: response content is not a string")
+E   contentfactory.llm.LLMError: legacy: response content is not a string
+________ test_responses_route_posts_store_false_and_parses_output_text _________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:422: in test_responses_route_posts_store_false_and_parses_output_text
+    reply = llm.text("script", "system text", "user text", max_tokens=99)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+________________ test_responses_route_rejects_an_incomplete_run ________________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:448: in test_responses_route_rejects_an_incomplete_run
+    llm.text("script", "s", "p")
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+
+During handling of the above exception, another exception occurred:
+tests/test_cf_model_routes.py:447: in test_responses_route_rejects_an_incomplete_run
+    with pytest.raises(LLMError, match="incomplete"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'incomplete'
+E     Actual message: 'legacy: response is missing choices[0].message.content'
+__________ test_anthropic_route_uses_messages_endpoint_and_key_header __________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:456: in test_anthropic_route_uses_messages_endpoint_and_key_header
+    reply = llm.text("critique", "be strict", "review this", max_tokens=77)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+____________________ test_anthropic_truncation_is_rejected _____________________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:479: in test_anthropic_truncation_is_rejected
+    llm.text("critique", "s", "p")
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+
+During handling of the above exception, another exception occurred:
+tests/test_cf_model_routes.py:478: in test_anthropic_truncation_is_rejected
+    with pytest.raises(LLMError, match="incomplete"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'incomplete'
+E     Actual message: 'legacy: response is missing choices[0].message.content'
+_______ test_gemini_route_uses_generate_content_and_skips_thought_parts ________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:487: in test_gemini_route_uses_generate_content_and_skips_thought_parts
+    reply = llm.text("direction", "system text", "user text", max_tokens=55)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+_____________________ test_gemini_block_reason_is_rejected _____________________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:509: in test_gemini_block_reason_is_rejected
+    llm.text("direction", "s", "p")
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+
+During handling of the above exception, another exception occurred:
+tests/test_cf_model_routes.py:508: in test_gemini_block_reason_is_rejected
+    with pytest.raises(LLMError, match="blocked"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'blocked'
+E     Actual message: 'legacy: response is missing choices[0].message.content'
+___________ test_unselected_provider_credentials_are_never_resolved ____________
+tests/test_cf_model_routes.py:522: in test_unselected_provider_credentials_are_never_resolved
+    assert proxy.requests[0]["headers"]["authorization"] == "Bearer alpha-secret"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'authorization'
+_______ test_selected_provider_missing_credential_fails_before_transport _______
+tests/test_cf_model_routes.py:533: in test_selected_provider_missing_credential_fails_before_transport
+    with pytest.raises(CredentialError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.contracts.CredentialError'>
+________________________ test_empty_output_is_rejected _________________________
+tests/test_cf_model_routes.py:543: in test_empty_output_is_rejected
+    with pytest.raises(LLMError, match="empty"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_______________________ test_blocked_output_is_rejected ________________________
+tests/test_cf_model_routes.py:549: in test_blocked_output_is_rejected
+    with pytest.raises(LLMError, match="blocked"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_____________________ test_malformed_response_is_rejected ______________________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:556: in test_malformed_response_is_rejected
+    LLM(config(routes={"strategy": {"provider": "alpha"}})).text("strategy", "s", "p")
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+
+During handling of the above exception, another exception occurred:
+tests/test_cf_model_routes.py:555: in test_malformed_response_is_rejected
+    with pytest.raises(LLMError, match="invalid"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'invalid'
+E     Actual message: 'legacy: response is missing choices[0].message.content'
+_______________ test_provider_error_is_redacted_and_not_retried ________________
+tests/test_cf_model_routes.py:569: in test_provider_error_is_redacted_and_not_retried
+    assert "alpha-secret" not in message
+E   assert 'alpha-secret' not in 'legacy: HTT...pha-secret"}'
+E     
+E     'alpha-secret' is contained here:
+E       r": "boom alpha-secret"}
+____________ test_metered_route_without_price_is_denied_at_runtime _____________
+tests/test_cf_model_routes.py:583: in test_metered_route_without_price_is_denied_at_runtime
+    with pytest.raises(LLMError, match="price"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+________________ test_metered_route_requires_episode_accounting ________________
+tests/test_cf_model_routes.py:594: in test_metered_route_requires_episode_accounting
+    with pytest.raises(LLMError, match="ledger"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_______ test_metered_route_requires_positive_finite_hard_budget[budget1] _______
+tests/test_cf_model_routes.py:610: in test_metered_route_requires_positive_finite_hard_budget
+    with pytest.raises(LLMError, match="budget|hard_stop"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_______ test_metered_route_requires_positive_finite_hard_budget[budget2] _______
+tests/test_cf_model_routes.py:610: in test_metered_route_requires_positive_finite_hard_budget
+    with pytest.raises(LLMError, match="budget|hard_stop"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.LLMError'>
+_______________ test_metered_route_records_actual_usage_and_cost _______________
+tests/test_cf_model_routes.py:636: in test_metered_route_records_actual_usage_and_cost
+    assert row["provider"] == "beta"
+E   AssertionError: assert 'legacy' == 'beta'
+E     
+E     - beta
+E     + legacy
+_____ test_json_repair_retry_is_preflighted_and_blocked_before_second_call _____
+tests/test_cf_model_routes.py:654: in test_json_repair_retry_is_preflighted_and_blocked_before_second_call
+    with pytest.raises(BudgetExceeded, match="budget"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'contentfactory.llm.BudgetExceeded'>
+_____________ test_subscription_route_costs_zero_without_a_budget ______________
+tests/test_cf_model_routes.py:666: in test_subscription_route_costs_zero_without_a_budget
+    assert llm.text("strategy", "s", "p") == "ok"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:175: in text
+    self._check_budget()
+src/contentfactory/llm.py:247: in _check_budget
+    raise BudgetExceeded(
+E   contentfactory.llm.BudgetExceeded: episode 'demo' has spent $0.0000 of its $0.00 budget; raise budget.per_video_usd or disable hard_stop
+____________ test_local_route_sends_no_authorization_and_costs_zero ____________
+tests/test_cf_model_routes.py:675: in test_local_route_sends_no_authorization_and_costs_zero
+    assert LLM(cfg, store=store, episode_slug="demo").text("strategy", "s", "p") == "ok"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/llm.py:175: in text
+    self._check_budget()
+src/contentfactory/llm.py:247: in _check_budget
+    raise BudgetExceeded(
+E   contentfactory.llm.BudgetExceeded: episode 'demo' has spent $0.0000 of its $0.00 budget; raise budget.per_video_usd or disable hard_stop
+_________ test_real_strategy_stage_creates_new_work_through_chat_route _________
+tests/test_cf_model_routes.py:733: in test_real_strategy_stage_creates_new_work_through_chat_route
+    assert proxy.requests[0]["body"]["model"] == "alpha-model"
+E   AssertionError: assert 'legacy-model' == 'alpha-model'
+E     
+E     - alpha-model
+E     + legacy-model
+----------------------------- Captured stdout call -----------------------------
+strategy: 'Why your phone battery lies about 1%' via hyperframes
+_______ test_real_script_stage_creates_new_work_through_responses_route ________
+src/contentfactory/llm.py:317: in _complete
+    content = document["choices"][0]["message"]["content"]
+              ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+tests/test_cf_model_routes.py:745: in test_real_script_stage_creates_new_work_through_responses_route
+    result = script_stage.run(
+src/contentfactory/stages/script.py:355: in run
+    document = ctx.llm.json(
+src/contentfactory/llm.py:199: in json
+    reply = self.text(
+src/contentfactory/llm.py:176: in text
+    return self._complete(
+src/contentfactory/llm.py:320: in _complete
+    raise LLMError(f"{provider_name}: response is missing choices[0].message.content") from exc
+E   contentfactory.llm.LLMError: legacy: response is missing choices[0].message.content
+____________ test_route_identity_changes_only_the_routed_stage_hash ____________
+tests/test_cf_model_routes.py:811: in test_route_identity_changes_only_the_routed_stage_hash
+    assert stage_input_hash(episode_dir, "strategy", CHANNEL, routed) != stage_input_hash(
+E   AssertionError: assert '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' != '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e'
+E    +  where '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' = stage_input_hash(PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-214/test_route_identity_changes_on0/episodes/identity'), 'strategy', {'analytics': {'check_after_days': 3, 'enabled': False}, 'audience': 'curious people 16-35 who use technology daily bu...tes': 2, 'sources_per_claim': 2}, 'format': {'aspect': '9:16', 'fps': 30, 'height': 1920, 'max_seconds': 58, ...}, ...}, {'llm': {'routes': {'strategy': {'provider': 'alpha'}}, 'temperature': {'strategy': 0.3}, 'timeout_s': 5}, 'providers'...'legacy': {'base_url': 'http://fake.test/v1', 'billing': 'subscription', 'key_env': '', 'model': 'legacy-model'}, ...}})
+E    +  and   '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' = stage_input_hash(PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-214/test_route_identity_changes_on0/episodes/identity'), 'strategy', {'analytics': {'check_after_days': 3, 'enabled': False}, 'audience': 'curious people 16-35 who use technology daily bu...tes': 2, 'sources_per_claim': 2}, 'format': {'aspect': '9:16', 'fps': 30, 'height': 1920, 'max_seconds': 58, ...}, ...}, {'llm': {'temperature': {'strategy': 0.3}, 'timeout_s': 5}, 'providers': {'alpha': {'base_url': 'http://fake.test/v1',...'legacy': {'base_url': 'http://fake.test/v1', 'billing': 'subscription', 'key_env': '', 'model': 'legacy-model'}, ...}})
+____________ test_route_protocol_and_model_participate_in_the_hash _____________
+tests/test_cf_model_routes.py:831: in test_route_protocol_and_model_participate_in_the_hash
+    assert len(hashes) == 3
+E   AssertionError: assert 1 == 3
+E    +  where 1 = len({'6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e'})
+_________ test_default_route_changes_generative_hashes_but_not_others __________
+tests/test_cf_model_routes.py:852: in test_default_route_changes_generative_hashes_but_not_others
+    assert stage_input_hash(episode_dir, "strategy", CHANNEL, routed) != stage_input_hash(
+E   AssertionError: assert '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' != '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e'
+E    +  where '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' = stage_input_hash(PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-214/test_default_route_changes_gen0/episodes/identity'), 'strategy', {'analytics': {'check_after_days': 3, 'enabled': False}, 'audience': 'curious people 16-35 who use technology daily bu...tes': 2, 'sources_per_claim': 2}, 'format': {'aspect': '9:16', 'fps': 30, 'height': 1920, 'max_seconds': 58, ...}, ...}, {'llm': {'routes': {'default': {'provider': 'alpha'}}, 'temperature': {'strategy': 0.3}, 'timeout_s': 5}, 'providers':...'legacy': {'base_url': 'http://fake.test/v1', 'billing': 'subscription', 'key_env': '', 'model': 'legacy-model'}, ...}})
+E    +  and   '6a57c521ad005772024c26eb183df5ae31cf27839a75f0737a61e5e1c5546f7e' = stage_input_hash(PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-214/test_default_route_changes_gen0/episodes/identity'), 'strategy', {'analytics': {'check_after_days': 3, 'enabled': False}, 'audience': 'curious people 16-35 who use technology daily bu...tes': 2, 'sources_per_claim': 2}, 'format': {'aspect': '9:16', 'fps': 30, 'height': 1920, 'max_seconds': 58, ...}, ...}, {'llm': {'temperature': {'strategy': 0.3}, 'timeout_s': 5}, 'providers': {'alpha': {'base_url': 'http://fake.test/v1',...'legacy': {'base_url': 'http://fake.test/v1', 'billing': 'subscription', 'key_env': '', 'model': 'legacy-model'}, ...}})
+==================================== PASSES ====================================
+_____________ test_real_pipeline_executes_a_routed_strategy_stage ______________
+----------------------------- Captured stdout call -----------------------------
+strategy: 'Why your phone battery lies about 1%' via hyperframes
+=========================== short test summary info ============================
+PASSED tests/test_cf_model_routes.py::test_no_routes_leaves_effective_route_none
+PASSED tests/test_cf_model_routes.py::test_no_routes_keeps_legacy_chat_request
+PASSED tests/test_cf_model_routes.py::test_metered_route_requires_positive_finite_hard_budget[budget0]
+PASSED tests/test_cf_model_routes.py::test_metered_route_reserves_the_upper_bound_before_transport
+PASSED tests/test_cf_model_routes.py::test_real_pipeline_executes_a_routed_strategy_stage
+PASSED tests/test_cf_model_routes.py::test_route_secret_never_participates_in_the_hash
+FAILED tests/test_cf_model_routes.py::test_plan_lists_effective_routes_without_network_or_auth
+FAILED tests/test_cf_model_routes.py::test_plan_command_runs_without_credentials
+FAILED tests/test_cf_model_routes.py::test_plan_reports_provider_default_when_no_routes
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_unknown_stage_key - F...
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_unknown_provider - Fa...
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_unknown_protocol - Fa...
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_missing_model - Faile...
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_unsupported_route_override
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_metered_route_without_price
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_provider_without_explicit_billing
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_conflicting_route_and_provider_protocol
+FAILED tests/test_cf_model_routes.py::test_plan_rejects_routes_that_are_not_a_mapping
+FAILED tests/test_cf_model_routes.py::test_exact_stage_beats_default_and_scout_covers_prefixed_stages
+FAILED tests/test_cf_model_routes.py::test_unknown_route_key_refuses_before_transport
+FAILED tests/test_cf_model_routes.py::test_chat_route_posts_route_model_with_bearer_and_extra_headers
+FAILED tests/test_cf_model_routes.py::test_chat_route_preserves_key_cmd_credentials
+FAILED tests/test_cf_model_routes.py::test_chat_route_joins_multipart_text_and_never_returns_thoughts
+FAILED tests/test_cf_model_routes.py::test_responses_route_posts_store_false_and_parses_output_text
+FAILED tests/test_cf_model_routes.py::test_responses_route_rejects_an_incomplete_run
+FAILED tests/test_cf_model_routes.py::test_anthropic_route_uses_messages_endpoint_and_key_header
+FAILED tests/test_cf_model_routes.py::test_anthropic_truncation_is_rejected
+FAILED tests/test_cf_model_routes.py::test_gemini_route_uses_generate_content_and_skips_thought_parts
+FAILED tests/test_cf_model_routes.py::test_gemini_block_reason_is_rejected - ...
+FAILED tests/test_cf_model_routes.py::test_unselected_provider_credentials_are_never_resolved
+FAILED tests/test_cf_model_routes.py::test_selected_provider_missing_credential_fails_before_transport
+FAILED tests/test_cf_model_routes.py::test_empty_output_is_rejected - Failed:...
+FAILED tests/test_cf_model_routes.py::test_blocked_output_is_rejected - Faile...
+FAILED tests/test_cf_model_routes.py::test_malformed_response_is_rejected - A...
+FAILED tests/test_cf_model_routes.py::test_provider_error_is_redacted_and_not_retried
+FAILED tests/test_cf_model_routes.py::test_metered_route_without_price_is_denied_at_runtime
+FAILED tests/test_cf_model_routes.py::test_metered_route_requires_episode_accounting
+FAILED tests/test_cf_model_routes.py::test_metered_route_requires_positive_finite_hard_budget[budget1]
+FAILED tests/test_cf_model_routes.py::test_metered_route_requires_positive_finite_hard_budget[budget2]
+FAILED tests/test_cf_model_routes.py::test_metered_route_records_actual_usage_and_cost
+FAILED tests/test_cf_model_routes.py::test_json_repair_retry_is_preflighted_and_blocked_before_second_call
+FAILED tests/test_cf_model_routes.py::test_subscription_route_costs_zero_without_a_budget
+FAILED tests/test_cf_model_routes.py::test_local_route_sends_no_authorization_and_costs_zero
+FAILED tests/test_cf_model_routes.py::test_real_strategy_stage_creates_new_work_through_chat_route
+FAILED tests/test_cf_model_routes.py::test_real_script_stage_creates_new_work_through_responses_route
+FAILED tests/test_cf_model_routes.py::test_route_identity_changes_only_the_routed_stage_hash
+FAILED tests/test_cf_model_routes.py::test_route_protocol_and_model_participate_in_the_hash
+FAILED tests/test_cf_model_routes.py::test_default_route_changes_generative_hashes_but_not_others

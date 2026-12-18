@@ -1,0 +1,18 @@
+{
+  "_type": "playlist",
+  "id": "ytsearch25:degraded",
+  "entries": [
+    {
+      "id": "vidX1",
+      "title": "A result with no channel metadata",
+      "url": "https://www.youtube.com/watch?v=vidX1",
+      "duration": 40.0
+    },
+    {
+      "id": "vidX2",
+      "title": "Another result with no channel metadata",
+      "url": "https://www.youtube.com/watch?v=vidX2",
+      "duration": 50.0
+    }
+  ]
+}

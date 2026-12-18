@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "topic": "How one IP address can be in 1900 places at once",
+  "angle": "Follow a single resolver IP — the kind you type into your router — and traceroute it from two cities: the same address answers from a machine 20 milliseconds away in both places, because hundreds of separate networks all announce that one address and routing picks the closest copy.",
+  "tension": "It looks like you are connecting to one stable server, but it is actually whichever of hundreds of identical copies the internet's routing table currently prefers — so a routing change can silently land your session on a different machine and drop your login, download or game mid-stream.",
+  "why": "This audience has felt it as the download that restarts at 90%, the app that randomly logs them out, or the call that freezes the moment they toggle a VPN — and they blamed their Wi-Fi, never the address itself.",
+  "renderer": "ffmpeg",
+  "topic_key": "how one ip address can be in 1900 places at once",
+  "pinned": true
+}

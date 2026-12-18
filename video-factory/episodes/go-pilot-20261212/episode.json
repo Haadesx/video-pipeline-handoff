@@ -1,0 +1,18 @@
+{
+  "slug": "go-pilot-20261212",
+  "channel": "tech-explainers",
+  "topic": "Why SSDs slow down as they fill up",
+  "topic_key": "why ssds slow down as they fill up",
+  "renderer": "hyperframes",
+  "spec": {
+    "aspect": "9:16",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "min_seconds": 32,
+    "max_seconds": 58
+  },
+  "status": "pending",
+  "created_at": "2026-12-12T21:09:00.815Z",
+  "updated_at": "2026-12-12T21:09:00.815Z"
+}

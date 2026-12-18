@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-factory.local/schema/manifest.schema.json",
+  "title": "Video Factory episode manifest",
+  "description": "One manifest per episode. See ARCHITECTURE.md (state model) and TASKS.md T1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "slug", "created_at", "topic", "spec", "stages"],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1,
+      "description": "Manifest schema version."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Episode directory name."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "spec": {
+      "$ref": "#/$defs/spec"
+    },
+    "plan": {
+      "$ref": "#/$defs/plan",
+      "description": "Last dry-run plan written for this episode."
+    },
+    "stages": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/stage"
+      }
+    }
+  },
+  "$defs": {
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_s", "aspect", "fps", "preset"],
+      "properties": {
+        "duration_s": {"type": "number", "minimum": 1},
+        "aspect": {"enum": ["16:9", "9:16"]},
+        "fps": {"type": "integer", "minimum": 1, "maximum": 120},
+        "preset": {"enum": ["draft", "final"]}
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "attempts", "cost_usd"],
+      "properties": {
+        "status": {
+          "enum": ["pending", "running", "done", "failed", "skipped", "stale"]
+        },
+        "started_at": {"type": ["string", "null"]},
+        "finished_at": {"type": ["string", "null"]},
+        "artifact": {
+          "type": ["string", "null"],
+          "description": "Primary output path, relative to the episode directory."
+        },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "attempts": {"type": "integer", "minimum": 0},
+        "cost_usd": {"type": "number", "minimum": 0},
+        "provider": {"type": ["string", "null"]},
+        "inputs": {
+          "type": "object",
+          "description": "Upstream stage -> sha256 of that stage's artifact.",
+          "additionalProperties": {"type": ["string", "null"]}
+        },
+        "outputs": {
+          "type": "object",
+          "description": "Output path -> sha256, for every file the stage produced.",
+          "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "error": {"type": ["string", "null"]},
+        "scene_id": {
+          "type": ["string", "null"],
+          "description": "Optional scene identifier; stage records are episode-level in v1."
+        },
+        "audio_samples": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "NARRATE output: total audio samples."
+        },
+        "sample_rate": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "NARRATE output: audio sample rate in Hz."
+        },
+        "start_frame": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "NARRATE output: first video frame this audio is aligned to."
+        },
+        "duration_frames": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "NARRATE output: audio length in frames at spec.fps."
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_at", "preset", "estimated_cost_usd"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "preset": {"enum": ["draft", "final"]},
+        "quality": {"type": "string"},
+        "estimated_cost_usd": {"type": "number", "minimum": 0},
+        "stages": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/plan_stage"}
+        }
+      }
+    },
+    "plan_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "provider", "estimated_cost_usd", "action"],
+      "properties": {
+        "stage": {"type": "string"},
+        "provider": {"type": "string"},
+        "estimated_cost_usd": {"type": "number", "minimum": 0},
+        "action": {"enum": ["run", "skip"]},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

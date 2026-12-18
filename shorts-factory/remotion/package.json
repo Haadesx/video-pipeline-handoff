@@ -1,0 +1,24 @@
+{
+  "name": "shorts-factory-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shot kit v1 + TouchHeroV2 + Film (9-shot episode) for Shorts Factory (overnight stages R2/R4, 2026-12-17)",
+  "scripts": {
+    "render": "remotion render src/index.ts TouchHeroV2 out/touch-v2.mp4",
+    "render:film": "remotion render src/index.ts Film out/touch-film-remotion.mp4",
+    "render:anatomy": "remotion still src/index.ts AnatomySheet out/anatomy-sheet.png --frame=0",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.7.2"
+  }
+}

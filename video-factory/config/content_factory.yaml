@@ -1,0 +1,67 @@
+# Content Factory global configuration.
+# Secrets never live here: provider entries name the env var or key command.
+
+factory:
+  episodes_dir: episodes
+  data_dir: data
+  timezone: America/New_York
+
+providers:
+  default: opencode-go
+  opencode-go:
+    base_url: https://opencode.ai/zen/go/v1
+    key_cmd: "/Users/vareshpatel/.local/share/opencode-console/cli/opencode-console token --json --harness HermesAgent/0.23.4"
+    model: deepseek-v4.1-flash
+    billing: subscription
+    extra_headers:
+      x-opencode-session: content-factory
+      x-opencode-plugin: opencode-console/0.1.16
+      User-Agent: HermesAgent/0.23.4
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+    key_env: DEEPSEEK_API_KEY
+    model: deepseek-flash
+    billing: metered
+  ollama:
+    base_url: http://127.0.0.1:11434/v1
+    key_env: ""
+    model: qwen3.8-flash-next-abliterated
+
+llm:
+  timeout_s: 180
+  max_attempts: 2
+  temperature:
+    strategy: 0.7
+    script: 0.7
+    factcheck: 0.2
+    storyboard: 0.4
+
+budget:
+  per_video_usd: 0.50
+  hard_stop: true
+
+render:
+  default: hyperframes
+  quality: high
+  fps: 30
+  width: 1080
+  height: 1920
+  master_lufs: -14
+  master_true_peak: -1.0
+
+approval:
+  telegram_bot_env: CF_TELEGRAM_BOT_TOKEN
+  telegram_chat_env: CF_TELEGRAM_CHAT_ID
+  require_decision: true
+
+publish:
+  enabled: false
+  require_approval: true
+
+hindsight:
+  base_url: http://127.0.0.1:8888
+  bank: hermes-shared
+  timeout_s: 20
+
+retries:
+  max_attempts: 2

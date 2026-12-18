@@ -1,0 +1,13 @@
+# GREEN — MotionScene prompt portability (initial and corrective prompts after the fix; tiny example validated through the strict spec)
+# date: 2026-12-12T23:20:22Z
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example -q --tb=short -rA
+
+.                                                                        [100%]
+==================================== PASSES ====================================
+___ test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example ____
+----------------------------- Captured stdout call -----------------------------
+storyboard: 2 scenes via hyperframes
+=========================== short test summary info ============================
+PASSED tests/test_cf_cloud_motion.py::test_motion_props_prompt_teaches_zero_based_bounds_with_a_valid_example
+
+# exit: 0

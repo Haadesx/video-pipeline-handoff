@@ -1,0 +1,56 @@
+{
+  "gate": "Q03/Q04/Q22",
+  "name": "caption plate geometry",
+  "status": "FAIL",
+  "safe_box": [
+    240,
+    820,
+    1680,
+    984
+  ],
+  "timestamps": 18,
+  "frames_with_caption": 18,
+  "y_top_min": 626,
+  "y_top_median": 626,
+  "y_bottom_max": 773,
+  "x_min": 260,
+  "violations": [
+    {
+      "x1": 932,
+      "x2": 985,
+      "y1": 684,
+      "y2": 715,
+      "file": "frame-00-at-0.1s.png"
+    },
+    {
+      "x1": 949,
+      "x2": 1184,
+      "y1": 626,
+      "y2": 773,
+      "file": "frame-01-at-3.6s.png"
+    },
+    {
+      "x1": 886,
+      "x2": 1184,
+      "y1": 626,
+      "y2": 773,
+      "file": "frame-02-at-7.9s.png"
+    },
+    {
+      "x1": 925,
+      "x2": 1184,
+      "y1": 626,
+      "y2": 773,
+      "file": "frame-03-at-12.6s.png"
+    },
+    {
+      "x1": 913,
+      "x2": 1184,
+      "y1": 626,
+      "y2": 773,
+      "file": "frame-04-at-17.8s.png"
+    }
+  ],
+  "violation_count": 18,
+  "method": "lossless PNG snapshot pairs, difference bounding box (ffmpeg bbox)"
+}

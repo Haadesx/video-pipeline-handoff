@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin:0; background:#0B0D10; width:1920px; height:1080px; overflow:hidden; }
+  .card { position:absolute; left:400px; top:400px; width:320px; height:120px;
+          background:#14181D; overflow:hidden; }
+  .card-text { position:absolute; left:16px; top:16px; width:600px;
+               font: 600 64px/1.3 system-ui, sans-serif; color:#fff; }
+  .card-tall { position:absolute; left:16px; top:120px; font: 600 48px/1.3 system-ui, sans-serif; color:#fff; }
+</style></head>
+<body>
+<div class="card">
+  <div class="card-text">stop and escalate immediately</div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline();
+  tl.to(".card", { opacity: 1, duration: 2, ease: "none" }, 0);
+</script>
+</body></html>

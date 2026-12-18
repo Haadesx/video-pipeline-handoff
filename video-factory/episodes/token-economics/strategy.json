@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "topic": "Why the same words cost 50 times less when the model can cache them",
+  "angle": "Take one identical 8,000-token system prompt sent twice: show the first message billed at full price and the second billed at a fraction, then change one character in the very first line and watch the discount collapse back to full price.",
+  "tension": "It looks like you are paying for the words you send, but you are actually paying the model to re-read them from scratch every single time — and because the cache only remembers a prefix, one edited character at the front of the prompt silently throws the whole discount away.",
+  "why": "Anyone who has wired an assistant to the API has watched the bill grow with a long instruction file that never changes — and has felt the specific confusion of a cost that jumps for no visible reason after a tiny edit. Seeing the prefix rule exposed explains both the bill and the mystery.",
+  "renderer": "remotion",
+  "topic_key": "why the same words cost 50 times less when the model can cache them",
+  "pinned": true
+}

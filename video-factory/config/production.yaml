@@ -1,0 +1,111 @@
+# Production preset v1.0 — the single source of visual truth.
+# Derived from the 2026-11-06 consultant spec (docs/reviews/2026-11-06-consult-production-spec.md).
+# Every value here is enforced by a gate or a test; a value that is not enforced does not belong.
+production_spec_version: "1.0"
+
+video:
+  fps: 30
+  landscape: {width: 1920, height: 1080}
+  portrait: {width: 1080, height: 1920}
+
+captions:
+  default_mode: phrase          # "phrase" | "word" (word is internal metadata only)
+  karaoke_enabled: false
+  landscape:
+    max_lines: 2
+    max_chars_per_line: 36
+    font_px: 48
+    weight: 600
+    # 1.18 made the glyph boxes of a two-line cue intersect (measured by the
+    # collision gate); 1.32 clears the descender-to-ascender overlap
+    line_height: 1.32
+    plate: {fill: "#080D18", opacity: 0.88, radius: 14, pad_x: 24, pad_y: 16}
+    text_color: "#F6F8FC"
+    safe_box: [240, 820, 1680, 984]     # x0, y0, x1, y1 in full composition coordinates
+  portrait:
+    max_lines: 2
+    max_chars_per_line: 23
+    font_px: 52
+    weight: 680
+    line_height: 1.30
+    plate: {fill: "#080D18", opacity: 0.88, radius: 16, pad_x: 22, pad_y: 18}
+    text_color: "#F6F8FC"
+    safe_box: [96, 1270, 872, 1530]
+  segmentation:
+    preferred_words: [4, 9]
+    max_words: 11
+    min_duration_s: 0.9
+    preferred_duration_s: [1.4, 3.8]
+    max_duration_s: 5.0
+    preferred_chars_per_second: [12, 17]
+    max_chars_per_second: 20
+    max_single_word_ratio: 0.05
+    start_lead_ms: 80
+    end_pad_ms: 160
+    max_start_tolerance_ms: 120
+    max_end_tolerance_ms: 200
+
+typography:
+  hero_px: 104
+  scene_heading_px: 76
+  section_heading_px: 60
+  body_px: 46
+  node_label_px: 42
+  secondary_px: 38
+  essential_min_px: 36
+
+grid:
+  margin_x: 96
+  margin_y: 72
+  columns: 12
+  gutter: 24
+  unit: 8
+  content_bottom: 790
+
+theme:
+  canvas: "#0B1020"
+  panel: "#151F33"
+  panel_secondary: "#1B2940"
+  text: "#F6F8FC"
+  text_secondary: "#C5D1E2"
+  accent: "#65DBE7"
+  hairline: "#2A3448"
+  danger: "#FF6B6B"
+  success: "#54D6A0"
+  warn: "#FFB454"
+
+contrast:
+  primary_target: 7.0
+  body_min: 4.5
+  meaningful_graphics_min: 3.0
+
+motion:
+  small_text_ms: [180, 260]
+  main_entrance_ms: [260, 420]
+  exit_ms: [160, 240]
+  diagram_draw_ms: [300, 650]
+  scene_transition_ms: [350, 500]
+  default_transition: cut
+  simultaneous_major_groups_max: 2
+  idle_warning_s: 6
+  idle_review_s: 9
+
+audio:
+  integrated_lufs: -15
+  tolerance_lu: 1
+  max_true_peak_dbtp: -1.0
+  target_true_peak_dbtp: -1.5
+  sample_rate: 48000
+  leading_silence_max_s: 0.5
+  trailing_silence_max_s: 0.75
+  interior_gap_review_s: 1.2
+
+editorial:
+  sections: 6
+  beats_min: 10
+  beats_max: 12
+  beat_duration_s: [4, 9]
+  words_per_minute: [130, 160]
+
+qa:
+  frame_sample_step: 5

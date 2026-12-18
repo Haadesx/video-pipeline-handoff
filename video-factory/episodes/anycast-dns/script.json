@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "title": "The IP Address That Isn't One Server",
+  "hook": "The resolver IP you type into your router can answer from two cities at once because it is not one server.",
+  "beats": [
+    {
+      "id": "beat-01",
+      "narration": "The address in your router settings is not a server — it is hundreds of servers wearing the same name.",
+      "on_screen": "One address. Hundreds of machines.",
+      "visual": "Router admin page, DNS field zoomed in with 1.1.1.1 typed into it, then the same number repeated across a dark screen",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-02",
+      "narration": "Traceroute 1.1.1.1 from Berlin, then from Dallas. Both traces finish in about twenty milliseconds, and neither one crosses an ocean.",
+      "on_screen": "Same address, both cities",
+      "visual": "Two terminal windows side by side, traceroute hop lists scrolling, both ending on the same final line",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-03",
+      "narration": "That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it.",
+      "on_screen": "Anycast: many copies, one address",
+      "visual": "World map with hundreds of dots all labelled 1.1.1.1, arrows from two laptops shooting to their nearest dot",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-04",
+      "narration": "Your session sticks to whichever copy answered first. Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine.",
+      "on_screen": "Routing change moves your session",
+      "visual": "A single line in a BGP routing table flickering, then packets rerouting to a dot in another country",
+      "seconds_estimate": 8.0
+    },
+    {
+      "id": "beat-05",
+      "narration": "That is the download that restarts at ninety percent, the app that logs you out, the call that freezes when you toggle the VPN. Your Wi-Fi was fine. The address was never one place.",
+      "on_screen": "Your Wi-Fi was never the problem",
+      "visual": "Progress bar stuck at 90%, a login screen looping back to itself, then full Wi-Fi bars glowing innocently",
+      "seconds_estimate": 10.0
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-01",
+      "text": "The resolver IP you type into your router can answer from two cities at once because it is not one server.",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-02",
+      "text": "Anycast lets hundreds of separate networks announce one address, and every router keeps only the closest copy",
+      "kind": "mechanism"
+    },
+    {
+      "id": "claim-03",
+      "text": "Anycast",
+      "kind": "name"
+    },
+    {
+      "id": "claim-04",
+      "text": "1.1.1.1",
+      "kind": "name"
+    },
+    {
+      "id": "claim-05",
+      "text": "That is why a routing change can silently move your session to another copy—and your download, login or game drops mid-stream even though the IP never changed.",
+      "kind": "mechanism"
+    }
+  ],
+  "total_words": 125,
+  "revision": 2
+}

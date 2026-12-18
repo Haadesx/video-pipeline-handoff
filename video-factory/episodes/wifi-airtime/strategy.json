@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "topic": "Why your Wi-Fi slows down when everyone else is streaming",
+  "angle": "Walk through one 8pm minute in an apartment building: your router and a dozen neighbours' routers all take turns shouting on the same 5 GHz channel, and the router's status bars only ever measure signal strength, never the length of the queue.",
+  "tension": "It looks like your connection is getting weaker, but it is actually your router waiting its turn behind every other router within earshot — the cost is that the bandwidth you pay for buys a queue position, not speed.",
+  "why": "Everyone has watched a video call freeze at exactly 8pm while the speed test still reads full bars, so the promise that the real culprit is a polite waiting line, not a bad signal, lands as an immediate personal correction.",
+  "renderer": "hyperframes",
+  "topic_key": "why your wi fi slows down when everyone else is streaming",
+  "pinned": true
+}

@@ -1,0 +1,10 @@
+{
+  "gate": "collision",
+  "composition": ".cache/layout-probe-patch/landscape-before/index.html",
+  "duration_s": 15,
+  "sample_step_s": 0.5,
+  "samples": 31,
+  "max_text_fragments": 19,
+  "status": "PASS",
+  "failures": []
+}

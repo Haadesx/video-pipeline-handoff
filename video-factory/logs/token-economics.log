@@ -1,0 +1,6 @@
+remotion: npx remotion render src/index.ts Episode /Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/video.mp4 --props=/Volumes/Auxilary/Hermes/video-factory/remotion/props.json --width=1080 --height=1920 --fps=30 --frames=0-1317 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709 '--browser-executable=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+render: final.mp4 1080x1920 43.93s 3722906 bytes
+verify: pass_with_skips (11 pass, 0 fail, 1 skipped)
+executed: render, verify, approval, learn
+skipped:  publish, analytics
+cost:     $0.0000

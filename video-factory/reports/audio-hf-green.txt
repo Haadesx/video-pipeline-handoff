@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /Volumes/Auxilary/Hermes/video-factory
+configfile: pyproject.toml
+plugins: anyio-4.14.0, langsmith-0.7.1, timeout-2.4.0, typeguard-4.5.1, asyncio-1.3.0, hydra-core-1.3.2, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 29 items
+
+tests/test_cf_performance.py::test_one_chunk_per_sentence_with_hook_speed_and_pauses PASSED [  3%]
+tests/test_cf_performance.py::test_hook_speed_applies_only_to_the_first_scene PASSED [  6%]
+tests/test_cf_performance.py::test_short_sentences_merge_and_long_sentences_split_inside_the_contract PASSED [ 10%]
+tests/test_cf_performance.py::test_writes_performance_json_that_directed_accepts PASSED [ 13%]
+tests/test_cf_performance.py::test_accepts_a_scenes_json_path PASSED     [ 17%]
+tests/test_cf_performance.py::test_validate_rejects_speed_pause_and_word_count_violations PASSED [ 20%]
+tests/test_cf_performance.py::test_validate_rejects_missing_scenes_and_bad_sample_rate PASSED [ 24%]
+tests/test_cf_performance.py::test_invalid_built_manifest_is_refused_by_directed PASSED [ 27%]
+tests/test_cf_performance.py::test_missing_narration_file_fails_closed PASSED [ 31%]
+tests/test_cf_audio.py::test_whisper_command_is_exact PASSED             [ 34%]
+tests/test_cf_audio.py::test_model_resolution_prefers_the_repo_cache PASSED [ 37%]
+tests/test_cf_audio.py::test_captions_stage_runs_whisper_then_the_real_timeline PASSED [ 41%]
+tests/test_cf_audio.py::test_captions_stage_fails_on_whisper_error PASSED [ 44%]
+tests/test_cf_audio.py::test_captions_stage_requires_narration_audio PASSED [ 48%]
+tests/test_cf_audio.py::test_narrate_pins_the_engine_and_scrubs_pythonpath PASSED [ 51%]
+tests/test_cf_audio.py::test_narrate_fails_when_a_scene_wav_is_missing PASSED [ 55%]
+tests/test_cf_compose.py::test_check_command_is_pinned_and_exact PASSED  [ 58%]
+tests/test_cf_compose.py::test_render_command_is_pinned_and_exact PASSED [ 62%]
+tests/test_cf_compose.py::test_hyperframes_env_strips_pythonpath_and_keeps_the_cache PASSED [ 65%]
+tests/test_cf_compose.py::test_registry_returns_the_hyperframes_renderer PASSED [ 68%]
+tests/test_cf_compose.py::test_registry_refuses_unknown_renderers PASSED [ 72%]
+tests/test_cf_compose.py::test_compose_stage_runs_check_in_the_project_dir PASSED [ 75%]
+tests/test_cf_compose.py::test_compose_stage_fails_closed_on_check_errors PASSED [ 79%]
+tests/test_cf_compose.py::test_compose_stage_skips_for_other_renderers PASSED [ 82%]
+tests/test_cf_compose.py::test_render_stage_muxes_a_renderer_output PASSED [ 86%]
+tests/test_cf_compose.py::test_render_stage_fails_when_the_renderer_is_unavailable PASSED [ 89%]
+tests/test_cf_verify.py::test_tiny_video_fails_the_gates_but_still_reports_everything PASSED [ 93%]
+tests/test_cf_verify.py::test_spec_video_passes_every_executed_check PASSED [ 96%]
+tests/test_cf_verify.py::test_missing_video_fails_closed PASSED          [100%]
+
+============================= 29 passed in 30.30s ==============================

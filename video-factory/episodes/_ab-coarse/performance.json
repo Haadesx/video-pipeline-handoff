@@ -1,0 +1,39 @@
+{
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "engine": "kokoro-82m",
+  "direction_source": "docs/reviews/kokoro-tuning consult 2026-11-06 section D: fewer intra-thought seams, 13 utterance windows instead of 31",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "intent": "restrained_urgency",
+      "chunks": [
+        {"text": "You asked for one log check. The job finished at nine oh four.", "speed": 1.04, "pause_before_ms": 0, "pause_after_ms": 220},
+        {"text": "The agent never noticed. It called the model again. And again.", "speed": 1.05, "pause_before_ms": 0, "pause_after_ms": 300},
+        {"text": "It gave you a job that never ends. Fourteen retries. The same eight thousand token prompt.", "speed": 1.03, "pause_before_ms": 0, "pause_after_ms": 260},
+        {"text": "The counter kept climbing. The work did not. Nothing was broken. Nothing was done.", "speed": 0.96, "pause_before_ms": 0, "pause_after_ms": 420}
+      ]
+    },
+    {
+      "scene_id": "scene-02",
+      "intent": "sober_realization",
+      "chunks": [
+        {"text": "By midnight, the bill was real. Sixteen dollars, for a job that ended eight hours earlier.", "speed": 0.92, "pause_before_ms": 0, "pause_after_ms": 400},
+        {"text": "Here is the part that stings. The model was fine.", "speed": 0.95, "pause_before_ms": 0, "pause_after_ms": 280},
+        {"text": "No crash. No error code. Just a loop, and no rule saying stop.", "speed": 0.93, "pause_before_ms": 0, "pause_after_ms": 300},
+        {"text": "Nobody was watching the counter. The counter did not care. Eight thousand tokens, every single time.", "speed": 0.92, "pause_before_ms": 0, "pause_after_ms": 360}
+      ]
+    },
+    {
+      "scene_id": "scene-03",
+      "intent": "confident_resolution",
+      "chunks": [
+        {"text": "Three rules. That is the whole fix. Cap retries at three.", "speed": 1.02, "pause_before_ms": 0, "pause_after_ms": 240},
+        {"text": "Give every job a dollar ceiling. And when either limit trips, stop, and hand it to a human.", "speed": 1.03, "pause_before_ms": 0, "pause_after_ms": 320},
+        {"text": "Failure is still possible. It is just no longer expensive.", "speed": 0.95, "pause_before_ms": 0, "pause_after_ms": 340},
+        {"text": "None of this needs a better model. It needs a stopping rule. Retries are not progress.", "speed": 0.97, "pause_before_ms": 0, "pause_after_ms": 240},
+        {"text": "The agent cannot tell working from spinning. That rule is three lines of code. Your budget can.", "speed": 0.95, "pause_before_ms": 160, "pause_after_ms": 620}
+      ]
+    }
+  ]
+}

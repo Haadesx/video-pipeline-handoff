@@ -1,0 +1,5 @@
+$ env -u PYTHONPATH python3 -m pytest tests -o addopts="" -q   # WORKSPACE=/Volumes/Auxilary/Hermes/video-factory, run directly, 14:56 EST
+
+RESULT: 780 passed in 54.44s; process exit code 0 (terminal tool exit_code=0)
+
+Earlier same-session runs on this code: 775 passed/0 failed, 778 passed/0 failed. A 14:52 rerun briefly caught 1 failure in tests/test_cf_scout.py (scout worker untracked in-flight file); that file has since settled and the suite is green.

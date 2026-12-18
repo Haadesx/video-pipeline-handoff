@@ -1,0 +1,99 @@
+# Channel: technology explainers for non-engineers.
+slug: tech-explainers
+name: "Tech, Explained"
+niche: "the hidden mechanism behind everyday technology, explained simply"
+audience: "curious people 16-35 who use technology daily but are not engineers"
+voice: af_heart
+
+format:
+  aspect: "9:16"
+  fps: 30
+  width: 1080
+  height: 1920
+  min_seconds: 32
+  max_seconds: 58
+  words_per_second: 2.7
+
+renderers:
+  order: [hyperframes, remotion, ffmpeg]
+  capabilities:
+    hyperframes: [TerminalPanel, MetricLineChart, FlowDiagram, KineticText, MotionScene]
+    remotion: [TerminalPanel, MetricLineChart, FlowDiagram, KineticText]
+    ffmpeg: [TerminalPanel, MetricLineChart, KineticText]
+
+style:
+  hyperframes:
+    preset: dark-technical
+    background: "#0B0D10"
+    accent: "#4CC2FF"
+  remotion:
+    preset: editorial-light
+    background: "#F4EFE6"
+    accent: "#D9480F"
+  ffmpeg:
+    preset: field-notes
+    background: "#E8E1D3"
+    accent: "#1B4D3E"
+
+trend:
+  queries:
+    - "why your phone slows down"
+    - "why wifi slows down"
+    - "why does a battery charge slow down"
+    - "how ssd garbage collection works"
+    - "why gps accuracy drops in cities"
+  channels: []
+  last_n: 25
+  outlier_multiple: 3
+  shorts_only: true
+  max_seconds: 90
+  max_channels: 5
+
+script:
+  beats_min: 4
+  beats_max: 7
+  hook_seconds: 4
+
+factcheck:
+  max_rewrites: 2
+  sources_per_claim: 2
+
+publish:
+  enabled: false
+  platforms: [youtube]
+  require_approval: true
+
+analytics:
+  enabled: false
+  check_after_days: 3
+
+hindsight:
+  tags: [content-factory, "channel:tech-explainers"]
+
+research:
+  min_views: 1000
+  min_baseline_videos: 3
+  max_candidates: 3
+  min_sources: 2
+  topic_cues:
+    - "why"
+    - "how"
+    - "what happens"
+    - "explained"
+    - "reason"
+    - "myth"
+    - "hidden"
+  evergreen_topics:
+    - "Why a phone battery reports full before it is full"
+    - "Why a full SSD writes slower than an empty one"
+    - "Why GPS struggles between tall buildings"
+  evergreen_sources:
+    "Why a phone battery reports full before it is full":
+      - "https://en.wikipedia.org/wiki/Battery_charger"
+      - "https://arxiv.org/abs/1604.05689v2"
+    "Why a full SSD writes slower than an empty one":
+      - "https://en.wikipedia.org/wiki/Trim_(computing)"
+      - "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+    "Why GPS struggles between tall buildings":
+      - "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+      - "https://arxiv.org/abs/2305.03956v1"

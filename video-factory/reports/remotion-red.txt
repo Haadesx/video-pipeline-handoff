@@ -1,0 +1,349 @@
+FFFFFFFFFs                                                               [100%]
+=================================== FAILURES ===================================
+______________________ test_module_exposes_named_renderer ______________________
+
+    def test_module_exposes_named_renderer():
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_________ test_props_builder_copies_scenes_timings_captions_and_style __________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_props_builder_copies_scen0')
+
+    def test_props_builder_copies_scenes_timings_captions_and_style(tmp_path):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______ test_command_targets_entry_composition_and_vertical_frame_range ________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_command_targets_entry_com0')
+
+    def test_command_targets_entry_composition_and_vertical_frame_range(tmp_path):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+______________ test_missing_chrome_omits_browser_executable_flag _______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_missing_chrome_omits_brow0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1150225a0>
+
+    def test_missing_chrome_omits_browser_executable_flag(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_____________ test_detected_chrome_is_passed_as_browser_executable _____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_detected_chrome_is_passed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x115023dd0>
+
+    def test_detected_chrome_is_passed_as_browser_executable(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+____________ test_available_reports_missing_project_without_raising ____________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_available_reports_missing0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x115021d90>
+
+    def test_available_reports_missing_project_without_raising(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______ test_render_writes_props_runs_remotion_and_returns_render_result _______
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_render_writes_props_runs_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x115002bd0>
+
+    def test_render_writes_props_runs_remotion_and_returns_render_result(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_____________ test_render_error_names_the_command_and_output_tail ______________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_render_error_names_the_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1150233b0>
+
+    def test_render_error_names_the_command_and_output_tail(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+__________________ test_render_rejects_timings_without_frames __________________
+
+tmp_path = PosixPath('/private/var/folders/9_/vdf3x0097997ykg9_2p5krqr0000gn/T/pytest-of-vareshpatel/pytest-0/test_render_rejects_timings_wi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x115021c40>
+
+    def test_render_rejects_timings_without_frames(tmp_path, monkeypatch):
+>       module = renderer_module()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_cf_remotion.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_cf_remotion.py:25: in renderer_module
+    return importlib.import_module("contentfactory.renderers.remotion")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'contentfactory.renderers'
+import_ = <function _gcd_import at 0x104da40e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'contentfactory.renderers'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_cf_remotion.py::test_module_exposes_named_renderer - Module...
+FAILED tests/test_cf_remotion.py::test_props_builder_copies_scenes_timings_captions_and_style
+FAILED tests/test_cf_remotion.py::test_command_targets_entry_composition_and_vertical_frame_range
+FAILED tests/test_cf_remotion.py::test_missing_chrome_omits_browser_executable_flag
+FAILED tests/test_cf_remotion.py::test_detected_chrome_is_passed_as_browser_executable
+FAILED tests/test_cf_remotion.py::test_available_reports_missing_project_without_raising
+FAILED tests/test_cf_remotion.py::test_render_writes_props_runs_remotion_and_returns_render_result
+FAILED tests/test_cf_remotion.py::test_render_error_names_the_command_and_output_tail
+FAILED tests/test_cf_remotion.py::test_render_rejects_timings_without_frames

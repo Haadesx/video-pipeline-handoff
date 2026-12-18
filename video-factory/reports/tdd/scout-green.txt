@@ -1,0 +1,21 @@
+SCOUT GREEN (final) — every committed test file (git ls-tree HEAD tests/) plus tests/test_cf_scout.py
+command: . scripts/env.sh ; export TMPDIR=$PWD/.cache ; env -u PYTHONPATH python3 -m pytest $(git ls-tree --name-only HEAD tests/ | tr '\n' ' ') tests/test_cf_scout.py -o addopts='' -q
+exit code: 0
+counts: 650 passed, 0 failed (618 committed tests at HEAD + 32 new scout tests)
+note: full-tree `pytest -x -q` (via hermes_protocol.sh review) also reported all tests passed at the same time;
+this artifact restricts to the committed suite plus scout so a scout regression cannot hide behind another
+worker's uncommitted test. Baseline measured earlier today: 618 collected, 616 passed, 2 failed (FFmpeg
+-vsync); those 2 now pass because another worker changed verification/stages/verify.py, not scout.
+
+--- raw pytest output below (unmodified) ---
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+650 passed in 47.23s

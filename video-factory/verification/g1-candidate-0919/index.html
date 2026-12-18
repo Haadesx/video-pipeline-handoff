@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>G1 — determinism probe</title>
+    <link rel="stylesheet" href="./vendor/fonts/local.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0d10; }
+      body { font-family: "Inter", system-ui, sans-serif; color: #f2f5f8; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: #0b0d10; }
+      #stage { position: absolute; inset: 0; padding: 96px; }
+      #title { font-size: 56px; font-weight: 600; letter-spacing: -0.02em; }
+      #subtitle { margin-top: 16px; font-size: 32px; font-weight: 400; color: #9aa7b4; }
+      #rectwrap { position: absolute; left: 0; top: 300px; width: 1920px; height: 120px; }
+      #rect { display: block; width: 160px; height: 96px; background: #4cc2ff; border-radius: 10px; }
+      #counterwrap { position: absolute; right: 96px; bottom: 260px; text-align: right; }
+      #counter { display: block; font-family: "JetBrains Mono", monospace; font-size: 96px; font-weight: 600; color: #54d6a0; }
+      #counterlabel { font-size: 26px; color: #9aa7b4; letter-spacing: 0.08em; text-transform: uppercase; }
+      #svgwrap { position: absolute; left: 96px; bottom: 200px; }
+      #line { stroke: #ffb454; stroke-width: 6; fill: none; stroke-linecap: round; }
+      #footer { position: absolute; left: 96px; bottom: 72px; font-size: 22px; color: #6f7b88; font-family: "JetBrains Mono", monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="g1" data-start="0" data-width="1920" data-height="1080" data-duration="5">
+      <section id="scene" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="bg"></div>
+        <div id="stage">
+          <h1 id="title">Deterministic frame probe</h1>
+          <p id="subtitle">Same time in, same pixels out</p>
+          <div id="rectwrap"><div id="rect"></div></div>
+          <div id="counterwrap">
+            <span id="counter">0</span>
+            <div id="counterlabel">retries</div>
+          </div>
+          <div id="svgwrap">
+            <svg width="520" height="160" viewBox="0 0 520 160" aria-hidden="true">
+              <path id="line" d="M 10 130 C 120 130, 160 30, 260 60 S 420 20, 510 40" stroke-dasharray="620" stroke-dashoffset="620" />
+            </svg>
+          </div>
+          <div id="footer">g1 // hyperframes 0.7.63 // 1920x1080 // 30fps</div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const counter = { v: 0 };
+      const counterEl = document.getElementById("counter");
+      const tl = gsap.timeline({ paused: true });
+
+      // moving rectangle: 0.2s -> 3.2s, x 0 -> 1100
+      tl.fromTo("#rect", { x: 0 }, { x: 1100, duration: 3.0, ease: "power1.inOut" }, 0.2);
+
+      // GSAP-driven number counter: 0.4s -> 3.4s
+      tl.to(counter, {
+        v: 100,
+        duration: 3.0,
+        ease: "none",
+        onUpdate: function () {
+          counterEl.textContent = String(Math.round(counter.v));
+        },
+      }, 0.4);
+
+      // SVG line draw-on: 0.6s -> 2.6s
+      tl.fromTo("#line", { strokeDashoffset: 620 }, { strokeDashoffset: 0, duration: 2.0, ease: "power2.out" }, 0.6);
+
+      // animated text: subtitle rises in at 0.3s, title at 0.1s
+      tl.from("#title", { y: 24, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.from("#subtitle", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+
+      window.__timelines["g1"] = tl;
+    </script>
+  </body>
+</html>

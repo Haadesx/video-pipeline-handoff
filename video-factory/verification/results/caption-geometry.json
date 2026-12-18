@@ -1,0 +1,20 @@
+{
+  "gate": "Q03/Q04/Q22",
+  "name": "caption plate geometry",
+  "status": "PASS",
+  "safe_box": [
+    240,
+    820,
+    1680,
+    984
+  ],
+  "timestamps": 28,
+  "frames_with_caption": 28,
+  "y_top_min": 863,
+  "y_top_median": 919,
+  "y_bottom_max": 966,
+  "x_min": 548,
+  "violations": [],
+  "violation_count": 0,
+  "method": "lossless PNG snapshot pairs, difference bounding box (ffmpeg bbox)"
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "chunks": [
+        {
+          "text": "At 8pm your video call freezes while the speed test still reads full bars.",
+          "speed": 1.04,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-02",
+      "chunks": [
+        {
+          "text": "Your router shares one 5 GHz channel with every neighbour's router in the building.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-03",
+      "chunks": [
+        {
+          "text": "Wi-Fi is a single radio channel, not a pipe.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Only one device can transmit at a time, so routers listen, wait for silence, then talk.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-04",
+      "chunks": [
+        {
+          "text": "At 8pm your router is queued behind a dozen neighbours, and only one radio can talk at a time.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-05",
+      "chunks": [
+        {
+          "text": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-06",
+      "chunks": [
+        {
+          "text": "So the bandwidth you pay for buys a place in line, not speed.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "The signal was never weak; the line was long.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        }
+      ]
+    }
+  ]
+}

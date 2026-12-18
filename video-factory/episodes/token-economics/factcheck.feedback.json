@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "flags": [
+    "claim-01:contradicted",
+    "claim-02:unsupported"
+  ],
+  "verdict": "",
+  "written_at": "2026-12-03T05:04:01.282Z"
+}

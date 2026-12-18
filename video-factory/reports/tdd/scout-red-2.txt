@@ -1,0 +1,87 @@
+SCOUT RED 2 — authoritative-source lookup (written before the lookup existed)
+command: . scripts/env.sh ; export TMPDIR=$PWD/.cache ; env -u PYTHONPATH python3 -m pytest tests/test_cf_scout.py -o addopts='' -q
+exit code: 1
+counts: 1 failed, 26 passed
+failure: test_authoritative_lookup_grounds_when_web_search_finds_nothing — real assertion path:
+  contentfactory.contracts.StageError: scout: no evidence: no candidate has 2 distinct relevant https sources
+The two negative cases added in the same step (irrelevant page, HTTP 429) already passed, as expected:
+they assert refusal, which the pre-feature code also produced. The positive case is the RED that bites.
+At capture time the module contained only a `_research_get` stub raising NotImplementedError; no
+authoritative lookup existed.
+
+--- raw pytest output below (unmodified) ---
+........F..................                                              [100%]
+=================================== FAILURES ===================================
+_______ test_authoritative_lookup_grounds_when_web_search_finds_nothing ________
+
+io = {'fetched': [], 'hits': [], 'pages': {}, 'queries': ['wifi slows devices', 'site:en.wikipedia.org wifi slows devices',...site:nist.gov wifi slows devices', 'site:ieee.org wifi slows devices', 'ssd write speed collapse half full', ...], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-48/test_authoritative_lookup_grou0')
+
+    def test_authoritative_lookup_grounds_when_web_search_finds_nothing(io, tmp_path):
+        io["hits"] = []
+        io["pages"] = {}
+    
+        def handler(url, params):
+            query = params.get("q") or params.get("titles") or ""
+            title = "Solid-state drive" if "ssd" in query.casefold() else "Wi-Fi"
+            return _authoritative_handler(url, title)
+    
+        io["research"] = handler
+        llm = FakeLLM(
+            [
+                _selection(candidate_id="c2", topic="SSD write speed collapse"),
+                _hooks(GOOD_HOOKS),
+                _pick(0),
+            ]
+        )
+    
+>       result = scout.discover(_channel(), _config(tmp_path), llm, [])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cf_scout.py:409: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+channel = {'audience': 'curious people who are not engineers', 'niche': 'the hidden mechanism behind everyday technology', 'slug': 'test-channel', 'trend': {'last_n': 25, 'max_channels': 5, 'max_seconds': 90, 'outlier_multiple': 3, ...}}
+config = {'factory': {'data_dir': '/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-48/test_authorita...xPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-48/test_authoritative_lookup_grou0')}
+llm = <test_cf_scout.FakeLLM object at 0x105a69640>, past_topics = []
+
+    def discover(channel, config, llm, past_topics):
+        research = _research(channel)
+        past = [topic for topic in (past_topics or []) if isinstance(topic, str) and topic.strip()]
+        past_keys = {topic_key(topic) for topic in past}
+        min_sources = _int(research, "min_sources")
+        excluded = []
+    
+        candidates, trend_errors = _measured(channel, config, research, past_keys, excluded)
+        candidates = _cap(candidates, research)
+        primary = list(candidates)
+        pages = {}
+        _gather(candidates, research, pages)
+        grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            for candidate in primary:
+                excluded.insert(
+                    0,
+                    {"title": candidate["title"], "signal": candidate["signal"], "excluded": "insufficient-sources"},
+                )
+            candidates = _cap(_evergreen(research, past_keys, excluded), research)
+            _gather(candidates, research, pages)
+            grounded = [item for item in candidates if len(item["evidence"]) >= min_sources]
+    
+        if not grounded:
+            if not primary and not candidates:
+                detail = "; ".join(trend_errors[:3]) or (
+                    "no fresh outlier survived the filters and no evergreen topic is configured"
+                )
+                raise StageError(f"scout: no data: {detail}")
+>           raise StageError(
+                f"scout: no evidence: no candidate has {min_sources} distinct relevant https sources"
+            )
+E           contentfactory.contracts.StageError: scout: no evidence: no candidate has 2 distinct relevant https sources
+
+src/contentfactory/scout.py:702: StageError
+=========================== short test summary info ============================
+FAILED tests/test_cf_scout.py::test_authoritative_lookup_grounds_when_web_search_finds_nothing
+1 failed, 26 passed in 0.25s
+RC=1

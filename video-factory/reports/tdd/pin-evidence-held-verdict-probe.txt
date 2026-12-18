@@ -1,0 +1,8 @@
+# read-only probe: the new editorial gate against the real held excerpts
+# command: env -u PYTHONPATH /usr/local/bin/python3 .cache/pin-held-verdict-probe.py
+
+pass_without_support: REFUSED scout: editorial: a pass verdict needs a quoted source for topic, hook, payoff
+pass_with_swapped_source: REFUSED scout: editorial: support quote is not in the cited excerpt
+pass_with_real_f2fs_quote: ACCEPTED verdict='pass' issues=[]
+
+# exit code: 0

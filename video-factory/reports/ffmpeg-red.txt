@@ -1,0 +1,599 @@
+# FFmpeg renderer — RED (tests written before implementation)
+# date: 2026-12-03T01:48:31Z
+# command: env -u PYTHONPATH /usr/local/bin/python3 -m pytest tests/test_cf_ffmpeg.py -q
+# module: src/contentfactory/renderers/ffmpeg.py (did not exist)
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                          [100%]
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_module_surface _____________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______________ ERROR at setup of test_supported_components_exact _______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______________________ ERROR at setup of test_fonts_load _______________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_____________ ERROR at setup of test_wrap_text_never_breaks_words ______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_________ ERROR at setup of test_wrap_text_stays_inside_1080_safe_area _________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______ ERROR at setup of test_wrap_text_splits_giant_unbreakable_token ________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______ ERROR at setup of test_terminal_line_times_with_inline_timestamps _______
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+___________ ERROR at setup of test_terminal_line_times_evenly_staged ___________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_terminal_line_times_empty _______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_________________ ERROR at setup of test_chart_points_corners __________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_chart_points_flat_series ________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_____________ ERROR at setup of test_chart_points_negative_values ______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_________________ ERROR at setup of test_ass_timestamp_format __________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______________________ ERROR at setup of test_ass_escape _______________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+__________________ ERROR at setup of test_write_ass_structure __________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_____________ ERROR at setup of test_write_ass_limits_to_two_lines _____________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______ ERROR at setup of test_write_ass_timestamps_monotonic_and_ordered _______
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+___________ ERROR at setup of test_camera_zoom_range_and_determinism ___________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+___________ ERROR at setup of test_camera_crop_in_bounds_and_shrinks ___________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_camera_moves_within_scene _______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+________________ ERROR at setup of test_frame_plan_maps_frames _________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_____________ ERROR at setup of test_frame_plan_uses_real_timings ______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_frame_plan_rejects_empty ________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+__________________ ERROR at setup of test_build_command_core ___________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+____________ ERROR at setup of test_build_command_escapes_ass_path _____________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+__________ ERROR at setup of test_build_command_silent_audio_optional __________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_available_reports_binary ________________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+________ ERROR at setup of test_load_episode_rejects_unknown_component _________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+_______________ ERROR at setup of test_load_episode_result_shape _______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+______________ ERROR at setup of test_load_episode_missing_files _______________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+___________ ERROR at setup of test_render_integration_produces_video ___________
+
+    @pytest.fixture(scope="module")
+    def ff():
+>       return load_module()
+               ^^^^^^^^^^^^^
+
+tests/test_cf_ffmpeg.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_module():
+        """Import the renderer from its file so tests do not need renderers/__init__."""
+        path = SRC / "contentfactory" / "renderers" / "ffmpeg.py"
+        if not path.is_file():
+>           pytest.fail(f"renderer module missing: {path}")
+E           Failed: renderer module missing: /Volumes/Auxilary/Hermes/video-factory/src/contentfactory/renderers/ffmpeg.py
+
+tests/test_cf_ffmpeg.py:53: Failed
+=========================== short test summary info ============================
+ERROR tests/test_cf_ffmpeg.py::test_module_surface - Failed: renderer module ...
+ERROR tests/test_cf_ffmpeg.py::test_supported_components_exact - Failed: rend...
+ERROR tests/test_cf_ffmpeg.py::test_fonts_load - Failed: renderer module miss...
+ERROR tests/test_cf_ffmpeg.py::test_wrap_text_never_breaks_words - Failed: re...
+ERROR tests/test_cf_ffmpeg.py::test_wrap_text_stays_inside_1080_safe_area - F...
+ERROR tests/test_cf_ffmpeg.py::test_wrap_text_splits_giant_unbreakable_token
+ERROR tests/test_cf_ffmpeg.py::test_terminal_line_times_with_inline_timestamps
+ERROR tests/test_cf_ffmpeg.py::test_terminal_line_times_evenly_staged - Faile...
+ERROR tests/test_cf_ffmpeg.py::test_terminal_line_times_empty - Failed: rende...
+ERROR tests/test_cf_ffmpeg.py::test_chart_points_corners - Failed: renderer m...
+ERROR tests/test_cf_ffmpeg.py::test_chart_points_flat_series - Failed: render...
+ERROR tests/test_cf_ffmpeg.py::test_chart_points_negative_values - Failed: re...
+ERROR tests/test_cf_ffmpeg.py::test_ass_timestamp_format - Failed: renderer m...
+ERROR tests/test_cf_ffmpeg.py::test_ass_escape - Failed: renderer module miss...
+ERROR tests/test_cf_ffmpeg.py::test_write_ass_structure - Failed: renderer mo...
+ERROR tests/test_cf_ffmpeg.py::test_write_ass_limits_to_two_lines - Failed: r...
+ERROR tests/test_cf_ffmpeg.py::test_write_ass_timestamps_monotonic_and_ordered
+ERROR tests/test_cf_ffmpeg.py::test_camera_zoom_range_and_determinism - Faile...
+ERROR tests/test_cf_ffmpeg.py::test_camera_crop_in_bounds_and_shrinks - Faile...
+ERROR tests/test_cf_ffmpeg.py::test_camera_moves_within_scene - Failed: rende...
+ERROR tests/test_cf_ffmpeg.py::test_frame_plan_maps_frames - Failed: renderer...
+ERROR tests/test_cf_ffmpeg.py::test_frame_plan_uses_real_timings - Failed: re...
+ERROR tests/test_cf_ffmpeg.py::test_frame_plan_rejects_empty - Failed: render...
+ERROR tests/test_cf_ffmpeg.py::test_build_command_core - Failed: renderer mod...
+ERROR tests/test_cf_ffmpeg.py::test_build_command_escapes_ass_path - Failed: ...
+ERROR tests/test_cf_ffmpeg.py::test_build_command_silent_audio_optional - Fai...
+ERROR tests/test_cf_ffmpeg.py::test_available_reports_binary - Failed: render...
+ERROR tests/test_cf_ffmpeg.py::test_load_episode_rejects_unknown_component - ...
+ERROR tests/test_cf_ffmpeg.py::test_load_episode_result_shape - Failed: rende...
+ERROR tests/test_cf_ffmpeg.py::test_load_episode_missing_files - Failed: rend...
+ERROR tests/test_cf_ffmpeg.py::test_render_integration_produces_video - Faile...
+
+# exit code: 1 (collection errors, all tests error)

@@ -1,0 +1,10 @@
+$ for f in .cache/visual-proof/frames/frame-*.png; do ffmpeg signalstats (YAVG/YMAX); done
+
+frame-00-at-0s.png YAVG=34.1426 YMAX=208 
+frame-01-at-5.3s.png YAVG=32.1879 YMAX=229 
+frame-02-at-6.6s.png YAVG=35.0694 YMAX=229 
+frame-03-at-9s.png YAVG=34.7025 YMAX=229 
+frame-04-at-12s.png YAVG=34.8643 YMAX=229 
+frame-05-at-18s.png YAVG=36.2565 YMAX=229 
+frame-06-at-22.8s.png YAVG=35.2244 YMAX=229 
+frame-07-at-27s.png YAVG=34.9166 YMAX=229 

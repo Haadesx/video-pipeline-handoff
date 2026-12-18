@@ -1,0 +1,83 @@
+{
+  "topic": "Why SSDs slow down as they fill up",
+  "angle": "Trace one deleted photo: its blocks are marked stale, then a background cleaner must shuffle still-valid data before new writes can land.",
+  "tension": "It looks like free space is simply waiting to be used, but it is actually a minefield of half-valid blocks the SSD must clean first, so writes stall when the drive is fullest.",
+  "why": "Most people have felt a drive crawl once it fills but assume it is just capacity; showing the invisible cleanup turns a familiar lag into a satisfying mechanism.",
+  "hook": "A full drive's write stall is a cleaner shuffling valid data first.",
+  "payoff": "A cleaning process selects a victim segment, loads its parent indexes, checks cross-references, and selectively moves valid data; this can cause unexpected long delays.",
+  "opening_visual": "A laptop's nearly full SSD capacity bar sits beside a file-copy dialog stuck at 99 percent.",
+  "hooks": [
+    "Deleting a photo frees nothing on your SSD except a stale marker.",
+    "Your SSD's empty space is really a minefield of half-valid blocks.",
+    "A full drive's write stall is a cleaner shuffling valid data first.",
+    "That crawl you feel at ninety percent full is invisible cleanup debt.",
+    "The lag when a drive fills up is the cost of moving live data."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Trim_(computing)",
+    "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html"
+  ],
+  "evidence": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Trim_(computing)",
+      "title": "Trim (computing) - Wikipedia",
+      "excerpt": "Because SSDs use different technology from earlier magnetic hard drives, the preexisting techniques for storing data caused early SSDs to become slower as they were used more. [ 3 ] With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations. [ 4 ] Although tools to \"reset\" some drives to a fresh state were already available before the introduction of trimming, they also delete all data on the drive, which makes them impractical to use for ongoing optimization. [ 5 ] As of 2010, many SSDs and many flash removable storage devices had internal garbage collection mechanisms for certain filesystem(s) (such as FAT and NTFS ) that worked independently of trimming."
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/filesystems/f2fs.html",
+      "title": "Flash-Friendly File System (F2FS) — The Linux Kernel documentation",
+      "excerpt": "In order to serve new empty log space, it needs to reclaim these obsolete blocks seamlessly to users. This job is called as a cleaning process. The process consists of three operations as follows. A victim segment is selected through referencing segment usage table. It loads parent index structures of all the data in the victim identified by segment summary blocks. It checks the cross-reference between the data and its parent index structure. It moves valid data selectively. This cleaning job may cause unexpected long delays, so the most important goal is to hide the latencies to users. And also definitely, it should reduce the amount of valid data to be moved, and move them quickly as well."
+    }
+  ],
+  "signal": "evergreen",
+  "candidates": [
+    {
+      "id": "c1",
+      "title": "Why a phone battery reports full before it is full",
+      "signal": "evergreen",
+      "score": 0.0,
+      "views": null,
+      "multiple": null,
+      "evidence": 2,
+      "source_hosts": [
+        "en.wikipedia.org",
+        "arxiv.org"
+      ],
+      "selected": false
+    },
+    {
+      "id": "c2",
+      "title": "Why a full SSD writes slower than an empty one",
+      "signal": "evergreen",
+      "score": 0.0,
+      "views": null,
+      "multiple": null,
+      "evidence": 2,
+      "source_hosts": [
+        "en.wikipedia.org",
+        "www.kernel.org"
+      ],
+      "selected": true
+    },
+    {
+      "id": "c3",
+      "title": "Why GPS struggles between tall buildings",
+      "signal": "evergreen",
+      "score": 0.0,
+      "views": null,
+      "multiple": null,
+      "evidence": 2,
+      "source_hosts": [
+        "en.wikipedia.org",
+        "arxiv.org"
+      ],
+      "selected": false
+    },
+    {
+      "title": "How to Install Phone Apps on Google or Android TV",
+      "signal": "measured",
+      "excluded": "below-min-views"
+    }
+  ],
+  "rationale": "The new hook stays within the f2fs cleaning-process excerpt: a cleaner moves valid data and can cause long delays. The payoff is a single 24-word sentence, avoids the unsupported 'must', and only recounts the excerpt's select/load/check/move sequence and its warning about unexpected long delays."
+}

@@ -1,0 +1,51 @@
+$ env -u PYTHONPATH /usr/local/bin/python3 -m pytest -q tests/test_cf_state.py tests/test_cf_llm.py tests/test_cf_pipeline.py tests/test_cf_cli.py
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_cf_state.py ____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_state.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_state.py:15: in <module>
+    from contentfactory.state import DuplicateEpisode, NotFound, StateError, Store
+E   ModuleNotFoundError: No module named 'contentfactory.state'
+____________________ ERROR collecting tests/test_cf_llm.py _____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_llm.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_llm.py:15: in <module>
+    from contentfactory.llm import BudgetExceeded, LLM, LLMError, extract_json_object
+E   ModuleNotFoundError: No module named 'contentfactory.llm'
+__________________ ERROR collecting tests/test_cf_pipeline.py __________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_pipeline.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_pipeline.py:19: in <module>
+    from contentfactory import config as cf_config
+E   ImportError: cannot import name 'config' from 'contentfactory' (/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/__init__.py)
+____________________ ERROR collecting tests/test_cf_cli.py _____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_cli.py:13: in <module>
+    from contentfactory import cli
+E   ImportError: cannot import name 'cli' from 'contentfactory' (/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_cf_state.py
+ERROR tests/test_cf_llm.py
+ERROR tests/test_cf_pipeline.py
+ERROR tests/test_cf_cli.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+
+[exit 2]

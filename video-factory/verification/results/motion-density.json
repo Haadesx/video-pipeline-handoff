@@ -1,0 +1,13 @@
+{
+  "duration_s": 63.6,
+  "sampled_frames": 318,
+  "sample_fps": 5,
+  "threshold_mean_abs_diff": 1.5,
+  "change_events": 42,
+  "change_events_per_min": 39.62,
+  "longest_static_run_s": 7.2,
+  "motion_coverage": 0.744,
+  "mean_diff": 0.747,
+  "p95_diff": 4.981,
+  "video": "episodes/retry-loop-pilot/artifacts/final.mp4"
+}

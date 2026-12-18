@@ -1,0 +1,48 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_cf_performance.py _________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_performance.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_performance.py:14: in <module>
+    from contentfactory.performance import (
+E   ModuleNotFoundError: No module named 'contentfactory.performance'
+___________________ ERROR collecting tests/test_cf_audio.py ____________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_audio.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_audio.py:20: in <module>
+    from contentfactory.stages import captions as stage
+E   ModuleNotFoundError: No module named 'contentfactory.stages'
+__________________ ERROR collecting tests/test_cf_compose.py ___________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_compose.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_compose.py:20: in <module>
+    from contentfactory import renderers
+E   ImportError: cannot import name 'renderers' from 'contentfactory' (/Volumes/Auxilary/Hermes/video-factory/src/contentfactory/__init__.py)
+___________________ ERROR collecting tests/test_cf_verify.py ___________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_verify.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_verify.py:18: in <module>
+    from contentfactory.stages import verify as stage
+E   ModuleNotFoundError: No module named 'contentfactory.stages'
+=========================== short test summary info ============================
+ERROR tests/test_cf_performance.py
+ERROR tests/test_cf_audio.py
+ERROR tests/test_cf_compose.py
+ERROR tests/test_cf_verify.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!

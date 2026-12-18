@@ -1,0 +1,275 @@
+# RED — MotionScene (written before implementation)
+# date: 2026-12-12T23:02:41Z
+# HEAD: 8e90d90abfcceacb2a49ea172827e9939810abf9
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py -q --tb=short -rA
+# note: src/videofactory/render/motion_scene.py exists only as an empty Renderer stub so the red run fails on behaviour, not on imports.
+
+FFFFFFFFFFFFFFFFFFFF.FFFFFFFF.F                                          [100%]
+=================================== FAILURES ===================================
+_________________ test_motion_scene_is_a_known_scene_component _________________
+tests/test_cf_cloud_motion.py:110: in test_motion_scene_is_a_known_scene_component
+    document = scenes.validate_scene_spec(motion_document())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+___________________ test_representative_tile_scan_validates ____________________
+tests/test_cf_cloud_motion.py:122: in test_representative_tile_scan_validates
+    document = validate_motion(motion_props())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_cloud_motion.py:97: in validate_motion
+    return scenes.validate_scene_spec(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+______________________ test_packet_lane_motion_validates _______________________
+tests/test_cf_cloud_motion.py:127: in test_packet_lane_motion_validates
+    document = validate_motion(lane_props())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_cloud_motion.py:97: in validate_motion
+    return scenes.validate_scene_spec(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_________________ test_schema_file_publishes_the_motion_props __________________
+tests/test_cf_cloud_motion.py:133: in test_schema_file_publishes_the_motion_props
+    assert "motionSceneProps" in schema["$defs"]
+E   AssertionError: assert 'motionSceneProps' in {'componentId': {'enum': ['TerminalPanel', 'MetricLineChart', 'FlowDiagram', 'KineticText']}, 'extra': {'additionalPro...: 1, 'type': 'string'}, 'maxItems': 3, 'minItems': 1, 'type': 'array'}}, 'required': ['lines'], 'type': 'object'}, ...}
+____________________ test_unknown_cursor_target_is_rejected ____________________
+tests/test_cf_cloud_motion.py:146: in test_unknown_cursor_target_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+____________________ test_unknown_move_subject_is_rejected _____________________
+tests/test_cf_cloud_motion.py:154: in test_unknown_move_subject_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+__________________ test_subject_outside_the_grid_is_rejected ___________________
+tests/test_cf_cloud_motion.py:161: in test_subject_outside_the_grid_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+____________________ test_two_subjects_may_not_share_a_cell ____________________
+tests/test_cf_cloud_motion.py:168: in test_two_subjects_may_not_share_a_cell
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_________________ test_move_into_an_occupied_cell_is_rejected __________________
+tests/test_cf_cloud_motion.py:181: in test_move_into_an_occupied_cell_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+________________ test_cursor_step_without_a_cursor_is_rejected _________________
+tests/test_cf_cloud_motion.py:188: in test_cursor_step_without_a_cursor_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+____________________ test_move_outside_the_grid_is_rejected ____________________
+tests/test_cf_cloud_motion.py:197: in test_move_outside_the_grid_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_____________________ test_steps_must_be_ordered_keyframes _____________________
+tests/test_cf_cloud_motion.py:207: in test_steps_must_be_ordered_keyframes
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_____________________ test_at_is_all_or_none_across_steps ______________________
+tests/test_cf_cloud_motion.py:214: in test_at_is_all_or_none_across_steps
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+________________________ test_a_no_op_step_is_rejected _________________________
+tests/test_cf_cloud_motion.py:225: in test_a_no_op_step_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+______________________ test_unknown_step_kind_is_rejected ______________________
+tests/test_cf_cloud_motion.py:232: in test_unknown_step_kind_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+________________________ test_tone_step_requires_a_tone ________________________
+tests/test_cf_cloud_motion.py:240: in test_tone_step_requires_a_tone
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_______________________ test_html_in_a_label_is_rejected _______________________
+tests/test_cf_cloud_motion.py:247: in test_html_in_a_label_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+____________________ test_javascript_in_a_label_is_rejected ____________________
+tests/test_cf_cloud_motion.py:256: in test_javascript_in_a_label_is_rejected
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_____________________ test_motion_scene_cannot_be_an_extra _____________________
+tests/test_cf_cloud_motion.py:266: in test_motion_scene_cannot_be_an_extra
+    scenes.validate_scene_spec(document)
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:330: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-01' extra[0]: unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_________________ test_renderer_emits_markup_css_and_timeline __________________
+tests/test_cf_cloud_motion.py:277: in test_renderer_emits_markup_css_and_timeline
+    assert rendered.html.strip()
+E   AssertionError: assert ''
+E    +  where '' = <built-in method strip of str object at 0x101d97688>()
+E    +    where <built-in method strip of str object at 0x101d97688> = ''.strip
+E    +      where '' = Rendered(component='MotionScene', html='', css='', js='', element_ids=()).html
+________ test_timeline_uses_scene_relative_offsets_plus_the_scene_start ________
+tests/test_cf_cloud_motion.py:303: in test_timeline_uses_scene_relative_offsets_plus_the_scene_start
+    assert times
+E   assert []
+_________________ test_cursor_trail_stops_on_the_changed_tile __________________
+tests/test_cf_cloud_motion.py:315: in test_cursor_trail_stops_on_the_changed_tile
+    assert len(moves) == 4
+E   assert 0 == 4
+E    +  where 0 = len([])
+__________________ test_packet_moves_land_on_the_shared_lane ___________________
+tests/test_cf_cloud_motion.py:324: in test_packet_moves_land_on_the_shared_lane
+    assert 'id="scene-02-0-subject-p1"' in rendered.html
+E   assert 'id="scene-02-0-subject-p1"' in ''
+E    +  where '' = Rendered(component='MotionScene', html='', css='', js='', element_ids=()).html
+_______________ test_cue_beats_schedule_steps_when_at_is_omitted _______________
+tests/test_cf_cloud_motion.py:333: in test_cue_beats_schedule_steps_when_at_is_omitted
+    times = motion_scene.step_times(props, duration_s=2.0, beats=(0.2, 0.5, 0.8, 1.1))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'videofactory.render.motion_scene' has no attribute 'step_times'
+_________ test_a_step_past_the_scene_end_is_rejected_by_the_scheduler __________
+tests/test_cf_cloud_motion.py:346: in test_a_step_past_the_scene_end_is_rejected_by_the_scheduler
+    with pytest.raises(motion_scene.MotionSceneError):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'videofactory.render.motion_scene' has no attribute 'MotionSceneError'
+__________ test_compose_writes_motion_scene_markup_and_absolute_times __________
+tests/test_cf_cloud_motion.py:363: in test_compose_writes_motion_scene_markup_and_absolute_times
+    project = compose.compose_episode(episode)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/compose.py:470: in compose_episode
+    spec = scene_spec.load_scene_spec(spec_file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:133: in load_scene_spec
+    return validate_scene_spec(document, schema=schema)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+____________ test_compose_rejects_a_keyframe_past_the_scene_window _____________
+tests/test_cf_cloud_motion.py:385: in test_compose_rejects_a_keyframe_past_the_scene_window
+    compose.compose_episode(episode)
+src/videofactory/render/compose.py:470: in compose_episode
+    spec = scene_spec.load_scene_spec(spec_file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:133: in load_scene_spec
+    return validate_scene_spec(document, schema=schema)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/videofactory/render/spec.py:259: in validate_scene_spec
+    _check_scene(scene, index, seen, schema)
+src/videofactory/render/spec.py:301: in _check_scene
+    raise UnknownComponent(
+E   videofactory.render.spec.UnknownComponent: scene 'scene-02': unknown component 'MotionScene'; known components: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+________ test_storyboard_selects_motion_scene_and_composes_its_timeline ________
+tests/test_cf_cloud_motion.py:459: in test_storyboard_selects_motion_scene_and_composes_its_timeline
+    storyboard.run(ctx)
+src/contentfactory/stages/storyboard.py:365: in run
+    component = _component_from(choice, allowed, scene_id, renderer)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/contentfactory/stages/storyboard.py:252: in _component_from
+    raise StageError(
+E   contentfactory.contracts.StageError: storyboard: scene 'beat-02' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText
+_____________ test_storyboard_rejects_an_ungrounded_motion_number ______________
+tests/test_cf_cloud_motion.py:504: in test_storyboard_rejects_an_ungrounded_motion_number
+    assert "404" in str(excinfo.value)
+E   assert '404' in "storyboard: scene 'beat-01' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText"
+E    +  where "storyboard: scene 'beat-01' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText" = str(StageError("storyboard: scene 'beat-01' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText"))
+E    +    where StageError("storyboard: scene 'beat-01' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText") = <ExceptionInfo StageError("storyboard: scene 'beat-01' — component 'MotionScene' is not supported by renderer 'hyperframes'; choose one of: TerminalPanel, MetricLineChart, FlowDiagram, KineticText") tblen=3>.value
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cf_cloud_motion.py::test_renderer_is_deterministic_and_offline
+PASSED tests/test_cf_cloud_motion.py::test_storyboard_does_not_offer_motion_scene_to_remotion
+FAILED tests/test_cf_cloud_motion.py::test_motion_scene_is_a_known_scene_component
+FAILED tests/test_cf_cloud_motion.py::test_representative_tile_scan_validates
+FAILED tests/test_cf_cloud_motion.py::test_packet_lane_motion_validates - vid...
+FAILED tests/test_cf_cloud_motion.py::test_schema_file_publishes_the_motion_props
+FAILED tests/test_cf_cloud_motion.py::test_unknown_cursor_target_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_unknown_move_subject_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_subject_outside_the_grid_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_two_subjects_may_not_share_a_cell
+FAILED tests/test_cf_cloud_motion.py::test_move_into_an_occupied_cell_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_cursor_step_without_a_cursor_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_move_outside_the_grid_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_steps_must_be_ordered_keyframes - ...
+FAILED tests/test_cf_cloud_motion.py::test_at_is_all_or_none_across_steps - v...
+FAILED tests/test_cf_cloud_motion.py::test_a_no_op_step_is_rejected - videofa...
+FAILED tests/test_cf_cloud_motion.py::test_unknown_step_kind_is_rejected - vi...
+FAILED tests/test_cf_cloud_motion.py::test_tone_step_requires_a_tone - videof...
+FAILED tests/test_cf_cloud_motion.py::test_html_in_a_label_is_rejected - vide...
+FAILED tests/test_cf_cloud_motion.py::test_javascript_in_a_label_is_rejected
+FAILED tests/test_cf_cloud_motion.py::test_motion_scene_cannot_be_an_extra - ...
+FAILED tests/test_cf_cloud_motion.py::test_renderer_emits_markup_css_and_timeline
+FAILED tests/test_cf_cloud_motion.py::test_timeline_uses_scene_relative_offsets_plus_the_scene_start
+FAILED tests/test_cf_cloud_motion.py::test_cursor_trail_stops_on_the_changed_tile
+FAILED tests/test_cf_cloud_motion.py::test_packet_moves_land_on_the_shared_lane
+FAILED tests/test_cf_cloud_motion.py::test_cue_beats_schedule_steps_when_at_is_omitted
+FAILED tests/test_cf_cloud_motion.py::test_a_step_past_the_scene_end_is_rejected_by_the_scheduler
+FAILED tests/test_cf_cloud_motion.py::test_compose_writes_motion_scene_markup_and_absolute_times
+FAILED tests/test_cf_cloud_motion.py::test_compose_rejects_a_keyframe_past_the_scene_window
+FAILED tests/test_cf_cloud_motion.py::test_storyboard_selects_motion_scene_and_composes_its_timeline
+FAILED tests/test_cf_cloud_motion.py::test_storyboard_rejects_an_ungrounded_motion_number
+
+# exit: 1

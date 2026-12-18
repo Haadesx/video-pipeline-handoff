@@ -1,0 +1,1 @@
+Change one character at the very start and the prefix stops matching. All 8,000 tokens bill as fresh input again.

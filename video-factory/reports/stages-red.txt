@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_cf_stages_write.py ________________
+ImportError while importing test module '/Volumes/Auxilary/Hermes/video-factory/tests/test_cf_stages_write.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cf_stages_write.py:23: in <module>
+    from contentfactory.stages import script as script_stage
+E   ModuleNotFoundError: No module named 'contentfactory.stages'
+=========================== short test summary info ============================
+ERROR tests/test_cf_stages_write.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!

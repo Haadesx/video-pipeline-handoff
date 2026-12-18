@@ -1,0 +1,20 @@
+$ env -u PYTHONPATH python3 -m pytest tests/test_cf_pilot.py::test_review_accepts_a_complete_pilot_episode -o addopts='' -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_review_accepts_a_complete_pilot_episode _________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-116/test_review_accepts_a_complete0')
+
+    def test_review_accepts_a_complete_pilot_episode(tmp_path):
+        episode = write_review_fixture(tmp_path)
+>       assert pilot.review_episode(episode, RESEARCH) == []
+E       AssertionError: assert ['claim claim...cited source'] == []
+E         
+E         Left contains one more item: 'claim claim-01 quotes evidence that is not in the saved research excerpt for its cited source'
+E         Use -v to get more diff
+
+tests/test_cf_pilot.py:434: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_pilot.py::test_review_accepts_a_complete_pilot_episode
+1 failed in 0.13s
+RC=1

@@ -1,0 +1,95 @@
+{
+ "style": "ink-silhouette",
+ "title": "THE TOWER WALKS",
+ "fps": 24,
+ "shots": [
+  {
+   "n": 1,
+   "beat": "An elephant's eye fills the frame \u2014 the animal is the weapon, and it is already awake.",
+   "kind": "macro insert",
+   "seconds": 0.7,
+   "prompt": "Extreme close-up of one elephant's eye filling the frame, deep wrinkles radiating from the lid, heavy lashes, a single dust grain on the lower lid; the wet iris holds a small bright red round sun disc as a reflection, everything else the head falling into black at the frame edges, nothing else visible. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 17,
+   "file": "ink/s1.png",
+   "clip": "ink/clips/s1.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 2,
+   "beat": "Head-on, the elephant stands squared with a wooden tower strapped to its back \u2014 the whole machine in one emblem.",
+   "kind": "icon poster",
+   "seconds": 1.0,
+   "prompt": "Perfectly centered, dead-on front view of a war elephant standing square to camera, ears flared symmetrically, trunk hanging between two mirrored tusks, a boxed wooden tower with railings and cross-braced beams strapped across its back; a large flat red sun disc sits directly behind its head like a halo, filling the upper frame, empty pale field below. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 24,
+   "file": "ink/s2.png",
+   "clip": "ink/clips/s2.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 3,
+   "beat": "The scale reveal: thirty towered elephants move as one column across open plain.",
+   "kind": "wide horde",
+   "seconds": 1.4,
+   "prompt": "Very wide elevated view of a single-file column of thirty war elephants stretching to the horizon, each carrying a small wooden tower on its back, tiny human figures and supply carts strung between them, all moving toward a distant walled city; the low red sun disc sits on the horizon line directly behind the head of the column, its light glinting off raised dust. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 34,
+   "file": "ink/s3.png",
+   "clip": "ink/clips/s3.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 4,
+   "beat": "Macro detail of the lashing: how the tower is bound to the beast before the march.",
+   "kind": "macro insert",
+   "seconds": 0.6,
+   "prompt": "Tight close-up on the elephant's flank and padded saddle frame, thick coiled ropes, wooden pegs and a mahout's bare braced foot hauling a strap tight, knotted rope ends trembling, hide heaving beneath; the top rail of the tower platform cuts across the upper frame against a pale empty sky. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 14,
+   "file": "ink/s4.png",
+   "clip": "ink/clips/s4.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 5,
+   "beat": "Action diagonal: the tower climbs the siege ramp, tilting with every step.",
+   "kind": "action diagonal",
+   "seconds": 1.1,
+   "prompt": "Steep diagonal composition running from lower left to upper right: a war elephant with a swaying wooden tower charging up an earthen siege ramp, front legs lifted high, tusks low, splinters and loose stones sliding off the ramp edge, three small soldiers scrambling up the slope beside it for scale; empty pale sky above the ramp crest, no sun in frame. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 26,
+   "file": "ink/s5.png",
+   "clip": "ink/clips/s5.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 6,
+   "beat": "The tower itself, exploded into a symmetric emblem: box, beams, ladder, rail.",
+   "kind": "icon poster",
+   "seconds": 0.8,
+   "prompt": "Centered, dead-on symmetrical view of a wooden war tower on its own: boxy chamber with cross-braced beams, ladder rungs down the front, railing posts and an open firing doorway, straps hanging loose at the base, floating against an empty pale field with nothing else in frame; a red sun disc rises directly behind the open doorway, glowing through it. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 19,
+   "file": "ink/s6.png",
+   "clip": "ink/clips/s6.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 7,
+   "beat": "Payoff: the tower breaches the gate, its archers level with the battlements.",
+   "kind": "payoff tableau",
+   "seconds": 1.3,
+   "prompt": "Wide frontal tableau of a fortified city gate: a war elephant with a towering wooden howdah driven into the split timber doors, the tower platform level with the battlements where two tiny defenders drop their weapons, dust and splintered wood bursting outward, broken shield fragments scattered on the ground; the red sun disc hangs directly above the gate tower, centered. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 31,
+   "file": "ink/s7.png",
+   "clip": "ink/clips/s7.mp4",
+   "clipStart": 0
+  },
+  {
+   "n": 8,
+   "beat": "Payoff tableau: the beast stands alone in the breach, the tower still intact on its back.",
+   "kind": "payoff tableau",
+   "seconds": 1.4,
+   "prompt": "Wide low-angle tableau: a single war elephant standing broad and still in the shattered gate breach, wooden tower intact on its back, trunk raised, broken doors and fallen banners around its feet, tiny silhouetted soldiers scattered far below the frame line for scale; a huge red sun disc fills the sky directly behind the animal, centered over its back. Flat 2D ink silhouette illustration, three colours only: warm bone-cream paper, solid black ink, one vermilion red accent. Bold woodcut and brush-ink texture, cream negative-space linework for muscles and cloth folds, high contrast poster composition, no grey, no gradients, no text",
+   "frames": 34,
+   "clip": "ink/clips/s8.mp4",
+   "clipStart": 0,
+   "file": "ink/s8.png"
+  }
+ ]
+}

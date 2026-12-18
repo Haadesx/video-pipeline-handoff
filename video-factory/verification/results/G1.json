@@ -1,0 +1,71 @@
+{
+  "gate": "G1",
+  "name": "Render-engine compatibility and deterministic frame proof",
+  "at": "2026-11-06T17:12:00Z",
+  "status": "PASS",
+  "engine": {
+    "renderer": "HyperFrames",
+    "cli_used_for_render": "npx --yes hyperframes@0.7.63 (exact project-local pin)",
+    "global_cli_at_audit": "0.7.63",
+    "global_cli_after_init": "0.9.19 (self-upgraded during `hyperframes init`, not used for renders)",
+    "latest_reported_by_check": "0.9.19"
+  },
+  "composition": {
+    "path": "verification/g1/index.html",
+    "duration_s": 5,
+    "resolution": "1920x1080",
+    "fps": 30,
+    "elements": ["moving rectangle (gsap x tween)", "gsap number counter 0->100", "svg path draw-on", "static title", "animated subtitle"],
+    "remote_dependencies": "none (gsap and both fonts vendored under vendor/)"
+  },
+  "measured": {
+    "check_errors": 0,
+    "check_warnings": 0,
+    "check_layout_issues": 0,
+    "contrast_checks": "24/24 pass WCAG AA",
+    "render_a_wall_s": 7.3,
+    "render_b_wall_s": 6.8,
+    "frames_a": 150,
+    "frames_b": 150,
+    "expected_frames": 150,
+    "decoded_frame_hashes_identical": true,
+    "mp4_sha256_a": "ce34ea5db8fa4a1a699a58dae6f7caaa1044a6cbbba6666c545fa1b178e47318",
+    "mp4_sha256_b": "ce34ea5db8fa4a1a699a58dae6f7caaa1044a6cbbba6666c545fa1b178e47318",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "r_frame_rate": "30/1",
+    "bytes": 263196
+  },
+  "thresholds": {
+    "resolution": "1920x1080",
+    "fps": "30 constant",
+    "frame_count": "exactly 150",
+    "determinism_assertion": "decoded frame hashes equal across repeat renders on the same pinned software path",
+    "network": "zero remote resources"
+  },
+  "negative_control": {
+    "detected": true,
+    "method": "Injected Date.now() into the footer text and re-rendered the same composition on the same pin",
+    "evidence": "All 150 frames differed (diff of decoded framemd5 lists; 150 changed lines). Composition restored afterwards; grep for Date.now returns 0 occurrences.",
+    "restored": true
+  },
+  "artifacts": [
+    "verification/g1/index.html",
+    "verification/g1/g1-a.mp4",
+    "verification/g1/g1-b.mp4",
+    "verification/g1/g1-neg.mp4",
+    "verification/g1/A.md5",
+    "verification/g1/B.md5",
+    "verification/g1/NEG.md5",
+    "verification/keyframes/g1-t0.5.png",
+    "verification/keyframes/g1-t2.0.png",
+    "verification/keyframes/g1-t4.5.png"
+  ],
+  "visual_review": "Frame at t=2.0 inspected: title, subtitle, blue rectangle, orange partial stroke, counter reading 53 with RETRIES label (expected 53 at that time), footer present; no clipping or overlap.",
+  "blockers": [],
+  "notes": [
+    "The gate caught a real defect before render: local.css referenced 'fonts/…' relative to itself, producing 404s for both woff2 files. Fixed to same-directory references; check then passed.",
+    "MP4 container bytes were also identical, which is stronger than the required decoded-frame assertion.",
+    "A separate pinned-candidate evaluation (0.9.19) remains open per the mission; it must run in an isolated project and cannot replace 0.7.63 unless it passes the same determinism control."
+  ]
+}

@@ -1,0 +1,39 @@
+$ PYTHONPATH=src python3 .cache/validate_curated.py   # bounded unauthenticated HTTPS GETs through scout.fetch_source
+trend queries: ['why your phone slows down', 'why wifi slows down', 'why does a battery charge slow down', 'how ssd garbage collection works', 'why gps accuracy drops in cities']
+evergreen topics: ['Why a phone battery reports full before it is full', 'Why a full SSD writes slower than an empty one', 'Why GPS struggles between tall buildings']
+
+== 'Why a phone battery reports full before it is full' tokens=['phone', 'battery', 'reports', 'full']
+  GET 200 https://en.wikipedia.org/wiki/Battery_charger
+    host=en.wikipedia.org title='Battery charger - Wikipedia' text_len=31293
+    relevant=True excerpt_len=827 verbatim=True ends='e.'
+    excerpt='Some battery types have high tolerance for overcharging after the battery has been fully charged and can be recharged by connection to a constant voltage source or a constant current source , depending on battery type. Charging a 12 V lead–acid car battery A smartphone plugged in to an AC adapter fo'
+  GET 200 https://arxiv.org/abs/1604.05689v2
+    host=arxiv.org title='[1604.05689v2] Accurate Online Full Charge Capacity Modeling of Smartphone Batteries' text_len=4439
+    relevant=True excerpt_len=760 verbatim=True ends='e.'
+    excerpt='It is the fundamental property of smartphone batteries that diminishes as the battery ages and is charged/discharged. We investigate the behavior of smartphone batteries while charging and demonstrate that the battery voltage and charging rate information can together characterize the FCC of a batte'
+  publishers=['arxiv.org', 'en.wikipedia.org'] disjoint=True
+
+== 'Why a full SSD writes slower than an empty one' tokens=['full', 'ssd', 'writes', 'slower', 'empty']
+  GET 200 https://en.wikipedia.org/wiki/Trim_(computing)
+    host=en.wikipedia.org title='Trim (computing) - Wikipedia' text_len=33087
+    relevant=True excerpt_len=715 verbatim=True ends='g.'
+    excerpt='Because SSDs use different technology from earlier magnetic hard drives, the preexisting techniques for storing data caused early SSDs to become slower as they were used more. [ 3 ] With trimming, the SSD can efficiently clear unneeded data that would otherwise slow future write operations. [ 4 ] Al'
+  GET 200 https://www.kernel.org/doc/html/latest/filesystems/f2fs.html
+    host=www.kernel.org title='Flash-Friendly File System (F2FS) — The Linux Kernel documentation' text_len=45105
+    relevant=True excerpt_len=700 verbatim=True ends='l.'
+    excerpt='In order to serve new empty log space, it needs to reclaim these obsolete blocks seamlessly to users. This job is called as a cleaning process. The process consists of three operations as follows. A victim segment is selected through referencing segment usage table. It loads parent index structures '
+  publishers=['en.wikipedia.org', 'www.kernel.org'] disjoint=True
+
+== 'Why GPS struggles between tall buildings' tokens=['gps', 'struggles', 'tall', 'buildings']
+  GET 200 https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System
+    host=en.wikipedia.org title='Error analysis for the Global Positioning System - Wikipedia' text_len=36723
+    relevant=True excerpt_len=733 verbatim=True ends='a.'
+    excerpt='[ 4 ] Multipath effects [ edit ] GPS signals can also be affected by multipath issues, where the radio signals reflect off surrounding terrain; buildings, canyon walls, hard ground, etc. These delayed signals cause measurement errors that are different for each type of GPS signal due to its dependen'
+  GET 200 https://arxiv.org/abs/2305.03956v1
+    host=arxiv.org title='[2305.03956v1] Machine-Learning-Based Classification of GPS Signal Reception Conditions Us' text_len=5041
+    relevant=True excerpt_len=748 verbatim=True ends='s.'
+    excerpt='Thus, we developed a machine-learning-based method of classifying GPS signal reception conditions using a dual-polarized antenna. We employed a decision tree algorithm for classification using three features, one of which can be obtained only from a dual-polarized antenna. A machine-learning model w'
+  publishers=['arxiv.org', 'en.wikipedia.org'] disjoint=True
+
+failures=0
+RC=0

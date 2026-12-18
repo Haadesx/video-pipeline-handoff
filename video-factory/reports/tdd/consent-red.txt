@@ -1,0 +1,1116 @@
+COMMAND: env -u PYTHONPATH python3 -m pytest tests/test_cf_youtube_private.py -o addopts='' -q
+TREE: caa51b3 (shared, uncommitted worker files)
+RUNTIME: 2026-12-12T20:36:12Z python Python 3.12.10
+--- raw pytest output (RED, pre-implementation) ---
+........................................FFFF.FFFFFFFFFFFFFFFFFFFFFFFFF   [100%]
+=================================== FAILURES ===================================
+__ test_upload_refuses_a_stored_session_when_approval_was_revision_requested ___
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107340590>
+
+    def test_upload_refuses_a_stored_session_when_approval_was_revision_requested(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        set_decision(episode_dir, "revision_requested")
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:950: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_____ test_upload_refuses_a_stored_session_without_a_release_confirmation ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073407d0>
+
+    def test_upload_refuses_a_stored_session_without_a_release_confirmation(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        (episode_dir / "youtube" / "release.json").unlink()
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:965: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+____________ test_upload_refuses_a_stored_session_when_qa_is_stale _____________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10729bb90>
+
+    def test_upload_refuses_a_stored_session_when_qa_is_stale(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        report = read_json(episode_dir / "qa" / "report.json")
+        report["video_sha256"] = "0" * 64
+        write_json(episode_dir / "qa" / "report.json", report)
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:980: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__________ test_upload_refuses_a_stored_session_when_factcheck_failed __________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073ccfb0>
+
+    def test_upload_refuses_a_stored_session_when_factcheck_failed(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        factcheck = read_json(episode_dir / "factcheck.json")
+        factcheck["claims"][0]["verdict"] = "unsupported"
+        write_json(episode_dir / "factcheck.json", factcheck)
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:994: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+______ test_upload_refuses_a_stored_session_with_a_stale_metadata_digest _______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cd340>
+
+    def test_upload_refuses_a_stored_session_with_a_stale_metadata_digest(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, metadata_sha256="d" * 64),
+        )
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1025: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__________ test_upload_refuses_a_stored_session_for_a_changed_channel __________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cd160>
+
+    def test_upload_refuses_a_stored_session_for_a_changed_channel(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, channel_id=OTHER_ID),
+        )
+        transport = resume_transport()
+        with pytest.raises(PolicyError) as excinfo:
+            youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+        assert str(excinfo.value).startswith("CHANNEL_MISMATCH")
+>       assert transport.requests == []
+E       assert [<urllib.requ... 0x1073821b0>] == []
+E         
+E         Left contains 2 more items, first extra item: <urllib.request.Request object at 0x1073827e0>
+E         Use -v to get more diff
+
+tests/test_cf_youtube_private.py:1043: AssertionError
+__________ test_upload_refuses_a_stored_session_with_a_changed_title ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107383860>
+
+    def test_upload_refuses_a_stored_session_with_a_changed_title(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, title="A different approved title"),
+        )
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1054: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+___________ test_upload_refuses_a_stored_session_with_a_changed_size ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cd730>
+
+    def test_upload_refuses_a_stored_session_with_a_changed_size(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, bytes_total=len(VIDEO) + 1),
+        )
+        transport = resume_transport()
+        with pytest.raises(PolicyError) as excinfo:
+>           youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+
+tests/test_cf_youtube_private.py:1069: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/youtube.py:855: in upload
+    return _resume_session(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+episode_dir = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s8/wifi-airtime')
+transport = <test_cf_youtube_private.Transport object at 0x1073d3ef0>
+token = 'ya29.secret-token'
+state = {'bytes_sent': 10, 'bytes_total': 28, 'channel_id': 'UCaaaaaaaaaaaaaaaaaaaaaa', 'metadata_sha256': '184f3afd8d09be0fb265068593573b04cdb584c7210340cc99558f8a123e3c97', ...}
+intended = 'UCaaaaaaaaaaaaaaaaaaaaaa'
+secrets = ['client-id', 'client-secret', 'refresh-token']
+log = <built-in function print>
+
+    def _resume_session(episode_dir, transport, token, state, intended, secrets, log):
+        session = str(state.get("session_uri") or "")
+        if not session:
+            raise UploadError("STATE_UNREADABLE: state has no session_uri")
+        _require_trusted_upload_url(session)
+        try:
+            total = int(state.get("bytes_total") or 0)
+        except (TypeError, ValueError):
+            raise UploadError("STATE_UNREADABLE: state has an invalid bytes_total") from None
+        if total <= 0:
+            raise UploadError("STATE_UNREADABLE: state has an invalid bytes_total")
+        scrub = _scrub_values(secrets, session)
+        request = urllib.request.Request(
+            session,
+            data=b"",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Range": f"bytes */{total}",
+                "Content-Length": "0",
+            },
+            method="PUT",
+        )
+        try:
+            response = transport(request)
+        except Exception as exc:
+            state["status"] = "ambiguous"
+            state["reason"] = "status query network error"
+            _write_json(_state_path(episode_dir), state)
+            raise UploadError(
+                _safe_values(f"UPLOAD_AMBIGUOUS: {type(exc).__name__}: {exc}", scrub)
+            ) from None
+        status = int(getattr(response, "status", 0) or 0)
+        if status in (200, 201):
+            payload = _json_object(response, "UPLOAD_RESPONSE_INVALID")
+            video_id = str(payload.get("id") or "")
+            if not _video_id_ok(video_id):
+                state["status"] = "ambiguous"
+                state["reason"] = "missing video id"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_RESPONSE_INVALID: session completed without a valid video id"
+                )
+            state["video_id"] = video_id
+            state["status"] = "unverified"
+            state["bytes_sent"] = total
+            _write_json(_state_path(episode_dir), state)
+            return _verify_and_receipt(
+                episode_dir, transport, token, video_id, intended, state, secrets, log
+            )
+        if status == 308:
+            end = _range_end(response.header("range"))
+            offset = 0 if end is None else end + 1
+            if offset > total:
+                state["status"] = "ambiguous"
+                state["reason"] = "offset exceeds total"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_STATE_INVALID: server reported more bytes than the file holds"
+                )
+            if offset >= total:
+                state["status"] = "ambiguous"
+                state["reason"] = "complete without resource"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_COMPLETE_UNCONFIRMED: all bytes committed without a video id; "
+                    "check YouTube Studio before retrying"
+                )
+            video_path = Path(episode_dir) / "artifacts" / "final.mp4"
+            if not video_path.is_file():
+                raise UploadError("VIDEO_MISSING: artifacts/final.mp4 is missing")
+            data = video_path.read_bytes()
+            if len(data) != total:
+>               raise UploadError("VIDEO_CHANGED: final.mp4 size changed after approval")
+E               contentfactory.youtube.UploadError: VIDEO_CHANGED: final.mp4 size changed after approval
+
+src/contentfactory/youtube.py:676: UploadError
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+___________ test_upload_refuses_a_stored_session_that_is_not_private ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107330bf0>
+
+    def test_upload_refuses_a_stored_session_that_is_not_private(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, privacy="public"),
+        )
+        transport = resume_transport()
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1082: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+______ test_upload_refuses_an_untrusted_stored_session_before_credentials ______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_an_untrust0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d3ad0>
+
+    def test_upload_refuses_an_untrusted_stored_session_before_credentials(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, session_uri="https://evil.example/upload?upload_id=x"),
+        )
+        transport = resume_transport()
+        with pytest.raises(PolicyError) as excinfo:
+            youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+        assert str(excinfo.value).startswith("UNTRUSTED_UPLOAD_HOST")
+>       assert transport.requests == []
+E       assert [<urllib.requ... 0x10737c4a0>] == []
+E         
+E         Left contains 2 more items, first extra item: <urllib.request.Request object at 0x1073cc1d0>
+E         Use -v to get more diff
+
+tests/test_cf_youtube_private.py:1101: AssertionError
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+_____ test_upload_refuses_a_stored_session_when_the_approved_video_changed _____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d18b0>
+
+    def test_upload_refuses_a_stored_session_when_the_approved_video_changed(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        reworked = VIDEO + b"-v2"
+        new_sha = hashlib.sha256(reworked).hexdigest()
+        (episode_dir / "artifacts" / "final.mp4").write_bytes(reworked)
+        decision = read_json(episode_dir / "approval" / "decision.json")
+        decision["video_sha256"] = new_sha
+        write_json(episode_dir / "approval" / "decision.json", decision)
+        report = read_json(episode_dir / "qa" / "report.json")
+        report["video_sha256"] = new_sha
+        write_json(episode_dir / "qa" / "report.json", report)
+        add_release(episode_dir, ch)
+        transport = resume_transport()
+        with pytest.raises(PolicyError) as excinfo:
+>           youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+
+tests/test_cf_youtube_private.py:1122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/youtube.py:855: in upload
+    return _resume_session(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+episode_dir = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_stored_s10/wifi-airtime')
+transport = <test_cf_youtube_private.Transport object at 0x1073d3410>
+token = 'ya29.secret-token'
+state = {'bytes_sent': 10, 'bytes_total': 27, 'channel_id': 'UCaaaaaaaaaaaaaaaaaaaaaa', 'metadata_sha256': '184f3afd8d09be0fb265068593573b04cdb584c7210340cc99558f8a123e3c97', ...}
+intended = 'UCaaaaaaaaaaaaaaaaaaaaaa'
+secrets = ['client-id', 'client-secret', 'refresh-token']
+log = <built-in function print>
+
+    def _resume_session(episode_dir, transport, token, state, intended, secrets, log):
+        session = str(state.get("session_uri") or "")
+        if not session:
+            raise UploadError("STATE_UNREADABLE: state has no session_uri")
+        _require_trusted_upload_url(session)
+        try:
+            total = int(state.get("bytes_total") or 0)
+        except (TypeError, ValueError):
+            raise UploadError("STATE_UNREADABLE: state has an invalid bytes_total") from None
+        if total <= 0:
+            raise UploadError("STATE_UNREADABLE: state has an invalid bytes_total")
+        scrub = _scrub_values(secrets, session)
+        request = urllib.request.Request(
+            session,
+            data=b"",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Range": f"bytes */{total}",
+                "Content-Length": "0",
+            },
+            method="PUT",
+        )
+        try:
+            response = transport(request)
+        except Exception as exc:
+            state["status"] = "ambiguous"
+            state["reason"] = "status query network error"
+            _write_json(_state_path(episode_dir), state)
+            raise UploadError(
+                _safe_values(f"UPLOAD_AMBIGUOUS: {type(exc).__name__}: {exc}", scrub)
+            ) from None
+        status = int(getattr(response, "status", 0) or 0)
+        if status in (200, 201):
+            payload = _json_object(response, "UPLOAD_RESPONSE_INVALID")
+            video_id = str(payload.get("id") or "")
+            if not _video_id_ok(video_id):
+                state["status"] = "ambiguous"
+                state["reason"] = "missing video id"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_RESPONSE_INVALID: session completed without a valid video id"
+                )
+            state["video_id"] = video_id
+            state["status"] = "unverified"
+            state["bytes_sent"] = total
+            _write_json(_state_path(episode_dir), state)
+            return _verify_and_receipt(
+                episode_dir, transport, token, video_id, intended, state, secrets, log
+            )
+        if status == 308:
+            end = _range_end(response.header("range"))
+            offset = 0 if end is None else end + 1
+            if offset > total:
+                state["status"] = "ambiguous"
+                state["reason"] = "offset exceeds total"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_STATE_INVALID: server reported more bytes than the file holds"
+                )
+            if offset >= total:
+                state["status"] = "ambiguous"
+                state["reason"] = "complete without resource"
+                _write_json(_state_path(episode_dir), state)
+                raise UploadError(
+                    "UPLOAD_COMPLETE_UNCONFIRMED: all bytes committed without a video id; "
+                    "check YouTube Studio before retrying"
+                )
+            video_path = Path(episode_dir) / "artifacts" / "final.mp4"
+            if not video_path.is_file():
+                raise UploadError("VIDEO_MISSING: artifacts/final.mp4 is missing")
+            data = video_path.read_bytes()
+            if len(data) != total:
+>               raise UploadError("VIDEO_CHANGED: final.mp4 size changed after approval")
+E               contentfactory.youtube.UploadError: VIDEO_CHANGED: final.mp4 size changed after approval
+
+src/contentfactory/youtube.py:676: UploadError
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+_______ test_upload_never_starts_a_new_session_when_state_is_empty_json ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_never_starts_a_new0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d1640>
+
+    def test_upload_never_starts_a_new_session_when_state_is_empty_json(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        (episode_dir / "youtube").mkdir(parents=True, exist_ok=True)
+        (episode_dir / "youtube" / "state.json").write_text("{}", encoding="utf-8")
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1136: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__________ test_upload_never_starts_a_new_session_when_state_is_null ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_never_starts_a_new1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107381b80>
+
+    def test_upload_never_starts_a_new_session_when_state_is_null(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        (episode_dir / "youtube").mkdir(parents=True, exist_ok=True)
+        (episode_dir / "youtube" / "state.json").write_text("null", encoding="utf-8")
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1149: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__________ test_upload_never_starts_a_new_session_on_a_partial_state ___________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_never_starts_a_new2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d1760>
+
+    def test_upload_never_starts_a_new_session_on_a_partial_state(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            {"status": "session_started", "channel_id": CHANNEL_ID},
+        )
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1163: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_never_starts_a_new_session_when_unverified_state_lacks_a_video_id _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_never_starts_a_new3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107382960>
+
+    def test_upload_never_starts_a_new_session_when_unverified_state_lacks_a_video_id(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", {"status": "unverified"})
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1177: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+______________________ test_upload_refuses_a_null_receipt ______________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_null_rec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cd040>
+
+    def test_upload_refuses_a_null_receipt(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        (episode_dir / "youtube").mkdir(parents=True, exist_ok=True)
+        (episode_dir / "youtube" / "receipt.json").write_text("null", encoding="utf-8")
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1189: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+________________ test_upload_refuses_a_partial_verified_receipt ________________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_partial_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d0b30>
+
+    def test_upload_refuses_a_partial_verified_receipt(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "receipt.json",
+            {"status": "verified", "video_id": VIDEO_ID, "channel_id": CHANNEL_ID},
+        )
+        transport = success_transport()
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1203: Failed
+_ test_upload_rechecks_before_bytes_when_approval_changes_during_token_exchange _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_rechecks_before_by0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073ceb10>
+
+    def test_upload_rechecks_before_bytes_when_approval_changes_during_token_exchange(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+    
+        def revoke():
+            set_decision(episode_dir, "revision_requested")
+            return Resp(200, {"access_token": TOKEN})
+    
+        transport = Transport(
+            [
+                revoke,
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": SESSION}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1239: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_rechecks_before_bytes_when_approval_changes_during_reconciliation _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_rechecks_before_by1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d2fc0>
+
+    def test_upload_rechecks_before_bytes_when_approval_changes_during_reconciliation(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+    
+        def revoke():
+            set_decision(episode_dir, "revision_requested")
+            return Resp(308, headers={"Range": "bytes=0-9"})
+    
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                revoke,
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1280: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+________ test_upload_rejects_a_non_contiguous_committed_range_on_resume ________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_rejects_a_non_cont0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d1a60>
+
+    def test_upload_rejects_a_non_contiguous_committed_range_on_resume(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(308, headers={"Range": "bytes=0-9,20-29"}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1316: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+______ test_upload_rejects_a_committed_range_that_does_not_start_at_zero _______
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_rejects_a_committe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073dbf50>
+
+    def test_upload_rejects_a_committed_range_that_does_not_start_at_zero(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(308, headers={"Range": "bytes=5-9"}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1350: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__________ test_upload_rejects_a_regressing_committed_range_on_resume __________
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_rejects_a_regressi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073da840>
+
+    def test_upload_rejects_a_regressing_committed_range_on_resume(tmp_path, monkeypatch):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(
+            episode_dir / "youtube" / "state.json",
+            stored_state(digest, bytes_sent=15),
+        )
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(308, headers={"Range": "bytes=0-9"}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1384: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 17 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_refuses_a_status_query_without_a_range_when_bytes_were_recorded __
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_status_q0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cc410>
+
+    def test_upload_refuses_a_status_query_without_a_range_when_bytes_were_recorded(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, digest = ready_episode(tmp_path)
+        write_json(episode_dir / "youtube" / "state.json", stored_state(digest))
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(308),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(youtube.UploadError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.youtube.UploadError'>
+
+tests/test_cf_youtube_private.py:1418: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: resuming stored upload session
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x] _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_session_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073da540>
+location = 'https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x'
+
+    @pytest.mark.parametrize(
+        "location",
+        [
+            "https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment",
+            "https://www.googleapis.com/elsewhere?upload_id=x",
+        ],
+    )
+    def test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint(
+        tmp_path, monkeypatch, location
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": location}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1459: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x] _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_session_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107382600>
+location = 'https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x'
+
+    @pytest.mark.parametrize(
+        "location",
+        [
+            "https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment",
+            "https://www.googleapis.com/elsewhere?upload_id=x",
+        ],
+    )
+    def test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint(
+        tmp_path, monkeypatch, location
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": location}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1459: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment] _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_session_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d9880>
+location = 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment'
+
+    @pytest.mark.parametrize(
+        "location",
+        [
+            "https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment",
+            "https://www.googleapis.com/elsewhere?upload_id=x",
+        ],
+    )
+    def test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint(
+        tmp_path, monkeypatch, location
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": location}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1459: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+_ test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com/elsewhere?upload_id=x] _
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_refuses_a_session_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073cf9e0>
+location = 'https://www.googleapis.com/elsewhere?upload_id=x'
+
+    @pytest.mark.parametrize(
+        "location",
+        [
+            "https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x",
+            "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment",
+            "https://www.googleapis.com/elsewhere?upload_id=x",
+        ],
+    )
+    def test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint(
+        tmp_path, monkeypatch, location
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": location}),
+                Resp(200, {"id": VIDEO_ID}),
+                Resp(
+                    200,
+                    {
+                        "items": [
+                            {
+                                "id": VIDEO_ID,
+                                "snippet": {"channelId": CHANNEL_ID},
+                                "status": {"privacyStatus": "private"},
+                            }
+                        ]
+                    },
+                ),
+            ]
+        )
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1459: Failed
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+youtube: bytes accepted; verifying read-back
+youtube: verified vid12345678 as private on UCaaaaaaaaaaaaaaaaaaaaaa
+__ test_upload_transport_error_does_not_leak_the_access_token_or_session_uri ___
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_upload_transport_error_do0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073d1910>
+
+    def test_upload_transport_error_does_not_leak_the_access_token_or_session_uri(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        episode_dir, ch, _digest = ready_episode(tmp_path)
+        transport = Transport(
+            [
+                Resp(200, {"access_token": TOKEN}),
+                Resp(200, {"items": [{"id": CHANNEL_ID}]}),
+                Resp(200, headers={"Location": SESSION}),
+                OSError(f"connection reset while posting with {TOKEN} to {SESSION}"),
+            ]
+        )
+        with pytest.raises(youtube.UploadError) as excinfo:
+            youtube.upload(episode_dir, EPISODE, ch, CONFIG, transport=transport)
+        message = str(excinfo.value)
+        assert message.startswith("UPLOAD_AMBIGUOUS")
+>       assert TOKEN not in message
+E       AssertionError: assert 'ya29.secret-token' not in 'UPLOAD_AMBI...o [redacted]'
+E         
+E         'ya29.secret-token' is contained here:
+E           ting with ya29.secret-token to [redacted]
+
+tests/test_cf_youtube_private.py:1484: AssertionError
+----------------------------- Captured stdout call -----------------------------
+youtube: session started
+youtube: uploading 27 of 27 bytes
+___ test_preflight_refuses_a_channel_whose_platforms_do_not_include_youtube ____
+
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-85/test_preflight_refuses_a_chann0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1073daa80>
+
+    def test_preflight_refuses_a_channel_whose_platforms_do_not_include_youtube(
+        tmp_path, monkeypatch
+    ):
+        set_env(monkeypatch)
+        ch = channel(platforms=["tiktok"])
+        episode_dir, ch, _digest = ready_episode(tmp_path, ch)
+>       with pytest.raises(PolicyError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'contentfactory.contracts.PolicyError'>
+
+tests/test_cf_youtube_private.py:1495: Failed
+=========================== short test summary info ============================
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_when_approval_was_revision_requested
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_without_a_release_confirmation
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_when_qa_is_stale
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_when_factcheck_failed
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_with_a_stale_metadata_digest
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_for_a_changed_channel
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_with_a_changed_title
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_with_a_changed_size
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_that_is_not_private
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_an_untrusted_stored_session_before_credentials
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_stored_session_when_the_approved_video_changed
+FAILED tests/test_cf_youtube_private.py::test_upload_never_starts_a_new_session_when_state_is_empty_json
+FAILED tests/test_cf_youtube_private.py::test_upload_never_starts_a_new_session_when_state_is_null
+FAILED tests/test_cf_youtube_private.py::test_upload_never_starts_a_new_session_on_a_partial_state
+FAILED tests/test_cf_youtube_private.py::test_upload_never_starts_a_new_session_when_unverified_state_lacks_a_video_id
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_null_receipt
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_partial_verified_receipt
+FAILED tests/test_cf_youtube_private.py::test_upload_rechecks_before_bytes_when_approval_changes_during_token_exchange
+FAILED tests/test_cf_youtube_private.py::test_upload_rechecks_before_bytes_when_approval_changes_during_reconciliation
+FAILED tests/test_cf_youtube_private.py::test_upload_rejects_a_non_contiguous_committed_range_on_resume
+FAILED tests/test_cf_youtube_private.py::test_upload_rejects_a_committed_range_that_does_not_start_at_zero
+FAILED tests/test_cf_youtube_private.py::test_upload_rejects_a_regressing_committed_range_on_resume
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_status_query_without_a_range_when_bytes_were_recorded
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://user:pass@www.googleapis.com/upload/youtube/v3/videos?upload_id=x]
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com:8443/upload/youtube/v3/videos?upload_id=x]
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com/upload/youtube/v3/videos?upload_id=x#fragment]
+FAILED tests/test_cf_youtube_private.py::test_upload_refuses_a_session_uri_that_is_not_a_youtube_upload_endpoint[https://www.googleapis.com/elsewhere?upload_id=x]
+FAILED tests/test_cf_youtube_private.py::test_upload_transport_error_does_not_leak_the_access_token_or_session_uri
+FAILED tests/test_cf_youtube_private.py::test_preflight_refuses_a_channel_whose_platforms_do_not_include_youtube
+29 failed, 41 passed in 0.78s
+PYTEST_EXIT=1
+--- parent failure reproduction probe (pre-implementation) ---
+COMMAND: env -u PYTHONPATH python3 reports/tdd/consent-probe.py
+preflight: refused PolicyError: APPROVAL_REQUIRED
+upload: returned VERIFIED
+transport_requests: 5
+video_byte_puts: [17]
+receipt_exists: True
+PROBE_EXIT=0

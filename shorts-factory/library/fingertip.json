@@ -1,0 +1,19 @@
+{
+ "name": "fingertip",
+ "what": "one huge fingertip seen from the side, coming down from above, pressing with its pad; the nail is on the left. For extreme close-ups of touching. Keep the sleeve end (or the cut top of the finger) out of the frame, it never ends in mid-air",
+ "parts": "nail; prints: the skin lines of the pad at 40,330. The lowest point of the pad is 12,400",
+ "box": [
+  -170,
+  -400,
+  160,
+  400
+ ],
+ "score": 9,
+ "svg": "<path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"#EBAE85\"/><path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"url(#shadeX)\" opacity=\".7\"/>\n<path d=\"M-96 -390V120C-96 170 -90 210 -76 246\" fill=\"none\" stroke=\"#F8CDAB\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".55\"/>\n<path class=\"nail\" d=\"M-152 10C-176 60 -182 190 -128 296C-112 312 -98 300 -104 280C-124 210 -128 100 -116 30C-118 8 -142 -4 -152 10Z\" fill=\"#FCE6D8\"/><path d=\"M-150 40C-162 110 -158 190 -130 258\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".9\"/>\n<path d=\"M158 -96C120 -84 92 -90 70 -108M158 -60C128 -50 104 -54 86 -66\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/>\n<g class=\"prints\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".45\"><path d=\"M-40 356C20 382 96 350 118 268\"/><path d=\"M-24 326C22 346 76 322 92 262\"/><path d=\"M-6 298C22 308 54 294 64 254\"/></g>",
+ "tip": [
+  12,
+  400,
+  0,
+  -1
+ ]
+}

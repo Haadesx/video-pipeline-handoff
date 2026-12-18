@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "chunks": [
+        {
+          "text": "The address in your router settings is not a server — it is hundreds of servers wearing the same name.",
+          "speed": 1.04,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-02",
+      "chunks": [
+        {
+          "text": "Traceroute 1.1.1.1 from Berlin, then from Dallas.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Both traces finish in about twenty milliseconds, and neither one crosses an ocean.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-03",
+      "chunks": [
+        {
+          "text": "That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-04",
+      "chunks": [
+        {
+          "text": "Your session sticks to whichever copy answered first.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "scene_id": "beat-05",
+      "chunks": [
+        {
+          "text": "That is the download that restarts at ninety percent, the app that logs you out, the call that freezes when you toggle the VPN.",
+          "speed": 1.0,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "Your Wi-Fi was fine.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        },
+        {
+          "text": "The address was never one place.",
+          "speed": 1.0,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260
+        }
+      ]
+    }
+  ]
+}

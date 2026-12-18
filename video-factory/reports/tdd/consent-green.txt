@@ -1,0 +1,17 @@
+COMMAND: env -u PYTHONPATH python3 -m pytest tests/test_cf_youtube_private.py -o addopts='' -q
+RUNTIME: 2026-12-12T20:37:41Z python Python 3.12.10
+--- raw pytest output (GREEN, after implementation) ---
+......................................................................   [100%]
+70 passed in 0.22s
+PYTEST_EXIT=0
+--- parent failure reproduction probe (post-implementation) ---
+COMMAND: env -u PYTHONPATH python3 reports/tdd/consent-probe.py
+preflight: refused PolicyError: APPROVAL_REQUIRED
+upload: refused PolicyError: APPROVAL_REQUIRED
+transport_requests: 0
+video_byte_puts: []
+receipt_exists: False
+PROBE_EXIT=0
+--- ruff on owned files ---
+All checks passed!
+RUFF_EXIT=0

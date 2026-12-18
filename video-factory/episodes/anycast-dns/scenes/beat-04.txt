@@ -1,0 +1,1 @@
+Your session sticks to whichever copy answered first. Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine.

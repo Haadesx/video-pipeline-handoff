@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "episode": "retry-loop-pilot",
+  "generated_at": "2026-11-06T17:55Z",
+  "claims": [
+    {
+      "id": "c1",
+      "scene": "scene-01",
+      "claim": "A retrying agent resends the same 8,000-token prompt on every attempt",
+      "tag": "hypothetical",
+      "basis": "Illustrative reconstruction of a typical retry loop; no operator run was measured for this episode.",
+      "on_screen": "terminal log line: prompt resent — 8,000 tokens"
+    },
+    {
+      "id": "c2",
+      "scene": "scene-01",
+      "claim": "Retries continue without a terminal error",
+      "tag": "hypothetical",
+      "basis": "Illustrative; the log is authored, not captured.",
+      "on_screen": "log lines with retry 2 / 4 / 14 and continuing failures"
+    },
+    {
+      "id": "c3",
+      "scene": "scene-02",
+      "claim": "Token price assumption of $2.00 per million tokens",
+      "tag": "hypothetical",
+      "basis": "Stated assumption for the example, not a quoted price from any provider. Chosen so the arithmetic is checkable.",
+      "on_screen": "spoken in narration; chart note states illustrative data"
+    },
+    {
+      "id": "c4",
+      "scene": "scene-02",
+      "claim": "1,000 retries at 8,000 tokens each costs about $16.00",
+      "tag": "derived",
+      "basis": "8,000 tokens x 1,000 attempts = 8,000,000 input tokens; at $2.00 per 1,000,000 tokens = $16.00. Arithmetic only, given c3.",
+      "on_screen": "chart annotation and narration"
+    },
+    {
+      "id": "c5",
+      "scene": "scene-02",
+      "claim": "Completed work stays at zero while spend rises",
+      "tag": "hypothetical",
+      "basis": "Illustrative series constructed for the chart, labelled 'illustrative data, not a measured run'.",
+      "on_screen": "flat muted series + chart note"
+    },
+    {
+      "id": "c6",
+      "scene": "scene-03",
+      "claim": "Cap retries at three, set a per-job budget ceiling, stop and escalate on either limit",
+      "tag": "opinion",
+      "basis": "Engineering practice proposed by the author; not a measured result and not a claim about any specific product.",
+      "on_screen": "flow diagram nodes and narration"
+    }
+  ],
+  "assets": [],
+  "notes": "No third-party media. All visuals are hand-built components; narration is Kokoro-82M af_heart; no external footage, voices or music."
+}

@@ -1,0 +1,43 @@
+# RED — actual composed timeline JavaScript parse (before quoting CSS percentages)
+# date: 2026-12-12T23:14:39Z
+# HEAD: 7d4a3ba80a86ac168508a3153e6f37e4ba9f2999
+# trigger: HyperFrames 0.7.63 check --json reported invalid_inline_script_syntax 'Unexpected token ","' for tl.to cursor left: 50%, top: 75%.
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript -q --tb=short -rA
+
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_composed_timeline_is_valid_javascript[cursor-props0] ___________
+tests/test_cf_cloud_motion.py:430: in test_composed_timeline_is_valid_javascript
+    assert checked.returncode == 0, (
+E   AssertionError: cursor MotionScene timeline is invalid JavaScript:
+E     /Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-216/test_composed_timeline_is_vali0/timeline-cursor.js:28
+E             tl.to("#scene-02-0-cursor", { left: 12.5%, top: 25%, duration: 0.35, ease: "power2.inOut" }, 2.2);
+E                                                      ^
+E     
+E     SyntaxError: Unexpected token ','
+E         at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+E         at checkSyntax (node:internal/main/check_syntax:88:3)
+E     
+E     Node.js v26.13.0
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/vareshpatel/.local/bin/node', '--check', '/Volumes/Auxilary/Hermes/video-factory/.cache...internal/modules/cjs/loader:1900:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v26.13.0\n').returncode
+___________ test_composed_timeline_is_valid_javascript[move-props1] ____________
+tests/test_cf_cloud_motion.py:430: in test_composed_timeline_is_valid_javascript
+    assert checked.returncode == 0, (
+E   AssertionError: move MotionScene timeline is invalid JavaScript:
+E     /Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-216/test_composed_timeline_is_vali1/timeline-move.js:28
+E             tl.to("#scene-02-0-subject-p1", { left: 12.5%, top: 75%, duration: 0.6, ease: "power2.inOut" }, 2.3);
+E                                                          ^
+E     
+E     SyntaxError: Unexpected token ','
+E         at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+E         at checkSyntax (node:internal/main/check_syntax:88:3)
+E     
+E     Node.js v26.13.0
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/vareshpatel/.local/bin/node', '--check', '/Volumes/Auxilary/Hermes/video-factory/.cache...internal/modules/cjs/loader:1900:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v26.13.0\n').returncode
+=========================== short test summary info ============================
+FAILED tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript[cursor-props0]
+FAILED tests/test_cf_cloud_motion.py::test_composed_timeline_is_valid_javascript[move-props1]
+
+# exit: 1

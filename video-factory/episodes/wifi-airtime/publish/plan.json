@@ -1,0 +1,8 @@
+{
+  "status": "SKIPPED_BY_POLICY",
+  "reason": "SKIPPED_BY_POLICY: publishing disabled for channel",
+  "channel": "tech-explainers",
+  "slug": "wifi-airtime",
+  "upload": false,
+  "planned_at": "2026-12-03T04:55:47+00:00"
+}

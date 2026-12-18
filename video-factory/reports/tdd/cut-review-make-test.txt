@@ -1,0 +1,75 @@
+MAKE TEST — canonical entry point
+command: make test
+exit: 2
+only failure: gates -> "FAIL  profile: plugins empty" (known pre-existing profile fixture failure; not changed or bypassed)
+pytest under make did not run because the gates step exits first
+---
+PASS  config: 7 v1 stages  [ingest,plan,narrate,compose,render,verify,review]
+PASS  config: 48 kHz / 1600 samples per frame
+PASS  config: zero-paid default budget
+PASS  profile: no cron job definitions
+PASS  profile: memories empty
+FAIL  profile: plugins empty
+PASS  vendor: gsap.min.js  [72779 B]
+PASS  vendor: fonts/Inter-latin.woff2  [48432 B]
+PASS  vendor: fonts/JetBrainsMono-latin.woff2  [31340 B]
+PASS  vendor: fonts/local.css  [480 B]
+PASS  composition: zero remote URLs
+PASS  fonts: same-dir references
+PASS  pin: verification/g1  [0.7.63]
+PASS  pin: verification/g1-candidate-0919  [0.9.19]
+PASS  shell: bash -n consult_after_lock.sh
+PASS  shell: bash -n consult_capture_late.sh
+PASS  shell: bash -n env.sh
+PASS  shell: bash -n g2_tts.sh
+PASS  shell: bash -n rebuild_episode.sh
+PASS  shell: bash -n vendor_assets.sh
+PASS  motion: baseline recorded  [39.62/min, longest 7.2s, coverage 0.744]
+PASS  episode anycast-dns: scenes parse  [beat-01,beat-02,beat-03,beat-04,beat-05]
+PASS  episode anycast-dns: narration files exist
+PASS  episode anycast-dns: timings match scenes  [beat-01,beat-02,beat-03,beat-04,beat-05]
+PASS  episode anycast-dns: duration in 32-58 s  [44.03s]
+PASS  episode anycast-dns: performance scenes known
+PASS  episode anycast-dns: performance speeds in range  [9 chunks]
+PASS  episode anycast-dns: performance pauses in range
+PASS  episode anycast-dns: performance text non-empty
+PASS  episode retry-loop-pilot: scenes parse  [scene-01,scene-02,scene-03]
+PASS  episode retry-loop-pilot: narration files exist
+PASS  episode retry-loop-pilot: timings match scenes  [scene-01,scene-02,scene-03]
+PASS  episode retry-loop-pilot: duration in 60-90 s  [63.60s]
+PASS  episode retry-loop-pilot: performance scenes known
+PASS  episode retry-loop-pilot: performance speeds in range  [13 chunks]
+PASS  episode retry-loop-pilot: performance pauses in range
+PASS  episode retry-loop-pilot: performance text non-empty
+PASS  episode retry-loop-pilot: every scene carries a claim  [scene-01,scene-02,scene-03]
+PASS  episode token-economics: scenes parse  [beat-01,beat-02,beat-03,beat-04,beat-05,beat-06,beat-07]
+PASS  episode token-economics: narration files exist
+PASS  episode token-economics: timings match scenes  [beat-01,beat-02,beat-03,beat-04,beat-05,beat-06,beat-07]
+PASS  episode token-economics: duration in 32-58 s  [43.93s]
+PASS  episode token-economics: performance scenes known
+PASS  episode token-economics: performance speeds in range  [13 chunks]
+PASS  episode token-economics: performance pauses in range
+PASS  episode token-economics: performance text non-empty
+PASS  episode wifi-airtime: scenes parse  [beat-01,beat-02,beat-03,beat-04,beat-05,beat-06]
+PASS  episode wifi-airtime: narration files exist
+PASS  episode wifi-airtime: timings match scenes  [beat-01,beat-02,beat-03,beat-04,beat-05,beat-06]
+PASS  episode wifi-airtime: duration in 32-58 s  [39.90s]
+PASS  episode wifi-airtime: performance scenes known
+PASS  episode wifi-airtime: performance speeds in range  [8 chunks]
+PASS  episode wifi-airtime: performance pauses in range
+PASS  episode wifi-airtime: performance text non-empty
+PASS  caption: plate inside safe box  [y 863-966 in 820-984]
+PASS  caption: 250px inset regression rejected  [y 626-773, 18 violations]
+PASS  G1: 150 frames per render  [150/150]
+PASS  G1: repeat renders identical
+PASS  G1: negative control differs on every frame
+PASS  G1: 1920x1080 30fps yuv420p  [{'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'nb_frames': '150'}]
+PASS  G2: mastered narration passes  [{'integrated_lufs': -14.92, 'true_peak_dbtp': -1.98, 'lra_lu': 2.5}]
+PASS  G2: negative control rejected (silent.wav)
+PASS  G2: negative control rejected (hot.wav)
+PASS  collision: composition has no text collision or clipped text  [0 failure(s) [] over 206 samples]
+PASS  collision: negative control overlap fails with TEXT_OVERLAP  [TEXT_OVERLAP]
+PASS  collision: negative control clip fails with TEXT_CLIPPED  [OWNER_OVERFLOW,TEXT_CLIPPED]
+
+FAILED — 1 failure(s)
+make: *** [gates] Error 1

@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-11-06T17:12:00Z",
+  "host": {
+    "model": "MacBook Pro (Apple M2 Max)",
+    "cpu": "Apple M2 Max, 12 cores",
+    "memory_gb": 32,
+    "os": "macOS 27.2 (build 26B123)",
+    "internal_disk_free_gb": 251,
+    "external_volume": "/Volumes/Auxilary (1.0 TB free)"
+  },
+  "toolchain": {
+    "node": "v26.13.0",
+    "npm": "11.20.0",
+    "ffmpeg": "8.0.1",
+    "python": "3.12.10",
+    "git": "2.54.0"
+  },
+  "render": {
+    "hyperframes_project_pin": "0.7.63",
+    "hyperframes_global_now": "0.9.19",
+    "browser": "/Users/vareshpatel/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-152.0.7928.2/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "browser_channel": "chrome-headless-shell 152.0.7928.2",
+    "workers_observed": 6,
+    "gpu_flags": "none set (default headless-shell path)",
+    "frame_rate": 30,
+    "capture_mode": "beginframe -> encode (from render trace)",
+    "encoder": "h264, yuv420p"
+  },
+  "assets": {
+    "gsap": "3.14.2 vendored at templates/vendor/gsap.min.js (72,779 bytes)",
+    "fonts": "Inter variable latin (48,432 bytes), JetBrains Mono variable latin (31,340 bytes)"
+  },
+  "caches_on_internal_disk": [
+    "/Users/vareshpatel/.cache/hyperframes/chrome (browser download)",
+    "/var/folders/.../hyperframes-extract-cache-501 (frames cache, default at audit)"
+  ]
+}

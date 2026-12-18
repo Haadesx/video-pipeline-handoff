@@ -1,0 +1,71 @@
+SCOUT REVERSAL — proves test_generic_word_pages_are_not_evidence bites (mutation check)
+Written AFTER the strict relevance rule was calibrated against live retrieval. This artifact proves the
+test catches the weak rule; it does NOT prove the test was written before the code (it was not — see
+specs/TDD-PROTOCOL.md "When the implementation already exists").
+method: scout.py backed up (.cache/scout.py.bak-20261212T193733Z, sha256 29a35b9b...), _relevant()
+        replaced with the old 2-token body, this one test run, then the file restored and hash re-verified.
+command: env -u PYTHONPATH python3 -m pytest tests/test_cf_scout.py::test_generic_word_pages_are_not_evidence -o addopts='' -q
+exit code: 1
+result wanted: the weak rule lets two generic-word pages ground the SSD candidate, so the LLM is called
+instead of the no-evidence refusal -> AssertionError: unexpected LLM call at stage 'scout'.
+
+--- raw pytest output below (unmodified) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_generic_word_pages_are_not_evidence ___________________
+
+io = {'fetched': ['https://en.wikipedia.org/wiki/Supernova', 'https://www.nist.gov/stellar-evolution'], 'hits': [{'snippet'...ueries': ['wifi slows devices', 'site:en.wikipedia.org wifi slows devices', 'ssd write speed collapse half full'], ...}
+tmp_path = PosixPath('/Volumes/Auxilary/Hermes/video-factory/.cache/pytest-of-vareshpatel/pytest-37/test_generic_word_pages_are_no0')
+
+    def test_generic_word_pages_are_not_evidence(io, tmp_path):
+        io["hits"] = [
+            _hit("https://en.wikipedia.org/wiki/Supernova"),
+            _hit("https://www.nist.gov/stellar-evolution"),
+        ]
+        io["pages"] = {
+            "https://en.wikipedia.org/wiki/Supernova": _page(
+                "Supernova", "The collapse leaves a full remnant; write speed and half light curves vary."
+            ),
+            "https://www.nist.gov/stellar-evolution": _page(
+                "Stellar evolution", "A full collapse changes write speed and half of the light output."
+            ),
+        }
+        llm = FakeLLM([])
+    
+        with pytest.raises(StageError, match="no evidence"):
+>           scout.discover(_channel(), _config(tmp_path), llm, [])
+
+tests/test_cf_scout.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/contentfactory/scout.py:697: in discover
+    selection = _ask(
+src/contentfactory/scout.py:455: in _ask
+    document = llm.json(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_cf_scout.FakeLLM object at 0x1071ec230>, stage = 'scout'
+system = 'You choose which story one short vertical video will cover.\n\nChannel niche: the hidden mechanism behind everyday te...ntences on why this audience will stop scrolling.\n\nNever reuse a topic this channel has already published:\nnone yet'
+prompt = '[c1] Why WiFi slows down with more devices\nsignal: measured\noutlier_multiple: 12.0\nviews: 12000\ngrounded_sources:...nA full collapse changes write speed and half of the light output.\n<<<END>>>\n\nReturn the selection JSON object now.'
+schema = {'required': ['candidate_id', 'topic', 'angle', 'tension', 'why'], 'types': {'angle': 'string', 'candidate_id': 'string', 'tension': 'string', 'topic': 'string', ...}}
+temperature = 0.2, max_tokens = 700
+
+    def json(self, stage, system, prompt, schema, temperature=None, max_tokens=None):
+        self.calls.append(
+            {
+                "stage": stage,
+                "system": system,
+                "prompt": prompt,
+                "schema": schema,
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            }
+        )
+        if not self.replies:
+>           raise AssertionError(f"unexpected LLM call at stage {stage!r}")
+E           AssertionError: unexpected LLM call at stage 'scout'
+
+tests/test_cf_scout.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cf_scout.py::test_generic_word_pages_are_not_evidence - Ass...
+1 failed in 0.77s
+RC=1

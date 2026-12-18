@@ -1,0 +1,22 @@
+# RED-2 — transform-based MotionScene motion under real GSAP seek (timing corrected after RED-1; still before x/y fix)
+# date: 2026-12-12T23:36:21Z
+# HEAD: 7d4a3ba80a86ac168508a3153e6f37e4ba9f2999
+# trigger: pinned hyperframes@0.7.63 check --json reports gsap_non_transform_motion on #beat-02-0-cursor because left/top are animated.
+# reference: /Volumes/Auxilary/Hermes/vf-studio-20261212/reference-v2/build/composition/index.html (read-only, not modified).
+# note: RED-1 is cloud-motion-transform-red.txt; its seek time landed mid-tween, so this corrected run is the qualifying failure.
+# command: env -u PYTHONPATH TMPDIR=$PWD/.cache PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_cf_cloud_motion.py::test_motion_seeks_with_transform_offsets_and_no_layout_motion -q --tb=short -rA
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_motion_seeks_with_transform_offsets_and_no_layout_motion _________
+tests/test_cf_cloud_motion.py:546: in test_motion_seeks_with_transform_offsets_and_no_layout_motion
+    assert got["cx"] == pytest.approx(expected[0], abs=1.5)
+E   assert 1202.71875 == 1175.75 ± 1.5
+E     
+E     comparison failed
+E     Obtained: 1202.71875
+E     Expected: 1175.75 ± 1.5
+=========================== short test summary info ============================
+FAILED tests/test_cf_cloud_motion.py::test_motion_seeks_with_transform_offsets_and_no_layout_motion
+
+# exit: 1

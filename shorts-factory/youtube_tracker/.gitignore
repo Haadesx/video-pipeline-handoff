@@ -1,0 +1,7 @@
+# runtime artifacts — regenerated on every tracker run
+ledger.csv
+latest_snapshot.json
+token_cache.json
+logs/
+__pycache__/
+*.pyc

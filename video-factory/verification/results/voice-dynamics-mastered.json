@@ -1,0 +1,60 @@
+{
+  "file": "episodes/retry-loop-pilot/artifacts/narration-mastered.wav",
+  "sections": [
+    {
+      "id": "scene-01",
+      "start": 0.0,
+      "duration": 21.067,
+      "rms_db": -15.0176,
+      "peak_db": -1.99925,
+      "crest": 4.476283,
+      "flat_factor": 0.0,
+      "pause_count": 7,
+      "pause_total_s": 3.056,
+      "pause_max_s": 0.503,
+      "silence_ratio": 0.1451
+    },
+    {
+      "id": "scene-02",
+      "start": 21.067,
+      "duration": 22.5,
+      "rms_db": -14.995668,
+      "peak_db": -1.997248,
+      "crest": 4.466023,
+      "flat_factor": 0.0,
+      "pause_count": 8,
+      "pause_total_s": 3.388,
+      "pause_max_s": 0.565,
+      "silence_ratio": 0.1506
+    },
+    {
+      "id": "scene-03",
+      "start": 43.567,
+      "duration": 22.267,
+      "rms_db": -15.012178,
+      "peak_db": -1.988246,
+      "crest": 4.47916,
+      "flat_factor": 0.0,
+      "pause_count": 6,
+      "pause_total_s": 2.835,
+      "pause_max_s": 0.583,
+      "silence_ratio": 0.1273
+    }
+  ],
+  "whole": {
+    "rms_db": -15.008259,
+    "peak_db": -1.988246,
+    "crest": 4.47714,
+    "flat_factor": 0.0,
+    "pauses": 21
+  },
+  "spread": {
+    "rms_db_range": 0.022,
+    "crest_range": 0.013,
+    "pauses_per_minute": [
+      19.9,
+      21.3,
+      16.2
+    ]
+  }
+}
