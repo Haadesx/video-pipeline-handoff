@@ -116,7 +116,7 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
         f"**{i + 1}.** {s['say']}\n" + "".join(f"- {f['fact']}\n" + "".join(f"  - {by_id[q['source']]['publisher']}: \"{q['quote']}\" ({by_id[q['source']]['url']})\n" for q in f["support"])
                                                for f in facts if f["id"] in s["facts"]) for i, s in enumerate(script["shots"])))
     report = dict(film=final.name, verdict=verdict, why=why, measured=m, viewer=view, shots=[dict(shot=i + 1, score=s["score"], seen=s["seen"]) for i, s in enumerate(done["shots"])],
-                  minutes=round(minutes, 1), model=llm.CFG["model"]["name"], model_calls=llm.ledger.calls, usd_at_list_price=round(llm.ledger.usd, 3))
+                  minutes=round(minutes, 1), model=llm.model_name(), model_calls=llm.ledger.calls, usd_at_list_price=round(llm.ledger.usd, 3))
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     if why:
         log(f"weak: {why}")

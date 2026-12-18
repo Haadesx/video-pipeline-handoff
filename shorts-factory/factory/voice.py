@@ -1,4 +1,5 @@
-"""Narration: speaks each shot, finds when every word is said, lays out the film's clock, mixes the final sound."""
+"""Narration: speaks each shot, finds when every word is said, lays out the film's clock, mixes the final sound.
+Which voice speaks is backends.tts (docs/BACKENDS.md); this module lays out the clock the same way for every voice."""
 import json
 import re
 import subprocess
@@ -11,7 +12,7 @@ import numpy as np
 
 from . import sound
 from .film import FPS
-from .llm import CFG
+from . import backends
 
 RATE = 48000
 FRAME = RATE // FPS
@@ -64,10 +65,10 @@ def plain(word):
     return re.sub(r"[^a-z0-9]", "", word.lower())
 
 
-def heard(wav, script):
+def heard(wav, script, whisper_bin, whisper_model):
     """[(word, start, end)] as the recogniser hears them, in seconds."""
     with tempfile.TemporaryDirectory() as d:
-        run([CFG["voice"]["whisper"], "-m", CFG["voice"]["whisper_model"], "-f", wav, "-oj", "-of", f"{d}/w", "-ml", "1",
+        run([whisper_bin, "-m", whisper_model, "-f", wav, "-oj", "-of", f"{d}/w", "-ml", "1",
              "--no-prints", "--prompt", script], timeout=300)
         rows = json.loads(Path(d, "w.json").read_text(errors="replace"))["transcription"]
     words = []
@@ -81,6 +82,16 @@ def heard(wav, script):
             words[-1][0] += text
             words[-1][2] = max(words[-1][2], b)
     return words
+
+
+def whisper(whisper_bin, whisper_model):
+    """A word timer that listens (whisper.cpp)."""
+    return lambda wav, script: heard(wav, script, whisper_bin, whisper_model)
+
+
+def estimate(wav, script):
+    """A word timer that does not listen: place() then spreads each sentence's words by their length."""
+    return []
 
 
 def place(script_words, found, start, end):
@@ -106,17 +117,21 @@ def place(script_words, found, start, end):
 
 
 def narrate(shots, folder):
-    """Speak the script. Returns the clock: one row per shot with start, dur and timed words. Writes narration.wav."""
+    """Speak the script with the voice the settings choose. Returns the clock: one row per shot with start, dur and timed words. Writes narration.wav."""
+    return backends.tts().narrate(shots, folder)
+
+
+def assemble(shots, folder, speak, timer, pace=1.0):
+    """The clock for any voice that speaks one sentence at a time. speak(lines) writes every line["out"];
+    timer(wav, words) gives [(word, start, end)] heard in one shot's sound, or [] to place the words by length."""
     folder = Path(folder)
-    v = CFG["voice"]
     with tempfile.TemporaryDirectory() as d:
         lines = []
         for i, shot in enumerate(shots):
             speed, _ = TONES.get(shot.get("tone"), TONES["normal"])
             for j, s in enumerate(sentences(shot["say"])):
-                lines.append(dict(shot=i, text=s, speed=round(speed * v["speed"], 3), out=f"{d}/{i:02d}-{j:02d}.wav"))
-        run([v["python"], Path(__file__).with_name("speak.py")], timeout=900, env={"PATH": "/opt/homebrew/bin:/usr/bin:/bin"},
-            input=json.dumps(dict(model=v["model"], voice=v["name"], instruct=v["instruct"], lines=lines)))
+                lines.append(dict(shot=i, text=s, speed=round(speed * pace, 3), out=f"{d}/{i:02d}-{j:02d}.wav"))
+        speak(lines)
         track, clock, cursor = [], [], 0
         for i, shot in enumerate(shots):
             _, breath = TONES.get(shot.get("tone"), TONES["normal"])
@@ -133,7 +148,7 @@ def narrate(shots, folder):
             x = np.concatenate(parts)
             x = np.pad(x, (0, -len(x) % FRAME))  # whole frames, so sound and picture can never drift apart
             write(f"{d}/shot.wav", x)
-            found = heard(f"{d}/shot.wav", shot["say"])
+            found = timer(f"{d}/shot.wav", shot["say"])
             words = []
             for text, a, b in spans:
                 tokens = text.split()

@@ -1,12 +1,11 @@
 """The only door to the model. Every stage calls ask(), ask_json() or look().
 
-Swapping the model means editing config.json, never a stage.
+Which model answers is chosen in the settings (factory/backends.py, docs/BACKENDS.md), never in a stage.
 """
 import base64
 import json
 import random
 import re
-import subprocess
 import threading
 import time
 from datetime import datetime
@@ -14,13 +13,11 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
-CFG = json.loads((ROOT / "config.json").read_text())
+from . import backends
+from .backends import ModelError, Offline
+from .config import CFG, ROOT, SOURCE  # noqa: F401  (stages import CFG and ROOT from here)
+
 PAID = ROOT / "logs/balance-charged"  # written when the provider drew on the owner's own money. Only the owner deletes it.
-
-
-class ModelError(RuntimeError):
-    pass
 
 
 class BudgetSpent(ModelError):
@@ -85,7 +82,7 @@ class Ledger:
             raise BudgetSpent(f"film reached its ${self.cap:.2f} cap")
 
     def add(self, stage, usage, seconds):
-        price = CFG["model"]["usd_per_million"]
+        price = backends.spec("llm").get("usd_per_million") or dict(input=0, cached=0, output=0)  # a server of your own costs nothing per token
         cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
         fresh = (usage.get("prompt_tokens") or 0) - cached
         out = usage.get("completion_tokens") or 0
@@ -103,9 +100,13 @@ class Ledger:
 
 
 ledger = Ledger()
-_key = {"value": None, "until": 0}
-_key_lock = threading.Lock()
-_slots = threading.BoundedSemaphore(CFG["model"]["parallel"])
+_slots, _slots_lock = {}, threading.Lock()
+
+
+def slots(backend):
+    """How many requests may wait on one backend at once: its own "parallel" setting."""
+    with _slots_lock:
+        return _slots.setdefault(id(backend), threading.BoundedSemaphore(int(getattr(backend, "parallel", 4))))
 
 
 def use_ledger(path, cap):
@@ -113,62 +114,30 @@ def use_ledger(path, cap):
     ledger = Ledger(path, cap)
 
 
+def model_name():
+    """Which model wrote this film, for its report."""
+    try:
+        return backends.llm().label()
+    except Exception:  # a report is never lost over its label
+        return "unknown"
+
+
 def _token():
-    with _key_lock:
-        if time.time() > _key["until"]:
-            try:
-                done = subprocess.run(CFG["model"]["key_cmd"], capture_output=True, text=True, timeout=60)
-                _key.update(value=json.loads(done.stdout)["access_token"], until=time.time() + 600)
-            except (subprocess.TimeoutExpired, OSError, ValueError, KeyError) as e:  # an outage like any other; never show its output
-                raise ModelError(f"the model sign-in command failed ({type(e).__name__}); run it by hand to see why") from None
-        return _key["value"]
-
-
-def _stream(messages, max_tokens, temperature, effort, limit):
-    """One request, streamed, so a long think never trips an idle timeout."""
-    m = CFG["model"]
-    body = dict(model=m["name"], messages=messages, max_tokens=max_tokens, temperature=temperature,
-                stream=True, stream_options={"include_usage": True})
-    if effort:
-        body["reasoning_effort"] = effort
-    headers = {**m["headers"], "Authorization": f"Bearer {_token()}"}
-    text, usage, finish, began, heard = [], {}, None, time.time(), 0
-    # 150 s is the longest silence allowed between chunks, not the length of the reply
-    with requests.post(m["base_url"] + "/chat/completions", json=body, headers=headers,
-                       stream=True, timeout=(20, 150)) as r:
-        if r.status_code != 200:
-            if r.status_code == 401:
-                _key["until"] = 0
-            raise ModelError(f"HTTP {r.status_code}: {r.text[:300]}")
-        r.encoding = "utf-8"
-        for line in r.iter_lines(decode_unicode=True):
-            if time.time() - began > limit:  # keep-alive lines can otherwise hold a dead request open all night
-                late = ModelError(f"no finished reply after {limit} s")
-                late.usage = {"completion_tokens": round(heard / 2.9)}  # it was still paid for; measured, 2.9 characters make a token
-                raise late
-            if not line or not line.startswith("data:") or line.strip() == "data: [DONE]":
-                continue
-            event = json.loads(line[5:])
-            if event.get("error"):
-                raise ModelError(str(event["error"])[:300])
-            usage = event.get("usage") or usage
-            for choice in event.get("choices") or []:
-                said = choice.get("delta") or {}
-                heard += len(said.get("content") or "") + len(said.get("reasoning_content") or "")
-                text.append(said.get("content") or "")
-                finish = choice.get("finish_reason") or finish
-    return "".join(text).strip(), usage, finish
+    return backends.llm().token()
 
 
 def down(error):
     """Is it the provider and not this film? Asked after a failure, because stages turn a dead line into "no usable take"."""
-    if not isinstance(error, ModelError) or isinstance(error, BudgetSpent):
+    if not isinstance(error, ModelError) or isinstance(error, (BudgetSpent, Offline)):
         return False
+    b = backends.llm()
     try:
-        usage = _stream([{"role": "user", "content": "Say OK."}], 1000, 0, "none", 60)[1]
+        usage = b.complete("probe", [{"role": "user", "content": "Say OK."}], 1000, 0, "none", 60, _token())[1]
         ledger.add("probe", usage, 0)
         return False
-    except (requests.RequestException, ModelError, ValueError):
+    except Offline:
+        return False
+    except (requests.RequestException, ModelError, ValueError, backends.ConfigError):
         return True
 
 
@@ -179,11 +148,16 @@ def serious(error):
 
 
 def used_up():
-    """Which limit of the plan is reached and until when, or "". The meter is free; a reply that costs real money is noticed too, but only after it did."""
+    """Which limit of the plan is reached and until when, or "". Only a backend with usage_meter has a meter (OpenCode's, free to ask).
+    A reply that costs real money is noticed too, but only after it did."""
     try:
-        r = requests.get(CFG["model"]["base_url"] + "/usage", headers={**CFG["model"]["headers"], "Authorization": f"Bearer {_token()}"}, timeout=30)
+        s = backends.spec("llm")
+        if not s.get("usage_meter"):
+            return ""
+        b = backends.llm()
+        r = requests.get(b.base_url + "/usage", headers=b.auth(_token()), timeout=30)
         full = [(datetime.fromisoformat(m["resetsAt"]).astimezone(), name) for name, m in r.json()["usage"].items() if m["status"] != "ok"]
-    except (requests.RequestException, ModelError, ValueError, KeyError, TypeError, AttributeError):
+    except (requests.RequestException, ModelError, ValueError, KeyError, TypeError, AttributeError, backends.ConfigError):
         return ""
     if not full:
         return ""
@@ -192,7 +166,8 @@ def used_up():
 
 
 def ask(stage, prompt, system="", images=(), max_tokens=32000, temperature=0.6, effort=None, tries=4, limit=900):
-    """Return the model's reply text. Retries hiccups; raises ModelError only when all tries fail."""
+    """Return the model's reply text. With images it goes to the vision backend, else to the text one.
+    Retries hiccups; raises ModelError only when all tries fail, at once when the backend cannot answer here (Offline)."""
     content = prompt
     if images:
         content = [{"type": "text", "text": prompt}]
@@ -201,24 +176,26 @@ def ask(stage, prompt, system="", images=(), max_tokens=32000, temperature=0.6, 
             data = base64.b64encode(Path(p).read_bytes()).decode()
             content.append({"type": "image_url", "image_url": {"url": f"data:image/{kind};base64,{data}"}})
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
+    b = backends.vision() if images else backends.llm()
+    tries = int(getattr(b, "retries", None) or tries)
     error, attempt, asked = None, 0, time.time()
     while attempt < tries:
         attempt += 1
         start = time.time()
         try:
-            with _slots:
+            with slots(b):
                 ledger.check()  # asked after the queue: the money may have run out while this call waited
-                text, usage, finish = _stream(messages, max_tokens, temperature, effort, limit)
-        except BudgetSpent:
+                text, usage, finish = b.complete(stage, messages, max_tokens, temperature, effort, limit, b.token())
+        except (BudgetSpent, Offline, backends.ConfigError):
             raise
         except (requests.RequestException, ModelError, ValueError) as e:
             error = e
             if getattr(e, "usage", None):
                 ledger.add(stage, e.usage, time.time() - start)
-            if "HTTP 429" in str(e) and time.time() - asked < 900:  # busy is not broken: the plan allows 20 calls at once, so wait for a turn
+            if "HTTP 429" in str(e) and time.time() - asked < 900:  # busy is not broken: wait for a turn
                 attempt -= 1
                 time.sleep(random.uniform(4, 15))
-            else:
+            elif attempt < tries:
                 time.sleep(min(60, 2 * 2 ** attempt))
             continue
         ledger.add(stage, usage, time.time() - start)
@@ -227,6 +204,11 @@ def ask(stage, prompt, system="", images=(), max_tokens=32000, temperature=0.6, 
         error = ModelError(f"empty or cut-off reply ({finish})")
         max_tokens = min(64000, max_tokens * 2)
     raise ModelError(f"{stage}: {error}")
+
+
+def look(stage, prompt, images, **kw):
+    """ask() with pictures: the critic. Goes to backends.vision; when that is none it raises Offline at once."""
+    return ask(stage, prompt, images=images, **kw)
 
 
 def _parse(text):
@@ -248,7 +230,8 @@ def many(v):
 
 
 def ask_json(stage, prompt, check=None, rows=False, **kw):
-    """ask() for data. `check(value)` may raise ValueError; the message goes back to the model once or twice. `rows`: a list is wanted, also when it has one row."""
+    """ask() for data. `check(value)` may raise ValueError; the message goes back to the model once or twice. `rows`: a list is wanted, also when it has one row.
+    With images=... it is a look() and goes to the vision backend."""
     note = ""
     for _ in range(3):
         reply = ask(stage, prompt + "\n\nReply with JSON only." + note, **kw)

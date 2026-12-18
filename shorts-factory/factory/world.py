@@ -1,7 +1,8 @@
 """The cutaway world: one painted picture, split by depth into layers, filmed by the camera rig of the cutaway kit.
 
 Used instead of drawings animated in a page when the film's style has the renderer WorldFilm (styles/cutaway-2.5d.json).
-The picture is painted on the Mac (art.world_cmd, Krea2); everything else runs anywhere the kit runs.
+The picture is painted by backends.image (on the owner's machines: Krea2 through ComfyUI) and split by backends.depth;
+everything else runs anywhere the kit runs.
 """
 import hashlib
 import json
@@ -17,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from . import llm, story, voice
+from . import backends, llm, story, voice
 from .film import FPS
 from .llm import CFG, ROOT, ask_json, load, save
 
@@ -127,24 +128,20 @@ JSON: {{"prompt": "the picture, 60 to 200 words, plain English, what is where", 
 
 
 def image(folder, painting, log):
-    """Paints world.png with art.world_cmd, a list in which {prompt}, {negative}, {out}, {seed}, {width} and {height} are filled in.
-    A picture that misses a part the script needs is painted again with the next seed, and the one that misses least is kept."""
-    cmd = conf("world_cmd")
-    if not cmd:
-        raise Elsewhere("the world picture is painted by Krea2 on the Mac: set art.world_cmd in config.json there, then ./sf resume this film")
+    """Paints world.png with backends.image (a command in which {prompt}, {negative}, {out}, {seed}, {width} and {height} are filled in;
+    the older art.world_cmd still works). A picture that misses a part the script needs is painted again with the next seed, and the one that misses least is kept."""
+    painter = backends.image()
+    if painter.use == "none":
+        raise Elsewhere("no painter for the world picture here (Krea2 runs on the Mac or the rig): set backends.image in the settings (docs/BACKENDS.md), then ./sf resume this film")
     out = folder / "world/world.png"
     out.parent.mkdir(exist_ok=True)
     seed = int(conf("world_seed") or int(hashlib.sha1(folder.name.encode()).hexdigest()[:6], 16))
     best = None
     for n in range(max(1, int(conf("world_tries", 2)))):
         part = out.with_name(f"world-{seed + n}.png")
-        fill = dict(prompt=painting["prompt"], negative=painting["negative"], out=str(part), seed=str(seed + n), width="1152", height="2048")
-        args = [str(c) for c in cmd]
-        for key, value in fill.items():
-            args = [a.replace("{" + key + "}", value) for a in args]
-        voice.run(args, timeout=int(conf("world_timeout", 1800)))
+        painter.paint(painting["prompt"], painting["negative"], str(part), str(seed + n), "1152", "2048", timeout=conf("world_timeout"))
         if not part.exists():
-            raise RuntimeError(f"art.world_cmd wrote no picture at {part}")
+            raise RuntimeError(f"the image backend wrote no picture at {part}")
         picture = Image.open(part).convert("RGB")
         if not 1.6 <= picture.height / picture.width <= 1.9 or np.asarray(picture.convert("L")).std() < 8:
             log(f"seed {seed + n} painted no usable tall picture")
@@ -156,7 +153,7 @@ def image(folder, painting, log):
         if not missing:
             break
     if best is None:
-        raise RuntimeError("art.world_cmd painted nothing usable")
+        raise RuntimeError("the image backend painted nothing usable")
     shutil.copyfile(best[0], out)
     return dict(image="world/world.png", seed=best[2], size=list(Image.open(out).size), missing=best[1])
 
@@ -182,8 +179,11 @@ def layers(folder, style, log):
     """The picture split by depth into bands, far to near, by the kit's build_layers.py."""
     out = folder / "world/layers"
     n = int((style.get("world") or {}).get("layers", 6))
-    kit("build_layers.py", "--image", folder / "world/world.png", "--out", out, "--layers", n, "--device", conf("layers_device", "auto"),
-        *["--no-sign-check"] * (not conf("layers_sign_check")))  # that check knows only the pilot's hand in the top right
+    try:
+        backends.depth().layers(folder / "world/world.png", out, n, conf("layers_device", "auto"),
+                                bool(conf("layers_sign_check")))  # that check knows only the pilot's hand in the top right
+    except backends.Unavailable as e:
+        raise Elsewhere(str(e)) from None
     info = load(out / "layers.json")
     if not info:
         raise RuntimeError(f"build_layers.py wrote no layers.json in {out}")
