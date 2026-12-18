@@ -19,7 +19,10 @@
   "captions": "keyword-bold",
   "callout": "tag+leader",
   "pills": "none",
-  "caption_bottom_px": 232
+  "caption_bottom_px": 232,
+  "caption_mode": "chunk",
+  "caption_chunk_y": 0.7,
+  "caption_chunk_size": 96
  },
  "motion": {
   "grammar": [

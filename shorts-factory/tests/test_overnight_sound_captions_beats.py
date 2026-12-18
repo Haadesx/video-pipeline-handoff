@@ -64,3 +64,69 @@ def test_true_peak_limit_holds_ceiling():
     x = speechy(3.0) * 1.5
     y = sound.true_peak_limit(x, -2.0)
     assert sound.measure(y)["true_peak"] <= -1.8
+
+
+# ---------------------------------------------------------------- caption chunks
+
+def _e2w():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("e2w", ROOT / "cutaway-kit/tools/episode_to_world.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _words(text, pace=0.32, pause=0.4):
+    out, t = [], 0.1
+    for w in text.split():
+        out.append(dict(text=w, start=round(t, 3), end=round(t + pace * 0.9, 3)))
+        t += pace + (pause if w[-1] in ".?!" else 0)
+    return out
+
+
+def test_chunks_are_two_to_four_words_and_never_flash():
+    e = _e2w()
+    words = _words("Your fridge can't make cold. Nothing can. It can only grab heat from your milk and carry it somewhere else. "
+                   "So if you leave the door open to cool your kitchen, your kitchen gets warmer.")
+    words[5]["end"] = words[5]["start"] + 0.1  # a word said fast
+    chunks = e.caption_chunks(words, e.pick_keywords(words))
+    assert [w for c in chunks for w in c["words"]] == [w["text"] for w in words]
+    assert all(c["end"] - c["start"] >= 0.35 - 1e-9 for c in chunks)
+    assert all(1 <= len(c["words"]) <= 5 for c in chunks)
+    assert sum(len(c["words"]) in (2, 3, 4) for c in chunks) >= 0.8 * len(chunks)
+    weak = {"a", "the", "of", "and", "your"}
+    assert not any(c["words"][-1].lower().strip(",.") in weak for c in chunks[:-1])
+    for c, n in zip(chunks, chunks[1:]):
+        assert c["end"] <= n["start"] + 1e-9  # one chunk on screen at a time
+
+
+def test_one_keyword_per_sentence_prefers_plan_keywords():
+    e = _e2w()
+    words = _words("The liquid boils at minus twenty-six. Boiling soaks up heat from your milk.")
+    keys = e.pick_keywords(words)
+    assert len(keys) == 2
+    assert e.pick_keywords(words, prefer=["heat"]) >= {[w["text"] for w in words].index("heat")}
+
+
+def test_episode_to_world_emits_chunk_mode_and_keeps_line_mode(tmp_path):
+    ep = tmp_path / "ep"
+    ep.mkdir()
+    clock = [dict(start=0.0, dur=3.0, end_of_speech=2.6, words=[dict(text=w, start=0.1 + 0.3 * i) for i, w in enumerate("Your fridge can't make cold. Nothing can.".split())]),
+             dict(start=3.0, dur=3.0, end_of_speech=2.7, words=[dict(text=w, start=0.1 + 0.3 * i) for i, w in enumerate("It only moves heat out the back.".split())])]
+    (ep / "clock.json").write_text(json.dumps(dict(scenes=clock, beats=[])))
+    shot = lambda i: dict(id=f"s{i}", camera=dict(keys=[dict(t=0, cx=500, cy=900, z=1.5), dict(t="end", cx=520, cy=920, z=1.7)]), callouts=[], fx=[])
+    plan = dict(version=1, set=dict(width=1152, height=2048, layers=[dict(id="L0", depth=0.5, src="x.png")]), anchors={}, shots=[shot(1), shot(2)],
+                keywords=["heat"])
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    tool = ROOT / "cutaway-kit/tools/episode_to_world.py"
+    style = ROOT / "styles/cutaway-2.5d.json"
+    for flag, mode in (([], "chunk"), (["--captions", "line"], "line")):
+        subprocess.run([sys.executable, tool, ep, tmp_path / "plan.json", tmp_path / "w.json", "--public", tmp_path / "pub", "--style", style, *flag], check=True, capture_output=True)
+        w = json.loads((tmp_path / "w.json").read_text())
+        assert w["captions"]["mode"] == mode and "keywords" not in w
+        if mode == "chunk":
+            assert w["captions"]["y"] == round(1920 * 0.70)
+            lit = [c["words"][c["key"]] for c in w["captions"]["chunks"] if c["key"] >= 0]
+            assert "heat" in lit and len(lit) == 3
+        else:
+            assert "chunks" not in w["captions"]

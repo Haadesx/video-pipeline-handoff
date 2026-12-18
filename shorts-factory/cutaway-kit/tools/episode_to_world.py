@@ -10,7 +10,10 @@ to clock scene i. This fills:
   - audio.narration      <- narration.wav copied to public/episodes/<slug>/narration.wav
   - shot.sfx             <- sfx.json cues (global s) moved into their shot, names mapped
                             to kit SfxKinds; unknown names are dropped and listed
-  - captions             <- style file (caption_bottom_px, accent, keyword-bold emphasis)
+  - captions             <- style file (caption_bottom_px, accent, keyword-bold emphasis); with
+                            `--captions chunk` (or style type.caption_mode "chunk") the captions are
+                            2-4 word chunks with one keyword per sentence in the accent colour, ~70 %
+                            down the frame (see caption_chunks / pick_keywords below)
 
 Plan conveniences, all resolved here so the renderer sees plain numbers:
   - any `at` / `out` / camera key `t` may be "w:<word>" (first spoken word in the
@@ -30,7 +33,7 @@ Plan conveniences, all resolved here so the renderer sees plain numbers:
   - keys starting with "_" are notes and are dropped
 
 usage: python3 tools/episode_to_world.py EPISODE_DIR WORLD_PLAN.json OUT_WORLD.json
-           [--style ../styles/cutaway-2.5d.json] [--public public/] [--slug NAME]
+           [--style ../styles/cutaway-2.5d.json] [--public public/] [--slug NAME] [--captions line|chunk]
 """
 import json, os, re, shutil, sys
 
@@ -138,6 +141,130 @@ def auto_layers(world, pub):
     world["set"].pop("layersJson", None)
 
 
+# ---------------------------------------------------------------- caption chunks
+# The references (Battle Physics, NoMargin) show 2-4 words at a time, bold white with a dark outline, one keyword
+# of the sentence in yellow, about 70 % down the frame. These rules are ours, tuned to those reels.
+CHUNK_MIN_S = 0.35  # a chunk shorter than this cannot be read; it joins a neighbour
+CHUNK_MAX_WORDS = 4
+STOP = set("""a an the and or but so if as at by for from in into of off on onto out over to up with without
+is are was were be been being am do does did done has have had having can can't could will would shall should may might must
+i you he she it we they me him her us them my your his its our their this that these those there here then than
+what which who whom whose when where why how not no nor too very just only also even still yet ever again
+it's that's there's here's you're they're we're i'm don't doesn't didn't won't isn't aren't wasn't weren't
+some any all each every both either neither one more most much many such own same other""".split())
+
+
+WEAK = set("a an the of to in on at for with from by into onto and or but so as that your my his her its our their this these is are was were be can will it's".split())
+
+
+def split_clause(texts, max_words=CHUNK_MAX_WORDS):
+    """Cut a clause into groups of 2-4 words where a speaker would: never after "a", "the", "of", "and" and the like,
+    best in threes, a lone word only when the clause is one word. Returns group sizes."""
+    n = len(texts)
+    if n <= max_words:
+        return [n]
+    size_cost = {1: 10.0, 2: 1.0, 3: 0.0, 4: 0.6}
+    best = [0.0] + [float("inf")] * n
+    back = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for k in range(1, max_words + 1):
+            i = j - k
+            if i < 0:
+                break
+            group = texts[i:j]
+            cost = best[i] + size_cost[k] + (3.0 if j < n and _bare(group[-1]) in WEAK else 0.0) + (2.0 if len(" ".join(group)) > 22 else 0.0)
+            if cost < best[j]:
+                best[j], back[j] = cost, i
+    sizes, j = [], n
+    while j > 0:
+        sizes.append(j - back[j])
+        j = back[j]
+    return sizes[::-1]
+
+
+def _bare(text):
+    return re.sub(r"[^\w'-]", "", text).strip("'-").lower()
+
+
+def pick_keywords(words, prefer=(), tags=()):
+    """One keyword per sentence: the index (into `words`) of its most important word. A word in `prefer` (the plan's
+    keywords) wins, then the longest content word (adverbs in -ly count less; a word of a callout tag counts a little more).
+    Returns a set of indices."""
+    prefer = {_bare(w) for w in prefer}
+    tags = {_bare(t) for t in tags}
+    picked, sentence = set(), []
+    for i, w in enumerate(words):
+        sentence.append(i)
+        if re.search(r"[.!?]['\")]*$", w["text"]) or i == len(words) - 1:
+            best, score = None, -1e9
+            for j in sentence:
+                b = _bare(words[j]["text"])
+                if not b or b in STOP or len(b) < 3:
+                    continue
+                sc = len(b) - (3 if b.endswith("ly") else 0) + (100 if b in prefer else 0) + (4 if b in tags else 0)
+                if sc > score:
+                    best, score = j, sc
+            if best is not None:
+                picked.add(best)
+            sentence = []
+    return picked
+
+
+def caption_chunks(words, keywords=frozenset(), min_s=CHUNK_MIN_S, max_words=CHUNK_MAX_WORDS):
+    """Words (global start/end) -> [{start, end, words: [text], key: index in the chunk or -1}].
+    Breaks after punctuation, splits each clause into groups of 2-4 words where a speaker would (split_clause),
+    holds a chunk until the next starts when the pause is short, and merges any chunk that would
+    show for less than `min_s` seconds into its shorter neighbour."""
+    clauses, part = [], []
+    for i, w in enumerate(words):
+        part.append(i)
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        if re.search(r"[.,!?;:\u2014\u2026]['\")]*$", w["text"]) or (nxt and nxt["start"] - w["end"] > 0.45):
+            clauses.append(part)
+            part = []
+    if part:
+        clauses.append(part)
+    groups = []
+    for c in clauses:
+        at = 0
+        for size in split_clause([words[i]["text"] for i in c], max_words):
+            groups.append(c[at:at + size])
+            at += size
+    chunks = []
+    for g in groups:
+        chunks.append(dict(idx=g, start=words[g[0]]["start"], end=words[g[-1]]["end"]))
+    for a, b in zip(chunks, chunks[1:]):
+        if b["start"] - a["end"] < 0.5:
+            a["end"] = b["start"]
+        else:
+            a["end"] = a["end"] + 0.25
+    if chunks:
+        chunks[-1]["end"] += 0.25
+    i = 0
+    while len(chunks) > 1 and i < len(chunks):
+        c = chunks[i]
+        if c["end"] - c["start"] >= min_s:
+            i += 1
+            continue
+        left = chunks[i - 1] if i > 0 else None
+        right = chunks[i + 1] if i + 1 < len(chunks) else None
+        into = left if right is None or (left is not None and len(left["idx"]) <= len(right["idx"])) else right
+        if into is left:
+            left["idx"] += c["idx"]
+            left["end"] = c["end"]
+        else:
+            right["idx"] = c["idx"] + right["idx"]
+            right["start"] = c["start"]
+        chunks.pop(i)
+        i = max(0, i - 1)
+    out = []
+    for c in chunks:
+        keys = [j for j, w in enumerate(c["idx"]) if w in keywords]
+        out.append(dict(start=round(c["start"], 3), end=round(c["end"], 3), words=[words[w]["text"] for w in c["idx"]],
+                        key=keys[0] if keys else -1))
+    return out
+
+
 def main():
     pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and not sys.argv[i - 1].startswith("--")]
     if len(pos) != 3:
@@ -222,7 +349,18 @@ def main():
     accent = pal.get("accent", "#ffd84d")
     cap["accent"] = accent
     world.setdefault("style", {})["accent"] = accent
-    if typ.get("captions") == "keyword-bold":
+    prefer = list(world.pop("keywords", [])) + list(cap.pop("keywords", [])) + [k for s in world["shots"] for k in s.pop("keywords", [])]
+    mode = arg("--captions", cap.get("mode", typ.get("caption_mode", "line")))
+    if mode not in ("line", "chunk"):
+        raise SystemExit(f"--captions is line or chunk, not {mode!r}")
+    cap["mode"] = mode
+    if mode == "chunk":
+        tags = [t for s in world["shots"] for c in s.get("callouts", []) for t in c["text"].split()]
+        cap["y"] = round(H * typ.get("caption_chunk_y", 0.70))
+        cap["size"] = (plan.get("captions") or {}).get("size", typ.get("caption_chunk_size", 96))
+        cap["chunks"] = caption_chunks(words, pick_keywords(words, prefer, tags))
+        cap.pop("emphasis", None)
+    elif typ.get("captions") == "keyword-bold":
         spoken = {norm(w["text"]).upper() for w in words}
         from_tags = {norm(t).upper() for s in world["shots"] for c in s.get("callouts", []) for t in c["text"].split()}
         cap["emphasis"] = sorted(({e.upper() for e in cap.get("emphasis", [])} | from_tags) & spoken - {"A", "THE", "AND", "OF", "YOUR", "IN", "TO", "IS"})

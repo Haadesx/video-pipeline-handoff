@@ -66,7 +66,12 @@ export type Shot = {
 };
 
 export type Word = {text: string; start: number; end: number}; // global seconds (whisper)
+export type CaptionChunk = {start: number; end: number; words: string[]; key?: number}; // key: index of the keyword in words, -1 none
+
 export type CaptionStyle = {
+  mode?: 'line' | 'chunk'; // line (default): <= maxWords with the spoken word lit; chunk: 2-4 words, one keyword lit
+  chunks?: CaptionChunk[]; // chunk mode, written by tools/episode_to_world.py; computed from words when absent
+  keywords?: string[]; // chunk mode without chunks: words to light (else the longest content word of each sentence)
   font?: string;
   size?: number;
   y?: number; // centre line, screen px
