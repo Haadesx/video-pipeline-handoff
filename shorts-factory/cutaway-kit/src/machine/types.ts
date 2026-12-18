@@ -261,6 +261,7 @@ export type MachineScene = {
     shadows?: boolean;
     softShadows?: boolean; // PCF soft shadows (default true); false = plain PCF, cheaper
     shadowMinSize?: number; // metres: parts (and meshes) smaller than this cast no shadow (default 0 = all cast)
+    lensGuard?: {margin?: number; maxRadius?: number; thin?: number; push?: boolean} | false; // camera collision: hide small props in the line of sight, pull the camera past large solid parts (default on)
     bloom?: {strength?: number; radius?: number; threshold?: number}; // post bloom on bright/emissive pixels
   };
 };

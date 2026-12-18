@@ -77,6 +77,7 @@ const Stage: React.FC<{scene: MachineScene; t: number; pose: CamPose; fg: FgFram
   world.update(t);
   fgl.update(scene, fg);
   applyPose(camera as THREE.PerspectiveCamera, pose);
+  lensGuard(world.root, camera as THREE.PerspectiveCamera, pose.target, scene.render?.lensGuard);
 
   return (
     <>
@@ -85,6 +86,84 @@ const Stage: React.FC<{scene: MachineScene; t: number; pose: CamPose; fg: FgFram
       <primitive object={fgl.points} />
     </>
   );
+};
+
+// ---------------------------------------------------------------- lens guard
+// Measured: ~0.5 s of one-colour frames in the fridge film, where the planned camera path ran through a jar lid
+// or behind a cabinet wall. Game-engine camera collision: look along the line of sight (camera -> target).
+// A small prop in the way, or one the lens is inside of, is hidden for that frame; a large solid part in the
+// way pulls the camera forward to just past it. Cut-open (clipped) and see-through parts are ignored.
+// Pure function of the pose and t, so renders stay deterministic.
+const _c = new THREE.Vector3();
+const _d = new THREE.Vector3();
+const _ray = new THREE.Raycaster();
+const _inv = new THREE.Matrix4();
+type Guard = {margin?: number; maxRadius?: number; thin?: number; push?: boolean} | false | undefined;
+const solid = (m: THREE.Mesh) => {
+  const mats = Array.isArray(m.material) ? m.material : [m.material];
+  return mats.every((x) => x && !x.transparent && !(x.clippingPlanes && x.clippingPlanes.length) && (x.opacity ?? 1) >= 0.99);
+};
+const lensGuard = (root: THREE.Object3D, cam: THREE.PerspectiveCamera, target: THREE.Vector3, opt: Guard) => {
+  if (opt === false) return;
+  const margin = opt?.margin ?? 0.05;
+  const maxR = opt?.maxRadius ?? 0.35;
+  const thin = opt?.thin ?? 0.15;
+  root.updateMatrixWorld(true);
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.geometry) return;
+    if (m.userData.lensHidden) {
+      m.visible = true;
+      m.userData.lensHidden = false;
+    }
+    if (m.visible) meshes.push(m);
+  });
+  const radius = (m: THREE.Mesh) => {
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    return m.geometry.boundingSphere!.radius * m.matrixWorld.getMaxScaleOnAxis();
+  };
+  const hide = (m: THREE.Mesh) => {
+    m.visible = false;
+    m.userData.lensHidden = true;
+  };
+  // 1. small props touching the lens
+  for (const m of meshes) {
+    const r = radius(m);
+    if (r > maxR) continue;
+    _c.copy(m.geometry.boundingSphere!.center).applyMatrix4(m.matrixWorld);
+    if (_c.distanceTo(cam.position) < r + cam.near + margin) hide(m);
+  }
+  // 1b. thin parts (doors, panels, shelves, walls) the lens is inside of: their box, in their own frame
+  for (const m of meshes) {
+    if (!m.visible) continue;
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    const bb = m.geometry.boundingBox!;
+    const sc = new THREE.Vector3().setFromMatrixScale(m.matrixWorld);
+    const sz = bb.getSize(new THREE.Vector3()).multiply(sc);
+    if (Math.min(sz.x, sz.y, sz.z) > thin) continue;
+    _c.copy(cam.position).applyMatrix4(_inv.copy(m.matrixWorld).invert());
+    const pad = (cam.near + margin) / Math.max(1e-6, Math.min(sc.x, sc.y, sc.z));
+    if (_c.x > bb.min.x - pad && _c.x < bb.max.x + pad && _c.y > bb.min.y - pad && _c.y < bb.max.y + pad && _c.z > bb.min.z - pad && _c.z < bb.max.z + pad) hide(m);
+  }
+  // 2. anything solid between the lens and the target
+  const dist = _d.subVectors(target, cam.position).length();
+  if (dist < 1e-4) return;
+  _ray.set(cam.position, _d.normalize());
+  _ray.near = 0;
+  _ray.far = dist * 0.85;
+  const hits = _ray.intersectObjects(meshes.filter((m) => m.visible), false);
+  let pushTo = 0;
+  for (const h of hits) {
+    const m = h.object as THREE.Mesh;
+    if (!solid(m)) continue;
+    if (radius(m) <= maxR) hide(m);
+    else if (opt?.push !== false && !pushTo) pushTo = h.distance;
+  }
+  if (pushTo) {
+    cam.position.addScaledVector(_d, Math.min(pushTo + margin, dist * 0.85));
+    cam.updateMatrixWorld(true);
+  }
 };
 
 // ---------------------------------------------------------------- colour grade (CSS on the 3D layer only)
