@@ -1,0 +1,29 @@
+{
+ "title": "Your fridge can't make cold",
+ "shots": [
+  {"say": "Your fridge can't make cold. Nothing can.", "tone": "hook",
+   "show": "Extreme close-up of a frosty milk carton on a fridge shelf; the camera pulls back through the open fridge as faint warm glow drifts off the carton.", "facts": ["F1"]},
+  {"say": "It can only grab heat from your milk and carry it somewhere else.", "tone": "normal",
+   "show": "A soft orange heat glow lifts off the milk carton and drifts toward the back wall of the fridge.", "facts": ["F1"]},
+  {"say": "Hidden near the freezer, a thin pipe carries a special liquid.", "tone": "normal",
+   "show": "The back panel of the freezer slides away, revealing a thin coiled pipe with a cold blue liquid creeping through it.", "facts": ["F2", "F5"]},
+  {"say": "Here's the strange part. In many fridges, that liquid boils at minus twenty-six Celsius, colder than your freezer.", "tone": "reveal",
+   "show": "Inside the coiled pipe, the blue liquid erupts into tiny bubbles while a frosty freezer shelf sits beside it.", "facts": ["F3", "F4"]},
+  {"say": "Boiling soaks up heat, so as it boils, it pulls the warmth out of your milk.", "tone": "normal",
+   "show": "Orange heat from the milk carton streams into the bubbling pipe; the bubbles grow as the carton frosts over.", "facts": ["F5"]},
+  {"say": "Now it's a gas, loaded with that heat. A pump squeezes it, and squeezing makes it hot.", "tone": "normal",
+   "show": "The gas rushes down the pipe into a squat black pump at the bottom; a piston crushes it and the gas glows red-hot.", "facts": ["F6"]},
+  {"say": "It ends up hotter than your kitchen, so the heat spills out through coils on the outside.", "tone": "normal",
+   "show": "Red-hot gas snakes through the zigzag coils on the outside of the fridge, and heat ripples pour off them into the kitchen air.", "facts": ["F7"]},
+  {"say": "Ever touched the back of your fridge? It's usually warm. That's your milk's heat, leaving.", "tone": "reveal",
+   "show": "A hand presses the back of the fridge; warm glow rises around the fingers from the coils behind.", "facts": ["F8"]},
+  {"say": "Cooled off, the gas turns back into a liquid.", "tone": "normal",
+   "show": "At the end of the coils the red glow fades and the gas condenses into drops of liquid that fill the pipe.", "facts": ["F7"]},
+  {"say": "It squeezes through a tiny valve, the pressure drops, and it's freezing cold again.", "tone": "normal",
+   "show": "The liquid forces through a pinhole-thin valve and comes out frosty blue, frost spreading on the pipe behind it.", "facts": ["F9"]},
+  {"say": "Back near the freezer, it boils again, and the loop starts over.", "tone": "normal",
+   "show": "The cold liquid returns to the coiled pipe by the freezer and starts bubbling; the whole loop lights up once, around the fridge.", "facts": ["F2", "F11"]},
+  {"say": "So if you leave the door open to cool your kitchen, your kitchen gets warmer.", "tone": "reveal",
+   "show": "The fridge door swings open in a kitchen; cold air spills out the front while bigger waves of heat pour off the coils at the back and fill the room.", "facts": ["F10"]}
+ ]
+}

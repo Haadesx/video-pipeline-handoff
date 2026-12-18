@@ -1,0 +1,885 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 2.5,
+   "end_of_speech": 2.171,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.065
+    },
+    {
+     "text": "fridge",
+     "start": 0.204
+    },
+    {
+     "text": "can't",
+     "start": 0.541
+    },
+    {
+     "text": "make",
+     "start": 0.785
+    },
+    {
+     "text": "cold.",
+     "start": 0.971
+    },
+    {
+     "text": "Nothing",
+     "start": 1.47
+    },
+    {
+     "text": "can.",
+     "start": 1.83
+    }
+   ]
+  },
+  {
+   "start": 2.5,
+   "dur": 3.4333,
+   "end_of_speech": 3.123,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.19
+    },
+    {
+     "text": "can",
+     "start": 0.318
+    },
+    {
+     "text": "only",
+     "start": 0.492
+    },
+    {
+     "text": "grab",
+     "start": 0.712
+    },
+    {
+     "text": "heat",
+     "start": 1.037
+    },
+    {
+     "text": "from",
+     "start": 1.246
+    },
+    {
+     "text": "your",
+     "start": 1.409
+    },
+    {
+     "text": "milk",
+     "start": 1.525
+    },
+    {
+     "text": "and",
+     "start": 1.769
+    },
+    {
+     "text": "carry",
+     "start": 1.908
+    },
+    {
+     "text": "it",
+     "start": 2.222
+    },
+    {
+     "text": "somewhere",
+     "start": 2.349
+    },
+    {
+     "text": "else.",
+     "start": 2.825
+    }
+   ]
+  },
+  {
+   "start": 5.9333,
+   "dur": 3.8667,
+   "end_of_speech": 3.546,
+   "words": [
+    {
+     "text": "Hidden",
+     "start": 0.2
+    },
+    {
+     "text": "near",
+     "start": 0.443
+    },
+    {
+     "text": "the",
+     "start": 0.652
+    },
+    {
+     "text": "freezer,",
+     "start": 0.768
+    },
+    {
+     "text": "a",
+     "start": 1.483
+    },
+    {
+     "text": "thin",
+     "start": 1.697
+    },
+    {
+     "text": "pipe",
+     "start": 1.941
+    },
+    {
+     "text": "carries",
+     "start": 2.289
+    },
+    {
+     "text": "a",
+     "start": 2.603
+    },
+    {
+     "text": "special",
+     "start": 2.707
+    },
+    {
+     "text": "liquid.",
+     "start": 3.206
+    }
+   ]
+  },
+  {
+   "start": 9.8,
+   "dur": 7.5333,
+   "end_of_speech": 7.223,
+   "words": [
+    {
+     "text": "Here's",
+     "start": 0.492
+    },
+    {
+     "text": "the",
+     "start": 0.817
+    },
+    {
+     "text": "strange",
+     "start": 0.933
+    },
+    {
+     "text": "part.",
+     "start": 1.398
+    },
+    {
+     "text": "In",
+     "start": 2.035
+    },
+    {
+     "text": "many",
+     "start": 2.186
+    },
+    {
+     "text": "fridges,",
+     "start": 2.442
+    },
+    {
+     "text": "that",
+     "start": 3.185
+    },
+    {
+     "text": "liquid",
+     "start": 3.347
+    },
+    {
+     "text": "boils",
+     "start": 3.719
+    },
+    {
+     "text": "at",
+     "start": 4.113
+    },
+    {
+     "text": "minus",
+     "start": 4.218
+    },
+    {
+     "text": "twenty-six",
+     "start": 4.647
+    },
+    {
+     "text": "Celsius,",
+     "start": 5.298
+    },
+    {
+     "text": "colder",
+     "start": 6.122
+    },
+    {
+     "text": "than",
+     "start": 6.493
+    },
+    {
+     "text": "your",
+     "start": 6.644
+    },
+    {
+     "text": "freezer.",
+     "start": 6.784
+    }
+   ]
+  },
+  {
+   "start": 17.3333,
+   "dur": 4.8667,
+   "end_of_speech": 4.544,
+   "words": [
+    {
+     "text": "Boiling",
+     "start": 0.177
+    },
+    {
+     "text": "soaks",
+     "start": 0.63
+    },
+    {
+     "text": "up",
+     "start": 1.036
+    },
+    {
+     "text": "heat,",
+     "start": 1.21
+    },
+    {
+     "text": "so",
+     "start": 1.814
+    },
+    {
+     "text": "as",
+     "start": 1.988
+    },
+    {
+     "text": "it",
+     "start": 2.104
+    },
+    {
+     "text": "boils,",
+     "start": 2.244
+    },
+    {
+     "text": "it",
+     "start": 2.905
+    },
+    {
+     "text": "pulls",
+     "start": 3.033
+    },
+    {
+     "text": "the",
+     "start": 3.312
+    },
+    {
+     "text": "warmth",
+     "start": 3.439
+    },
+    {
+     "text": "out",
+     "start": 3.811
+    },
+    {
+     "text": "of",
+     "start": 3.939
+    },
+    {
+     "text": "your",
+     "start": 4.043
+    },
+    {
+     "text": "milk.",
+     "start": 4.206
+    }
+   ]
+  },
+  {
+   "start": 22.2,
+   "dur": 5.9,
+   "end_of_speech": 5.575,
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.186
+    },
+    {
+     "text": "it's",
+     "start": 0.418
+    },
+    {
+     "text": "a",
+     "start": 0.566
+    },
+    {
+     "text": "gas,",
+     "start": 0.639
+    },
+    {
+     "text": "loaded",
+     "start": 1.405
+    },
+    {
+     "text": "with",
+     "start": 1.8
+    },
+    {
+     "text": "that",
+     "start": 1.986
+    },
+    {
+     "text": "heat.",
+     "start": 2.195
+    },
+    {
+     "text": "A",
+     "start": 2.902
+    },
+    {
+     "text": "pump",
+     "start": 3.03
+    },
+    {
+     "text": "squeezes",
+     "start": 3.32
+    },
+    {
+     "text": "it,",
+     "start": 3.831
+    },
+    {
+     "text": "and",
+     "start": 4.307
+    },
+    {
+     "text": "squeezing",
+     "start": 4.47
+    },
+    {
+     "text": "makes",
+     "start": 4.992
+    },
+    {
+     "text": "it",
+     "start": 5.224
+    },
+    {
+     "text": "hot.",
+     "start": 5.34
+    }
+   ]
+  },
+  {
+   "start": 28.1,
+   "dur": 4.7,
+   "end_of_speech": 4.388,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.201
+    },
+    {
+     "text": "ends",
+     "start": 0.375
+    },
+    {
+     "text": "up",
+     "start": 0.642
+    },
+    {
+     "text": "hotter",
+     "start": 0.793
+    },
+    {
+     "text": "than",
+     "start": 1.118
+    },
+    {
+     "text": "your",
+     "start": 1.257
+    },
+    {
+     "text": "kitchen,",
+     "start": 1.396
+    },
+    {
+     "text": "so",
+     "start": 2.151
+    },
+    {
+     "text": "the",
+     "start": 2.325
+    },
+    {
+     "text": "heat",
+     "start": 2.418
+    },
+    {
+     "text": "spills",
+     "start": 2.65
+    },
+    {
+     "text": "out",
+     "start": 3.01
+    },
+    {
+     "text": "through",
+     "start": 3.149
+    },
+    {
+     "text": "coils",
+     "start": 3.347
+    },
+    {
+     "text": "on",
+     "start": 3.684
+    },
+    {
+     "text": "the",
+     "start": 3.788
+    },
+    {
+     "text": "outside.",
+     "start": 3.927
+    }
+   ]
+  },
+  {
+   "start": 32.8,
+   "dur": 5.8667,
+   "end_of_speech": 5.546,
+   "words": [
+    {
+     "text": "Ever",
+     "start": 0.547
+    },
+    {
+     "text": "touched",
+     "start": 0.767
+    },
+    {
+     "text": "the",
+     "start": 1.116
+    },
+    {
+     "text": "back",
+     "start": 1.22
+    },
+    {
+     "text": "of",
+     "start": 1.522
+    },
+    {
+     "text": "your",
+     "start": 1.638
+    },
+    {
+     "text": "fridge?",
+     "start": 1.789
+    },
+    {
+     "text": "It's",
+     "start": 2.548
+    },
+    {
+     "text": "usually",
+     "start": 2.746
+    },
+    {
+     "text": "warm.",
+     "start": 3.222
+    },
+    {
+     "text": "That's",
+     "start": 3.902
+    },
+    {
+     "text": "your",
+     "start": 4.157
+    },
+    {
+     "text": "milk's",
+     "start": 4.32
+    },
+    {
+     "text": "heat,",
+     "start": 4.645
+    },
+    {
+     "text": "leaving.",
+     "start": 5.167
+    }
+   ]
+  },
+  {
+   "start": 38.6667,
+   "dur": 3.3,
+   "end_of_speech": 2.968,
+   "words": [
+    {
+     "text": "Cooled",
+     "start": 0.192
+    },
+    {
+     "text": "off,",
+     "start": 0.715
+    },
+    {
+     "text": "the",
+     "start": 1.202
+    },
+    {
+     "text": "gas",
+     "start": 1.318
+    },
+    {
+     "text": "turns",
+     "start": 1.644
+    },
+    {
+     "text": "back",
+     "start": 2.003
+    },
+    {
+     "text": "into",
+     "start": 2.329
+    },
+    {
+     "text": "a",
+     "start": 2.538
+    },
+    {
+     "text": "liquid.",
+     "start": 2.642
+    }
+   ]
+  },
+  {
+   "start": 41.9667,
+   "dur": 5.2,
+   "end_of_speech": 4.872,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.188
+    },
+    {
+     "text": "squeezes",
+     "start": 0.351
+    },
+    {
+     "text": "through",
+     "start": 0.862
+    },
+    {
+     "text": "a",
+     "start": 1.114
+    },
+    {
+     "text": "tiny",
+     "start": 1.198
+    },
+    {
+     "text": "valve,",
+     "start": 1.5
+    },
+    {
+     "text": "the",
+     "start": 2.22
+    },
+    {
+     "text": "pressure",
+     "start": 2.324
+    },
+    {
+     "text": "drops,",
+     "start": 2.684
+    },
+    {
+     "text": "and",
+     "start": 3.416
+    },
+    {
+     "text": "it's",
+     "start": 3.578
+    },
+    {
+     "text": "freezing",
+     "start": 3.787
+    },
+    {
+     "text": "cold",
+     "start": 4.24
+    },
+    {
+     "text": "again.",
+     "start": 4.53
+    }
+   ]
+  },
+  {
+   "start": 47.1667,
+   "dur": 4.4,
+   "end_of_speech": 4.099,
+   "words": [
+    {
+     "text": "Back",
+     "start": 0.172
+    },
+    {
+     "text": "near",
+     "start": 0.427
+    },
+    {
+     "text": "the",
+     "start": 0.624
+    },
+    {
+     "text": "freezer,",
+     "start": 0.741
+    },
+    {
+     "text": "it",
+     "start": 1.553
+    },
+    {
+     "text": "boils",
+     "start": 1.704
+    },
+    {
+     "text": "again,",
+     "start": 2.122
+    },
+    {
+     "text": "and",
+     "start": 2.83
+    },
+    {
+     "text": "the",
+     "start": 2.981
+    },
+    {
+     "text": "loop",
+     "start": 3.097
+    },
+    {
+     "text": "starts",
+     "start": 3.341
+    },
+    {
+     "text": "over.",
+     "start": 3.852
+    }
+   ]
+  },
+  {
+   "start": 51.5667,
+   "dur": 5.3667,
+   "end_of_speech": 4.147,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.483
+    },
+    {
+     "text": "if",
+     "start": 0.657
+    },
+    {
+     "text": "you",
+     "start": 0.75
+    },
+    {
+     "text": "leave",
+     "start": 0.866
+    },
+    {
+     "text": "the",
+     "start": 1.04
+    },
+    {
+     "text": "door",
+     "start": 1.157
+    },
+    {
+     "text": "open",
+     "start": 1.458
+    },
+    {
+     "text": "to",
+     "start": 1.714
+    },
+    {
+     "text": "cool",
+     "start": 1.818
+    },
+    {
+     "text": "your",
+     "start": 2.085
+    },
+    {
+     "text": "kitchen,",
+     "start": 2.248
+    },
+    {
+     "text": "your",
+     "start": 2.945
+    },
+    {
+     "text": "kitchen",
+     "start": 3.107
+    },
+    {
+     "text": "gets",
+     "start": 3.421
+    },
+    {
+     "text": "warmer.",
+     "start": 3.722
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "engine": "piper",
+  "model": "en_US-joe-medium.onnx",
+  "standin": true,
+  "pace": 1.0,
+  "note": "cloud stand-in; the real films use Qwen3-TTS Vivian on the Mac"
+ },
+ "timing": {
+  "method": "piper phoneme alignments, sequence-matched to words",
+  "not_exact": [
+   {
+    "shot": 2,
+    "sentence": "Hidden near the freezer, a thin pipe carries a special liquid.",
+    "words": "engine, 2 of 11 words between neighbours (a a)"
+   },
+   {
+    "shot": 5,
+    "sentence": "Now it's a gas, loaded with that heat.",
+    "words": "engine, 1 of 8 words between neighbours (a)"
+   },
+   {
+    "shot": 5,
+    "sentence": "A pump squeezes it, and squeezing makes it hot.",
+    "words": "engine, 1 of 9 words between neighbours (A)"
+   },
+   {
+    "shot": 8,
+    "sentence": "Cooled off, the gas turns back into a liquid.",
+    "words": "engine, 1 of 9 words between neighbours (a)"
+   },
+   {
+    "shot": 9,
+    "sentence": "It squeezes through a tiny valve, the pressure drops, and it's freezing cold again.",
+    "words": "engine, 1 of 14 words between neighbours (a)"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 2.5,
+   "scene": 0,
+   "what_to_show": "Hook: close on a frosty milk carton on a fridge shelf, door ajar; the fridge 'can't make cold'."
+  },
+  {
+   "t0": 2.5,
+   "t1": 5.93,
+   "scene": 1,
+   "what_to_show": "A warm orange heat glow lifts off the milk carton and drifts toward the back wall, near the freezer: heat is grabbed and carried away."
+  },
+  {
+   "t0": 5.93,
+   "t1": 9.8,
+   "scene": 1,
+   "what_to_show": "The back panel by the freezer slides away: a thin coiled pipe (the evaporator) with cold blue liquid creeping through it."
+  },
+  {
+   "t0": 9.8,
+   "t1": 13.5,
+   "scene": 3,
+   "what_to_show": "Push into the coiled pipe: the blue liquid starts to bubble and boil inside it."
+  },
+  {
+   "t0": 13.5,
+   "t1": 17.33,
+   "scene": 3,
+   "what_to_show": "Side by side: the boiling liquid at -26 C next to the frosty freezer shelf at -18 C; the liquid is the colder of the two."
+  },
+  {
+   "t0": 17.33,
+   "t1": 19.15,
+   "scene": 3,
+   "what_to_show": "Orange heat streams from the milk into the bubbling pipe; each bubble swells as it soaks up heat."
+  },
+  {
+   "t0": 19.15,
+   "t1": 22.2,
+   "scene": 4,
+   "what_to_show": "The milk carton fades from warm orange to cool blue as its warmth is pulled out into the pipe."
+  },
+  {
+   "t0": 22.2,
+   "t1": 25.1,
+   "scene": 5,
+   "what_to_show": "The liquid is now a gas tinted with the milk's heat; it rushes down the pipe to a squat black compressor at the bottom back."
+  },
+  {
+   "t0": 25.1,
+   "t1": 28.1,
+   "scene": 5,
+   "what_to_show": "Compressor piston squeezes the gas into a small space; the gas heats up and glows red-hot."
+  },
+  {
+   "t0": 28.1,
+   "t1": 32.8,
+   "scene": 6,
+   "what_to_show": "Red-hot gas snakes through the zigzag condenser coils on the outside of the fridge; heat ripples pour off them into the kitchen air."
+  },
+  {
+   "t0": 32.8,
+   "t1": 36.0,
+   "scene": 7,
+   "what_to_show": "A hand touches the back of the running fridge; warm glow rises around the fingers from the coils."
+  },
+  {
+   "t0": 36.0,
+   "t1": 38.67,
+   "scene": 7,
+   "what_to_show": "Pull back: one orange stream of heat runs from the milk, through the pipe and compressor, out of the back coils: the milk's heat leaving."
+  },
+  {
+   "t0": 38.67,
+   "t1": 41.97,
+   "scene": 8,
+   "what_to_show": "At the end of the coils the red glow fades and the gas condenses into drops of liquid that fill the pipe."
+  },
+  {
+   "t0": 41.97,
+   "t1": 44.6,
+   "scene": 9,
+   "what_to_show": "The warm liquid is forced through a pinhole-thin expansion valve (capillary tube)."
+  },
+  {
+   "t0": 44.6,
+   "t1": 47.17,
+   "scene": 9,
+   "what_to_show": "Out of the valve the pressure drops: the liquid comes out frosty blue and frost spreads along the pipe behind it."
+  },
+  {
+   "t0": 47.17,
+   "t1": 51.57,
+   "scene": 10,
+   "what_to_show": "The cold liquid returns to the coiled pipe by the freezer and starts boiling again; the whole loop lights up in order, once around."
+  },
+  {
+   "t0": 51.57,
+   "t1": 56.9334,
+   "scene": 11,
+   "what_to_show": "Wide kitchen: the fridge door hangs open, cold air spills out the front, while bigger waves of heat pour off the back coils and the whole room tints warmer."
+  }
+ ]
+}

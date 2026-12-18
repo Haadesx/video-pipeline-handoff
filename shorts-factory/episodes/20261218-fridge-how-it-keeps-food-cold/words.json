@@ -1,0 +1,21 @@
+{
+ "titles": [
+  "Your Fridge Can't Make Cold",
+  "Why the Back of Your Fridge Is Warm",
+  "The Liquid in Your Fridge Boils at -26 C",
+  "Leaving the Fridge Open Heats Your Kitchen",
+  "How a Fridge Moves Heat Out of Your Milk"
+ ],
+ "description": "A fridge never makes cold. A liquid boils near the freezer and soaks up your food's heat, a pump squeezes it hot, and coils on the outside dump that heat into your kitchen.",
+ "tags": [
+  "how a refrigerator works",
+  "refrigeration cycle",
+  "why is the back of my fridge warm",
+  "fridge door open room warmer",
+  "compressor condenser evaporator",
+  "heat pump explained"
+ ],
+ "cover": "Your Fridge Can't Make Cold",
+ "cover_shot": 1,
+ "note": "written by hand for the cloud sample; the factory's package step normally fact-checks these"
+}

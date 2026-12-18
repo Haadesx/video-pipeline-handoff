@@ -1,0 +1,178 @@
+[
+ {
+  "id": "F1",
+  "fact": "A refrigerator does not create cold; it removes heat from inside and moves it elsewhere, by circulating a working fluid through a closed loop.",
+  "support": [
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "Your refrigerator doesn't create cold. It removes heat. It does this by circulating refrigerant through a closed loop of components"
+   },
+   {
+    "source": "S5",
+    "url": "https://van.physics.illinois.edu/ask/listing/1790",
+    "quote": "A fridge can be though of as a \"heat pump\". It takes air inside the fridge and cools it by removing heat from it. This heat has to go somewhere"
+   }
+  ]
+ },
+ {
+  "id": "F2",
+  "fact": "The loop has four main parts: a compressor, a condenser, an expansion valve (or capillary tube), and an evaporator.",
+  "support": [
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "All such systems have four components: a compressor, a condenser, a thermal expansion valve (also called a throttle valve), and an evaporator."
+   },
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "The expansion device (a small valve or capillary tube) drops the pressure of that liquid dramatically"
+   }
+  ]
+ },
+ {
+  "id": "F3",
+  "fact": "R-134a, a fluid used mainly as a refrigerant for domestic refrigeration, boils at -26.3 C at atmospheric pressure (many newer fridges use other fluids, so the script says 'in many fridges').",
+  "support": [
+   {
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/1,1,1,2-Tetrafluoroethane",
+    "quote": "a boiling point of −26.3°C (−15.34°F) at atmospheric pressure"
+   },
+   {
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/1,1,1,2-Tetrafluoroethane",
+    "quote": "1,1,1,2-Tetrafluoroethane is a non-flammable gas used primarily as a \"high-temperature\" refrigerant for domestic refrigeration and automobile air conditioners."
+   }
+  ]
+ },
+ {
+  "id": "F4",
+  "fact": "A home freezer should be at 0 F (-18 C); a fridge at or below 40 F (4 C). So -26 C is colder than a freezer.",
+  "support": [
+   {
+    "source": "S4",
+    "url": "https://www.fda.gov/food/people-risk-foodborne-illness/tips-chill-food-food-safety-moms-be",
+    "quote": "Your refrigerator should register at 40° F (4° C) or below and the freezer unit at 0° F (-18° C)."
+   }
+  ]
+ },
+ {
+  "id": "F5",
+  "fact": "In the evaporator (inside the freezer compartment) the cold liquid absorbs heat from the air inside the fridge and evaporates into a gas; evaporating takes in a lot of heat.",
+  "support": [
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "The evaporator coils (inside the freezer compartment) absorb heat from the air inside your fridge. The cold refrigerant evaporates back into a gas, pulling warmth out of the food compartment."
+   },
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "heat is transferred from the fluid to the refrigerant, which cools the fluid and warms the refrigerant, causing evaporation, returning it to a gaseous state."
+   },
+   {
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/1,1,1,2-Tetrafluoroethane",
+    "quote": "compressed into a liquid, which upon vaporization absorbs a significant amount of thermal energy"
+   }
+  ]
+ },
+ {
+  "id": "F6",
+  "fact": "The compressor squeezes the vapor to a higher pressure, which also raises its temperature.",
+  "support": [
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "Circulating refrigerant enters the compressor in the thermodynamic state known as a saturated vapor and is compressed to a higher pressure, resulting in a higher temperature as well."
+   },
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "The compressor pumps refrigerant and compresses it into a high-pressure, high-temperature gas. Think of it like squeezing air in a bicycle pump: the gas gets hot."
+   }
+  ]
+ },
+ {
+  "id": "F7",
+  "fact": "In the condenser coils (underneath, behind, or in the cabinet walls) the hot gas gives its heat to the room air, cools, and condenses into a liquid.",
+  "support": [
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "As it flows through the coils, the heat radiates outward into the surrounding air. The refrigerant cools down and changes from a gas into a high-pressure liquid."
+   },
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "Depending on the refrigerator, the coils may be underneath, behind, or built into the cabinet walls."
+   },
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "This is where heat is transferred from the circulating refrigerant to an external medium, allowing the gaseous refrigerant to cool and condense into a liquid."
+   }
+  ]
+ },
+ {
+  "id": "F8",
+  "fact": "The back of a running fridge is usually warm, because the heat taken from inside is released there.",
+  "support": [
+   {
+    "source": "S5",
+    "url": "https://van.physics.illinois.edu/ask/listing/1790",
+    "quote": "This heat has to go somewhere, though, and is usually blown out the back of the fridge by a little fan. (If you feel the back of a fridge on the outside it will usually be warm if the unit is running)."
+   }
+  ]
+ },
+ {
+  "id": "F9",
+  "fact": "At the expansion valve the liquid's pressure drops abruptly; part of it flashes to vapor, which cools the mixture below the temperature of the space to be cooled.",
+  "support": [
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "is next routed through an expansion valve where it undergoes an abrupt reduction in pressure. That pressure reduction results in the adiabatic flash evaporation of a part of the liquid refrigerant. The auto-refrigeration effect of the adiabatic flash evaporation lowers the temperature of the liquid and vapor refrigerant mixture to where it is colder than the temperature of the enclosed space to be refrigerated."
+   },
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "drops the pressure of that liquid dramatically, which makes the refrigerant very cold."
+   }
+  ]
+ },
+ {
+  "id": "F10",
+  "fact": "A fridge left open in a closed room warms the room: it dumps more heat out than it pumps from inside, because its motor's electrical energy also ends up as heat.",
+  "support": [
+   {
+    "source": "S5",
+    "url": "https://van.physics.illinois.edu/ask/listing/1790",
+    "quote": "If you leave a refrigerator open in a closed room, will it make the room cooler? ... the answer may surprise you: NO!"
+   },
+   {
+    "source": "S5",
+    "url": "https://van.physics.illinois.edu/ask/listing/1790",
+    "quote": "so more heat gets dumped outside the fridge than gets pumped out, so even if you open the fridge door to let the cool air escape the fridge will still be heating the room more than cooling it."
+   }
+  ]
+ },
+ {
+  "id": "F11",
+  "fact": "The vapor leaving the evaporator goes back to the compressor and the cycle repeats.",
+  "support": [
+   {
+    "source": "S2",
+    "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+    "quote": "To complete the refrigeration cycle, the refrigerant vapor from the evaporator is again a saturated vapor and is routed back into the compressor."
+   },
+   {
+    "source": "S1",
+    "url": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+    "quote": "Then it cycles back to the compressor, and the whole thing starts over."
+   }
+  ]
+ }
+]

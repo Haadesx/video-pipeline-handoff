@@ -1,0 +1,21 @@
+{
+ "title": "How a refrigerator keeps food cold",
+ "belief": "A fridge makes cold and pumps it into the box.",
+ "mechanism": "A fluid boils near the freezer and soaks up the food's heat; a compressor squeezes the vapor hot; coils outside dump that heat into the kitchen; a valve drops the pressure so the liquid is cold again.",
+ "last_line": "Leaving the door open to cool the kitchen makes the kitchen warmer.",
+ "object": "a kitchen fridge and a carton of milk",
+ "searches": [
+  "how a refrigerator works refrigerant evaporator compressor condenser expansion valve boils",
+  "leaving refrigerator door open makes the kitchen warmer not cooler physics",
+  "why is the back of the refrigerator warm condenser coils release heat"
+ ],
+ "sources": {
+  "S1": "https://www.appliancepartspros.com/b/how-the-condenser-works-in-your-refrigerator-and-how-to-keep-it-running-right/",
+  "S2": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+  "S3": "https://en.wikipedia.org/wiki/1,1,1,2-Tetrafluoroethane",
+  "S4": "https://www.fda.gov/food/people-risk-foodborne-illness/tips-chill-food-food-safety-moms-be",
+  "S5": "https://van.physics.illinois.edu/ask/listing/1790"
+ },
+ "slug": "20261218-fridge-how-it-keeps-food-cold",
+ "note": "Written in the cloud on 2026-12-18 by a helper session as a sample episode; script follows prompts/writer.md by hand (no writer model)."
+}
