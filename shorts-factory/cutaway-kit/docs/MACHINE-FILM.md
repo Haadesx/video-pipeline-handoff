@@ -10,12 +10,14 @@ src/machine/types.ts      the schema (name lists are the source of truth)
 src/machine/eval.ts       time -> part state, section planes, camera pose (pure)
 src/machine/parts/        procedural parts library (bevelled geometry)
 src/machine/materials.ts  material presets (PBR, lit by a RoomEnvironment PMREM)
-src/machine/env.ts        set presets: sky, workshop, studio, kitchen
+src/machine/env.ts        set presets: sky, workshop, studio, kitchen, night
+src/machine/fg.ts         foreground particle layer (motes, snow, embers) per shot
 src/machine/world.ts      builds the three.js world, update(t)
 src/machine/MachineFilm.tsx  composition: canvas + callouts + pill + chunk captions + audio
 tools/check_machine.py    validator
 tools/episode_to_machine.py  episode folder + plan -> machine.json
 tools/machine_stills.py   render chosen frames + a contact sheet
+tools/machine_sfx.py      scene -> sfx.json for the factory mixer (factory/sound.py)
 tools/make_machine_fridge.py  writes the fridge sample plan
 ```
 
@@ -96,6 +98,16 @@ tube and path parts it is the origin of `points`), `rot` [x, y, z] in degrees,
 | arrow | length, radius | points along +X; rotate it |
 | lamp | radius, intensity, light | glowing bulb that also lights the scene |
 | figure | height, pose stand/point/reach/walk | stylised mannequin, no detailed hands; keep it small in frame |
+| hand | length, grip open/grip/point | mannequin forearm + hand; origin at the wrist, fingers along +Y (rot [90,0,0] points them to +Z) |
+| jar | radius, height, color (contents), text | glass jar, gold lid, printed label |
+| carrot | length, radius | along +Y, with leaves |
+| lettuce | radius | leafy head |
+| eggs | size [w,-,d], count | tray of eggs |
+| label | size [w,h], text, color (ground), ink | flat printed plate (badges, rating plates); `\n` breaks lines |
+
+`seams: true` on cabinet and door adds dark panel seams (cabinet: side seams and a kick-plate
+grille; door: freezer split line). Cartons print `text` (default MILK). Compressors carry a
+terminal box, a rating plate and a base plate; condensers with wires get mounting rails.
 
 Materials: `painted_metal`, `brushed_steel`, `chrome`, `copper`, `brass`,
 `white_plastic`, `black_plastic`, `rubber`, `glass`, `frost`, `wood`, `enamel`,
@@ -116,9 +128,9 @@ it stops or reverses) and `ease`.
 | press | part, axis, depth | pushed in and released once |
 | squash | part, axis, amount, rate | springs |
 | open / close | part (a door) | swings to `swing` and back |
-| flow | part (tube/path/coil/condenser), colors, stops, speed, count, size, shape dot/dash/arrow, reverse | glowing particles along the pipe with a colour ramp (hot to cold) |
+| flow | part (tube/path/coil/condenser), colors, stops, speed, count, size, shape dot/dash/arrow, reverse, trail, jitter, glow | glowing particles along the pipe with a colour ramp (hot to cold); `trail` 0..6 fading ghost copies behind each one (3 reads as a streak), `jitter` 0..1 size/brightness/speed variation (default 0.25), `glow` halo strength |
 | shimmer | part, height, color | heat waves rising above it |
-| frost | part | ice crystals grow over it during `dur` |
+| frost | part, crystals, color | ice film grows over it during `dur`; `crystals` (0..600) six-armed crystal sprites are scattered over its surface and appear one by one |
 | glow | part, color, level 0..3, pulse | emissive glow, optional pulse in Hz; also dims or brightens lamps |
 | section | parts[], axis, side +/-, from, to, cap | cutaway: a plane sweeps from `from` to `to` and removes the `side` half; cut faces are drawn in `cap` colour; reverses at `out`. Compressor and piston parts lose only their casing |
 | explode | parts[], center, amount | parts move away from `center` |
@@ -156,6 +168,17 @@ Eases: `standard`, `smooth`, `decel`, `accel`, `linear`, `sine`, `snap`, `oversh
 
 - `drift` 0..2 scales the seeded handheld wobble (default 1). The default ease
   `smooth` never fully stops.
+- `spin` (degrees per second) adds a constant orbit on top of any move, so a shot never
+  settles. `punch` (fraction of dist, e.g. 0.25) starts the shot that much further out and
+  snaps in over `punchDur` s (default 0.55) with a decelerating ease: cuts land on motion.
+- `fg` (or `env.fg` for every shot): a foreground particle layer drifting between the
+  camera and its target, fixed in the world for the shot so camera moves parallax against
+  it: `{"kind": "motes" | "snow" | "embers" | "none", "color", "count" (<=160), "size"
+  (fraction of the shot's scale), "speed", "opacity"}`.
+- `grade`: `{"exposure", "saturation", "contrast", "tint": "#rrggbb", "tintAmount" 0..1,
+  "to": {...}}` colour-grades the 3D picture only (captions and callouts stay clean); `to`
+  is reached at the shot end, so a shot can warm up while heat is explained. A scene-level
+  `grade` is the default every shot starts from.
 - Callouts: the dot sits on the part (plus `offset`, in the part's frame); the tag goes
   to `side` (auto by default) and is kept above the caption band.
 - Pill: black rounded label near the top, for names, dates and labels.
@@ -167,11 +190,33 @@ Eases: `standard`, `smooth`, `decel`, `accel`, `linear`, `sine`, `snap`, `oversh
   in "chunk" style: 2 to 4 words, bold white with a dark outline, centred at y 1350
   (`captions.y`), with the first `emphasis` word of each chunk in yellow #ffd84d.
 - `sfx`: `{at, kind, gain}` with kind whoosh, whip, pop, tick, zap, hum, riser or
-  thud. With `audio.autoSfx` (default on), cuts get a whoosh, callouts a pop, pills a
+  thud (played in the Remotion preview), or hiss, door_open, door_close, compressor, chime,
+  click (mixer only: `tools/machine_sfx.py` exports every cue for `factory/sound.py`). With `audio.autoSfx` (default on), cuts get a whoosh, callouts a pop, pills a
   tick and sections a riser, with explicit cues taking priority.
 - `audio.narration` / `audio.music` are paths under `public/`.
 - `render`: `pixelRatio` (0.75 is the speed/quality sweet spot on CPU), `shadowMap`
-  (1024), `antialias`, `shadows`.
+  (1024), `antialias`, `shadows`, `softShadows` (false = plain PCF), `shadowMinSize`
+  (metres; smaller parts and meshes cast no shadow, the shadow pass is draw-call bound),
+  `bloom` `{strength, radius, threshold}` (UnrealBloom post pass; looks best but costs about
+  +50% per frame on SwiftShader, so leave it off for cloud renders).
+
+### Look
+
+`env.preset: "night"` is a dark navy kitchen with a cool key, warm (right) and cold (left)
+rim lights from behind and a warm pool behind the machine, so silhouettes and glowing flows
+read against a dark ground; `env.rim` scales the rims.
+
+### Final sound
+
+The film's own `<Audio>` is a preview. For delivery, mix one continuous track:
+
+```
+python3 tools/machine_sfx.py src/data/machine-fridge.json /tmp/sfx.json
+cd .. && python3 -m factory.sound NARRATION.wav /tmp/sfx.json mix.wav --duration 56.93
+```
+
+(music bed + room tone under the voice, effects on the cues, -14 LUFS, true peak <= -1 dBTP,
+no silent gaps), then mux it over a `--muted` render.
 
 ## From an episode
 

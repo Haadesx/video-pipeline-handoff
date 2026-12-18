@@ -6,6 +6,8 @@ missing or duplicate ids, bad references, shots or anims outside the film,
 more than 4 callouts in a shot, callout tags over 18 characters, a camera that
 starts or ends inside a solid part's bounding box (cheap static check: rest
 poses, rotations ignored).
+Also checks the optional v3 fields: cam.spin/punch, shot.fg and env.fg kinds, grades
+(shot.grade, grade.to, scene.grade), flow trail/jitter/glow, frost crystals, render.bloom.
 Warnings: shots outside 2-4.5 s (the reference cuts every 2-4 s), long pills,
 captions past the end, flows on parts that never show.
 
@@ -33,9 +35,10 @@ PRESETS = set(ts_list("ENV_PRESETS"))
 EASES = set(ts_list("EASES"))
 MOVES = set(ts_list("CAM_MOVES"))
 ANIMS = set(ts_list("ANIM_TYPES"))
-SFX = {"whoosh", "whip", "pop", "tick", "zap", "hum", "riser", "thud"}
+SFX = set(ts_list("SFX_NAMES"))
+FG = set(ts_list("FG_KINDS"))
 CURVE_TYPES = {"tube", "path", "coil", "condenser", "spring"}
-SOLID = {"box", "cylinder", "can", "compressor", "valve", "fins", "gear", "carton", "apple", "rod", "bottle", "figure", "piston"}
+SOLID = {"box", "cylinder", "can", "compressor", "valve", "fins", "gear", "carton", "apple", "rod", "bottle", "figure", "piston", "jar", "eggs", "lettuce", "carrot"}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 MAX_TAG = 18
 MAX_CALLOUTS = 4
@@ -70,13 +73,48 @@ def half_extent(p):
         L = (p.get("height") or p.get("length") or 0.3) / 2
         ax = p.get("axis", "x" if t == "rod" else "y")
         return [L, R, R] if ax == "x" else [R, R, L] if ax == "z" else [R, L, R]
-    if t in ("apple", "valve", "gear", "fan", "propeller"):
+    if t == "jar":
+        R = r or 0.04
+        return [R, (p.get("height") or 0.1) / 2, R]
+    if t in ("apple", "valve", "gear", "fan", "propeller", "lettuce"):
         R = r or 0.05
         return [R, R, R]
     if t == "figure":
         h = p.get("height") or 1.75
         return [0.25 * h / 1.75, h / 2, 0.15 * h / 1.75]
     return [0.2, 0.2, 0.2]
+
+
+def check_fg(f, where):
+    if f is None:
+        return
+    if not isinstance(f, dict) or f.get("kind") not in FG:
+        err(f"{where}: fg.kind must be one of {sorted(FG)}")
+        return
+    if "color" in f and not HEX.match(str(f["color"])):
+        err(f"{where}: fg.color must be '#rrggbb'")
+    for k in ("count", "size", "speed", "opacity"):
+        if k in f and not (num(f[k]) and f[k] >= 0):
+            err(f"{where}: fg.{k} must be a number >= 0")
+    if num(f.get("count")) and f["count"] > 160:
+        warn(f"{where}: fg.count over 160 is capped")
+
+
+def check_grade(g, where):
+    if g is None:
+        return
+    if not isinstance(g, dict):
+        err(f"{where}: grade must be an object")
+        return
+    for k in ("exposure", "saturation", "contrast"):
+        if k in g and not (num(g[k]) and 0 < g[k] <= 3):
+            err(f"{where}: grade.{k} must be in (0, 3]")
+    if "tintAmount" in g and not (num(g["tintAmount"]) and 0 <= g["tintAmount"] <= 1):
+        err(f"{where}: grade.tintAmount must be 0..1")
+    if "tint" in g and not HEX.match(str(g["tint"])):
+        err(f"{where}: grade.tint must be '#rrggbb'")
+    if "to" in g:
+        check_grade(g["to"], where + ".to")
 
 
 def main():
@@ -87,6 +125,16 @@ def main():
     env = s.get("env") or {}
     if env.get("preset") not in PRESETS:
         err(f"env.preset {env.get('preset')!r} not one of {sorted(PRESETS)}")
+    check_fg(env.get("fg"), "env")
+    check_grade(s.get("grade"), "scene")
+    bl = (s.get("render") or {}).get("bloom")
+    if bl is not None:
+        if not isinstance(bl, dict):
+            err("render.bloom must be an object")
+        else:
+            for k in ("strength", "radius", "threshold"):
+                if k in bl and not (num(bl[k]) and bl[k] >= 0):
+                    err(f"render.bloom.{k} must be a number >= 0")
     parts = s.get("parts") or []
     by = {}
     for p in parts:
@@ -109,6 +157,10 @@ def main():
         for k in ("radius", "height", "length", "thickness", "wall", "wire", "stroke"):
             if k in p and not (num(p[k]) and (p[k] > 0 or (k == "wire" and p[k] == 0 and p.get("type") == "condenser"))):
                 err(f"part {pid}: {k} must be a positive number")
+        if p.get("type") == "hand" and p.get("grip", "open") not in ("open", "grip", "point"):
+            err(f"part {pid}: grip must be open, grip or point")
+        if "ink" in p and not HEX.match(str(p["ink"])):
+            err(f"part {pid}: ink must be '#rrggbb'")
         if p.get("type") in ("tube", "path"):
             pts = p.get("points") or []
             if len(pts) < 2 or not all(v3(q) for q in pts):
@@ -165,6 +217,14 @@ def main():
                 err(f"{tag}: colour {c!r} must be '#rrggbb'")
         if a.get("stops") and len(a["stops"]) != len(a.get("colors") or []):
             err(f"{tag}: stops must match colors one to one")
+        if "trail" in a and not (num(a["trail"]) and 0 <= a["trail"] <= 6):
+            err(f"{tag}: trail must be 0..6")
+        if "jitter" in a and not (num(a["jitter"]) and 0 <= a["jitter"] <= 1):
+            err(f"{tag}: jitter must be 0..1")
+        if "glow" in a and not (num(a["glow"]) and a["glow"] >= 0):
+            err(f"{tag}: glow must be >= 0")
+        if "crystals" in a and not (num(a["crystals"]) and 0 <= a["crystals"] <= 600):
+            err(f"{tag}: crystals must be 0..600")
 
     t0 = 0.0
     for sh in shots:
@@ -195,6 +255,14 @@ def main():
             err(f"shot {sid}: unknown ease {cam['ease']!r}")
         if "fov" in cam and not (num(cam["fov"]) and 10 <= cam["fov"] <= 90):
             err(f"shot {sid}: fov must be 10..90 degrees")
+        if "spin" in cam and not (num(cam["spin"]) and abs(cam["spin"]) <= 90):
+            err(f"shot {sid}: spin must be -90..90 degrees per second")
+        if "punch" in cam and not (num(cam["punch"]) and 0 <= cam["punch"] <= 2):
+            err(f"shot {sid}: punch must be 0..2")
+        if "punchDur" in cam and not (num(cam["punchDur"]) and cam["punchDur"] > 0):
+            err(f"shot {sid}: punchDur must be > 0")
+        check_fg(sh.get("fg"), f"shot {sid}")
+        check_grade(sh.get("grade"), f"shot {sid}")
         cos = sh.get("callouts") or []
         if len(cos) > MAX_CALLOUTS:
             err(f"shot {sid}: {len(cos)} callouts (max {MAX_CALLOUTS})")

@@ -7,6 +7,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type {MaterialName, Part, PartType, V3} from '../types';
 import type {PartState} from '../eval';
 import {makeMaterial} from '../materials';
+import {labelTex} from '../textures';
 import {Helix, XfCurve, axisMatrix, lathe, orient, roundedCylinder, roundedPath, sleeve, tubeAlong} from './geometry';
 
 export type Built = {
@@ -44,6 +45,12 @@ export const DEFAULT_MATERIAL: Record<PartType, MaterialName> = {
   arrow: 'glow_cold',
   lamp: 'glow_white',
   figure: 'white_plastic',
+  jar: 'glass',
+  carrot: 'food',
+  lettuce: 'food',
+  eggs: 'white_plastic',
+  label: 'white_plastic',
+  hand: 'white_plastic',
 };
 
 const DEFAULT_TINT: Partial<Record<PartType, string>> = {
@@ -51,6 +58,11 @@ const DEFAULT_TINT: Partial<Record<PartType, string>> = {
   compressor: '#1e2023',
   bottle: '#7fc79a',
   figure: '#d8d2c8',
+  hand: '#e8d6c4',
+  carrot: '#f07a1c',
+  lettuce: '#6cbf3c',
+  eggs: '#b9a37e',
+  label: '#f4f1ea',
 };
 
 type Ctx = {part: Part; mat: (name?: MaterialName, color?: string) => THREE.Material};
@@ -92,6 +104,12 @@ const cabinet: Builder = ({part, mat}) => {
   g.add(mesh(rbox(t, h, d, b), m, [w / 2 - t / 2, 0, 0]));
   g.add(mesh(rbox(w, t, d, b), m, [0, h / 2 - t / 2, 0]));
   g.add(mesh(rbox(w, t, d, b), m, [0, -h / 2 + t / 2, 0]));
+  if (part.seams) {
+    // panel seams down the sides near the front, and a dark ventilation grille in the kick plate
+    const seam = mat('rubber', '#15181c');
+    for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.004, h * 0.96, 0.006), seam, [sx * (w / 2 + 0.0005), 0, d / 2 - 0.06]));
+    for (let i = 0; i < 5; i++) g.add(mesh(rbox(w * 0.78, 0.008, 0.012, 0.003), seam, [0, -h / 2 + t * 0.35 + i * 0.012 - 0.024, d / 2 + 0.002]));
+  }
   // dark rubber feet
   const feet = mat('rubber');
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(roundedCylinder(0.025, 0.03, 0.006, 16), feet, [sx * (w / 2 - 0.06), -h / 2 - 0.012, sz * (d / 2 - 0.06)]));
@@ -192,6 +210,12 @@ const condenser: Builder = ({part, mat}) => {
     }
   }
   g.add(mesh(mergeGeometries(rods), mat('painted_metal', '#3a3d42')));
+  // mounting rails top and bottom with bolt heads
+  const rail = mat('painted_metal', '#2b2e33');
+  for (const sy of [-1, 1]) {
+    g.add(mesh(rbox(w + 0.04, 0.025, 0.012, 0.004), rail, [0, sy * (h / 2 + pitch * 0.25), -r * 2.2]));
+    for (const sx of [-1, 1]) g.add(mesh(roundedCylinder(0.007, 0.008, 0.002, 10), mat('chrome'), [sx * (w / 2 + 0.008), sy * (h / 2 + pitch * 0.25), -r * 2.2 - 0.008], [Math.PI / 2, 0, 0]));
+  }
   return {root: g, curve};
 };
 
@@ -369,6 +393,19 @@ const compressor: Builder = ({part, mat}) => {
     const a = (i / 3) * Math.PI * 2 + 0.5;
     root.add(mesh(roundedCylinder(R * 0.16, R * 0.18, R * 0.04, 16), foot, [Math.cos(a) * R * 0.75, -half - R * 0.02, Math.sin(a) * R * 0.75]));
   }
+  // terminal box with a printed rating plate, a weld seam band and a base plate
+  const tb = mesh(rbox(R * 0.5, R * 0.55, R * 0.32, R * 0.05), mat('black_plastic'), [-R * 0.98, -h * 0.08, 0]);
+  root.add(tb);
+  const plateM = mat('white_plastic', '#ffffff') as THREE.MeshStandardMaterial;
+  plateM.map = labelTex('COMPRESSOR\nR-600a  230V', '#f2b63c', '#1b1f24', 512, 256);
+  const plate = mesh(new THREE.PlaneGeometry(R * 0.62, R * 0.31), plateM);
+  plate.position.set(0, h * 0.04, R * 1.002);
+  root.add(plate);
+  const band = mesh(new THREE.TorusGeometry(R * 1.003, R * 0.025, 6, 48), mat('painted_metal', '#3a3e44'));
+  band.rotation.x = Math.PI / 2;
+  band.position.y = h * 0.12;
+  root.add(band);
+  root.add(mesh(rbox(R * 2.3, R * 0.06, R * 2.1, R * 0.02), mat('painted_metal', '#4a4f57'), [0, -half - R * 0.13, 0]));
   // service stubs on top
   const stub = mat('copper');
   for (const [x, z] of [
@@ -439,6 +476,11 @@ const door: Builder = ({part, mat}) => {
   leaf.add(mesh(rbox(w - 0.02, gt, 0.02, 0.006), gas, [0, -h / 2 + 0.02, -t / 2 - 0.008]));
   leaf.add(mesh(rbox(gt, h - 0.04, 0.02, 0.006), gas, [w / 2 - 0.02, 0, -t / 2 - 0.008]));
   leaf.add(mesh(rbox(gt, h - 0.04, 0.02, 0.006), gas, [-w / 2 + 0.02, 0, -t / 2 - 0.008]));
+  if (part.seams) {
+    const seam = mat('rubber', '#15181c');
+    leaf.add(mesh(new THREE.BoxGeometry(w * 0.995, 0.006, 0.004), seam, [0, h / 2 - h * 0.28, t / 2 + 0.0005]));
+    leaf.add(mesh(new THREE.BoxGeometry(w * 0.995, 0.004, 0.004), seam, [0, -h / 2 + 0.05, t / 2 + 0.0005]));
+  }
   if (part.handle !== false) {
     const hx = left ? w / 2 - 0.06 : -w / 2 + 0.06;
     const hm = mat('chrome');
@@ -514,6 +556,13 @@ const carton: Builder = ({part, mat}) => {
   g.add(mesh(rg, mat()));
   // coloured label band
   g.add(mesh(rbox(w * 1.01, bodyH * 0.45, d * 1.01, 0.003), mat('white_plastic', '#3f7fd6'), [0, -h / 2 + bodyH * 0.45, 0]));
+  const pm = mat('white_plastic', '#ffffff') as THREE.MeshStandardMaterial;
+  pm.map = labelTex(part.text ?? 'MILK', '#3f7fd6', '#ffffff', 256, 256);
+  for (const z of [1, -1]) {
+    const pl = mesh(new THREE.PlaneGeometry(w * 0.9, bodyH * 0.42), pm, [0, -h / 2 + bodyH * 0.45, z * (d / 2 + 0.007)], [0, z > 0 ? 0 : Math.PI, 0]);
+    pl.castShadow = false;
+    g.add(pl);
+  }
   return {root: g, solid: true};
 };
 
@@ -631,7 +680,151 @@ const figure: Builder = ({part, mat}) => {
   return {root, solid: true};
 };
 
+const jar: Builder = ({part, mat}) => {
+  const r = part.radius ?? 0.04;
+  const h = part.height ?? 0.1;
+  const g = new THREE.Group();
+  const glassM = mat('glass');
+  const pts: [number, number][] = [
+    [0, -h / 2],
+    [r * 0.92, -h / 2],
+    [r, -h / 2 + r * 0.12],
+    [r, h * 0.28],
+    [r * 0.86, h * 0.36],
+    [r * 0.86, h / 2 - h * 0.12],
+    [0, h / 2 - h * 0.12],
+  ];
+  const body = mesh(lathe(pts, 32), glassM);
+  body.castShadow = false;
+  g.add(body);
+  // contents (jam / pickles) and the lid
+  g.add(mesh(lathe(pts.map(([x, y]) => [x * 0.9, Math.min(y, h * 0.22)] as [number, number]), 24), mat('food', part.color ?? '#c43a5a')));
+  g.add(mesh(roundedCylinder(r * 0.92, h * 0.16, h * 0.03, 28), mat('painted_metal', '#e0b03a'), [0, h / 2 - h * 0.06, 0]));
+  const lm = mat('white_plastic', '#ffffff') as THREE.MeshStandardMaterial;
+  lm.map = labelTex(part.text ?? 'JAM', '#f6ecd6', '#a3283c', 256, 128);
+  const lab = mesh(new THREE.CylinderGeometry(r * 1.004, r * 1.004, h * 0.32, 28, 1, true, -0.9, 1.8), lm, [0, -h * 0.08, 0]);
+  lab.castShadow = false;
+  g.add(lab);
+  return {root: g, solid: true};
+};
+
+const carrot: Builder = ({part, mat}) => {
+  const L = part.length ?? 0.16;
+  const r = part.radius ?? 0.016;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 12; i++) {
+    const u = i / 12;
+    pts.push([r * Math.pow(Math.sin((Math.PI / 2) * Math.min(1, u * 1.15)), 0.6) * (1 - 0.15 * u), -L / 2 + u * L]);
+  }
+  pts[0][0] = 0.0005;
+  pts.push([0, L / 2]);
+  const g = new THREE.Group();
+  g.add(mesh(lathe(pts, 18), mat()));
+  const leaf = mat('food', '#3f9a3a');
+  for (let i = 0; i < 4; i++) {
+    const c = mesh(new THREE.ConeGeometry(r * 0.25, L * 0.45, 5), leaf, [0, L / 2 + L * 0.2, 0], [0.25 * Math.cos(i * 1.6), 0, 0.25 * Math.sin(i * 1.6)]);
+    g.add(c);
+  }
+  return {root: g, solid: true};
+};
+
+const lettuce: Builder = ({part, mat}) => {
+  const R = part.radius ?? 0.07;
+  const g = new THREE.Group();
+  const m = mat();
+  const dark = mat('food', '#3f8f2f');
+  for (let i = 0; i < 9; i++) {
+    const a = i * 2.39996;
+    const k = i / 9;
+    const lf = mesh(new THREE.SphereGeometry(R * (0.75 - 0.25 * k), 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), i % 2 ? m : dark);
+    lf.position.set(Math.cos(a) * R * 0.28 * (1 - k), -R * 0.1 + k * R * 0.2, Math.sin(a) * R * 0.28 * (1 - k));
+    lf.rotation.set(Math.cos(a) * 0.6 * (1 - k), 0, Math.sin(a) * 0.6 * (1 - k));
+    lf.scale.set(1, 0.9, 1);
+    g.add(lf);
+  }
+  return {root: g, solid: true};
+};
+
+const eggs: Builder = ({part, mat}) => {
+  const [w, , d] = size3(part, [0.2, 0.05, 0.1]);
+  const n = Math.max(2, part.count ?? 6);
+  const cols = Math.ceil(n / 2);
+  const g = new THREE.Group();
+  g.add(mesh(rbox(w, 0.025, d, 0.006), mat(), [0, -0.012, 0]));
+  const shell = mat('food', '#f3e6cf');
+  const pts: [number, number][] = [];
+  const er = Math.min(w / cols, d / 2) * 0.42;
+  for (let i = 0; i <= 14; i++) {
+    const a = -Math.PI / 2 + (Math.PI * i) / 14;
+    pts.push([Math.max(0.0005, er * Math.cos(a)), er * 1.3 * Math.sin(a) * (Math.sin(a) > 0 ? 1.1 : 0.95)]);
+  }
+  const eg = lathe(pts, 16);
+  for (let i = 0; i < n; i++) {
+    const cx = -w / 2 + (w / cols) * ((i % cols) + 0.5);
+    const cz = i < cols ? -d / 4 : d / 4;
+    g.add(mesh(eg, shell, [cx, er * 1.1, cz]));
+  }
+  return {root: g, solid: true};
+};
+
+const label: Builder = ({part, mat}) => {
+  const [w, h] = size3(part, [0.12, 0.04, 0.004]);
+  const g = new THREE.Group();
+  const m = mat() as THREE.MeshStandardMaterial;
+  m.map = labelTex(part.text ?? 'LABEL', part.color ?? '#f4f1ea', part.ink ?? '#1b1f24', 512, Math.max(64, Math.round((512 * h) / w)));
+  m.color.set('#ffffff');
+  const p = mesh(new THREE.PlaneGeometry(w, h), m);
+  p.castShadow = false;
+  g.add(p);
+  return {root: g};
+};
+
+const hand: Builder = ({part, mat}) => {
+  const L = part.length ?? 0.42;
+  const k = L / 0.42;
+  const m = mat();
+  const joint = mat('painted_metal', '#8e959e');
+  const g = new THREE.Group();
+  const cap = (r: number, len: number) => new THREE.CapsuleGeometry(r, Math.max(0.001, len), 5, 12);
+  // forearm below the wrist (origin), palm above it, fingers along +Y
+  g.add(mesh(cap(0.032, 0.22), m, [0, -0.14, 0]));
+  g.add(mesh(new THREE.SphereGeometry(0.03, 12, 10), joint, [0, -0.005, 0]));
+  g.add(mesh(rbox(0.085, 0.09, 0.03, 0.012), m, [0, 0.05, 0]));
+  const pose = part.grip ?? 'open';
+  const curl = pose === 'grip' ? 1.1 : 0.15;
+  const fx = [-0.03, -0.01, 0.01, 0.03];
+  const lens = [0.05, 0.058, 0.055, 0.045];
+  fx.forEach((x, i) => {
+    const f1 = new THREE.Group();
+    f1.position.set(x, 0.095, 0);
+    const c = pose === 'point' && i === 1 ? 0.05 : curl;
+    f1.rotation.x = c;
+    f1.add(mesh(cap(0.009, lens[i] * 0.5), m, [0, lens[i] * 0.28, 0]));
+    const f2 = new THREE.Group();
+    f2.position.y = lens[i] * 0.56;
+    f2.rotation.x = c * 0.9;
+    f2.add(mesh(cap(0.0085, lens[i] * 0.4), m, [0, lens[i] * 0.22, 0]));
+    f1.add(f2);
+    g.add(f1);
+  });
+  const th = new THREE.Group();
+  th.position.set(0.045, 0.03, 0.005);
+  th.rotation.set(pose === 'grip' ? 0.6 : 0.2, 0, -0.7);
+  th.add(mesh(cap(0.011, 0.04), m, [0, 0.03, 0]));
+  g.add(th);
+  g.scale.setScalar(k);
+  const root = new THREE.Group();
+  root.add(g);
+  return {root, solid: true};
+};
+
 export const BUILDERS: Record<PartType, Builder> = {
+  jar,
+  carrot,
+  lettuce,
+  eggs,
+  label,
+  hand,
   box,
   cabinet,
   cylinder,
