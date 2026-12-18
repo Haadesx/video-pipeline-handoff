@@ -1,3 +1,8 @@
 #!/bin/bash
-# The whole factory behind one command. caffeinate keeps the Mac awake while it works.
-cd "$(dirname "$0")" && exec /usr/bin/caffeinate -is /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m factory.run "$@"
+# The whole factory behind one command. On the Mac, caffeinate keeps it awake while it works; elsewhere it just runs.
+# Settings: SF_CONFIG=profiles/<name>.json ./sf ...   (else config.local.json, else config.json; see docs/BACKENDS.md)
+cd "$(dirname "$0")" || exit 1
+PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+[ -x "$PY" ] || PY="$(command -v python3)"
+if [ -x /usr/bin/caffeinate ]; then exec /usr/bin/caffeinate -is "$PY" -m factory.run "$@"; fi
+exec "$PY" -m factory.run "$@"

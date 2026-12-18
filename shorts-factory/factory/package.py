@@ -5,7 +5,7 @@ import subprocess
 import textwrap
 from pathlib import Path
 
-from . import film as stage, llm, voice, world
+from . import film as stage, llm, machine, voice, world
 
 
 def measure(path):
@@ -92,6 +92,8 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
     painted = film.get("renderer") == "WorldFilm"  # a cutaway world rendered by the kit, not a page of drawings
     if painted:
         files = world.cover(folder, film, w["cover"], round(shot["start"] + shot["dur"] * 0.8, 2), log)
+    elif film.get("renderer") == "MachineFilm":  # a 3D machine rendered by the kit
+        files = machine.cover(folder, film, w["cover"], round(shot["start"] + shot["dur"] * 0.8, 2), log)
     else:
         files, _ = stage.shoot({**film, "captions": [], "title": w["cover"]}, [round(shot["start"] + shot["dur"] * 0.8, 2)], folder / "cover", png=True)
     if files:
@@ -103,7 +105,8 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
     for k, t in enumerate(times):
         voice.run(["ffmpeg", "-v", "error", "-y", "-ss", t, "-i", final, "-frames:v", "1", "-vf", "scale=270:-1", frames / f"{k:02d}.jpg"])
         stills.append(frames / f"{k:02d}.jpg")
-    stage.sheet(stills, out / "contact-sheet.jpg", cols=10, width=200, labels=[f"{t:.0f}s" for t in times])
+    kept = [(f, t) for f, t in zip(stills, times) if f.exists()]  # a very short film (a preview slice) may end before the last one
+    stage.sheet([f for f, _ in kept], out / "contact-sheet.jpg", cols=10, width=200, labels=[f"{t:.0f}s" for _, t in kept])
     description = (w["description"].strip() + "\n\nSources:\n" + "\n".join(f"- {p['title']} ({p['publisher']}): {p['url']}" for p in cited)
                    + ("\n\nIllustrated with an image model and animated with code. Narrated by a synthetic voice." if painted else "\n\nAnimated with code. Narrated by a synthetic voice."))
     view = done["view"]
@@ -116,7 +119,7 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
         f"**{i + 1}.** {s['say']}\n" + "".join(f"- {f['fact']}\n" + "".join(f"  - {by_id[q['source']]['publisher']}: \"{q['quote']}\" ({by_id[q['source']]['url']})\n" for q in f["support"])
                                                for f in facts if f["id"] in s["facts"]) for i, s in enumerate(script["shots"])))
     report = dict(film=final.name, verdict=verdict, why=why, measured=m, viewer=view, shots=[dict(shot=i + 1, score=s["score"], seen=s["seen"]) for i, s in enumerate(done["shots"])],
-                  minutes=round(minutes, 1), model=llm.model_name(), model_calls=llm.ledger.calls, usd_at_list_price=round(llm.ledger.usd, 3))
+                  minutes=round(minutes, 1), model=llm.model_name(), preview=film.get("preview"), model_calls=llm.ledger.calls, usd_at_list_price=round(llm.ledger.usd, 3))
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     if why:
         log(f"weak: {why}")

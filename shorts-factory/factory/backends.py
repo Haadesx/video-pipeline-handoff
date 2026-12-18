@@ -450,7 +450,7 @@ def tts():
 # ---------------------------------------------------------------- pictures, films, depth
 
 class CommandImage:
-    """A picture from a command (ComfyUI or Krea2 through a client script, any local or cloud image model).
+    """A picture from a command (a ComfyUI workflow through tools/comfy_paint.py, any local or cloud image model).
 
     cmd      template; {prompt} {negative} {out} {seed} {width} {height} are filled in; it writes a PNG at {out}
     timeout  seconds per picture (1800); env (extra environment)
@@ -566,8 +566,9 @@ def preflight(renderer=None):
     for kind, get in (("llm", llm), ("vision", vision), ("tts", tts)):
         try:
             b = get()
-            if hasattr(b, "token"):
-                b.token()  # a key named but not set is a settings problem, found now and not after an hour
+            env = getattr(b, "s", {}).get("api_key_env")
+            if env and not os.environ.get(env):  # a key named but not set is a settings problem, found now and not after an hour
+                problems.append(f"{kind}: set the environment variable {env} (the key for {b.base_url}); it is read at run time and never written down")
             problems += [f"{kind}: missing {m}" for m in getattr(b, "missing", lambda: [])()]
         except (ConfigError, ModelError) as e:
             problems.append(str(e))

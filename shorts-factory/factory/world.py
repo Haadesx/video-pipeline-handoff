@@ -1,7 +1,7 @@
 """The cutaway world: one painted picture, split by depth into layers, filmed by the camera rig of the cutaway kit.
 
 Used instead of drawings animated in a page when the film's style has the renderer WorldFilm (styles/cutaway-2.5d.json).
-The picture is painted by backends.image (on the owner's machines: Krea2 through ComfyUI) and split by backends.depth;
+The picture is painted by backends.image (on the owner's machines: a ComfyUI workflow, see profiles/rig.json) and split by backends.depth;
 everything else runs anywhere the kit runs.
 """
 import hashlib
@@ -132,7 +132,7 @@ def image(folder, painting, log):
     the older art.world_cmd still works). A picture that misses a part the script needs is painted again with the next seed, and the one that misses least is kept."""
     painter = backends.image()
     if painter.use == "none":
-        raise Elsewhere("no painter for the world picture here (Krea2 runs on the Mac or the rig): set backends.image in the settings (docs/BACKENDS.md), then ./sf resume this film")
+        raise Elsewhere("no painter for the world picture here (the painter runs on the Mac or the rig): set backends.image in the settings (docs/BACKENDS.md), then ./sf resume this film")
     out = folder / "world/world.png"
     out.parent.mkdir(exist_ok=True)
     seed = int(conf("world_seed") or int(hashlib.sha1(folder.name.encode()).hexdigest()[:6], 16))

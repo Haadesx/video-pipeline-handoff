@@ -12,13 +12,15 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import art, film as stage, llm, package, research, story, voice, world
+from . import art, backends, film as stage, llm, machine, package, research, story, voice, world
 from .llm import CFG, ROOT, BudgetSpent, ModelError, RealMoney, load, save
 
-EPISODES, HISTORY, STYLES = ROOT / "episodes", ROOT / "history.jsonl", ROOT / "styles"
+PATHS = CFG.get("paths") or {}  # where films and their history go; a profile can send a trial run elsewhere
+EPISODES, HISTORY, STYLES = backends.where(PATHS.get("episodes", "episodes")), backends.where(PATHS.get("history", "history.jsonl")), ROOT / "styles"
 LOW, HIGH = 32, 58  # seconds
 STEPS = ("pages.json", "facts.json", "script.json", "clock.json", "plan-draft.json", "plan.json", "cast.json", "set.json", "takes.json", "shots.json", "silent.mp4", "sfx.json", "words.json",
-         "world-prompt.json", "world-image.json", "world-layers.json", "world-plan.json", "world.json", "world-film.json", "world-review.json")  # the cutaway world's own steps, after everything the drawn film has, so switching a film's style never deletes what was paid for
+         "world-prompt.json", "world-image.json", "world-layers.json", "world-plan.json", "world.json", "world-film.json", "world-review.json",  # the cutaway world's own steps, after everything the drawn film has, so switching a film's style never deletes what was paid for
+         "machine-plan.json", "machine.json", "machine-film.json", "machine-review.json")  # and the 3D machine's
 
 
 class Drop(Exception):
@@ -161,6 +163,9 @@ def look(name):
 def reviewed(script, facts, film, clock, folder, log):
     """The same two readers as for a drawn film, on photographs of the rendered world. Nothing is redone: a world film they do not like is kept and marked weak."""
     view = dict(score=0, would_leave="nobody watched it", ending="", redo=[], false=[], shots=[])
+    if backends.vision_off():
+        log("no critic: backends.vision is none, so nobody watched the film")
+        return dict(shots=[dict(score=None, seen="") for _ in clock], view=view)
     try:
         view = watch(script, film, clock, folder, log, world.frames(folder))
         view["false"] = untrue(script, facts, film, clock, folder, log, world.frames(folder))
@@ -170,6 +175,37 @@ def reviewed(script, facts, film, clock, folder, log):
         log(f"the review stopped early: {type(e).__name__}: {e}")
     rows = view.get("shots") or [{}] * len(clock)
     return dict(shots=[dict(score=None, seen=": ".join(x for x in (str(r.get("shows") or ""), str(r.get("wrong") or "")) if x)) for r in rows], view=view)
+
+
+def sourced(facts):
+    """The pages a hand-made episode's facts quote, as research.gather would have listed them."""
+    pages = {}
+    for f in facts:
+        for q in f.get("support", []):
+            if q.get("url"):
+                pages.setdefault(q["source"], dict(id=q["source"], url=q["url"], publisher=research.publisher(q["url"]), title=research.publisher(q["url"]), text=""))
+    return list(pages.values())
+
+
+def respeak(script, clock, folder, log):
+    """Speaks a script whose clock exists but whose narration.wav does not, with the voice the settings choose.
+    A second reading never lasts exactly as long as the first, so the clock's visual beats move with the words."""
+    import numpy as np
+    log("the narration is not on disk: speaking it again")
+    new = voice.narrate(script["shots"], folder)
+    old = clock if isinstance(clock, dict) else {"scenes": clock}
+    glob = lambda scenes: [s["start"] + w["start"] for s in scenes for w in s["words"]]
+    a, b = glob(old["scenes"]), glob(new)
+    if old.get("beats") and len(a) == len(b):
+        end_a, end_b = old["scenes"][-1]["start"] + old["scenes"][-1]["dur"], new[-1]["start"] + new[-1]["dur"]
+        xs, ys = [0.0, *a, end_a], [0.0, *b, end_b]
+        for bt in old["beats"]:
+            bt["t0"], bt["t1"] = (round(float(np.interp(bt[k], xs, ys)), 3) for k in ("t0", "t1"))
+        log(f"the beats moved with the words: {end_a:.2f} s became {end_b:.2f} s")
+    elif old.get("beats"):
+        log("the new reading has other words than the old clock, so its visual beats are dropped")
+        old.pop("beats")
+    return save(folder / "clock.json", {**old, "scenes": new})
 
 
 def produce(topic, folder):
@@ -186,6 +222,8 @@ def produce(topic, folder):
     log(f"=== {topic['title']}")
 
     subject = f"{topic['title']}: {topic['mechanism']}"
+    if not (folder / "pages.json").exists() and load(folder / "facts.json"):  # a hand-made episode: its facts carry their own sources
+        save(folder / "pages.json", sourced(load(folder / "facts.json")))
     pages = step(folder / "pages.json", lambda: research.gather(subject, topic["searches"], log))
     if len({p["publisher"] for p in pages}) < 3:
         raise Drop("too few independent pages about it")
@@ -221,13 +259,24 @@ def produce(topic, folder):
         save(folder / "script.json", script)
         return clock
     clock = step(folder / "clock.json", speak)
+    if not (folder / "narration.wav").exists():  # a hand-made episode from git keeps its clock but not its sound
+        clock = respeak(script, clock, folder, log)
     if isinstance(clock, dict):  # the hand-made episodes keep their scenes beside visual beats and voice notes: {"scenes": [...], "beats": [...]}
         clock = clock["scenes"]
+
+    style = look(topic.get("style"))
+    if style.get("renderer") == "MachineFilm":  # a 3D machine built from code parts: the text model plans it, nothing is painted
+        film = save(folder / "film.json", machine.make(topic, script, facts, clock, style, folder, step, log))
+        done = step(folder / "machine-review.json", lambda: reviewed(script, facts, film, clock, folder, log))
+        result = package.build(folder, folder / "out", topic, script, facts, pages, clock, film, done, minutes=(time.time() - began) / 60, log=log)
+        for junk in ("watch", "truth"):
+            shutil.rmtree(folder / junk, ignore_errors=True)
+        log(f"{result['verdict'].upper()} in {(time.time() - began) / 60:.0f} min, ${llm.ledger.usd:.2f} at list price: {result['film']}")
+        return save(receipt, result)
 
     recent = [h.get("world") for h in history() if h["status"] == "finished"][-2:]
     plan = step(folder / "plan.json", lambda: art.plan(script, topic, facts, recent, log, folder / "plan-draft.json"))
 
-    style = look(topic.get("style"))
     if style.get("renderer") == "WorldFilm":  # one painted world filmed by the cutaway kit's camera, instead of drawings animated in a page
         film = save(folder / "film.json", world.make(topic, script, facts, clock, plan, style, folder, step, log))
         done = step(folder / "world-review.json", lambda: reviewed(script, facts, film, clock, folder, log))
@@ -345,7 +394,7 @@ def alone(patient=False):
 def dear(t):
     """Does the provider charge double at this moment?"""
     t = datetime.fromtimestamp(t, timezone.utc)
-    return t.weekday() < 5 and t.hour in CFG["model"]["double_price"]["utc_hours"]
+    return t.weekday() < 5 and t.hour in ((backends.spec("llm").get("double_price") or {}).get("utc_hours") or [])
 
 
 def hold():
@@ -356,23 +405,44 @@ def hold():
     return next(m for m in range(0, 600, 5) if not dear(now + 60 * m) and not dear(now + 60 * (m + 45))), "the provider charges double now or soon"
 
 
+def ready(renderer, note=print):
+    """What stops a run before it spends anything: settings that are wrong, programs that are missing, a model server that does not answer.
+    An unreachable server stops it only when the settings say so (backends.llm.on_unreachable "fail", the profiles' choice);
+    the old config.json waits an outage out, as the night run always did."""
+    missing = [t for t in ("node", "ffmpeg", "ffprobe") if not shutil.which(t)]
+    if not renderer:
+        missing += [stage.CHROME] * (not Path(stage.CHROME).exists())
+    search = CFG.get("search")
+    if search and search.get("hermes"):
+        missing += [p for p in (search["python"], search["hermes"] + "/plugins/web/keyless_mcp.py") if not Path(p).exists()]
+    if renderer == "WorldFilm":  # a new film would stop at its first picture, after an hour of paid work
+        missing += [str(p) for p in (world.KIT / "node_modules", *(world.TOOLS / t for t in ("build_layers.py", "episode_to_world.py", "check_world.py", "render_world.py"))) if not p.exists()]
+        missing += ["a painter: backends.image (or art.world_cmd) in the settings"] * (backends.image().use == "none")
+    if renderer == "MachineFilm":
+        missing += machine.needs()
+    problems, (unreachable, then) = backends.preflight(renderer)
+    missing += problems
+    if unreachable:
+        if then == "wait":
+            note(f"the text model does not answer yet ({unreachable}); waiting it out as an outage")
+        else:
+            missing.append(f"the text model does not answer: {unreachable} (backends.llm in {backends.SOURCE})")
+    return missing
+
+
 def make(films, hours, wish=None, style=None):
     """Keep making films until there are enough of them, twice as many were tried, or the time is up."""
     finish = time.time() + hours * 3600  # counted from now, so a run that had to wait for another does not spill into the day
     lock = alone(patient=True)
     log_file = ROOT / f"logs/run-{datetime.now():%Y%m%d-%H%M}.log"
     note = lambda m: say(m, file=log_file)
-    v, s = CFG["voice"], CFG["search"]
-    needed = [stage.CHROME, v["python"], v["model"], v["whisper"], v["whisper_model"], s["python"], s["hermes"] + "/plugins/web/keyless_mcp.py"]
-    missing = [p for p in needed if not Path(p).exists()] + [t for t in ("node", "ffmpeg", "ffprobe") if not shutil.which(t)]
     style = style or CFG.get("style")
-    if look(style).get("renderer") == "WorldFilm":  # a new film would stop at its first picture, after an hour of paid work
-        missing += [str(p) for p in (world.KIT / "node_modules", *(world.TOOLS / t for t in ("build_layers.py", "episode_to_world.py", "check_world.py", "render_world.py"))) if not p.exists()]
-        missing += ["art.world_cmd in config.json (the world picture is painted by Krea2)"] * (not world.conf("world_cmd"))
+    note(backends.describe())
+    missing = ready(look(style).get("renderer"), note)
     since = f"{datetime.now() - timedelta(hours=12):%Y-%m-%d %H:%M}"  # a night that was killed and started again is still one night
     if missing:  # waiting will not bring these back, unlike a network
-        morning(since, f"Could not start. Missing on this Mac: {', '.join(missing)}.")
-        sys.exit("missing on this Mac: " + ", ".join(missing))
+        morning(since, f"Could not start. Missing: {'; '.join(missing)}.")
+        sys.exit("cannot start:\n- " + "\n- ".join(missing))
     finished, weak, queue, outages, crashes, dry, trouble = 0, 0, [], 0, 0, 0, ""
     begun = [{**t, "retried": False} for t in unfinished()]  # paid for already, so they go first
     rest = lambda: time.sleep(max(0, min(1200, 30 * 2 ** outages, finish - time.time())))
@@ -386,7 +456,12 @@ def make(films, hours, wish=None, style=None):
             continue
         topic = None
         try:
-            if wish:
+            known = [t for t in begun if wish and wish.strip().lower() in (t["title"].strip().lower(), t["slug"])]
+            if known:  # your idea already has a folder: it goes on there, in the style you asked for
+                topic, wish = known[0], None
+                begun.remove(topic)
+                topic["style"] = style or topic.get("style")
+            elif wish:
                 topic, wish = dict(title=wish, belief="unknown", mechanism=wish, last_line="unknown", object="whatever the story is about",
                                    searches=[wish, f"how does it work {wish}", f"{wish} explained mechanism"]), None
             elif begun:
@@ -422,6 +497,12 @@ def make(films, hours, wish=None, style=None):
         except RealMoney as e:
             trouble = llm.charged() or str(e)  # asked now, so it includes the calls that were still under way
             note(trouble)
+            break
+        except (backends.Offline, backends.ConfigError) as e:  # the settings cannot do this here; waiting will not change them
+            trouble = f"{type(e).__name__}: {e}"
+            note(f"stopped: {trouble}")
+            if topic and "slug" in topic:
+                remember(topic, topic["slug"], "failed", trouble[:200])
             break
         except Exception as e:  # the night goes on; the log says what happened
             note(f"trouble: {traceback.format_exc()}")
@@ -463,7 +544,7 @@ def morning(since, state):
     half = unfinished()
     out += ["", "## Unfinished, the next `./sf make` continues these first"] * bool(half) + [f"- {t['title']}" for t in half]
     try:
-        (ROOT / "MORNING.md").write_text("\n".join(out) + "\n")
+        backends.where(PATHS.get("morning", ROOT / "MORNING.md")).write_text("\n".join(out) + "\n")
     except OSError as e:
         say(f"could not write MORNING.md: {e}")
 
@@ -483,6 +564,7 @@ def main():
     m.add_argument("--films", type=int, default=2)
     m.add_argument("--hours", type=float, default=8)
     m.add_argument("--topic", help="make this one first instead of choosing")
+    m.add_argument("subject", nargs="?", help="same as --topic")
     m.add_argument("--style", help="the look of new films: a name in styles/ (cutaway-2.5d) or drawn; default config.json style, else drawn")
     r = sub.add_parser("resume", help="continue an interrupted film")
     r.add_argument("slug")
@@ -497,6 +579,8 @@ def main():
         return
     if a.do == "resume":
         lock = alone()
+        if missing := ready(look(a.style or json.loads((EPISODES / a.slug / "topic.json").read_text()).get("style")).get("renderer")):
+            sys.exit("cannot start:\n- " + "\n- ".join(missing))
         wait, reason = hold()
         if wait:
             sys.exit(f"not now: {reason}. Try again in {wait} min, or leave it to ./sf make.")
@@ -511,7 +595,7 @@ def main():
         return print(json.dumps(result, ensure_ascii=False, indent=1))
     if a.style:
         look(a.style)  # a typo is told now, not after the first film
-    sys.exit(make(a.films, a.hours, a.topic, a.style))
+    sys.exit(make(a.films, a.hours, a.topic or a.subject, a.style))
 
 
 if __name__ == "__main__":

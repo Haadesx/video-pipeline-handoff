@@ -1,0 +1,10 @@
+{
+ "id": "machine-3d",
+ "name": "Code-rendered 3D machine",
+ "medium": "3d-machine",
+ "renderer": "MachineFilm",
+ "about": "A machine built from the cutaway kit's procedural parts and rendered with three.js (cutaway-kit/docs/MACHINE-FILM.md). Needs a text model only: no picture, video or depth model.",
+ "machine": {
+  "repairs": 2
+ }
+}
