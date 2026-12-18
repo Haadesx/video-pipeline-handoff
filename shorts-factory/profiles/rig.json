@@ -1,0 +1,27 @@
+{
+ "_about": "The owner's Mac, with the text model on the ai-rig (RTX 5090) through its OpenAI-compatible router, over Tailscale. Everything else (voice, search, art settings, depth) comes from config.json. The key is read from the environment variable RIG_KEY at run time. See docs/BACKENDS.md.",
+ "extends": "../config.json",
+ "backends": {
+  "llm": {
+   "use": "openai_compat",
+   "base_url": "http://100.116.103.79:11500/v1",
+   "model": "qwen4-35b-uncensored-basalt",
+   "_other_model": "qwen3.8-flash-next-abliterated-basalt (profiles/rig-flash.json)",
+   "api_key_env": "RIG_KEY",
+   "parallel": 4,
+   "timeout_connect": 10,
+   "timeout_idle": 300,
+   "on_unreachable": "fail"
+  },
+  "vision": {"use": "llm"},
+  "image": {
+   "use": "command",
+   "_about": "Krea2 in ComfyUI on the rig. Copy its graph once: scp hermes-linux:/srv/ai/projects/sakshi-avatar/workflows/krea2_txt2img.json ~/.hermes/krea2_txt2img.json",
+   "cmd": ["python3", "tools/comfy_paint.py", "--api", "http://100.116.103.79:8188", "--workflow", "~/.hermes/krea2_txt2img.json",
+           "--prompt", "{prompt}", "--negative", "{negative}", "--seed", "{seed}", "--width", "{width}", "--height", "{height}", "--out", "{out}"],
+   "timeout": 1200
+  },
+  "video": {"use": "none"},
+  "depth": {"use": "kit"}
+ }
+}

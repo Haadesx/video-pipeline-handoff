@@ -1,0 +1,23 @@
+{
+ "_about": "Runs the whole factory with no model, no key and no network model: the text model is replayed from fixtures/replay, nobody looks at pictures, Piper speaks, nothing is painted. For CI and a cloud box. See docs/BACKENDS.md.",
+ "backends": {
+  "llm": {"use": "replay", "dir": "fixtures/replay"},
+  "vision": {"use": "none"},
+  "tts": {"use": "piper", "python": "${SF_PIPER_PYTHON}"},
+  "image": {"use": "none"},
+  "video": {"use": "none"},
+  "depth": {"use": "none"}
+ },
+ "style": "machine-3d",
+ "render": {
+  "_about": "Remotion in a box without a GPU: SwiftShader through ANGLE. On a Mac leave this block out.",
+  "browser_executable": "/home/user/browsers/chromium",
+  "gl": "swangle",
+  "chromium_flags": {"enable-unsafe-swiftshader": true},
+  "concurrency": 2,
+  "timeout_ms": 240000
+ },
+ "usd_per_film": 0,
+ "ready_at": 7,
+ "art": {"takes": 3, "rounds": 2, "good": 7, "browsers": 2}
+}

@@ -1,0 +1,5 @@
+{
+ "_about": "profiles/rig.json with the router's other model.",
+ "extends": "rig.json",
+ "backends": {"llm": {"model": "qwen3.8-flash-next-abliterated-basalt"}}
+}

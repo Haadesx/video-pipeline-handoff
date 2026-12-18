@@ -1,0 +1,5 @@
+{
+ "_about": "profiles/rig.json through the LiteLLM proxy on port 4000 instead of the router. LiteLLM may name the model differently and use its own key: change model and api_key_env here if so.",
+ "extends": "rig.json",
+ "backends": {"llm": {"base_url": "http://100.116.103.79:4000/v1"}}
+}

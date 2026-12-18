@@ -1,0 +1,18 @@
+{
+ "_about": "Example: any OpenAI-compatible cloud host. Set base_url and model to the host's, and export OPENAI_API_KEY. Voice and the rest come from config.json. Add usd_per_million {input, cached, output} from the host's price page to get a cost cap.",
+ "extends": "../config.json",
+ "backends": {
+  "llm": {
+   "use": "openai_compat",
+   "base_url": "https://api.openai.com/v1",
+   "model": "gpt-4.1-mini",
+   "api_key_env": "OPENAI_API_KEY",
+   "parallel": 4,
+   "timeout_connect": 15,
+   "on_unreachable": "fail"
+  },
+  "vision": {
+   "use": "llm"
+  }
+ }
+}
