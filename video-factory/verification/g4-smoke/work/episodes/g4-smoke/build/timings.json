@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 180,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "script": "One spoken line.",
+      "script_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "audio_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "audio_samples": 96000,
+      "sample_rate": 48000,
+      "start_frame": 0,
+      "duration_frames": 60,
+      "residual_samples": 0,
+      "resampled_wav": "resampled/scene-01.wav"
+    },
+    {
+      "scene_id": "scene-02",
+      "script": "One spoken line.",
+      "script_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "audio_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "audio_samples": 96000,
+      "sample_rate": 48000,
+      "start_frame": 60,
+      "duration_frames": 60,
+      "residual_samples": 0,
+      "resampled_wav": "resampled/scene-02.wav"
+    },
+    {
+      "scene_id": "scene-03",
+      "script": "One spoken line.",
+      "script_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "audio_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "audio_samples": 96000,
+      "sample_rate": 48000,
+      "start_frame": 120,
+      "duration_frames": 60,
+      "residual_samples": 0,
+      "resampled_wav": "resampled/scene-03.wav"
+    }
+  ]
+}

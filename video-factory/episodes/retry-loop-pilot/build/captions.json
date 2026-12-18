@@ -1,0 +1,1122 @@
+{
+  "schema": 1,
+  "precision": "phrase",
+  "caption_mode": "phrase",
+  "layout_profile": "landscape",
+  "fps": 30,
+  "total_frames": 1908,
+  "max_cue_seconds": 12.0,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "coverage": 1.0,
+      "precision": "word",
+      "caption_mode": "phrase",
+      "segmentation": "phrase",
+      "cues": [
+        {
+          "cue_id": "scene-01-p-000",
+          "start_s": 0.0,
+          "end_s": 1.7,
+          "start_frame": 0,
+          "end_frame": 51,
+          "text": "You asked for one log check.",
+          "lines": [
+            "You asked for one log check."
+          ],
+          "word_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.7,
+          "chars_per_second": 16.47,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-001",
+          "start_s": 1.7,
+          "end_s": 3.366667,
+          "start_frame": 51,
+          "end_frame": 101,
+          "text": "The job finished at nine oh four.",
+          "lines": [
+            "The job finished at nine oh four."
+          ],
+          "word_ids": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.666667,
+          "chars_per_second": 19.8,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-002",
+          "start_s": 3.366667,
+          "end_s": 4.85,
+          "start_frame": 101,
+          "end_frame": 146,
+          "text": "The agent never noticed.",
+          "lines": [
+            "The agent never noticed."
+          ],
+          "word_ids": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.483333,
+          "chars_per_second": 16.18,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-003",
+          "start_s": 4.866667,
+          "end_s": 6.62,
+          "start_frame": 146,
+          "end_frame": 199,
+          "text": "It called the model again. And",
+          "lines": [
+            "It called the model again. And"
+          ],
+          "word_ids": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "semantic_boundary": "width",
+          "duration_s": 1.753333,
+          "chars_per_second": 17.11,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-004",
+          "start_s": 6.633333,
+          "end_s": 8.95,
+          "start_frame": 199,
+          "end_frame": 269,
+          "text": "again. It gave you a job that never ends.",
+          "lines": [
+            "again. It gave you",
+            "a job that never ends."
+          ],
+          "word_ids": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.316667,
+          "chars_per_second": 17.7,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-005",
+          "start_s": 8.966667,
+          "end_s": 10.19,
+          "start_frame": 269,
+          "end_frame": 306,
+          "text": "Fourteen retries.",
+          "lines": [
+            "Fourteen retries."
+          ],
+          "word_ids": [
+            32,
+            33
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.223333,
+          "chars_per_second": 13.9,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-006",
+          "start_s": 10.2,
+          "end_s": 12.633333,
+          "start_frame": 306,
+          "end_frame": 379,
+          "text": "The same eight thousand token prompt.",
+          "lines": [
+            "The same eight",
+            "thousand token prompt."
+          ],
+          "word_ids": [
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.433333,
+          "chars_per_second": 15.21,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-007",
+          "start_s": 12.633333,
+          "end_s": 14.4,
+          "start_frame": 379,
+          "end_frame": 432,
+          "text": "The counter kept climbing.",
+          "lines": [
+            "The counter kept climbing."
+          ],
+          "word_ids": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.766667,
+          "chars_per_second": 14.72,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-008",
+          "start_s": 14.4,
+          "end_s": 15.53,
+          "start_frame": 432,
+          "end_frame": 466,
+          "text": "The work did not.",
+          "lines": [
+            "The work did not."
+          ],
+          "word_ids": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.13,
+          "chars_per_second": 15.04,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-009",
+          "start_s": 15.533333,
+          "end_s": 16.866667,
+          "start_frame": 466,
+          "end_frame": 506,
+          "text": "Nothing was broken.",
+          "lines": [
+            "Nothing was broken."
+          ],
+          "word_ids": [
+            47,
+            48,
+            49
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.333334,
+          "chars_per_second": 14.25,
+          "layout_profile": "landscape"
+        },
+        {
+          "cue_id": "scene-01-p-010",
+          "start_s": 16.866667,
+          "end_s": 18.56,
+          "start_frame": 506,
+          "end_frame": 557,
+          "text": "Nothing was done.",
+          "lines": [
+            "Nothing was done."
+          ],
+          "word_ids": [
+            50,
+            51,
+            52
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.693333,
+          "chars_per_second": 10.04,
+          "layout_profile": "landscape"
+        }
+      ],
+      "word_cues": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.19,
+          "start_frame": 0,
+          "end_frame": 6,
+          "text": "You"
+        },
+        {
+          "start_s": 0.19,
+          "end_s": 0.51,
+          "start_frame": 6,
+          "end_frame": 15,
+          "text": "asked"
+        },
+        {
+          "start_s": 0.51,
+          "end_s": 0.7,
+          "start_frame": 15,
+          "end_frame": 21,
+          "text": "for"
+        },
+        {
+          "start_s": 0.7,
+          "end_s": 0.89,
+          "start_frame": 21,
+          "end_frame": 27,
+          "text": "one"
+        },
+        {
+          "start_s": 0.89,
+          "end_s": 1.07,
+          "start_frame": 27,
+          "end_frame": 32,
+          "text": "log"
+        },
+        {
+          "start_s": 1.07,
+          "end_s": 1.78,
+          "start_frame": 32,
+          "end_frame": 53,
+          "text": "check."
+        },
+        {
+          "start_s": 1.78,
+          "end_s": 1.86,
+          "start_frame": 53,
+          "end_frame": 56,
+          "text": "The"
+        },
+        {
+          "start_s": 1.86,
+          "end_s": 1.97,
+          "start_frame": 56,
+          "end_frame": 59,
+          "text": "job"
+        },
+        {
+          "start_s": 1.97,
+          "end_s": 2.49,
+          "start_frame": 59,
+          "end_frame": 75,
+          "text": "finished"
+        },
+        {
+          "start_s": 2.49,
+          "end_s": 2.62,
+          "start_frame": 75,
+          "end_frame": 79,
+          "text": "at"
+        },
+        {
+          "start_s": 2.62,
+          "end_s": 2.88,
+          "start_frame": 79,
+          "end_frame": 86,
+          "text": "nine"
+        },
+        {
+          "start_s": 2.88,
+          "end_s": 3.01,
+          "start_frame": 86,
+          "end_frame": 90,
+          "text": "oh"
+        },
+        {
+          "start_s": 3.01,
+          "end_s": 3.46,
+          "start_frame": 90,
+          "end_frame": 104,
+          "text": "four."
+        },
+        {
+          "start_s": 3.46,
+          "end_s": 3.75,
+          "start_frame": 104,
+          "end_frame": 113,
+          "text": "The"
+        },
+        {
+          "start_s": 3.75,
+          "end_s": 3.97,
+          "start_frame": 113,
+          "end_frame": 119,
+          "text": "agent"
+        },
+        {
+          "start_s": 3.97,
+          "end_s": 4.29,
+          "start_frame": 119,
+          "end_frame": 129,
+          "text": "never"
+        },
+        {
+          "start_s": 4.29,
+          "end_s": 4.93,
+          "start_frame": 129,
+          "end_frame": 148,
+          "text": "noticed."
+        },
+        {
+          "start_s": 4.93,
+          "end_s": 5.06,
+          "start_frame": 148,
+          "end_frame": 152,
+          "text": "It"
+        },
+        {
+          "start_s": 5.06,
+          "end_s": 5.47,
+          "start_frame": 152,
+          "end_frame": 164,
+          "text": "called"
+        },
+        {
+          "start_s": 5.47,
+          "end_s": 5.64,
+          "start_frame": 164,
+          "end_frame": 169,
+          "text": "the"
+        },
+        {
+          "start_s": 5.64,
+          "end_s": 6.06,
+          "start_frame": 169,
+          "end_frame": 182,
+          "text": "model"
+        },
+        {
+          "start_s": 6.06,
+          "end_s": 6.66,
+          "start_frame": 182,
+          "end_frame": 200,
+          "text": "again."
+        },
+        {
+          "start_s": 6.66,
+          "end_s": 6.7,
+          "start_frame": 200,
+          "end_frame": 201,
+          "text": "And"
+        },
+        {
+          "start_s": 6.7,
+          "end_s": 6.99,
+          "start_frame": 201,
+          "end_frame": 210,
+          "text": "again."
+        },
+        {
+          "start_s": 6.99,
+          "end_s": 7.12,
+          "start_frame": 210,
+          "end_frame": 214,
+          "text": "It"
+        },
+        {
+          "start_s": 7.12,
+          "end_s": 7.46,
+          "start_frame": 214,
+          "end_frame": 224,
+          "text": "gave"
+        },
+        {
+          "start_s": 7.46,
+          "end_s": 7.63,
+          "start_frame": 224,
+          "end_frame": 229,
+          "text": "you"
+        },
+        {
+          "start_s": 7.63,
+          "end_s": 7.7,
+          "start_frame": 229,
+          "end_frame": 231,
+          "text": "a"
+        },
+        {
+          "start_s": 7.7,
+          "end_s": 7.91,
+          "start_frame": 231,
+          "end_frame": 237,
+          "text": "job"
+        },
+        {
+          "start_s": 7.91,
+          "end_s": 8.19,
+          "start_frame": 237,
+          "end_frame": 246,
+          "text": "that"
+        },
+        {
+          "start_s": 8.19,
+          "end_s": 8.55,
+          "start_frame": 246,
+          "end_frame": 257,
+          "text": "never"
+        },
+        {
+          "start_s": 8.55,
+          "end_s": 9.03,
+          "start_frame": 257,
+          "end_frame": 271,
+          "text": "ends."
+        },
+        {
+          "start_s": 9.03,
+          "end_s": 9.65,
+          "start_frame": 271,
+          "end_frame": 290,
+          "text": "Fourteen"
+        },
+        {
+          "start_s": 9.65,
+          "end_s": 10.27,
+          "start_frame": 290,
+          "end_frame": 308,
+          "text": "retries."
+        },
+        {
+          "start_s": 10.27,
+          "end_s": 10.51,
+          "start_frame": 308,
+          "end_frame": 315,
+          "text": "The"
+        },
+        {
+          "start_s": 10.51,
+          "end_s": 11.1,
+          "start_frame": 315,
+          "end_frame": 333,
+          "text": "same"
+        },
+        {
+          "start_s": 11.1,
+          "end_s": 11.81,
+          "start_frame": 333,
+          "end_frame": 354,
+          "text": "eight thousand"
+        },
+        {
+          "start_s": 11.81,
+          "end_s": 12.08,
+          "start_frame": 354,
+          "end_frame": 362,
+          "text": "token"
+        },
+        {
+          "start_s": 12.08,
+          "end_s": 12.72,
+          "start_frame": 362,
+          "end_frame": 382,
+          "text": "prompt."
+        },
+        {
+          "start_s": 12.72,
+          "end_s": 12.93,
+          "start_frame": 382,
+          "end_frame": 388,
+          "text": "The"
+        },
+        {
+          "start_s": 12.93,
+          "end_s": 13.43,
+          "start_frame": 388,
+          "end_frame": 403,
+          "text": "counter"
+        },
+        {
+          "start_s": 13.43,
+          "end_s": 13.71,
+          "start_frame": 403,
+          "end_frame": 411,
+          "text": "kept"
+        },
+        {
+          "start_s": 13.71,
+          "end_s": 14.49,
+          "start_frame": 411,
+          "end_frame": 435,
+          "text": "climbing."
+        },
+        {
+          "start_s": 14.49,
+          "end_s": 14.95,
+          "start_frame": 435,
+          "end_frame": 449,
+          "text": "The"
+        },
+        {
+          "start_s": 14.95,
+          "end_s": 14.98,
+          "start_frame": 449,
+          "end_frame": 450,
+          "text": "work"
+        },
+        {
+          "start_s": 14.98,
+          "end_s": 15.31,
+          "start_frame": 449,
+          "end_frame": 459,
+          "text": "did"
+        },
+        {
+          "start_s": 15.31,
+          "end_s": 15.61,
+          "start_frame": 459,
+          "end_frame": 468,
+          "text": "not."
+        },
+        {
+          "start_s": 15.61,
+          "end_s": 16.11,
+          "start_frame": 468,
+          "end_frame": 483,
+          "text": "Nothing"
+        },
+        {
+          "start_s": 16.11,
+          "end_s": 16.37,
+          "start_frame": 483,
+          "end_frame": 491,
+          "text": "was"
+        },
+        {
+          "start_s": 16.37,
+          "end_s": 16.96,
+          "start_frame": 491,
+          "end_frame": 509,
+          "text": "broken."
+        },
+        {
+          "start_s": 16.96,
+          "end_s": 17.52,
+          "start_frame": 509,
+          "end_frame": 526,
+          "text": "Nothing"
+        },
+        {
+          "start_s": 17.52,
+          "end_s": 17.67,
+          "start_frame": 526,
+          "end_frame": 530,
+          "text": "was"
+        },
+        {
+          "start_s": 17.67,
+          "end_s": 18.4,
+          "start_frame": 530,
+          "end_frame": 552,
+          "text": "done."
+        }
+      ],
+      "diagnostics": {
+        "script_units": 53,
+        "asr_units": 53,
+        "matched_units": 53,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "reason": null,
+        "clamped_cues": 0,
+        "snapped_cues": 1,
+        "presentation_cues": 11,
+        "word_cues": 53,
+        "start_frame": 0,
+        "duration_frames": 558
+      }
+    },
+    {
+      "scene_id": "scene-02",
+      "coverage": 0.717,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 18.6,
+          "end_s": 20.833333,
+          "start_frame": 558,
+          "end_frame": 625,
+          "text": "By midnight, the bill was real.",
+          "cue_id": "scene-02-f000",
+          "lines": [
+            "By midnight, the bill was real."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.233333,
+          "chars_per_second": 13.88,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 20.833333,
+          "end_s": 24.533333,
+          "start_frame": 625,
+          "end_frame": 736,
+          "text": "Sixteen dollars, for a job that ended eight hours earlier.",
+          "cue_id": "scene-02-f001",
+          "lines": [
+            "Sixteen dollars, for a job",
+            "that ended eight hours earlier."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 3.7,
+          "chars_per_second": 15.68,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 24.533333,
+          "end_s": 26.766667,
+          "start_frame": 736,
+          "end_frame": 803,
+          "text": "Here is the part that stings.",
+          "cue_id": "scene-02-f002",
+          "lines": [
+            "Here is the part that stings."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.233334,
+          "chars_per_second": 12.99,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 26.766667,
+          "end_s": 28.233333,
+          "start_frame": 803,
+          "end_frame": 847,
+          "text": "The model was fine.",
+          "cue_id": "scene-02-f003",
+          "lines": [
+            "The model was fine."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.466666,
+          "chars_per_second": 12.95,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 28.233333,
+          "end_s": 30.066667,
+          "start_frame": 847,
+          "end_frame": 902,
+          "text": "No crash. No error code.",
+          "cue_id": "scene-02-f004",
+          "lines": [
+            "No crash. No error code."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.833334,
+          "chars_per_second": 13.09,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 30.066667,
+          "end_s": 33.033333,
+          "start_frame": 902,
+          "end_frame": 991,
+          "text": "Just a loop, and no rule saying stop.",
+          "cue_id": "scene-02-f006",
+          "lines": [
+            "Just a loop,",
+            "and no rule saying stop."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.966666,
+          "chars_per_second": 12.47,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 33.033333,
+          "end_s": 34.866667,
+          "start_frame": 991,
+          "end_frame": 1046,
+          "text": "Nobody was watching the counter.",
+          "cue_id": "scene-02-f007",
+          "lines": [
+            "Nobody was watching the counter."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.833334,
+          "chars_per_second": 17.45,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 34.866667,
+          "end_s": 36.7,
+          "start_frame": 1046,
+          "end_frame": 1101,
+          "text": "The counter did not care.",
+          "cue_id": "scene-02-f008",
+          "lines": [
+            "The counter did not care."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.833333,
+          "chars_per_second": 13.64,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 36.7,
+          "end_s": 38.891875,
+          "start_frame": 1101,
+          "end_frame": 1167,
+          "text": "Eight thousand tokens, every single time.",
+          "cue_id": "scene-02-f009",
+          "lines": [
+            "Eight thousand tokens,",
+            "every single time."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.191875,
+          "chars_per_second": 18.71,
+          "layout_profile": "landscape"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 53,
+        "asr_units": 40,
+        "matched_units": 38,
+        "coverage": 0.717,
+        "asr_precision": 0.95,
+        "unmatched_script": 15,
+        "unmatched_asr": 2,
+        "fallback_reason": "coverage_below_threshold",
+        "reason": "coverage_below_threshold",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 9,
+        "word_cues": 0,
+        "start_frame": 558,
+        "duration_frames": 609
+      },
+      "tiled": true,
+      "reason": "coverage_below_threshold"
+    },
+    {
+      "scene_id": "scene-03",
+      "coverage": 0.2361,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 38.9,
+          "end_s": 41.3,
+          "start_frame": 1167,
+          "end_frame": 1239,
+          "text": "Three rules. That is the whole fix.",
+          "cue_id": "scene-03-f000",
+          "lines": [
+            "Three rules. That is the whole fix."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.4,
+          "chars_per_second": 14.58,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 41.3,
+          "end_s": 42.666667,
+          "start_frame": 1239,
+          "end_frame": 1280,
+          "text": "Cap retries at three.",
+          "cue_id": "scene-03-f002",
+          "lines": [
+            "Cap retries at three."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.366667,
+          "chars_per_second": 15.37,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 42.666667,
+          "end_s": 44.733333,
+          "start_frame": 1280,
+          "end_frame": 1342,
+          "text": "Give every job a dollar ceiling.",
+          "cue_id": "scene-03-f003",
+          "lines": [
+            "Give every job a dollar ceiling."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.066666,
+          "chars_per_second": 15.48,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 44.733333,
+          "end_s": 48.866667,
+          "start_frame": 1342,
+          "end_frame": 1466,
+          "text": "And when either limit trips, stop, and hand it to a human.",
+          "cue_id": "scene-03-f004",
+          "lines": [
+            "And when either limit trips,",
+            "stop, and hand it to a human."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 4.133334,
+          "chars_per_second": 14.03,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 48.866667,
+          "end_s": 50.233333,
+          "start_frame": 1466,
+          "end_frame": 1507,
+          "text": "Failure is still possible.",
+          "cue_id": "scene-03-f005",
+          "lines": [
+            "Failure is still possible."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.366666,
+          "chars_per_second": 19.02,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 50.233333,
+          "end_s": 52.3,
+          "start_frame": 1507,
+          "end_frame": 1569,
+          "text": "It is just no longer expensive.",
+          "cue_id": "scene-03-f006",
+          "lines": [
+            "It is just no longer expensive."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.066667,
+          "chars_per_second": 15.0,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 52.3,
+          "end_s": 54.7,
+          "start_frame": 1569,
+          "end_frame": 1641,
+          "text": "None of this needs a better model.",
+          "cue_id": "scene-03-f007",
+          "lines": [
+            "None of this needs a better model."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.4,
+          "chars_per_second": 14.17,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 54.7,
+          "end_s": 56.4,
+          "start_frame": 1641,
+          "end_frame": 1692,
+          "text": "It needs a stopping rule.",
+          "cue_id": "scene-03-f008",
+          "lines": [
+            "It needs a stopping rule."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.7,
+          "chars_per_second": 14.71,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 56.4,
+          "end_s": 57.766667,
+          "start_frame": 1692,
+          "end_frame": 1733,
+          "text": "Retries are not progress.",
+          "cue_id": "scene-03-f009",
+          "lines": [
+            "Retries are not progress."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.366667,
+          "chars_per_second": 18.29,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 57.766667,
+          "end_s": 60.166667,
+          "start_frame": 1733,
+          "end_frame": 1805,
+          "text": "The agent cannot tell working from spinning.",
+          "cue_id": "scene-03-f010",
+          "lines": [
+            "The agent cannot tell",
+            "working from spinning."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.4,
+          "chars_per_second": 18.33,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 60.166667,
+          "end_s": 62.566667,
+          "start_frame": 1805,
+          "end_frame": 1877,
+          "text": "That rule is three lines of code.",
+          "cue_id": "scene-03-f011",
+          "lines": [
+            "That rule is three lines of code."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.4,
+          "chars_per_second": 13.75,
+          "layout_profile": "landscape"
+        },
+        {
+          "start_s": 62.566667,
+          "end_s": 63.6,
+          "start_frame": 1877,
+          "end_frame": 1908,
+          "text": "Your budget can.",
+          "cue_id": "scene-03-f012",
+          "lines": [
+            "Your budget can."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.033333,
+          "chars_per_second": 15.48,
+          "layout_profile": "landscape"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 72,
+        "asr_units": 17,
+        "matched_units": 17,
+        "coverage": 0.2361,
+        "asr_precision": 1.0,
+        "unmatched_script": 55,
+        "unmatched_asr": 0,
+        "fallback_reason": "coverage_below_threshold",
+        "reason": "coverage_below_threshold",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 12,
+        "word_cues": 0,
+        "start_frame": 1167,
+        "duration_frames": 741
+      },
+      "tiled": true,
+      "reason": "coverage_below_threshold"
+    }
+  ],
+  "diagnostics": {
+    "coverage_threshold": 1.0,
+    "precision_threshold": 1.0,
+    "clamped_cues": 1,
+    "snapped_cues": 1,
+    "presentation_cues": 32,
+    "word_cues": 53,
+    "fallback_scenes": [
+      "scene-02",
+      "scene-03"
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "precision": "word",
+        "reason": null,
+        "script_units": 53,
+        "asr_units": 53,
+        "matched_units": 53,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "clamped_cues": 0,
+        "snapped_cues": 1,
+        "presentation_cues": 11,
+        "word_cues": 53,
+        "start_frame": 0,
+        "duration_frames": 558
+      },
+      {
+        "scene_id": "scene-02",
+        "precision": "phrase",
+        "reason": "coverage_below_threshold",
+        "script_units": 53,
+        "asr_units": 40,
+        "matched_units": 38,
+        "coverage": 0.717,
+        "asr_precision": 0.95,
+        "unmatched_script": 15,
+        "unmatched_asr": 2,
+        "fallback_reason": "coverage_below_threshold",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 9,
+        "word_cues": 0,
+        "start_frame": 558,
+        "duration_frames": 609
+      },
+      {
+        "scene_id": "scene-03",
+        "precision": "phrase",
+        "reason": "coverage_below_threshold",
+        "script_units": 72,
+        "asr_units": 17,
+        "matched_units": 17,
+        "coverage": 0.2361,
+        "asr_precision": 1.0,
+        "unmatched_script": 55,
+        "unmatched_asr": 0,
+        "fallback_reason": "coverage_below_threshold",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 12,
+        "word_cues": 0,
+        "start_frame": 1167,
+        "duration_frames": 741
+      }
+    ]
+  }
+}

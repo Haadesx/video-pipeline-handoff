@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 1975,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "script": "An agent starts a job at nine. The first call fails, so it retries. The second fails, then the third. Nothing in the loop checks whether retrying can succeed. No error is ever terminal. The loop has no exit. Every attempt resends the same 8,000 token prompt. The retry counter climbs. Completed work stays at zero.",
+      "script_hash": "d287aae9d97cf5b815d63748272aebc8121fcb5718604e12194533357a5c76d7",
+      "audio_hash": "14f7a43103118563b79d3bb8cde2f224e30ce9bd0978a0991c19f90134bbc7e1",
+      "audio_samples": 1010688,
+      "sample_rate": 48000,
+      "start_frame": 0,
+      "duration_frames": 632,
+      "residual_samples": -512,
+      "resampled_wav": "resampled/00-scene-01.wav",
+      "source_sample_rate": 24000,
+      "source_samples": 505344
+    },
+    {
+      "scene_id": "scene-02",
+      "script": "By midnight the bill is real. This line is spending. It rises with every attempt. This flat line is finished work. It does not move. Cost grows, output does not. At $2.00 per million tokens, one thousand retries costs about $16.00. That is not a failure of the model. It is a missing stop condition.",
+      "script_hash": "130e8a4a1283ac77859d4a1dee5e0483b79b7d37ec3835bf633f9a141cf2e8b5",
+      "audio_hash": "83f2b1d5f37572fcff53d3a044cfc6880b6f946c335d25608b19e0510eb1c5de",
+      "audio_samples": 1080320,
+      "sample_rate": 48000,
+      "start_frame": 632,
+      "duration_frames": 675,
+      "residual_samples": 320,
+      "resampled_wav": "resampled/01-scene-02.wav",
+      "source_sample_rate": 24000,
+      "source_samples": 540160
+    },
+    {
+      "scene_id": "scene-03",
+      "script": "The fix is three rules. First, cap retries at three attempts. Second, set a budget ceiling for every job, here $5.00. Third, when either limit trips, stop and escalate to a human instead of retrying. The agent still fails sometimes. The difference is that failure is now bounded, visible, and cheap. That is the whole guardrail.",
+      "script_hash": "d955e06994c1d9f97be23231535690f89cb1754d0ecdfaab15f39966293acf45",
+      "audio_hash": "02eac31dd0604d0a12d2d74beddf1833c775e50d87e6f64956a93fdf1a4e7af0",
+      "audio_samples": 1068032,
+      "sample_rate": 48000,
+      "start_frame": 1307,
+      "duration_frames": 668,
+      "residual_samples": -768,
+      "resampled_wav": "resampled/02-scene-03.wav",
+      "source_sample_rate": 24000,
+      "source_samples": 534016
+    }
+  ]
+}

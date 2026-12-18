@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "episode": "g4-smoke",
+  "aspect": "16:9",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "component": "TerminalPanel",
+      "narration": "narration/scene-01.txt",
+      "props": {
+        "title": "agent-runner \u2014 retry log",
+        "lines": [
+          {
+            "time": "00:01.0",
+            "kind": "ok",
+            "text": "attempt 1 finished in 240 ms"
+          },
+          {
+            "time": "00:02.4",
+            "kind": "warn",
+            "text": "attempt 2 timed out after 2.0 s"
+          },
+          {
+            "time": "00:04.9",
+            "kind": "fail",
+            "text": "attempt 3 returned 503"
+          }
+        ],
+        "counter": {
+          "label": "retries this hour",
+          "to": 47
+        }
+      }
+    },
+    {
+      "id": "scene-02",
+      "component": "MetricLineChart",
+      "narration": "narration/scene-02.txt",
+      "props": {
+        "title": "Cost per finished job",
+        "x_label": "hours since deploy",
+        "note": "illustrative data \u2014 not measured",
+        "series": [
+          {
+            "name": "unbounded retry",
+            "color_key": "danger",
+            "points": [
+              1.0,
+              2.6,
+              6.4,
+              11.8,
+              18.2
+            ]
+          },
+          {
+            "name": "bounded retry",
+            "color_key": "success",
+            "points": [
+              1.0,
+              1.1,
+              1.15,
+              1.2,
+              1.18
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-03",
+      "component": "FlowDiagram",
+      "narration": "narration/scene-03.txt",
+      "props": {
+        "nodes": [
+          {
+            "id": "attempt",
+            "label": "attempt"
+          },
+          {
+            "id": "retry",
+            "label": "bounded retry"
+          },
+          {
+            "id": "spend",
+            "label": "spend limit"
+          },
+          {
+            "id": "stop",
+            "label": "stop / escalate"
+          }
+        ],
+        "edges": [
+          {
+            "from": "attempt",
+            "to": "retry",
+            "label": "on failure"
+          },
+          {
+            "from": "retry",
+            "to": "spend",
+            "label": "each attempt billed"
+          },
+          {
+            "from": "spend",
+            "to": "stop",
+            "label": "cap hit"
+          }
+        ]
+      },
+      "extras": [
+        {
+          "component": "KineticText",
+          "props": {
+            "lines": [
+              "Bounded. Visible. Cheap."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

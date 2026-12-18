@@ -1,0 +1,3 @@
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/_ab-coarse/artifacts/scene-01.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/_ab-coarse/artifacts/scene-02.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/_ab-coarse/artifacts/scene-03.wav'

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "precision": "phrase",
+  "caption_mode": "phrase",
+  "fps": 30,
+  "total_frames": 120,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "cues": [
+        {
+          "cue_id": "scene-01-000",
+          "start_s": 0.0,
+          "end_s": 1.2,
+          "text": "Retries are not progress.",
+          "lines": ["Retries are not progress."]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene-02",
+      "cues": [
+        {
+          "cue_id": "scene-02-000",
+          "start_s": 1.2,
+          "end_s": 2.6,
+          "text": "The counter kept climbing. The work did not.",
+          "lines": ["The counter kept climbing.", "The work did not."]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene-03",
+      "cues": [
+        {
+          "cue_id": "scene-03-000",
+          "start_s": 2.6,
+          "end_s": 4.0,
+          "text": "Sixteen dollars, for a job that ended eight hours earlier.",
+          "lines": ["Sixteen dollars, for a job", "that ended eight hours earlier."]
+        }
+      ]
+    }
+  ]
+}

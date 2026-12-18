@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 1321,
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "script": "The address in your router settings is not a server — it is hundreds of servers wearing the same name.",
+      "script_hash": "668aa5da7d631e610992a10b21fd7c799f9660eca1357245e0399f257e76a59a",
+      "audio_hash": "5adcc4a1e8f606af465f4dd0fc16cffa8a784c03c094faeb58510a85bf780dd3",
+      "audio_samples": 261936,
+      "sample_rate": 48000,
+      "start_frame": 0,
+      "duration_frames": 164,
+      "residual_samples": -464,
+      "resampled_wav": "resampled/00-beat-01.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 261936
+    },
+    {
+      "scene_id": "beat-02",
+      "script": "Traceroute 1.1.1.1 from Berlin, then from Dallas. Both traces finish in about twenty milliseconds, and neither one crosses an ocean.",
+      "script_hash": "aecbbb6b001731cdcb9e52627594cf4766a7406b59463c69b609db24af770043",
+      "audio_hash": "c92bdd8de7ea51e0144de5a8926d8884e57c881c38d243cbe490b4fba1bf580f",
+      "audio_samples": 455305,
+      "sample_rate": 48000,
+      "start_frame": 164,
+      "duration_frames": 285,
+      "residual_samples": -695,
+      "resampled_wav": "resampled/01-beat-02.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 455305
+    },
+    {
+      "scene_id": "beat-03",
+      "script": "That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it.",
+      "script_hash": "90f1ae45e2167b848e307b56dbec4646f5cc175a35e9e4bd12c5249f4346a60d",
+      "audio_hash": "6be615827e9cba33e55458f7ffb88277abb628eec21ab87dfd45bcdf05451a40",
+      "audio_samples": 371480,
+      "sample_rate": 48000,
+      "start_frame": 449,
+      "duration_frames": 232,
+      "residual_samples": 280,
+      "resampled_wav": "resampled/02-beat-03.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 371480
+    },
+    {
+      "scene_id": "beat-04",
+      "script": "Your session sticks to whichever copy answered first. Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine.",
+      "script_hash": "2aa2b805ba839099789919493657651c592e0a00043403d3bb04908ec1937c94",
+      "audio_hash": "af2fd92f6677a6bf763db0323c9f955e3e80e342dfb377b193583936b35400f4",
+      "audio_samples": 491173,
+      "sample_rate": 48000,
+      "start_frame": 681,
+      "duration_frames": 307,
+      "residual_samples": -27,
+      "resampled_wav": "resampled/03-beat-04.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 491173
+    },
+    {
+      "scene_id": "beat-05",
+      "script": "That is the download that restarts at ninety percent, the app that logs you out, the call that freezes when you toggle the VPN. Your Wi-Fi was fine. The address was never one place.",
+      "script_hash": "b3ce0abe10b52a328f8b53244ddb8860bb38c8f8362f52832accd14b4e07aea8",
+      "audio_hash": "3df237eb063c3ea684e7817aa7758fcc5244157b1726b05536a07b5e6d57ce4a",
+      "audio_samples": 532729,
+      "sample_rate": 48000,
+      "start_frame": 988,
+      "duration_frames": 333,
+      "residual_samples": -71,
+      "resampled_wav": "resampled/04-beat-05.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 532729
+    }
+  ]
+}

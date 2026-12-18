@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 1908,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "script": "You asked for one log check. The job finished at nine oh four. The agent never noticed. It called the model again. And again. It gave you a job that never ends. Fourteen retries. The same eight thousand token prompt. The counter kept climbing. The work did not. Nothing was broken. Nothing was done.",
+      "script_hash": "e275b9bd1a3bbe0e82a3bc7faf4a128baa55b0884cf5efa1a7573d71952c38b3",
+      "audio_hash": "36e3accadb785d1cd4bb1c646a13f1041ce9c634642312882a782ea94ef01069",
+      "audio_samples": 893591,
+      "sample_rate": 48000,
+      "start_frame": 0,
+      "duration_frames": 558,
+      "residual_samples": 791,
+      "resampled_wav": "resampled/00-scene-01.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 893591
+    },
+    {
+      "scene_id": "scene-02",
+      "script": "By midnight, the bill was real. Sixteen dollars, for a job that ended eight hours earlier. Here is the part that stings. The model was fine. No crash. No error code. Just a loop, and no rule saying stop. Nobody was watching the counter. The counter did not care. Eight thousand tokens, every single time.",
+      "script_hash": "dcf3d4654f0075ead0224ba9fd40e5ae51ffafba827185c034fea4ea3775ecc6",
+      "audio_hash": "643872d74706c9cca20650ccb19287f4ad134bfdabf2dab21335a1dd5565373f",
+      "audio_samples": 974010,
+      "sample_rate": 48000,
+      "start_frame": 558,
+      "duration_frames": 609,
+      "residual_samples": -390,
+      "resampled_wav": "resampled/01-scene-02.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 974010
+    },
+    {
+      "scene_id": "scene-03",
+      "script": "Three rules. That is the whole fix. Cap retries at three. Give every job a dollar ceiling. And when either limit trips, stop, and hand it to a human. Failure is still possible. It is just no longer expensive. None of this needs a better model. It needs a stopping rule. Retries are not progress. The agent cannot tell working from spinning. That rule is three lines of code. Your budget can.",
+      "script_hash": "95ef6ab08b264a61765e760ab5278a0f5fdea80f91339b8a819195fe996dc78e",
+      "audio_hash": "816f072786cbddaa8820b984dfb4a25cd31b4bc2b9878eed19c3cad0fc7e6709",
+      "audio_samples": 1185665,
+      "sample_rate": 48000,
+      "start_frame": 1167,
+      "duration_frames": 741,
+      "residual_samples": 65,
+      "resampled_wav": "resampled/02-scene-03.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 1185665
+    }
+  ]
+}

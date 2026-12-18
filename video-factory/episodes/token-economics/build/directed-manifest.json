@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "kind": "directed-performance",
+  "episode": "token-economics",
+  "episode_dir": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics",
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "engine": "hyperframes@0.7.63",
+  "engine_pin": "0.7.63",
+  "generated_at": "2026-12-03T05:19:45.206296+00:00",
+  "warnings": [
+    "beat-03 chunk 1: 6 words is outside the preferred 8-22 word range",
+    "beat-05 chunk 1: 7 words is outside the preferred 8-22 word range"
+  ],
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav": "artifacts/beat-01.wav",
+      "samples": 253353,
+      "duration_s": 5.2781875,
+      "speech_seconds": 5.0181875,
+      "silence_seconds": 0.26,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Send the same 8,000 tokens twice and the second send can cost fifty times less.",
+          "speed": 1.04,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.0181875,
+          "start_s": 0.0,
+          "end_s": 5.0181875,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 33.375,
+          "trimmed_trailing_ms": 68.438
+        }
+      ],
+      "sha256": "fb64103ef5c3b056fb27f56ea93f42c1a98598dce346746b36713ddd96852966"
+    },
+    {
+      "scene_id": "beat-02",
+      "wav": "artifacts/beat-02.wav",
+      "samples": 318603,
+      "duration_s": 6.6375625,
+      "speech_seconds": 5.9975625,
+      "silence_seconds": 0.64,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Not because the words changed, but because the model did not re-read them.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.9299375,
+          "start_s": 0.0,
+          "end_s": 3.9299375,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 52.354,
+          "trimmed_trailing_ms": 71.042
+        },
+        {
+          "index": 1,
+          "text": "It kept the prefix and started from there.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.067625,
+          "start_s": 4.3099375,
+          "end_s": 6.3775625,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 45.104,
+          "trimmed_trailing_ms": 84.604
+        }
+      ],
+      "sha256": "b707bf61bb0613f0eb1f0854e9520cd680debb3399bbc1e8b533981dc296f43c"
+    },
+    {
+      "scene_id": "beat-03",
+      "wav": "artifacts/beat-03.wav",
+      "samples": 204795,
+      "duration_s": 4.2665625,
+      "speech_seconds": 3.6265625,
+      "silence_seconds": 0.64,
+      "cache_hits": 1,
+      "cache_misses": 1,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "The cache is a prefix, not a summary.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.023791667,
+          "start_s": 0.0,
+          "end_s": 2.023791667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 45.771,
+          "trimmed_trailing_ms": 127.771
+        },
+        {
+          "index": 1,
+          "text": "It matches from the first token.",
+          "speed": 1.0,
+          "synthesis_seconds": 2.324325,
+          "audio_seconds": 1.602770833,
+          "start_s": 2.403791667,
+          "end_s": 4.0065625,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 46.708,
+          "trimmed_trailing_ms": 99.854
+        }
+      ],
+      "sha256": "77ced64b8e0b30d4d071bbbd104e981dd2a17532526d626b93acf59ea8f553b4"
+    },
+    {
+      "scene_id": "beat-04",
+      "wav": "artifacts/beat-04.wav",
+      "samples": 381345,
+      "duration_s": 7.9446875,
+      "speech_seconds": 7.3046875,
+      "silence_seconds": 0.64,
+      "cache_hits": 0,
+      "cache_misses": 2,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "DeepSeek's flash model charges thirty cents per million uncached input tokens.",
+          "speed": 1.0,
+          "synthesis_seconds": 3.647848,
+          "audio_seconds": 4.776770833,
+          "start_s": 0.0,
+          "end_s": 4.776770833,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 50.104,
+          "trimmed_trailing_ms": 58.458
+        },
+        {
+          "index": 1,
+          "text": "A cache hit costs six-tenths of a cent per million.",
+          "speed": 1.0,
+          "synthesis_seconds": 3.90825,
+          "audio_seconds": 2.527916667,
+          "start_s": 5.156770833,
+          "end_s": 7.6846875,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 27.708,
+          "trimmed_trailing_ms": 111.042
+        }
+      ],
+      "sha256": "3a8d5e894a3cd524e94d15fbf833be9842757ae512af69afd66b5a7c5d8f180a"
+    },
+    {
+      "scene_id": "beat-05",
+      "wav": "artifacts/beat-05.wav",
+      "samples": 308347,
+      "duration_s": 6.423895833,
+      "speech_seconds": 5.783895833,
+      "silence_seconds": 0.64,
+      "cache_hits": 0,
+      "cache_misses": 2,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Output is the expensive side: one dollar twenty per million.",
+          "speed": 1.0,
+          "synthesis_seconds": 5.573278,
+          "audio_seconds": 3.53325,
+          "start_s": 0.0,
+          "end_s": 3.53325,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 29.792,
+          "trimmed_trailing_ms": 84.958
+        },
+        {
+          "index": 1,
+          "text": "That's four times the uncached input price.",
+          "speed": 1.0,
+          "synthesis_seconds": 5.584187,
+          "audio_seconds": 2.250645833,
+          "start_s": 3.91325,
+          "end_s": 6.163895833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 54.604,
+          "trimmed_trailing_ms": 62.75
+        }
+      ],
+      "sha256": "c488dc5457f927cd638562f16e0dc94f8340db440094c50594c58c87abe521cb"
+    },
+    {
+      "scene_id": "beat-06",
+      "wav": "artifacts/beat-06.wav",
+      "samples": 349083,
+      "duration_s": 7.2725625,
+      "speech_seconds": 6.6325625,
+      "silence_seconds": 0.64,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Change one character at the very start and the prefix stops matching.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.786729167,
+          "start_s": 0.0,
+          "end_s": 3.786729167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 22.438,
+          "trimmed_trailing_ms": 73.5
+        },
+        {
+          "index": 1,
+          "text": "All 8,000 tokens bill as fresh input again.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.845833333,
+          "start_s": 4.166729167,
+          "end_s": 7.0125625,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 38.958,
+          "trimmed_trailing_ms": 80.542
+        }
+      ],
+      "sha256": "ab7c24091ab079ececa7807c8d3a55ea52e2ec71f66343cbc068eea08748b50a"
+    },
+    {
+      "scene_id": "beat-07",
+      "wav": "artifacts/beat-07.wav",
+      "samples": 293885,
+      "duration_s": 6.122604167,
+      "speech_seconds": 5.482604167,
+      "silence_seconds": 0.64,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "So put the stable instructions first and the changing question last.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.619375,
+          "start_s": 0.0,
+          "end_s": 3.619375,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 30.167,
+          "trimmed_trailing_ms": 62.458
+        },
+        {
+          "index": 1,
+          "text": "The order of your prompt is the discount.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 1.863229167,
+          "start_s": 3.999375,
+          "end_s": 5.862604167,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 73.917,
+          "trimmed_trailing_ms": 89.521
+        }
+      ],
+      "sha256": "e212019763701161029dabd4c81dc04c8edb37583f2ce6da979ff02087eb42af"
+    }
+  ],
+  "totals": {
+    "scenes": 7,
+    "chunks": 13,
+    "speech_seconds": 39.8460625,
+    "silence_seconds": 4.1,
+    "total_seconds": 43.9460625,
+    "cache_hits": 8,
+    "cache_misses": 5
+  },
+  "timeline_scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-01.wav",
+      "script": "Send the same 8,000 tokens twice and the second send can cost fifty times less."
+    },
+    {
+      "scene_id": "beat-02",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-02.wav",
+      "script": "Not because the words changed, but because the model did not re-read them. It kept the prefix and started from there."
+    },
+    {
+      "scene_id": "beat-03",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-03.wav",
+      "script": "The cache is a prefix, not a summary. It matches from the first token."
+    },
+    {
+      "scene_id": "beat-04",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-04.wav",
+      "script": "DeepSeek's flash model charges thirty cents per million uncached input tokens. A cache hit costs six-tenths of a cent per million."
+    },
+    {
+      "scene_id": "beat-05",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-05.wav",
+      "script": "Output is the expensive side: one dollar twenty per million. That's four times the uncached input price."
+    },
+    {
+      "scene_id": "beat-06",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-06.wav",
+      "script": "Change one character at the very start and the prefix stops matching. All 8,000 tokens bill as fresh input again."
+    },
+    {
+      "scene_id": "beat-07",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/artifacts/beat-07.wav",
+      "script": "So put the stable instructions first and the changing question last. The order of your prompt is the discount."
+    }
+  ]
+}

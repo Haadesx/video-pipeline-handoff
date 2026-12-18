@@ -1,0 +1,866 @@
+{
+  "schema": 1,
+  "precision": "phrase",
+  "caption_mode": "phrase",
+  "layout_profile": "portrait",
+  "fps": 30,
+  "total_frames": 1318,
+  "max_cue_seconds": 12.0,
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 0.0,
+          "end_s": 2.8,
+          "start_frame": 0,
+          "end_frame": 84,
+          "text": "Send the same 8,000 tokens twice and the",
+          "cue_id": "beat-01-f000",
+          "lines": [
+            "Send the same 8,000",
+            "tokens twice and the"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 2.8,
+          "chars_per_second": 14.29,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 2.8,
+          "end_s": 5.266667,
+          "start_frame": 84,
+          "end_frame": 158,
+          "text": "second send can cost fifty times less.",
+          "cue_id": "beat-01-f001",
+          "lines": [
+            "second send can cost",
+            "fifty times less."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.466667,
+          "chars_per_second": 15.41,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 15,
+        "asr_units": 15,
+        "matched_units": 15,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "reason": "timestamps_invalid",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 2,
+        "word_cues": 0,
+        "start_frame": 0,
+        "duration_frames": 158
+      },
+      "tiled": true,
+      "reason": "timestamps_invalid"
+    },
+    {
+      "scene_id": "beat-02",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 5.266667,
+          "end_s": 7.466667,
+          "start_frame": 158,
+          "end_frame": 224,
+          "text": "Not because the words changed, but because",
+          "cue_id": "beat-02-f000",
+          "lines": [
+            "Not because the words",
+            "changed, but because"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 2.2,
+          "chars_per_second": 19.09,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 7.466667,
+          "end_s": 9.366667,
+          "start_frame": 224,
+          "end_frame": 281,
+          "text": "the model did not re-read them.",
+          "cue_id": "beat-02-f001",
+          "lines": [
+            "the model",
+            "did not re-read them."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.9,
+          "chars_per_second": 16.32,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 9.366667,
+          "end_s": 11.9,
+          "start_frame": 281,
+          "end_frame": 357,
+          "text": "It kept the prefix and started from there.",
+          "cue_id": "beat-02-f002",
+          "lines": [
+            "It kept the prefix",
+            "and started from there."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.533333,
+          "chars_per_second": 16.58,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 21,
+        "asr_units": 21,
+        "matched_units": 21,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "reason": "timestamps_invalid",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 158,
+        "duration_frames": 199
+      },
+      "tiled": true,
+      "reason": "timestamps_invalid"
+    },
+    {
+      "scene_id": "beat-03",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 11.9,
+          "end_s": 14.333333,
+          "start_frame": 357,
+          "end_frame": 430,
+          "text": "The cache is a prefix, not a summary.",
+          "cue_id": "beat-03-f000",
+          "lines": [
+            "The cache is a prefix,",
+            "not a summary."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.433333,
+          "chars_per_second": 15.21,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 14.333333,
+          "end_s": 16.166563,
+          "start_frame": 430,
+          "end_frame": 485,
+          "text": "It matches from the first token.",
+          "cue_id": "beat-03-f001",
+          "lines": [
+            "It matches",
+            "from the first token."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.83323,
+          "chars_per_second": 17.46,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 14,
+        "asr_units": 14,
+        "matched_units": 14,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "reason": "timestamps_invalid",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 2,
+        "word_cues": 0,
+        "start_frame": 357,
+        "duration_frames": 128
+      },
+      "tiled": true,
+      "reason": "timestamps_invalid"
+    },
+    {
+      "scene_id": "beat-04",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 16.166667,
+          "end_s": 18.433333,
+          "start_frame": 485,
+          "end_frame": 553,
+          "text": "DeepSeek's flash model charges thirty cents",
+          "cue_id": "beat-04-f000",
+          "lines": [
+            "DeepSeek's flash model",
+            "charges thirty cents"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 2.266666,
+          "chars_per_second": 18.97,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 18.433333,
+          "end_s": 20.333333,
+          "start_frame": 553,
+          "end_frame": 610,
+          "text": "per million uncached input tokens.",
+          "cue_id": "beat-04-f001",
+          "lines": [
+            "per million uncached",
+            "input tokens."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.9,
+          "chars_per_second": 17.89,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 20.333333,
+          "end_s": 22.233333,
+          "start_frame": 610,
+          "end_frame": 667,
+          "text": "A cache hit costs six-tenths",
+          "cue_id": "beat-04-f002",
+          "lines": [
+            "A cache hit",
+            "costs six-tenths"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 1.9,
+          "chars_per_second": 14.74,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 22.233333,
+          "end_s": 24.1,
+          "start_frame": 667,
+          "end_frame": 723,
+          "text": "of a cent per million.",
+          "cue_id": "beat-04-f003",
+          "lines": [
+            "of a cent per million."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.866667,
+          "chars_per_second": 11.79,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 21,
+        "asr_units": 21,
+        "matched_units": 21,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "reason": "timestamps_invalid",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 4,
+        "word_cues": 0,
+        "start_frame": 485,
+        "duration_frames": 238
+      },
+      "tiled": true,
+      "reason": "timestamps_invalid"
+    },
+    {
+      "scene_id": "beat-05",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 24.1,
+          "end_s": 26.0,
+          "start_frame": 723,
+          "end_frame": 780,
+          "text": "Output is the expensive side:",
+          "cue_id": "beat-05-f000",
+          "lines": [
+            "Output is the",
+            "expensive side:"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 1.9,
+          "chars_per_second": 15.26,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 26.0,
+          "end_s": 27.9,
+          "start_frame": 780,
+          "end_frame": 837,
+          "text": "one dollar twenty per million.",
+          "cue_id": "beat-05-f001",
+          "lines": [
+            "one dollar twenty",
+            "per million."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.9,
+          "chars_per_second": 15.79,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 27.9,
+          "end_s": 30.523896,
+          "start_frame": 837,
+          "end_frame": 916,
+          "text": "That's four times the uncached input price.",
+          "cue_id": "beat-05-f002",
+          "lines": [
+            "That's four times the",
+            "uncached input price."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.623896,
+          "chars_per_second": 16.39,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 17,
+        "asr_units": 17,
+        "matched_units": 17,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_out_of_bounds",
+        "reason": "timestamps_out_of_bounds",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 723,
+        "duration_frames": 193
+      },
+      "tiled": true,
+      "reason": "timestamps_out_of_bounds"
+    },
+    {
+      "scene_id": "beat-06",
+      "coverage": 1.0,
+      "precision": "word",
+      "caption_mode": "phrase",
+      "segmentation": "phrase",
+      "cues": [
+        {
+          "cue_id": "beat-06-p-000",
+          "start_s": 30.533333,
+          "end_s": 32.766667,
+          "start_frame": 916,
+          "end_frame": 983,
+          "text": "Change one character at the very start",
+          "lines": [
+            "Change one character",
+            "at the very start"
+          ],
+          "word_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "semantic_boundary": "width",
+          "duration_s": 2.233334,
+          "chars_per_second": 17.01,
+          "layout_profile": "portrait"
+        },
+        {
+          "cue_id": "beat-06-p-001",
+          "start_s": 32.766667,
+          "end_s": 34.7,
+          "start_frame": 983,
+          "end_frame": 1041,
+          "text": "and the prefix stops matching.",
+          "lines": [
+            "and the prefix",
+            "stops matching."
+          ],
+          "word_ids": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.933333,
+          "chars_per_second": 15.52,
+          "layout_profile": "portrait"
+        },
+        {
+          "cue_id": "beat-06-p-002",
+          "start_s": 34.7,
+          "end_s": 37.693333,
+          "start_frame": 1041,
+          "end_frame": 1131,
+          "text": "All 8,000 tokens bill as fresh input again.",
+          "lines": [
+            "All 8,000 tokens bill",
+            "as fresh input again."
+          ],
+          "word_ids": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.993333,
+          "chars_per_second": 14.37,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [
+        {
+          "start_s": 30.553333,
+          "end_s": 30.953333,
+          "start_frame": 917,
+          "end_frame": 929,
+          "text": "Change"
+        },
+        {
+          "start_s": 30.953333,
+          "end_s": 31.173333,
+          "start_frame": 929,
+          "end_frame": 935,
+          "text": "one"
+        },
+        {
+          "start_s": 31.173333,
+          "end_s": 31.793333,
+          "start_frame": 935,
+          "end_frame": 954,
+          "text": "character"
+        },
+        {
+          "start_s": 31.793333,
+          "end_s": 31.933333,
+          "start_frame": 954,
+          "end_frame": 958,
+          "text": "at"
+        },
+        {
+          "start_s": 31.933333,
+          "end_s": 32.133333,
+          "start_frame": 958,
+          "end_frame": 964,
+          "text": "the"
+        },
+        {
+          "start_s": 32.133333,
+          "end_s": 32.413333,
+          "start_frame": 964,
+          "end_frame": 972,
+          "text": "very"
+        },
+        {
+          "start_s": 32.413333,
+          "end_s": 32.863333,
+          "start_frame": 972,
+          "end_frame": 986,
+          "text": "start"
+        },
+        {
+          "start_s": 32.863333,
+          "end_s": 32.983333,
+          "start_frame": 986,
+          "end_frame": 990,
+          "text": "and"
+        },
+        {
+          "start_s": 32.983333,
+          "end_s": 33.193333,
+          "start_frame": 990,
+          "end_frame": 996,
+          "text": "the"
+        },
+        {
+          "start_s": 33.193333,
+          "end_s": 33.613333,
+          "start_frame": 996,
+          "end_frame": 1008,
+          "text": "prefix"
+        },
+        {
+          "start_s": 33.613333,
+          "end_s": 33.963333,
+          "start_frame": 1008,
+          "end_frame": 1019,
+          "text": "stops"
+        },
+        {
+          "start_s": 33.963333,
+          "end_s": 34.793333,
+          "start_frame": 1019,
+          "end_frame": 1044,
+          "text": "matching."
+        },
+        {
+          "start_s": 34.793333,
+          "end_s": 34.973333,
+          "start_frame": 1044,
+          "end_frame": 1049,
+          "text": "All"
+        },
+        {
+          "start_s": 34.973333,
+          "end_s": 35.823333,
+          "start_frame": 1049,
+          "end_frame": 1075,
+          "text": "8,000"
+        },
+        {
+          "start_s": 35.823333,
+          "end_s": 36.183333,
+          "start_frame": 1075,
+          "end_frame": 1086,
+          "text": "tokens"
+        },
+        {
+          "start_s": 36.183333,
+          "end_s": 36.463333,
+          "start_frame": 1086,
+          "end_frame": 1094,
+          "text": "bill"
+        },
+        {
+          "start_s": 36.463333,
+          "end_s": 36.553333,
+          "start_frame": 1094,
+          "end_frame": 1097,
+          "text": "as"
+        },
+        {
+          "start_s": 36.553333,
+          "end_s": 36.823333,
+          "start_frame": 1097,
+          "end_frame": 1105,
+          "text": "fresh"
+        },
+        {
+          "start_s": 36.823333,
+          "end_s": 37.113333,
+          "start_frame": 1105,
+          "end_frame": 1113,
+          "text": "input"
+        },
+        {
+          "start_s": 37.113333,
+          "end_s": 37.533333,
+          "start_frame": 1113,
+          "end_frame": 1126,
+          "text": "again."
+        }
+      ],
+      "diagnostics": {
+        "script_units": 20,
+        "asr_units": 20,
+        "matched_units": 20,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "reason": null,
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 20,
+        "start_frame": 916,
+        "duration_frames": 218
+      }
+    },
+    {
+      "scene_id": "beat-07",
+      "coverage": 1.0,
+      "precision": "phrase",
+      "caption_mode": "phrase",
+      "segmentation": "fallback",
+      "cues": [
+        {
+          "start_s": 37.8,
+          "end_s": 39.733333,
+          "start_frame": 1134,
+          "end_frame": 1192,
+          "text": "So put the stable instructions first",
+          "cue_id": "beat-07-f000",
+          "lines": [
+            "So put the stable",
+            "instructions first"
+          ],
+          "word_ids": [],
+          "semantic_boundary": "timing",
+          "duration_s": 1.933333,
+          "chars_per_second": 18.62,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 39.733333,
+          "end_s": 41.366667,
+          "start_frame": 1192,
+          "end_frame": 1241,
+          "text": "and the changing question last.",
+          "cue_id": "beat-07-f001",
+          "lines": [
+            "and the changing",
+            "question last."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 1.633334,
+          "chars_per_second": 18.98,
+          "layout_profile": "portrait"
+        },
+        {
+          "start_s": 41.366667,
+          "end_s": 43.922604,
+          "start_frame": 1241,
+          "end_frame": 1318,
+          "text": "The order of your prompt is the discount.",
+          "cue_id": "beat-07-f002",
+          "lines": [
+            "The order of your",
+            "prompt is the discount."
+          ],
+          "word_ids": [],
+          "semantic_boundary": "sentence",
+          "duration_s": 2.555937,
+          "chars_per_second": 16.04,
+          "layout_profile": "portrait"
+        }
+      ],
+      "word_cues": [],
+      "diagnostics": {
+        "script_units": 19,
+        "asr_units": 19,
+        "matched_units": 19,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_out_of_bounds",
+        "reason": "timestamps_out_of_bounds",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 1134,
+        "duration_frames": 184
+      },
+      "tiled": true,
+      "reason": "timestamps_out_of_bounds"
+    }
+  ],
+  "diagnostics": {
+    "coverage_threshold": 1.0,
+    "precision_threshold": 1.0,
+    "clamped_cues": 4,
+    "snapped_cues": 0,
+    "presentation_cues": 20,
+    "word_cues": 20,
+    "fallback_scenes": [
+      "beat-01",
+      "beat-02",
+      "beat-03",
+      "beat-04",
+      "beat-05",
+      "beat-07"
+    ],
+    "scenes": [
+      {
+        "scene_id": "beat-01",
+        "precision": "phrase",
+        "reason": "timestamps_invalid",
+        "script_units": 15,
+        "asr_units": 15,
+        "matched_units": 15,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 2,
+        "word_cues": 0,
+        "start_frame": 0,
+        "duration_frames": 158
+      },
+      {
+        "scene_id": "beat-02",
+        "precision": "phrase",
+        "reason": "timestamps_invalid",
+        "script_units": 21,
+        "asr_units": 21,
+        "matched_units": 21,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 158,
+        "duration_frames": 199
+      },
+      {
+        "scene_id": "beat-03",
+        "precision": "phrase",
+        "reason": "timestamps_invalid",
+        "script_units": 14,
+        "asr_units": 14,
+        "matched_units": 14,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 2,
+        "word_cues": 0,
+        "start_frame": 357,
+        "duration_frames": 128
+      },
+      {
+        "scene_id": "beat-04",
+        "precision": "phrase",
+        "reason": "timestamps_invalid",
+        "script_units": 21,
+        "asr_units": 21,
+        "matched_units": 21,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_invalid",
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 4,
+        "word_cues": 0,
+        "start_frame": 485,
+        "duration_frames": 238
+      },
+      {
+        "scene_id": "beat-05",
+        "precision": "phrase",
+        "reason": "timestamps_out_of_bounds",
+        "script_units": 17,
+        "asr_units": 17,
+        "matched_units": 17,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_out_of_bounds",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 723,
+        "duration_frames": 193
+      },
+      {
+        "scene_id": "beat-06",
+        "precision": "word",
+        "reason": null,
+        "script_units": 20,
+        "asr_units": 20,
+        "matched_units": 20,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": null,
+        "clamped_cues": 0,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 20,
+        "start_frame": 916,
+        "duration_frames": 218
+      },
+      {
+        "scene_id": "beat-07",
+        "precision": "phrase",
+        "reason": "timestamps_out_of_bounds",
+        "script_units": 19,
+        "asr_units": 19,
+        "matched_units": 19,
+        "coverage": 1.0,
+        "asr_precision": 1.0,
+        "unmatched_script": 0,
+        "unmatched_asr": 0,
+        "fallback_reason": "timestamps_out_of_bounds",
+        "clamped_cues": 1,
+        "snapped_cues": 0,
+        "presentation_cues": 3,
+        "word_cues": 0,
+        "start_frame": 1134,
+        "duration_frames": 184
+      }
+    ]
+  }
+}

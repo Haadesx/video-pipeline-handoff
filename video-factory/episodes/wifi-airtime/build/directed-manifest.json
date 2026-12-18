@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "kind": "directed-performance",
+  "episode": "wifi-airtime",
+  "episode_dir": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime",
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "engine": "hyperframes@0.7.63",
+  "engine_pin": "0.7.63",
+  "generated_at": "2026-12-03T04:45:23.073104+00:00",
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav": "artifacts/beat-01.wav",
+      "samples": 233753,
+      "duration_s": 4.869854167,
+      "speech_seconds": 4.609854167,
+      "silence_seconds": 0.26,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "At 8pm your video call freezes while the speed test still reads full bars.",
+          "speed": 1.04,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 4.609854167,
+          "start_s": 0.0,
+          "end_s": 4.609854167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 31.167,
+          "trimmed_trailing_ms": 52.312
+        }
+      ],
+      "sha256": "5054ff137f9fa15edd1d15fd653dbfe83dc99f69edc7bea30a4436c9a3f1e759"
+    },
+    {
+      "scene_id": "beat-02",
+      "wav": "artifacts/beat-02.wav",
+      "samples": 242438,
+      "duration_s": 5.050791667,
+      "speech_seconds": 4.790791667,
+      "silence_seconds": 0.26,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Your router shares one 5 GHz channel with every neighbour's router in the building.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 4.790791667,
+          "start_s": 0.0,
+          "end_s": 4.790791667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 45.104,
+          "trimmed_trailing_ms": 70.771
+        }
+      ],
+      "sha256": "fb62b7e765e9e98b6979110712e872c37b16702e8809a96dc9970190f68db241"
+    },
+    {
+      "scene_id": "beat-03",
+      "wav": "artifacts/beat-03.wav",
+      "samples": 433119,
+      "duration_s": 9.0233125,
+      "speech_seconds": 8.3833125,
+      "silence_seconds": 0.64,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Wi-Fi is a single radio channel, not a pipe.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.797666667,
+          "start_s": 0.0,
+          "end_s": 2.797666667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 41.0,
+          "trimmed_trailing_ms": 62.667
+        },
+        {
+          "index": 1,
+          "text": "Only one device can transmit at a time, so routers listen, wait for silence, then talk.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.585645833,
+          "start_s": 3.177666667,
+          "end_s": 8.7633125,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 32.104,
+          "trimmed_trailing_ms": 56.917
+        }
+      ],
+      "sha256": "46efe5499c824aef42af681f8237c9905f4f40e757ef7968d4c1a3ca0bbc1cd7"
+    },
+    {
+      "scene_id": "beat-04",
+      "wav": "artifacts/beat-04.wav",
+      "samples": 289723,
+      "duration_s": 6.035895833,
+      "speech_seconds": 5.775895833,
+      "silence_seconds": 0.26,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "At 8pm your router is queued behind a dozen neighbours, and only one radio can talk at a time.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.775895833,
+          "start_s": 0.0,
+          "end_s": 5.775895833,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 26.479,
+          "trimmed_trailing_ms": 85.625
+        }
+      ],
+      "sha256": "fb7e4ddc4f3a347f43381dd7ce5623e84c8fd53f94b63e687eabbe40748571ef"
+    },
+    {
+      "scene_id": "beat-05",
+      "wav": "artifacts/beat-05.wav",
+      "samples": 404469,
+      "duration_s": 8.4264375,
+      "speech_seconds": 8.1664375,
+      "silence_seconds": 0.26,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 8.1664375,
+          "start_s": 0.0,
+          "end_s": 8.1664375,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 36.646,
+          "trimmed_trailing_ms": 74.25
+        }
+      ],
+      "sha256": "9f61ca53ae754b3f7b99cbe5937e31bf914331df4f31a0fec354a3536b093a1b"
+    },
+    {
+      "scene_id": "beat-06",
+      "wav": "artifacts/beat-06.wav",
+      "samples": 310693,
+      "duration_s": 6.472770833,
+      "speech_seconds": 5.832770833,
+      "silence_seconds": 0.64,
+      "cache_hits": 2,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "So the bandwidth you pay for buys a place in line, not speed.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.358104167,
+          "start_s": 0.0,
+          "end_s": 3.358104167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 28.708,
+          "trimmed_trailing_ms": 69.188
+        },
+        {
+          "index": 1,
+          "text": "The signal was never weak; the line was long.",
+          "speed": 1.0,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.474666667,
+          "start_s": 3.738104167,
+          "end_s": 6.212770833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 43.417,
+          "trimmed_trailing_ms": 84.583
+        }
+      ],
+      "sha256": "fc499ed46f7b6c0705e5ef87a34b3c9abf3638c3a9d50fc5e09a3e445573d49e"
+    }
+  ],
+  "totals": {
+    "scenes": 6,
+    "chunks": 8,
+    "speech_seconds": 37.5590625,
+    "silence_seconds": 2.32,
+    "total_seconds": 39.8790625,
+    "cache_hits": 8,
+    "cache_misses": 0
+  },
+  "timeline_scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-01.wav",
+      "script": "At 8pm your video call freezes while the speed test still reads full bars."
+    },
+    {
+      "scene_id": "beat-02",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-02.wav",
+      "script": "Your router shares one 5 GHz channel with every neighbour's router in the building."
+    },
+    {
+      "scene_id": "beat-03",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-03.wav",
+      "script": "Wi-Fi is a single radio channel, not a pipe. Only one device can transmit at a time, so routers listen, wait for silence, then talk."
+    },
+    {
+      "scene_id": "beat-04",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-04.wav",
+      "script": "At 8pm your router is queued behind a dozen neighbours, and only one radio can talk at a time."
+    },
+    {
+      "scene_id": "beat-05",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-05.wav",
+      "script": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed."
+    },
+    {
+      "scene_id": "beat-06",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/beat-06.wav",
+      "script": "So the bandwidth you pay for buys a place in line, not speed. The signal was never weak; the line was long."
+    }
+  ]
+}

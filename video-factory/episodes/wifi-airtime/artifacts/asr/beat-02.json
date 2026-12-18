@@ -1,0 +1,219 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,010"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 10
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,010",
+				"to": "00:00:00,360"
+			},
+			"offsets": {
+				"from": 10,
+				"to": 360
+			},
+			"text": " Your"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,360",
+				"to": "00:00:00,910"
+			},
+			"offsets": {
+				"from": 360,
+				"to": 910
+			},
+			"text": " router"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,910",
+				"to": "00:00:01,440"
+			},
+			"offsets": {
+				"from": 910,
+				"to": 1440
+			},
+			"text": " shares"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,440",
+				"to": "00:00:01,700"
+			},
+			"offsets": {
+				"from": 1440,
+				"to": 1700
+			},
+			"text": " one"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,700",
+				"to": "00:00:01,980"
+			},
+			"offsets": {
+				"from": 1700,
+				"to": 1980
+			},
+			"text": " 5"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,980",
+				"to": "00:00:02,250"
+			},
+			"offsets": {
+				"from": 1980,
+				"to": 2250
+			},
+			"text": " GHz"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,250",
+				"to": "00:00:02,930"
+			},
+			"offsets": {
+				"from": 2250,
+				"to": 2930
+			},
+			"text": " channel"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,930",
+				"to": "00:00:03,110"
+			},
+			"offsets": {
+				"from": 2930,
+				"to": 3110
+			},
+			"text": " with"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,110",
+				"to": "00:00:03,280"
+			},
+			"offsets": {
+				"from": 3110,
+				"to": 3280
+			},
+			"text": " every"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,280",
+				"to": "00:00:03,670"
+			},
+			"offsets": {
+				"from": 3280,
+				"to": 3670
+			},
+			"text": " neighbour"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,670",
+				"to": "00:00:03,750"
+			},
+			"offsets": {
+				"from": 3670,
+				"to": 3750
+			},
+			"text": "'s"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,750",
+				"to": "00:00:04,010"
+			},
+			"offsets": {
+				"from": 3750,
+				"to": 4010
+			},
+			"text": " router"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,010",
+				"to": "00:00:04,090"
+			},
+			"offsets": {
+				"from": 4010,
+				"to": 4090
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,090",
+				"to": "00:00:04,220"
+			},
+			"offsets": {
+				"from": 4090,
+				"to": 4220
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,220",
+				"to": "00:00:04,560"
+			},
+			"offsets": {
+				"from": 4220,
+				"to": 4560
+			},
+			"text": " building"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,560",
+				"to": "00:00:04,740"
+			},
+			"offsets": {
+				"from": 4560,
+				"to": 4740
+			},
+			"text": "."
+		}
+	]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "held",
+  "reasons": [
+    "stage failed: factcheck failed after 2 rewrites for episode 'go-pilot-20261212': ['claim-01:unsupported', 'x1:unsupported', 'title:unsupported', 'x2:unsupported', 'hook:unsupported', 'x3:unsupported', 'beat-01:unsupported']"
+  ],
+  "held_at": "2026-12-12T21:22:22.670Z"
+}

@@ -1,0 +1,296 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 0
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,180"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 180
+			},
+			"text": " At"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,180",
+				"to": "00:00:00,450"
+			},
+			"offsets": {
+				"from": 180,
+				"to": 450
+			},
+			"text": " 8"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,450",
+				"to": "00:00:00,540"
+			},
+			"offsets": {
+				"from": 450,
+				"to": 540
+			},
+			"text": "pm"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,540",
+				"to": "00:00:00,810"
+			},
+			"offsets": {
+				"from": 540,
+				"to": 810
+			},
+			"text": " your"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,810",
+				"to": "00:00:01,260"
+			},
+			"offsets": {
+				"from": 810,
+				"to": 1260
+			},
+			"text": " router"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,260",
+				"to": "00:00:01,410"
+			},
+			"offsets": {
+				"from": 1260,
+				"to": 1410
+			},
+			"text": " is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,410",
+				"to": "00:00:01,640"
+			},
+			"offsets": {
+				"from": 1410,
+				"to": 1640
+			},
+			"text": " que"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,640",
+				"to": "00:00:01,850"
+			},
+			"offsets": {
+				"from": 1640,
+				"to": 1850
+			},
+			"text": "ued"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,850",
+				"to": "00:00:02,300"
+			},
+			"offsets": {
+				"from": 1850,
+				"to": 2300
+			},
+			"text": " behind"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,300",
+				"to": "00:00:02,420"
+			},
+			"offsets": {
+				"from": 2300,
+				"to": 2420
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,420",
+				"to": "00:00:02,740"
+			},
+			"offsets": {
+				"from": 2420,
+				"to": 2740
+			},
+			"text": " dozen"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,740",
+				"to": "00:00:03,680"
+			},
+			"offsets": {
+				"from": 2740,
+				"to": 3680
+			},
+			"text": " neighbours"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,680",
+				"to": "00:00:03,680"
+			},
+			"offsets": {
+				"from": 3680,
+				"to": 3680
+			},
+			"text": ","
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,680",
+				"to": "00:00:03,880"
+			},
+			"offsets": {
+				"from": 3680,
+				"to": 3880
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,880",
+				"to": "00:00:04,150"
+			},
+			"offsets": {
+				"from": 3880,
+				"to": 4150
+			},
+			"text": " only"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,150",
+				"to": "00:00:04,350"
+			},
+			"offsets": {
+				"from": 4150,
+				"to": 4350
+			},
+			"text": " one"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,350",
+				"to": "00:00:04,690"
+			},
+			"offsets": {
+				"from": 4350,
+				"to": 4690
+			},
+			"text": " radio"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,690",
+				"to": "00:00:04,910"
+			},
+			"offsets": {
+				"from": 4690,
+				"to": 4910
+			},
+			"text": " can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,910",
+				"to": "00:00:05,160"
+			},
+			"offsets": {
+				"from": 4910,
+				"to": 5160
+			},
+			"text": " talk"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,160",
+				"to": "00:00:05,290"
+			},
+			"offsets": {
+				"from": 5160,
+				"to": 5290
+			},
+			"text": " at"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,290",
+				"to": "00:00:05,410"
+			},
+			"offsets": {
+				"from": 5290,
+				"to": 5410
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,410",
+				"to": "00:00:05,600"
+			},
+			"offsets": {
+				"from": 5410,
+				"to": 5600
+			},
+			"text": " time"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,600",
+				"to": "00:00:05,780"
+			},
+			"offsets": {
+				"from": 5600,
+				"to": 5780
+			},
+			"text": "."
+		}
+	]
+}

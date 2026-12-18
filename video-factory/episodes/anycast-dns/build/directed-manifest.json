@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "kind": "directed-performance",
+  "episode": "anycast-dns",
+  "episode_dir": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns",
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "engine": "hyperframes@0.7.63",
+  "engine_pin": "0.7.63",
+  "generated_at": "2026-12-03T05:18:29.297417+00:00",
+  "warnings": [
+    "beat-02 chunk 0: 7 words is outside the preferred 8-22 word range",
+    "beat-05 chunk 0: 24 words is outside the preferred 8-22 word range",
+    "beat-05 chunk 1: 4 words is outside the preferred 8-22 word range",
+    "beat-05 chunk 2: 6 words is outside the preferred 8-22 word range"
+  ],
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav": "artifacts/beat-01.wav",
+      "samples": 261936,
+      "duration_s": 5.457,
+      "speech_seconds": 5.197,
+      "silence_seconds": 0.26,
+      "cache_hits": 0,
+      "cache_misses": 1,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "The address in your router settings is not a server — it is hundreds of servers wearing the same name.",
+          "speed": 1.04,
+          "synthesis_seconds": 7.367652,
+          "audio_seconds": 5.197,
+          "start_s": 0.0,
+          "end_s": 5.197,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 34.604,
+          "trimmed_trailing_ms": 80.396
+        }
+      ],
+      "sha256": "a2dd2dbb5f6d3a0e6a31b799fb4f194e6755292113e6774b97109b316a305af8"
+    },
+    {
+      "scene_id": "beat-02",
+      "wav": "artifacts/beat-02.wav",
+      "samples": 455305,
+      "duration_s": 9.485520833,
+      "speech_seconds": 8.845520833,
+      "silence_seconds": 0.64,
+      "cache_hits": 0,
+      "cache_misses": 2,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Traceroute 1.1.1.1 from Berlin, then from Dallas.",
+          "speed": 1.0,
+          "synthesis_seconds": 4.793603,
+          "audio_seconds": 4.186979167,
+          "start_s": 0.0,
+          "end_s": 4.186979167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 26.125,
+          "trimmed_trailing_ms": 53.562
+        },
+        {
+          "index": 1,
+          "text": "Both traces finish in about twenty milliseconds, and neither one crosses an ocean.",
+          "speed": 1.0,
+          "synthesis_seconds": 6.114006,
+          "audio_seconds": 4.658541667,
+          "start_s": 4.566979167,
+          "end_s": 9.225520833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 27.438,
+          "trimmed_trailing_ms": 71.354
+        }
+      ],
+      "sha256": "2e44b395fe6baf5c76dbf8a40ac5f9712102be137e46603b56635e86f04502e8"
+    },
+    {
+      "scene_id": "beat-03",
+      "wav": "artifacts/beat-03.wav",
+      "samples": 371480,
+      "duration_s": 7.739166667,
+      "speech_seconds": 7.479166667,
+      "silence_seconds": 0.26,
+      "cache_hits": 0,
+      "cache_misses": 1,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it.",
+          "speed": 1.0,
+          "synthesis_seconds": 9.930161,
+          "audio_seconds": 7.479166667,
+          "start_s": 0.0,
+          "end_s": 7.479166667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 47.458,
+          "trimmed_trailing_ms": 68.042
+        }
+      ],
+      "sha256": "7526724260525c8d428cc4300a10eca36f36cca6125ecf3059c64261ce958788"
+    },
+    {
+      "scene_id": "beat-04",
+      "wav": "artifacts/beat-04.wav",
+      "samples": 491173,
+      "duration_s": 10.232770833,
+      "speech_seconds": 9.592770833,
+      "silence_seconds": 0.64,
+      "cache_hits": 0,
+      "cache_misses": 2,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Your session sticks to whichever copy answered first.",
+          "speed": 1.0,
+          "synthesis_seconds": 6.100676,
+          "audio_seconds": 2.639020833,
+          "start_s": 0.0,
+          "end_s": 2.639020833,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 45.271,
+          "trimmed_trailing_ms": 67.708
+        },
+        {
+          "index": 1,
+          "text": "Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine.",
+          "speed": 1.0,
+          "synthesis_seconds": 8.051052,
+          "audio_seconds": 6.95375,
+          "start_s": 3.019020833,
+          "end_s": 9.972770833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 40.417,
+          "trimmed_trailing_ms": 67.167
+        }
+      ],
+      "sha256": "8023d21f4bb47fcee90ee0b84b568290144ce8a6a66c886b0a56932b5e8db750"
+    },
+    {
+      "scene_id": "beat-05",
+      "wav": "artifacts/beat-05.wav",
+      "samples": 532729,
+      "duration_s": 11.098520833,
+      "speech_seconds": 10.078520833,
+      "silence_seconds": 1.02,
+      "cache_hits": 0,
+      "cache_misses": 3,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "That is the download that restarts at ninety percent, the app that logs you out, the call that freezes when you toggle the VPN.",
+          "speed": 1.0,
+          "synthesis_seconds": 7.934585,
+          "audio_seconds": 7.2059375,
+          "start_s": 0.0,
+          "end_s": 7.2059375,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 47.125,
+          "trimmed_trailing_ms": 64.271
+        },
+        {
+          "index": 1,
+          "text": "Your Wi-Fi was fine.",
+          "speed": 1.0,
+          "synthesis_seconds": 3.369443,
+          "audio_seconds": 1.198583333,
+          "start_s": 7.5859375,
+          "end_s": 8.784520833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 39.396,
+          "trimmed_trailing_ms": 106.021
+        },
+        {
+          "index": 2,
+          "text": "The address was never one place.",
+          "speed": 1.0,
+          "synthesis_seconds": 4.086035,
+          "audio_seconds": 1.674,
+          "start_s": 9.164520833,
+          "end_s": 10.838520833,
+          "pause_before_ms": 120,
+          "pause_after_ms": 260,
+          "cache_hit": false,
+          "trimmed_leading_ms": 34.812,
+          "trimmed_trailing_ms": 61.854
+        }
+      ],
+      "sha256": "83a9d8a1f1d5f06586d3eb3ec330a3724cbf767bd83342137e41bbe0b2938b83"
+    }
+  ],
+  "totals": {
+    "scenes": 5,
+    "chunks": 9,
+    "speech_seconds": 41.192979166,
+    "silence_seconds": 2.82,
+    "total_seconds": 44.012979166,
+    "cache_hits": 0,
+    "cache_misses": 9
+  },
+  "timeline_scenes": [
+    {
+      "scene_id": "beat-01",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/beat-01.wav",
+      "script": "The address in your router settings is not a server — it is hundreds of servers wearing the same name."
+    },
+    {
+      "scene_id": "beat-02",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/beat-02.wav",
+      "script": "Traceroute 1.1.1.1 from Berlin, then from Dallas. Both traces finish in about twenty milliseconds, and neither one crosses an ocean."
+    },
+    {
+      "scene_id": "beat-03",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/beat-03.wav",
+      "script": "That trick is anycast: hundreds of separate networks announce that one address, and every router keeps only the copy closest to it."
+    },
+    {
+      "scene_id": "beat-04",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/beat-04.wav",
+      "script": "Your session sticks to whichever copy answered first. Change the routing table — a fiber cut, a backbone renegotiating — and your next packet lands on a different machine."
+    },
+    {
+      "scene_id": "beat-05",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/beat-05.wav",
+      "script": "That is the download that restarts at ninety percent, the app that logs you out, the call that freezes when you toggle the VPN. Your Wi-Fi was fine. The address was never one place."
+    }
+  ]
+}

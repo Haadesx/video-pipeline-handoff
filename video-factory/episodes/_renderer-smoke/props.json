@@ -1,0 +1,98 @@
+{
+  "scenes": {
+    "schema": 1,
+    "episode": "remotion-smoke",
+    "aspect": "9:16",
+    "fps": 30,
+    "scenes": [
+      {
+        "id": "scene-01",
+        "component": "KineticText",
+        "narration": "scenes/scene-01.txt",
+        "props": {
+          "kicker": "renderer smoke",
+          "lines": ["Bounded. Visible. Cheap."]
+        }
+      },
+      {
+        "id": "scene-02",
+        "component": "MetricChart",
+        "narration": "scenes/scene-02.txt",
+        "props": {
+          "title": "spend vs completed work",
+          "x_label": "attempts",
+          "note": "illustrative data, not a measured run",
+          "series": [
+            {
+              "name": "spend ($)",
+              "color_key": "danger",
+              "points": [0, 0.4, 1.1, 2.2, 3.6, 5.1, 7.0, 9.2, 11.8, 14.6, 16.0]
+            },
+            {
+              "name": "completed",
+              "color_key": "muted",
+              "points": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "timings": {
+    "schema": 1,
+    "sample_rate": 48000,
+    "samples_per_frame": 1600,
+    "fps": 30,
+    "total_frames": 90,
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "start_frame": 0,
+        "duration_frames": 45
+      },
+      {
+        "scene_id": "scene-02",
+        "start_frame": 45,
+        "duration_frames": 45
+      }
+    ]
+  },
+  "captions": {
+    "schema": 1,
+    "fps": 30,
+    "total_frames": 90,
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "cues": [
+          {
+            "start_s": 0.0,
+            "end_s": 1.4,
+            "start_frame": 0,
+            "end_frame": 42,
+            "text": "a retry loop is a budget",
+            "lines": ["a retry loop is a budget"]
+          }
+        ]
+      },
+      {
+        "scene_id": "scene-02",
+        "cues": [
+          {
+            "start_s": 1.5,
+            "end_s": 2.9,
+            "start_frame": 45,
+            "end_frame": 87,
+            "text": "spend climbs, work does not",
+            "lines": ["spend climbs,", "work does not"]
+          }
+        ]
+      }
+    ]
+  },
+  "style": {
+    "paper": "#F4EFE6",
+    "accent": "#D9480F",
+    "kicker": "CONTENT FACTORY"
+  }
+}

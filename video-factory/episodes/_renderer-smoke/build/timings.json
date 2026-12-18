@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 120,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "start_frame": 0,
+      "duration_frames": 36,
+      "note": "smoke fixture: captions are silent-video cues; real episodes carry audio-derived timings"
+    },
+    {
+      "scene_id": "scene-02",
+      "start_frame": 36,
+      "duration_frames": 42
+    },
+    {
+      "scene_id": "scene-03",
+      "start_frame": 78,
+      "duration_frames": 42
+    }
+  ]
+}

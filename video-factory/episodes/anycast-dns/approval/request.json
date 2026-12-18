@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "slug": "anycast-dns",
+  "video_sha256": "937e1bbbd6f94395d9ffed6e4eb1d663c5cca08115195cd683c7792f4ddb6bf2",
+  "title": "The IP Address That Isn't One Server",
+  "hook": "The resolver IP you type into your router can answer from two cities at once because it is not one server.",
+  "duration_s": 44.013,
+  "factcheck_pass": true,
+  "requested_at": "2026-12-03T05:32:37+00:00",
+  "video_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/anycast-dns/artifacts/final.mp4",
+  "telegram": {
+    "sent": false,
+    "detail": "CF_TELEGRAM_BOT_TOKEN not configured"
+  }
+}

@@ -1,0 +1,373 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 0
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7940
+			},
+			"text": " Deep"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "See"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "k"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "'s"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " flash"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " model"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " charges"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " thirty"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " cents"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " per"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " million"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " unc"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "ached"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " input"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " tokens"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " A"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " cache"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " hit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " costs"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " six"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "-"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "ten"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": "ths"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " cent"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " per"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:07,940"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 7940
+			},
+			"text": " million"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,940",
+				"to": "00:00:30,000"
+			},
+			"offsets": {
+				"from": 7940,
+				"to": 30000
+			},
+			"text": "."
+		}
+	]
+}

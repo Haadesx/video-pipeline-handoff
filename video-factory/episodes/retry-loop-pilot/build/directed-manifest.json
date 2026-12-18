@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "kind": "directed-performance",
+  "episode": "retry-loop-pilot",
+  "episode_dir": "/Volumes/Auxilary/Hermes/video-factory/episodes/retry-loop-pilot",
+  "voice": "af_heart",
+  "sample_rate": 48000,
+  "engine": "hyperframes@0.7.63",
+  "engine_pin": "0.7.63",
+  "generated_at": "2026-11-06T20:24:56.986965+00:00",
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "wav": "artifacts/scene-01.wav",
+      "samples": 893591,
+      "duration_s": 18.616479167,
+      "speech_seconds": 17.416479167,
+      "silence_seconds": 1.2,
+      "cache_hits": 4,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "You asked for one log check. The job finished at nine oh four.",
+          "speed": 1.04,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.5195,
+          "start_s": 0.0,
+          "end_s": 3.5195,
+          "pause_before_ms": 0,
+          "pause_after_ms": 220,
+          "cache_hit": true,
+          "trimmed_leading_ms": 37.479,
+          "trimmed_trailing_ms": 69.688
+        },
+        {
+          "index": 1,
+          "text": "The agent never noticed. It called the model again. And again.",
+          "speed": 1.05,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.423791667,
+          "start_s": 3.7395,
+          "end_s": 7.163291667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 300,
+          "cache_hit": true,
+          "trimmed_leading_ms": 31.354,
+          "trimmed_trailing_ms": 64.854
+        },
+        {
+          "index": 2,
+          "text": "It gave you a job that never ends. Fourteen retries. The same eight thousand token prompt.",
+          "speed": 1.03,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.584979167,
+          "start_s": 7.463291667,
+          "end_s": 13.048270833,
+          "pause_before_ms": 0,
+          "pause_after_ms": 260,
+          "cache_hit": true,
+          "trimmed_leading_ms": 34.896,
+          "trimmed_trailing_ms": 76.125
+        },
+        {
+          "index": 3,
+          "text": "The counter kept climbing. The work did not. Nothing was broken. Nothing was done.",
+          "speed": 0.96,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 4.888208333,
+          "start_s": 13.308270833,
+          "end_s": 18.196479167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 420,
+          "cache_hit": true,
+          "trimmed_leading_ms": 34.625,
+          "trimmed_trailing_ms": 69.167
+        }
+      ],
+      "sha256": "8ffd029a077c81d195df54151c9d9a2028beeb015be487dce6a4ae3971c1a055"
+    },
+    {
+      "scene_id": "scene-02",
+      "wav": "artifacts/scene-02.wav",
+      "samples": 974010,
+      "duration_s": 20.291875,
+      "speech_seconds": 18.951875,
+      "silence_seconds": 1.34,
+      "cache_hits": 4,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "By midnight, the bill was real. Sixteen dollars, for a job that ended eight hours earlier.",
+          "speed": 0.92,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.639583333,
+          "start_s": 0.0,
+          "end_s": 5.639583333,
+          "pause_before_ms": 0,
+          "pause_after_ms": 400,
+          "cache_hit": true,
+          "trimmed_leading_ms": 57.188,
+          "trimmed_trailing_ms": 84.562
+        },
+        {
+          "index": 1,
+          "text": "Here is the part that stings. The model was fine.",
+          "speed": 0.95,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 2.734395833,
+          "start_s": 6.039583333,
+          "end_s": 8.773979167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 280,
+          "cache_hit": true,
+          "trimmed_leading_ms": 46.146,
+          "trimmed_trailing_ms": 99.458
+        },
+        {
+          "index": 2,
+          "text": "No crash. No error code. Just a loop, and no rule saying stop.",
+          "speed": 0.93,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 4.231458333,
+          "start_s": 9.053979167,
+          "end_s": 13.2854375,
+          "pause_before_ms": 0,
+          "pause_after_ms": 300,
+          "cache_hit": true,
+          "trimmed_leading_ms": 49.125,
+          "trimmed_trailing_ms": 71.417
+        },
+        {
+          "index": 3,
+          "text": "Nobody was watching the counter. The counter did not care. Eight thousand tokens, every single time.",
+          "speed": 0.92,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 6.3464375,
+          "start_s": 13.5854375,
+          "end_s": 19.931875,
+          "pause_before_ms": 0,
+          "pause_after_ms": 360,
+          "cache_hit": true,
+          "trimmed_leading_ms": 53.333,
+          "trimmed_trailing_ms": 64.229
+        }
+      ],
+      "sha256": "bf4775f4229f4b930976fd4f25a1602a01fa9571aab242061436f426bfcc26b0"
+    },
+    {
+      "scene_id": "scene-03",
+      "wav": "artifacts/scene-03.wav",
+      "samples": 1185665,
+      "duration_s": 24.701354167,
+      "speech_seconds": 22.781354167,
+      "silence_seconds": 1.92,
+      "cache_hits": 5,
+      "cache_misses": 0,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Three rules. That is the whole fix. Cap retries at three.",
+          "speed": 1.02,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.327333333,
+          "start_s": 0.0,
+          "end_s": 3.327333333,
+          "pause_before_ms": 0,
+          "pause_after_ms": 240,
+          "cache_hit": true,
+          "trimmed_leading_ms": 42.208,
+          "trimmed_trailing_ms": 65.125
+        },
+        {
+          "index": 1,
+          "text": "Give every job a dollar ceiling. And when either limit trips, stop, and hand it to a human.",
+          "speed": 1.03,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.091708333,
+          "start_s": 3.567333333,
+          "end_s": 8.659041667,
+          "pause_before_ms": 0,
+          "pause_after_ms": 320,
+          "cache_hit": true,
+          "trimmed_leading_ms": 41.958,
+          "trimmed_trailing_ms": 71.667
+        },
+        {
+          "index": 2,
+          "text": "Failure is still possible. It is just no longer expensive.",
+          "speed": 0.95,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 3.6800625,
+          "start_s": 8.979041667,
+          "end_s": 12.659104167,
+          "pause_before_ms": 0,
+          "pause_after_ms": 340,
+          "cache_hit": true,
+          "trimmed_leading_ms": 43.396,
+          "trimmed_trailing_ms": 73.875
+        },
+        {
+          "index": 3,
+          "text": "None of this needs a better model. It needs a stopping rule. Retries are not progress.",
+          "speed": 0.97,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 4.930541667,
+          "start_s": 12.999104167,
+          "end_s": 17.929645833,
+          "pause_before_ms": 0,
+          "pause_after_ms": 240,
+          "cache_hit": true,
+          "trimmed_leading_ms": 48.208,
+          "trimmed_trailing_ms": 55.917
+        },
+        {
+          "index": 4,
+          "text": "The agent cannot tell working from spinning. That rule is three lines of code. Your budget can.",
+          "speed": 0.95,
+          "synthesis_seconds": 0.0,
+          "audio_seconds": 5.751708333,
+          "start_s": 18.329645833,
+          "end_s": 24.081354167,
+          "pause_before_ms": 160,
+          "pause_after_ms": 620,
+          "cache_hit": true,
+          "trimmed_leading_ms": 33.104,
+          "trimmed_trailing_ms": 60.521
+        }
+      ],
+      "sha256": "2f88410980dc2438cd115bded6f7f1b9e87ba1eaaca232a693edfee345ce0e9d"
+    }
+  ],
+  "totals": {
+    "scenes": 3,
+    "chunks": 13,
+    "speech_seconds": 59.149708334,
+    "silence_seconds": 4.46,
+    "total_seconds": 63.609708334,
+    "cache_hits": 13,
+    "cache_misses": 0
+  },
+  "timeline_scenes": [
+    {
+      "scene_id": "scene-01",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/retry-loop-pilot/artifacts/scene-01.wav",
+      "script": "You asked for one log check. The job finished at nine oh four. The agent never noticed. It called the model again. And again. It gave you a job that never ends. Fourteen retries. The same eight thousand token prompt. The counter kept climbing. The work did not. Nothing was broken. Nothing was done."
+    },
+    {
+      "scene_id": "scene-02",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/retry-loop-pilot/artifacts/scene-02.wav",
+      "script": "By midnight, the bill was real. Sixteen dollars, for a job that ended eight hours earlier. Here is the part that stings. The model was fine. No crash. No error code. Just a loop, and no rule saying stop. Nobody was watching the counter. The counter did not care. Eight thousand tokens, every single time."
+    },
+    {
+      "scene_id": "scene-03",
+      "wav_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/retry-loop-pilot/artifacts/scene-03.wav",
+      "script": "Three rules. That is the whole fix. Cap retries at three. Give every job a dollar ceiling. And when either limit trips, stop, and hand it to a human. Failure is still possible. It is just no longer expensive. None of this needs a better model. It needs a stopping rule. Retries are not progress. The agent cannot tell working from spinning. That rule is three lines of code. Your budget can."
+    }
+  ]
+}

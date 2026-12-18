@@ -1,0 +1,241 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,070"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 70
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,070",
+				"to": "00:00:01,570"
+			},
+			"offsets": {
+				"from": 70,
+				"to": 1570
+			},
+			"text": " Send"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,570",
+				"to": "00:00:02,750"
+			},
+			"offsets": {
+				"from": 1570,
+				"to": 2750
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,750",
+				"to": "00:00:04,310"
+			},
+			"offsets": {
+				"from": 2750,
+				"to": 4310
+			},
+			"text": " same"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,310",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 4310,
+				"to": 5270
+			},
+			"text": " 8"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": ","
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": "000"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " tokens"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " twice"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " second"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " send"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " cost"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " fifty"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " times"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 5270
+			},
+			"text": " less"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:30,000"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 30000
+			},
+			"text": "."
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "slug": "wifi-airtime",
+  "video_sha256": "a1ab7a45df4358f5c88856877cbc1e63fabbce9b0f1f4f8fedfdb440afcbc6bc",
+  "title": "The 8pm Wi-Fi Queue",
+  "hook": "At 8pm your video call freezes while the Wi-Fi icon still shows full bars.",
+  "duration_s": 39.879,
+  "factcheck_pass": true,
+  "requested_at": "2026-12-03T04:55:47+00:00",
+  "video_path": "/Volumes/Auxilary/Hermes/video-factory/episodes/wifi-airtime/artifacts/final.mp4",
+  "telegram": {
+    "sent": false,
+    "detail": "CF_TELEGRAM_BOT_TOKEN not configured"
+  }
+}

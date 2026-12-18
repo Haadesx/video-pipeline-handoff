@@ -1,0 +1,7 @@
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/00-beat-01.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/01-beat-02.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/02-beat-03.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/03-beat-04.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/04-beat-05.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/05-beat-06.wav'
+file '/Volumes/Auxilary/Hermes/video-factory/episodes/token-economics/build/resampled/06-beat-07.wav'

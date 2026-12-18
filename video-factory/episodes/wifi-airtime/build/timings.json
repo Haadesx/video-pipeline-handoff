@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "sample_rate": 48000,
+  "samples_per_frame": 1600,
+  "fps": 30,
+  "total_frames": 1197,
+  "scenes": [
+    {
+      "scene_id": "beat-01",
+      "script": "At 8pm your video call freezes while the speed test still reads full bars.",
+      "script_hash": "955d11fcc6e55a2d622d471217463f82e3e5cfc6de2c0b32234b4b622d0bf1ba",
+      "audio_hash": "49b51645fb4b5bc19df890862eb6fb6adb35d8b5bbe3f23fd002e7ab25dae488",
+      "audio_samples": 233753,
+      "sample_rate": 48000,
+      "start_frame": 0,
+      "duration_frames": 146,
+      "residual_samples": 153,
+      "resampled_wav": "resampled/00-beat-01.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 233753
+    },
+    {
+      "scene_id": "beat-02",
+      "script": "Your router shares one 5 GHz channel with every neighbour's router in the building.",
+      "script_hash": "dfff2a454d81511a41942ca54e88f08ec33e2b8385b5df8182b4c1efab8c630e",
+      "audio_hash": "85fec9ee5bd18e62594efe12e7eecf3ebf9bd8a6e2165a06d8cf3794969cec1a",
+      "audio_samples": 242438,
+      "sample_rate": 48000,
+      "start_frame": 146,
+      "duration_frames": 152,
+      "residual_samples": -762,
+      "resampled_wav": "resampled/01-beat-02.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 242438
+    },
+    {
+      "scene_id": "beat-03",
+      "script": "Wi-Fi is a single radio channel, not a pipe. Only one device can transmit at a time, so routers listen, wait for silence, then talk.",
+      "script_hash": "88fb37254ab4ceee340c9df3b869f9f60916f874acbfe8226ec44ff638c85854",
+      "audio_hash": "c152399b2d73464f376724a494b3d25434021ba412f45ac38caf0238ee10ff40",
+      "audio_samples": 433119,
+      "sample_rate": 48000,
+      "start_frame": 298,
+      "duration_frames": 271,
+      "residual_samples": -481,
+      "resampled_wav": "resampled/02-beat-03.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 433119
+    },
+    {
+      "scene_id": "beat-04",
+      "script": "At 8pm your router is queued behind a dozen neighbours, and only one radio can talk at a time.",
+      "script_hash": "08fc67408b4a305cfc6463cd7764d09962a13508f5d28122b819d47b3c8f71a1",
+      "audio_hash": "ef74546182688d864399f3bf5290a4fea8e314027d2d7a9bf024e7a50ab947b8",
+      "audio_samples": 289723,
+      "sample_rate": 48000,
+      "start_frame": 569,
+      "duration_frames": 181,
+      "residual_samples": 123,
+      "resampled_wav": "resampled/03-beat-04.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 289723
+    },
+    {
+      "scene_id": "beat-05",
+      "script": "Each extra streamer adds frames to everybody’s queue; your router waits its turn, so your paid bandwidth buys queue position, not speed.",
+      "script_hash": "dc628dc4e60d1b913c62e145095a283fd141eec23d34d5ac2a424eb4e0371ce5",
+      "audio_hash": "892f556e6d21369f3915d64c7855c7fb18fc5ebfcf0d3568f2492e8e8e2a1fe5",
+      "audio_samples": 404469,
+      "sample_rate": 48000,
+      "start_frame": 750,
+      "duration_frames": 253,
+      "residual_samples": -331,
+      "resampled_wav": "resampled/04-beat-05.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 404469
+    },
+    {
+      "scene_id": "beat-06",
+      "script": "So the bandwidth you pay for buys a place in line, not speed. The signal was never weak; the line was long.",
+      "script_hash": "212ddc6f24127d06c94a2de37c555d65f337dc571152370ec7e2b7911b9b41ac",
+      "audio_hash": "59daae56cd1e47779d7ed682f291fc6e3914aca9557573598f2c161c8d05cd4b",
+      "audio_samples": 310693,
+      "sample_rate": 48000,
+      "start_frame": 1003,
+      "duration_frames": 194,
+      "residual_samples": 293,
+      "resampled_wav": "resampled/05-beat-06.wav",
+      "source_sample_rate": 48000,
+      "source_samples": 310693
+    }
+  ]
+}

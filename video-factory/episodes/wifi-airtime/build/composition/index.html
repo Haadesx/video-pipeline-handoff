@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>wifi-airtime</title>
+    <link rel="stylesheet" href="./vendor/fonts/local.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: #0B0D10;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #F2F5F8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+/* A timed scene. The fill lives on this child, never on the composition root:
+   the producer's frame compositing drops a root-level background. */
+.clip { position: absolute; inset: 0; }
+.vf-bg {
+  position: absolute; inset: 0;
+  background-color: #0B0D10;
+  background-image: linear-gradient(180deg, #0E1218 0%, #0B0D10 62%);
+}
+.vf-bg::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, rgba(76,194,255,0.55) 0%, rgba(42,49,58,0) 55%);
+}
+
+/* Ordinary component layer: the 96 px outer margin. */
+.vf-layer { position: absolute; inset: 54px 54px 250px 54px; padding: 0; display: flex; }
+.vf-layer--primary { z-index: 1; }
+/* Extra layers sit above the primary, in the band above the caption plate. */
+.vf-layer--extra { inset: 54px 54px 250px 54px; padding: 0; z-index: 2; }
+/* Captions sit on the frame itself, above every content layer. */
+.vf-layer--caption { position: absolute; inset: 0; padding: 0; z-index: 3; pointer-events: none; }
+
+/* A component fills its layer. */
+.vf-c { position: relative; width: 100%; height: 100%; display: flex; }
+
+.vf-c--term { flex-direction: row; align-items: stretch; gap: 72px; }
+.vf-term-window {
+  flex: 0 0 63%; display: flex; flex-direction: column;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 20px; overflow: hidden;
+}
+.vf-term-bar { display: flex; align-items: center; gap: 20px; padding: 20px 28px;
+  border-bottom: 1px solid #2A313A; }
+.vf-term-dots { display: flex; gap: 10px; }
+.vf-term-dots i { display: block; width: 14px; height: 14px; border-radius: 50%;
+  background: #2A313A; }
+.vf-term-title { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-shell { margin-left: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px;
+  color: #9AA7B4; }
+.vf-term-body { padding: 26px 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.vf-term-line { display: flex; align-items: baseline; gap: 18px;
+  height: calc(100% / var(--vf-lines, 8)); min-height: 0; }
+.vf-term-time { flex: 0 0 auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 28px;
+  color: #9AA7B4; }
+.vf-term-mark { flex: 0 0 12px; display: block; width: 12px; height: 12px;
+  border-radius: 3px; background: #9AA7B4; transform: translateY(-2px); }
+.vf-term-line[data-kind="ok"] .vf-term-mark { background: #54D6A0; }
+.vf-term-line[data-kind="fail"] .vf-term-mark { background: #FF6B6B; }
+.vf-term-line[data-kind="warn"] .vf-term-mark { background: #FFB454; }
+.vf-term-line[data-kind="info"] .vf-term-mark { background: #4CC2FF; }
+.vf-term-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px;
+  color: #F2F5F8; letter-spacing: -0.01em; }
+.vf-term-aside { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
+  justify-content: center; align-items: flex-start; gap: 26px; }
+.vf-term-counter-label { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px;
+  letter-spacing: 0.16em; line-height: 1.1; text-transform: uppercase; color: #9AA7B4; }
+.vf-term-counter { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 200px; font-weight: 700;
+  line-height: 1.16; letter-spacing: -0.05em; color: #4CC2FF;
+  font-variant-numeric: tabular-nums; }
+.vf-term-counter-rule { width: 168px; height: 4px; border-radius: 2px;
+  background: #2A313A; }
+
+.vf-c--chart { flex-direction: column; gap: 18px; }
+.vf-chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+.vf-chart-titles { display: flex; flex-direction: column; gap: 10px; }
+.vf-chart-title { font-size: 56px; font-weight: 600; letter-spacing: -0.02em;
+  color: #F2F5F8; }
+.vf-chart-legend { display: flex; gap: 30px; list-style: none; }
+.vf-chart-key { display: flex; align-items: center; gap: 12px; font-size: 38px;
+  color: #9AA7B4; }
+.vf-chart-key i { display: block; width: 24px; height: 6px; border-radius: 3px; }
+.vf-chart-body { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+.vf-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vf-chart-rule { stroke: #2A313A; stroke-width: 2; }
+.vf-chart-tick { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; fill: #9AA7B4; }
+.vf-chart-value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 44px; font-weight: 600;
+  font-variant-numeric: tabular-nums; }
+.vf-chart-band rect { fill: rgba(76,194,255,0.10); stroke: rgba(76,194,255,0.55); stroke-dasharray: 6 6; }
+.vf-chart-band-label { font-family:"JetBrains Mono", monospace; font-size:22px; fill:#9AD9FF; letter-spacing:0.14em; }
+.vf-chart-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.vf-chart-x { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px; color: #9AA7B4; }
+.vf-chart-note { font-size: 38px; color: #9AA7B4; }
+
+
+.vf-flow-callout { position: absolute; right: 96px; top: 640px; max-width: 720px;
+  padding: 14px 22px; border-left: 3px solid #4CC2FF; background: rgba(12,16,21,0.86); }
+.vf-flow-callout-text { font-family: 'Inter', sans-serif; font-size: 40px; font-weight: 600;
+  line-height: 1.25; color: #F6F8FC; }
+.vf-c--flow { position: relative; }
+.vf-flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vf-flow-connectors { opacity: 0; visibility: hidden; }
+.vf-flow-node {
+  position: absolute; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 8px; padding: 18px 24px;
+  background: #14181D; border: 1px solid #2A313A;
+  border-radius: 16px;
+}
+.vf-flow-index { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 24px; letter-spacing: 0.14em;
+  color: #9AA7B4; }
+.vf-flow-label { font-size: 44px; font-weight: 600; letter-spacing: -0.015em;
+  line-height: 1.1; color: #F2F5F8; white-space: normal; overflow-wrap: anywhere;
+  max-width: 100%; }
+.vf-flow-node--terminal { border-color: #FFB454; border-width: 2px; }
+.vf-flow-badge { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #FFB454; }
+.vf-flow-edge { fill: none; stroke: #3B444F; stroke-width: 6; stroke-linecap: round; stroke-opacity: 0.85; }
+.vf-flow-pulse { fill: none; stroke: #4CC2FF; stroke-width: 5; stroke-linecap: round; opacity: 0; visibility: hidden; }
+.vf-flow-edge-label { font-size: 34px; fill: #F2F5F8; fill-opacity: 0.75; }
+
+.vf-c--ktext { flex-direction: column; justify-content: center; align-items: flex-start; }
+.vf-c--ktext--extra { justify-content: flex-end; align-items: center; }
+.vf-ktext-lines { display: flex; flex-direction: column; gap: 20px; max-width: 100%; }
+.vf-ktext-line { font-size: 132px; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.18; color: #F2F5F8; }
+.vf-ktext-line:last-child { color: #4CC2FF; }
+.vf-ktext--n1 .vf-ktext-line { font-size: 132px; }
+.vf-ktext--n2 .vf-ktext-line { font-size: 104px; }
+.vf-ktext--n3 .vf-ktext-line { font-size: 84px; }
+.vf-ktext-word { display: inline-block; }
+
+/* Caption band — composition coordinates, safe box x 96..872, y 1270..1530. */
+.vf-caption {
+  position: absolute; left: 96px; width: 776px;
+  bottom: 390px; height: 260px;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+}
+.vf-cue {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: max-content; max-width: 100%;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(8, 13, 24, 0.88);
+  opacity: 0; visibility: hidden;
+  text-align: center;
+}
+.vf-cue-text {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden; max-height: 135.2px;
+}
+.vf-cue-line {
+  display: block; white-space: nowrap;
+  font-size: 52px; font-weight: 680; line-height: 1.3;
+  color: #F6F8FC;
+}
+.vf-ambient { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.vf-ambient-grid {
+  position:absolute; inset:-40px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.95) 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.95) 20%, transparent 78%);
+}
+.vf-ambient-glow {
+  position:absolute; left:50%; top:38%; width:1100px; height:700px; max-width:100%; max-height:100%;
+  transform:translate(-50%,-50%);
+  background: radial-gradient(ellipse at center, rgba(76,194,255,0.13) 0%, rgba(76,194,255,0) 62%);
+  filter: blur(6px);
+}
+.vf-ambient-rule { position:absolute; left:96px; right:96px; top:88px; height:1px; background:#2A313A; }
+.vf-ambient-slug {
+  position:absolute; right:96px; top:54px; font-family:"JetBrains Mono", monospace;
+  font-size:12px; letter-spacing:0.20em; color:#8FA0B2; display:flex; align-items:center; gap:10px;
+}
+.vf-slug-mark { width:9px; height:9px; background:#4CC2FF; display:inline-block; }
+.vf-slug-num { color:#A9B7C6; }
+.vf-ambient-rail { position:absolute; left:96px; right:96px; bottom:56px; height:2px; background:#20262E; }
+.vf-ambient-fill { height:100%; width:0%; background:#4CC2FF; }
+.vf-ambient-wipe { position:absolute; left:0; right:0; top:86px; height:2px; background:#4CC2FF;
+  transform-origin:left center; transform:scaleX(0); opacity:0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080"
+      data-height="1920" data-duration="39.9" data-fps="30">
+      <section id="clip-beat-01" class="clip" data-start="0" data-duration="4.8667" data-track-index="1">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-01-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-01-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-01-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-01-0-rail"><div class="vf-ambient-fill" id="beat-01-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-01-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--ktext vf-ktext--n3" id="beat-01-0-root"
+            data-component="KineticText">
+            <div class="vf-ktext-lines">
+              <div class="vf-ktext-line" id="beat-01-0-line-0" aria-label="At 8pm your video call freezes"><span class="vf-ktext-word">At</span> <span class="vf-ktext-word">8pm</span> <span class="vf-ktext-word">your</span> <span class="vf-ktext-word">video</span> <span class="vf-ktext-word">call</span> <span class="vf-ktext-word">freezes</span></div>
+              <div class="vf-ktext-line" id="beat-01-0-line-1" aria-label="while the speed test still reads"><span class="vf-ktext-word">while</span> <span class="vf-ktext-word">the</span> <span class="vf-ktext-word">speed</span> <span class="vf-ktext-word">test</span> <span class="vf-ktext-word">still</span> <span class="vf-ktext-word">reads</span></div>
+              <div class="vf-ktext-line" id="beat-01-0-line-2" aria-label="full bars."><span class="vf-ktext-word">full</span> <span class="vf-ktext-word">bars.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-01-0-caption">
+            <div class="vf-cue" id="beat-01-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">At 8pm your video</span>
+                <span class="vf-cue-line">call freezes while</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-01-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">the speed test still</span>
+                <span class="vf-cue-line">reads full bars.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-beat-02" class="clip" data-start="4.8667" data-duration="5.0667" data-track-index="2">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-02-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-02-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-02-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-02-0-rail"><div class="vf-ambient-fill" id="beat-02-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-02-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="beat-02-0-root" data-component="FlowDiagram"
+            data-terminal="5ghz-channel">
+            <svg class="vf-flow-svg" viewBox="0 0 972 1812"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="beat-02-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="beat-02-0-connectors">
+              <path class="vf-flow-edge" id="beat-02-0-edge-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" marker-end="url(#beat-02-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-02-0-flow-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <path class="vf-flow-edge" id="beat-02-0-edge-1" d="M 674.67 761.04 C 650.67 717.04, 658.67 717.04, 634.67 761.04" marker-end="url(#beat-02-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-02-0-flow-1" d="M 674.67 761.04 C 650.67 717.04, 658.67 717.04, 634.67 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <text class="vf-flow-edge-label" id="beat-02-0-edge-label-0" x="317.33" y="626.04" text-anchor="middle">shares</text>
+              <text class="vf-flow-edge-label" id="beat-02-0-edge-label-1" x="654.67" y="626.04" text-anchor="middle">shares</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="beat-02-0-node-0" data-node="your-router" style="left: 0.00px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label" style="font-size: 28px">Your router</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="beat-02-0-node-1" data-node="5ghz-channel" style="left: 337.33px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label" style="font-size: 28px">One 5 GHz channel</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+            <div class="vf-flow-node" id="beat-02-0-node-2" data-node="neighbour-router" style="left: 674.67px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label" style="font-size: 28px">Neighbour routers</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-02-0-caption">
+            <div class="vf-cue" id="beat-02-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">Your router shares</span>
+                <span class="vf-cue-line">one 5 GHz channel</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-02-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">with every neighbour&#x27;s</span>
+                <span class="vf-cue-line">router in the building.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-beat-03" class="clip" data-start="9.9333" data-duration="9.0333" data-track-index="3">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-03-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-03-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-03-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-03-0-rail"><div class="vf-ambient-fill" id="beat-03-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-03-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="beat-03-0-root" data-component="FlowDiagram"
+            data-terminal="talk">
+            <svg class="vf-flow-svg" viewBox="0 0 972 1812"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="beat-03-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="beat-03-0-connectors">
+              <path class="vf-flow-edge" id="beat-03-0-edge-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" marker-end="url(#beat-03-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-03-0-flow-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <path class="vf-flow-edge" id="beat-03-0-edge-1" d="M 634.67 761.04 C 658.67 717.04, 650.67 717.04, 674.67 761.04" marker-end="url(#beat-03-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-03-0-flow-1" d="M 634.67 761.04 C 658.67 717.04, 650.67 717.04, 674.67 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <text class="vf-flow-edge-label" id="beat-03-0-edge-label-0" x="317.33" y="626.04" text-anchor="middle">channel busy</text>
+              <text class="vf-flow-edge-label" id="beat-03-0-edge-label-1" x="654.67" y="626.04" text-anchor="middle">silence</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="beat-03-0-node-0" data-node="listen" style="left: 0.00px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label" style="font-size: 28px">Devices listen</span>
+            </div>
+            <div class="vf-flow-node" id="beat-03-0-node-1" data-node="wait" style="left: 337.33px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label" style="font-size: 28px">Wait for silence</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="beat-03-0-node-2" data-node="talk" style="left: 674.67px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label" style="font-size: 28px">One device talks</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-03-0-caption">
+            <div class="vf-cue" id="beat-03-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">Wi-Fi is a single radio</span>
+                <span class="vf-cue-line">channel, not a pipe.</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-03-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">Only one device</span>
+                <span class="vf-cue-line">can transmit at a time,</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-03-0-cue-2">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">so routers listen, wait</span>
+                <span class="vf-cue-line">for silence, then talk.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-beat-04" class="clip" data-start="18.9667" data-duration="6.0333" data-track-index="4">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-04-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-04-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-04-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-04-0-rail"><div class="vf-ambient-fill" id="beat-04-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-04-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--term" id="beat-04-0-root" data-component="TerminalPanel">
+            <div class="vf-term-window" id="beat-04-0-window">
+              <div class="vf-term-bar">
+                <span class="vf-term-dots"><i></i><i></i><i></i></span>
+                <span class="vf-term-title">8pm — one radio, a dozen neighbours</span>
+                <span class="vf-term-shell">bash</span>
+              </div>
+              <div class="vf-term-body" style="--vf-lines: 5">
+              <div class="vf-term-line" id="beat-04-0-line-0" data-kind="info">
+                <span class="vf-term-time">20:00</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">router joins the queue</span>
+              </div>
+              <div class="vf-term-line" id="beat-04-0-line-1" data-kind="warn">
+                <span class="vf-term-time">20:00</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">neighbours ahead: 12</span>
+              </div>
+              <div class="vf-term-line" id="beat-04-0-line-2" data-kind="warn">
+                <span class="vf-term-time">20:00</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">radios available: 1</span>
+              </div>
+              <div class="vf-term-line" id="beat-04-0-line-3" data-kind="fail">
+                <span class="vf-term-time">20:00</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">only one radio can talk at a time</span>
+              </div>
+              <div class="vf-term-line" id="beat-04-0-line-4" data-kind="info">
+                <span class="vf-term-time">20:00</span>
+                <span class="vf-term-mark"></span>
+                <span class="vf-term-text">your turn waits for the queue to drain</span>
+              </div>
+              </div>
+            </div>
+            <div class="vf-term-aside" id="beat-04-0-aside">
+              <div class="vf-term-counter-label">neighbours ahead in queue</div>
+              <span class="vf-term-counter" id="beat-04-0-counter" data-counter-to="12"
+                style="font-size: 160px">12</span>
+              <div class="vf-term-counter-rule"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-04-0-caption">
+            <div class="vf-cue" id="beat-04-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">At 8pm your router</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-04-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">is queued behind</span>
+                <span class="vf-cue-line">a dozen neighbours,</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-04-0-cue-2">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">and only one radio</span>
+                <span class="vf-cue-line">can talk at a time.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-beat-05" class="clip" data-start="25" data-duration="8.4333" data-track-index="5">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-05-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-05-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-05-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-05-0-rail"><div class="vf-ambient-fill" id="beat-05-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-05-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="beat-05-0-root" data-component="FlowDiagram"
+            data-terminal="router">
+            <svg class="vf-flow-svg" viewBox="0 0 972 1812"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="beat-05-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="beat-05-0-connectors">
+              <path class="vf-flow-edge" id="beat-05-0-edge-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" marker-end="url(#beat-05-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-05-0-flow-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <path class="vf-flow-edge" id="beat-05-0-edge-1" d="M 634.67 761.04 C 658.67 717.04, 650.67 717.04, 674.67 761.04" marker-end="url(#beat-05-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-05-0-flow-1" d="M 634.67 761.04 C 658.67 717.04, 650.67 717.04, 674.67 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <path class="vf-flow-edge" id="beat-05-0-edge-2" d="M 674.67 761.04 C 650.67 717.04, 658.67 717.04, 634.67 761.04" marker-end="url(#beat-05-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-05-0-flow-2" d="M 674.67 761.04 C 650.67 717.04, 658.67 717.04, 634.67 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <text class="vf-flow-edge-label" id="beat-05-0-edge-label-0" x="317.33" y="626.04" text-anchor="middle">adds frames</text>
+              <text class="vf-flow-edge-label" id="beat-05-0-edge-label-1" x="654.67" y="626.04" text-anchor="middle">waits its turn</text>
+              <text class="vf-flow-edge-label" id="beat-05-0-edge-label-2" x="654.67" y="626.04" text-anchor="middle">buys position, not speed</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="beat-05-0-node-0" data-node="streamer" style="left: 0.00px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label" style="font-size: 28px">Extra streamer</span>
+            </div>
+            <div class="vf-flow-node" id="beat-05-0-node-1" data-node="queue" style="left: 337.33px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label" style="font-size: 28px">Shared queue</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="beat-05-0-node-2" data-node="router" style="left: 674.67px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label" style="font-size: 28px">Router waits</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-05-0-caption">
+            <div class="vf-cue" id="beat-05-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">Each extra</span>
+                <span class="vf-cue-line">streamer adds</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-05-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">frames to</span>
+                <span class="vf-cue-line">everybody’s queue;</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-05-0-cue-2">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">your router</span>
+                <span class="vf-cue-line">waits its turn,</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-05-0-cue-3">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">so your paid bandwidth</span>
+                <span class="vf-cue-line">buys queue position,</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-05-0-cue-4">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">not speed.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clip-beat-06" class="clip" data-start="33.4333" data-duration="6.4667" data-track-index="6">
+        <div class="vf-bg"></div>
+        <div class="vf-layer vf-layer--ambient" data-vf-layer="ambient">
+          <div class="vf-ambient" id="beat-06-0-ambient" aria-hidden="true">
+            <div class="vf-ambient-grid" id="beat-06-0-grid"></div>
+            <div class="vf-ambient-glow" id="beat-06-0-glow"></div>
+            <div class="vf-ambient-rule"></div>
+            <div class="vf-ambient-rail" id="beat-06-0-rail"><div class="vf-ambient-fill" id="beat-06-0-fill"></div></div>
+            <div class="vf-ambient-wipe" id="beat-06-0-wipe"></div>
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--primary" data-vf-layer="0">
+          <div class="vf-c vf-c--flow" id="beat-06-0-root" data-component="FlowDiagram"
+            data-terminal="speed">
+            <svg class="vf-flow-svg" viewBox="0 0 972 1812"
+              preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="beat-06-0-arrow" markerWidth="14" markerHeight="14" refX="11" refY="6"
+                  orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z" fill="#3B444F" />
+                </marker>
+              </defs>
+              <g class="vf-flow-connectors" id="beat-06-0-connectors">
+              <path class="vf-flow-edge" id="beat-06-0-edge-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" marker-end="url(#beat-06-0-arrow)" stroke-dasharray="78.25" stroke-dashoffset="78.25" />
+              <path class="vf-flow-pulse" id="beat-06-0-flow-0" d="M 297.33 761.04 C 321.33 717.04, 313.33 717.04, 337.33 761.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <path class="vf-flow-edge" id="beat-06-0-edge-1" d="M 148.67 666.04 C 148.67 570.04, 823.33 570.04, 823.33 666.04" marker-end="url(#beat-06-0-arrow)" stroke-dasharray="715.45" stroke-dashoffset="715.45" />
+              <path class="vf-flow-pulse" id="beat-06-0-flow-1" d="M 148.67 666.04 C 148.67 570.04, 823.33 570.04, 823.33 666.04" stroke-dasharray="12 16" stroke-dashoffset="0" />
+              <text class="vf-flow-edge-label" id="beat-06-0-edge-label-0" x="317.33" y="626.04" text-anchor="middle">buys</text>
+              <text class="vf-flow-edge-label" id="beat-06-0-edge-label-1" x="486.00" y="558.04" text-anchor="middle">not speed</text>
+              </g>
+            </svg>
+            <div class="vf-flow-node" id="beat-06-0-node-0" data-node="bandwidth" style="left: 0.00px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">01</span>
+              <span class="vf-flow-label" style="font-size: 28px">Bandwidth paid</span>
+            </div>
+            <div class="vf-flow-node" id="beat-06-0-node-1" data-node="queue" style="left: 337.33px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">02</span>
+              <span class="vf-flow-label" style="font-size: 28px">Place in line</span>
+            </div>
+            <div class="vf-flow-node vf-flow-node--terminal" id="beat-06-0-node-2" data-node="speed" style="left: 674.67px; top: 666.04px; width: 297.33px; height: 190.00px; padding: 14px 16px">
+              <span class="vf-flow-index">03</span>
+              <span class="vf-flow-label" style="font-size: 28px">Actual speed</span>
+                <span class="vf-flow-badge">stop</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="vf-layer vf-layer--caption">
+          <div class="vf-caption" id="beat-06-0-caption">
+            <div class="vf-cue" id="beat-06-0-cue-0">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">So the bandwidth</span>
+                <span class="vf-cue-line">you pay for buys</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-06-0-cue-1">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">a place in line,</span>
+                <span class="vf-cue-line">not speed.</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-06-0-cue-2">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">The signal</span>
+                <span class="vf-cue-line">was never weak;</span>
+              </div>
+            </div>
+            <div class="vf-cue" id="beat-06-0-cue-3">
+              <div class="vf-cue-text">
+                <span class="vf-cue-line">the line was long.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+
+        tl.to("#beat-01-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 0);
+        tl.fromTo("#beat-01-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.4);
+        tl.fromTo("#beat-01-0-fill", { width: "0.000%" }, { width: "12.197%", duration: 4.867, ease: "none" }, 0);
+        tl.set("#clip-beat-01 .vf-layer--primary", { transformOrigin: "50% 50%" }, 0);
+                tl.fromTo("#clip-beat-01 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 0);
+                tl.fromTo("#clip-beat-01 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 2.433);
+        tl.from("#beat-01-0-line-0 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0.12);
+        tl.from("#beat-01-0-line-1 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0.46);
+        tl.from("#beat-01-0-line-2 .vf-ktext-word", { y: 34, opacity: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0.8);
+        tl.set("#beat-01-0-cue-0", { autoAlpha: 1 }, 0);
+        tl.set("#beat-01-0-cue-0", { autoAlpha: 0 }, 2.4333);
+        tl.set("#beat-01-0-cue-1", { autoAlpha: 1 }, 2.4333);
+        tl.set("#beat-01-0-cue-1", { autoAlpha: 0 }, 4.8667);
+        tl.to("#beat-02-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 4.8667);
+        tl.fromTo("#beat-02-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.2667);
+        tl.fromTo("#beat-02-0-fill", { width: "12.197%" }, { width: "24.896%", duration: 5.067, ease: "none" }, 4.8667);
+        tl.set("#clip-beat-02 .vf-layer--primary", { transformOrigin: "50% 50%" }, 4.8667);
+                tl.fromTo("#clip-beat-02 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 9.7333);
+                tl.fromTo("#clip-beat-02 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 12.2667);
+        tl.fromTo("#beat-02-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 7.4);
+        tl.fromTo("#beat-02-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 7.4);
+        tl.from("#beat-02-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 4.9267);
+        tl.from("#beat-02-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 5.0467);
+        tl.from("#beat-02-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 5.1667);
+        tl.set("#beat-02-0-connectors", { autoAlpha: 1 }, 5.6067);
+        tl.fromTo("#beat-02-0-edge-0", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 5.6667);
+        tl.from("#beat-02-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 5.7067);
+        tl.set("#beat-02-0-flow-0", { autoAlpha: 1 }, 5.9067);
+        tl.to("#beat-02-0-flow-0", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 1 }, 5.9067);
+        tl.fromTo("#beat-02-0-edge-1", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 5.8467);
+        tl.from("#beat-02-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 5.8867);
+        tl.set("#beat-02-0-flow-1", { autoAlpha: 1 }, 6.0867);
+        tl.to("#beat-02-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 1 }, 6.0867);
+        tl.set("#beat-02-0-cue-0", { autoAlpha: 1 }, 4.8667);
+        tl.set("#beat-02-0-cue-0", { autoAlpha: 0 }, 7.4);
+        tl.set("#beat-02-0-cue-1", { autoAlpha: 1 }, 7.4);
+        tl.set("#beat-02-0-cue-1", { autoAlpha: 0 }, 9.9175);
+        tl.to("#beat-03-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 9.9333);
+        tl.fromTo("#beat-03-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 2, ease: "sine.inOut" }, 10.3333);
+        tl.fromTo("#beat-03-0-fill", { width: "24.896%" }, { width: "47.536%", duration: 9.033, ease: "none" }, 9.9333);
+        tl.set("#clip-beat-03 .vf-layer--primary", { transformOrigin: "50% 50%" }, 9.9333);
+                tl.fromTo("#clip-beat-03 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 19.8667);
+                tl.fromTo("#clip-beat-03 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 23.0003);
+                tl.fromTo("#clip-beat-03 .vf-layer--primary", { scale: 1.035, xPercent: 1.4, yPercent: -1.0 }, { scale: 0.982, xPercent: -1.4, yPercent: 1.0, duration: 0.55, ease: "power2.out" }, 25.4333);
+        tl.fromTo("#beat-03-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 13.0533);
+        tl.fromTo("#beat-03-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 13.0533);
+        tl.fromTo("#beat-03-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 15.5);
+        tl.fromTo("#beat-03-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 15.5);
+        tl.from("#beat-03-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 9.9933);
+        tl.from("#beat-03-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 10.1133);
+        tl.from("#beat-03-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 10.2333);
+        tl.set("#beat-03-0-connectors", { autoAlpha: 1 }, 10.6733);
+        tl.fromTo("#beat-03-0-edge-0", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 10.7333);
+        tl.from("#beat-03-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 10.7733);
+        tl.set("#beat-03-0-flow-0", { autoAlpha: 1 }, 10.9733);
+        tl.to("#beat-03-0-flow-0", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 4 }, 10.9733);
+        tl.fromTo("#beat-03-0-edge-1", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 10.9133);
+        tl.from("#beat-03-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 10.9533);
+        tl.set("#beat-03-0-flow-1", { autoAlpha: 1 }, 11.1533);
+        tl.to("#beat-03-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 4 }, 11.1533);
+        tl.set("#beat-03-0-cue-0", { autoAlpha: 1 }, 9.9333);
+        tl.set("#beat-03-0-cue-0", { autoAlpha: 0 }, 13.0533);
+        tl.set("#beat-03-0-cue-1", { autoAlpha: 1 }, 13.0667);
+        tl.set("#beat-03-0-cue-1", { autoAlpha: 0 }, 15.5);
+        tl.set("#beat-03-0-cue-2", { autoAlpha: 1 }, 15.5);
+        tl.set("#beat-03-0-cue-2", { autoAlpha: 0 }, 18.9566);
+        tl.to("#beat-04-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 18.9667);
+        tl.fromTo("#beat-04-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.3667);
+        tl.fromTo("#beat-04-0-fill", { width: "47.536%" }, { width: "62.657%", duration: 6.033, ease: "none" }, 18.9667);
+        tl.set("#clip-beat-04 .vf-layer--primary", { transformOrigin: "50% 50%" }, 18.9667);
+                tl.fromTo("#clip-beat-04 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 37.9333);
+                tl.fromTo("#clip-beat-04 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 41.5337);
+        tl.fromTo("#beat-04-0-window", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 22.5667);
+        tl.fromTo("#beat-04-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 22.5667);
+        tl.from("#beat-04-0-window", { y: 26, duration: 0.55, ease: "power3.out" }, 19.0167);
+        tl.from("#beat-04-0-aside", { y: 18, duration: 0.55, ease: "power3.out" }, 19.1167);
+        tl.from("#beat-04-0-line-0", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 19.2667);
+        tl.from("#beat-04-0-line-1", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 19.4867);
+        tl.from("#beat-04-0-line-2", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 19.7067);
+        tl.from("#beat-04-0-line-3", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 19.9267);
+        tl.from("#beat-04-0-line-4", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 20.1467);
+        var vf_beat_04_0_counter = { v: 0 };
+        tl.fromTo(vf_beat_04_0_counter, { v: 0 }, { v: 12, duration: 1.6, ease: "power2.out", onUpdate: function () { document.getElementById("beat-04-0-counter").textContent = String(Math.round(vf_beat_04_0_counter.v)); } }, 19.4167);
+        tl.set("#beat-04-0-cue-0", { autoAlpha: 1 }, 18.9667);
+        tl.set("#beat-04-0-cue-0", { autoAlpha: 0 }, 20.1333);
+        tl.set("#beat-04-0-cue-1", { autoAlpha: 1 }, 20.1333);
+        tl.set("#beat-04-0-cue-1", { autoAlpha: 0 }, 22.5667);
+        tl.set("#beat-04-0-cue-2", { autoAlpha: 1 }, 22.5667);
+        tl.set("#beat-04-0-cue-2", { autoAlpha: 0 }, 24.9);
+        tl.to("#beat-05-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 25);
+        tl.fromTo("#beat-05-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 2, ease: "sine.inOut" }, 25.4);
+        tl.fromTo("#beat-05-0-fill", { width: "62.657%" }, { width: "83.793%", duration: 8.433, ease: "none" }, 25);
+        tl.set("#clip-beat-05 .vf-layer--primary", { transformOrigin: "50% 50%" }, 25);
+                tl.fromTo("#clip-beat-05 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 50);
+                tl.fromTo("#clip-beat-05 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 53.3);
+        tl.fromTo("#beat-05-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 28.3);
+        tl.fromTo("#beat-05-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 28.3);
+        tl.fromTo("#beat-05-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 30.35);
+        tl.fromTo("#beat-05-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 30.35);
+        tl.from("#beat-05-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.06);
+        tl.from("#beat-05-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.18);
+        tl.from("#beat-05-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.3);
+        tl.set("#beat-05-0-connectors", { autoAlpha: 1 }, 25.74);
+        tl.fromTo("#beat-05-0-edge-0", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 25.8);
+        tl.from("#beat-05-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 25.84);
+        tl.set("#beat-05-0-flow-0", { autoAlpha: 1 }, 26.04);
+        tl.to("#beat-05-0-flow-0", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 3 }, 26.04);
+        tl.fromTo("#beat-05-0-edge-1", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 25.98);
+        tl.from("#beat-05-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 26.02);
+        tl.set("#beat-05-0-flow-1", { autoAlpha: 1 }, 26.22);
+        tl.to("#beat-05-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 3 }, 26.22);
+        tl.fromTo("#beat-05-0-edge-2", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 26.16);
+        tl.from("#beat-05-0-edge-label-2", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 26.2);
+        tl.set("#beat-05-0-flow-2", { autoAlpha: 1 }, 26.4);
+        tl.to("#beat-05-0-flow-2", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 3 }, 26.4);
+        tl.set("#beat-05-0-cue-0", { autoAlpha: 1 }, 25);
+        tl.set("#beat-05-0-cue-0", { autoAlpha: 0 }, 26.46);
+        tl.set("#beat-05-0-cue-1", { autoAlpha: 1 }, 26.4667);
+        tl.set("#beat-05-0-cue-1", { autoAlpha: 0 }, 28.3);
+        tl.set("#beat-05-0-cue-2", { autoAlpha: 1 }, 28.3);
+        tl.set("#beat-05-0-cue-2", { autoAlpha: 0 }, 29.96);
+        tl.set("#beat-05-0-cue-3", { autoAlpha: 1 }, 29.9667);
+        tl.set("#beat-05-0-cue-3", { autoAlpha: 0 }, 32.4);
+        tl.set("#beat-05-0-cue-4", { autoAlpha: 1 }, 32.4);
+        tl.set("#beat-05-0-cue-4", { autoAlpha: 0 }, 33.4);
+        tl.to("#beat-06-0-grid", { backgroundPosition: "220px 160px", duration: 39.900, ease: "none" }, 33.4333);
+        tl.fromTo("#beat-06-0-glow", { opacity: 0.35 }, { opacity: 0.7, duration: 4.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 33.8333);
+        tl.fromTo("#beat-06-0-fill", { width: "83.793%" }, { width: "100.000%", duration: 6.467, ease: "none" }, 33.4333);
+        tl.set("#clip-beat-06 .vf-layer--primary", { transformOrigin: "50% 50%" }, 33.4333);
+                tl.fromTo("#clip-beat-06 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.0, xPercent: 0.0, yPercent: 0.0, duration: 0.55, ease: "power2.out" }, 66.8667);
+                tl.fromTo("#clip-beat-06 .vf-layer--primary", { scale: 1.0, xPercent: 0.0, yPercent: 0.0 }, { scale: 1.035, xPercent: 1.4, yPercent: -1.0, duration: 0.55, ease: "power2.out" }, 68.7003);
+                tl.fromTo("#clip-beat-06 .vf-layer--primary", { scale: 1.035, xPercent: 1.4, yPercent: -1.0 }, { scale: 0.982, xPercent: -1.4, yPercent: 1.0, duration: 0.55, ease: "power2.out" }, 70.6003);
+        tl.fromTo("#beat-06-0-root", { scale: 1.03 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 37.1533);
+        tl.fromTo("#beat-06-0-wipe", { scaleX: 0, opacity: 0.9 }, { scaleX: 1, opacity: 0, duration: 0.22, ease: "power3.out" }, 37.1533);
+        tl.from("#beat-06-0-node-0", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 33.4933);
+        tl.from("#beat-06-0-node-1", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 33.6133);
+        tl.from("#beat-06-0-node-2", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 33.7333);
+        tl.set("#beat-06-0-connectors", { autoAlpha: 1 }, 34.1733);
+        tl.fromTo("#beat-06-0-edge-0", { strokeDashoffset: 78.25 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 34.2333);
+        tl.from("#beat-06-0-edge-label-0", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 34.2733);
+        tl.set("#beat-06-0-flow-0", { autoAlpha: 1 }, 34.4733);
+        tl.to("#beat-06-0-flow-0", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 2 }, 34.4733);
+        tl.fromTo("#beat-06-0-edge-1", { strokeDashoffset: 715.45 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 34.4133);
+        tl.from("#beat-06-0-edge-label-1", { y: 10, opacity: 0, duration: 0.3, ease: "power2.out" }, 34.4533);
+        tl.set("#beat-06-0-flow-1", { autoAlpha: 1 }, 34.6533);
+        tl.to("#beat-06-0-flow-1", { strokeDashoffset: "-=56.00", duration: 1.5, ease: "none", repeat: 2 }, 34.6533);
+        tl.set("#beat-06-0-cue-0", { autoAlpha: 1 }, 33.4333);
+        tl.set("#beat-06-0-cue-0", { autoAlpha: 0 }, 35.2667);
+        tl.set("#beat-06-0-cue-1", { autoAlpha: 1 }, 35.2667);
+        tl.set("#beat-06-0-cue-1", { autoAlpha: 0 }, 37.1533);
+        tl.set("#beat-06-0-cue-2", { autoAlpha: 1 }, 37.1667);
+        tl.set("#beat-06-0-cue-2", { autoAlpha: 0 }, 38.5933);
+        tl.set("#beat-06-0-cue-3", { autoAlpha: 1 }, 38.6);
+        tl.set("#beat-06-0-cue-3", { autoAlpha: 0 }, 39.8533);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
