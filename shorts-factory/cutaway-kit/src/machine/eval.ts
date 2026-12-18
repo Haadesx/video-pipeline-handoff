@@ -315,10 +315,14 @@ export const cameraAt = (s: MachineScene, byId: Record<string, Part>, tl: Timeli
   const u = clamp01((t - t0) / shot.duration);
   const [a, b] = shotEnds(s, byId, shot, t0);
   const k = EASE[shot.cam.ease ?? 'smooth'](u);
+  const lt = Math.max(0, t - t0);
+  // punch: start further out and snap in fast (decelerating), so a cut lands on strong motion
+  const pd = shot.cam.punchDur ?? 0.55;
+  const punch = (shot.cam.punch ?? 0) * (1 - EASE.decel(clamp01(lt / pd)));
   const sph: Sph = {
     target: a.target.clone().lerp(b.target, k),
-    dist: a.dist * Math.pow(b.dist / a.dist, k), // log-space dolly
-    yaw: lerpAngle(a.yaw, b.yaw, k),
+    dist: a.dist * Math.pow(b.dist / a.dist, k) * (1 + punch), // log-space dolly
+    yaw: lerpAngle(a.yaw, b.yaw, k) + (shot.cam.spin ?? 0) * lt,
     pitch: a.pitch + (b.pitch - a.pitch) * k,
     fov: a.fov + (b.fov - a.fov) * k,
   };

@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import type {Anim, MachineScene} from './types';
 import {buildPart, type Built} from './parts';
-import {evalPart, localMatrix, partById, sectionPlanes, worldMatrix, clamp01} from './eval';
-import {frostTex, glowTex, shadowTex} from './textures';
+import {evalPart, localMatrix, partById, sectionPlanes, worldMatrix, clamp01, hash, seeded} from './eval';
+import {crystalTex, frostTex, glowTex, shadowTex} from './textures';
 
 type Node = {id: string; node: THREE.Group; built: Built & {materials: THREE.Material[]}; localBox: THREE.Box3; baseEmissive: Map<THREE.Material, [THREE.Color, number]>};
 
@@ -51,6 +51,7 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
   const root = new THREE.Group();
   const nodes: Record<string, Node> = {};
   const anims = scene.anims ?? [];
+  const bloomOn = !!scene.render?.bloom;
 
   // ---- parts
   for (const p of scene.parts) {
@@ -61,6 +62,20 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
     node.add(built.root);
     const localBox = new THREE.Box3().setFromObject(built.root);
     if (localBox.isEmpty()) localBox.set(new THREE.Vector3(-0.05, -0.05, -0.05), new THREE.Vector3(0.05, 0.05, 0.05));
+    // cheap shadows: small parts (and small meshes inside big parts) don't cast; the shadow pass is draw-call bound
+    const minCast = scene.render?.shadowMinSize ?? 0;
+    if (minCast > 0) {
+      const sz = localBox.getSize(new THREE.Vector3()).multiplyScalar(p.scale ?? 1);
+      const partSmall = Math.max(sz.x, sz.y, sz.z) < minCast;
+      built.root.traverse((o) => {
+        const me = o as THREE.Mesh;
+        if (!me.isMesh) return;
+        if (partSmall) return void (me.castShadow = false);
+        me.geometry.computeBoundingBox();
+        const b = me.geometry.boundingBox!.getSize(new THREE.Vector3());
+        if (Math.max(b.x, b.y, b.z) < minCast * 0.5) me.castShadow = false;
+      });
+    }
     const baseEmissive = new Map<THREE.Material, [THREE.Color, number]>();
     for (const m of built.materials) {
       const sm = m as THREE.MeshStandardMaterial;
@@ -84,6 +99,7 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
 
   // ---- frost overlays (before sections, so they get clipped too)
   const frosts: {id: string; mat: THREE.MeshStandardMaterial; meshes: THREE.Mesh[]}[] = [];
+  const crystals: {a: Extract<Anim, {type: 'frost'}>; mat: THREE.ShaderMaterial}[] = [];
   for (const a of anims) {
     if (a.type !== 'frost' || !nodes[a.part]) continue;
     const mat = new THREE.MeshStandardMaterial({color: '#e9f6ff', roughness: 0.6, alphaMap: frostTex(), alphaTest: 0.999, emissive: new THREE.Color('#9fd6ff'), emissiveIntensity: 0.12, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
@@ -98,6 +114,17 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
     }
     nodes[a.part].built.materials.push(mat);
     frosts.push({id: a.part, mat, meshes: ms});
+    const nC = Math.min(600, a.crystals ?? 0);
+    if (nC > 0) {
+      const pts = crystalPoints(meshesOf(a.part), nodes[a.part].built.root, nC, a.part.length * 31 + nC);
+      const cm = crystalMaterial(a.color ?? '#eaf8ff', scene.render?.pixelRatio ?? 1);
+      const cp = new THREE.Points(pts, cm);
+      cp.frustumCulled = false;
+      cp.userData.overlay = true;
+      nodes[a.part].built.root.add(cp);
+      nodes[a.part].built.materials.push(cm);
+      crystals.push({a, mat: cm});
+    }
   }
 
   // ---- section planes + caps
@@ -145,8 +172,19 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
     mesh.add(cap);
   });
 
-  // ---- flows
-  type FlowRt = {a: Extract<Anim, {type: 'flow'}>; core: THREE.InstancedMesh; halo: THREE.Points; n: number; ramp: (u: number, c: THREE.Color) => THREE.Color; len: number; size: number};
+  // ---- flows: bright cores (+ fading trail ghosts) and additive halos, coloured by state along the path
+  type FlowRt = {
+    a: Extract<Anim, {type: 'flow'}>;
+    core: THREE.InstancedMesh;
+    ghosts: THREE.InstancedMesh | null;
+    halo: THREE.Points;
+    n: number;
+    trail: number;
+    ramp: (u: number, c: THREE.Color) => THREE.Color;
+    len: number;
+    size: number;
+    jit: number[];
+  };
   const flows: FlowRt[] = [];
   for (const a of anims) {
     if (a.type !== 'flow') continue;
@@ -154,20 +192,31 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
     if (!n?.built.curve) throw new Error(`flow on "${a.part}": that part has no path (use a tube, path, coil, condenser or spring)`);
     const len = n.built.curve.getLength();
     const tubeR = byId[a.part].radius ?? 0.012;
-    const size = a.size ?? (byId[a.part].type === 'path' ? 0.01 : tubeR * 1.3);
+    const isPath = byId[a.part].type === 'path';
+    const size = a.size ?? (isPath ? 0.01 : tubeR * 1.3);
     const count = Math.min(220, a.count ?? Math.max(6, Math.round(len / (size * 8))));
+    const trail = Math.max(0, Math.min(6, Math.round(a.trail ?? 0)));
     const shape = a.shape ?? 'dash';
     const geo = shape === 'arrow' ? new THREE.ConeGeometry(size * 1.5, size * 4, 12) : shape === 'dash' ? new THREE.CapsuleGeometry(size, size * 2.4, 4, 10) : new THREE.SphereGeometry(size, 12, 8);
-    const core = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({toneMapped: false, transparent: byId[a.part].type === 'path', opacity: 0.8, depthWrite: byId[a.part].type !== 'path'}), count);
+    const core = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({toneMapped: false, transparent: isPath, opacity: 0.85, depthWrite: !isPath}), count);
     core.frustumCulled = false;
     core.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    let ghosts: THREE.InstancedMesh | null = null;
+    if (trail > 0) {
+      ghosts = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}), count * trail);
+      ghosts.frustumCulled = false;
+      ghosts.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * trail * 3), 3);
+      root.add(ghosts);
+    }
     const hg = new THREE.BufferGeometry();
     hg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
     hg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
-    const halo = new THREE.Points(hg, new THREE.PointsMaterial({size: size * 9, map: glowTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55, toneMapped: false}));
+    const halo = new THREE.Points(hg, new THREE.PointsMaterial({size: size * 9 * (a.glow ?? 1) ** 0.5, map: glowTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: Math.min(1, 0.55 * (a.glow ?? 1)), toneMapped: false}));
     halo.frustumCulled = false;
     root.add(core, halo);
-    flows.push({a, core, halo, n: count, ramp: colorRamp(a.colors ?? ['#ff7a1a', '#ffd24d', '#3fd0ff']), len, size});
+    const jv = a.jitter ?? 0.25;
+    const jit = Array.from({length: count}, (_, i) => 1 + jv * (hash(i * 7.3 + len * 13) * 2 - 1));
+    flows.push({a, core, ghosts, halo, n: count, trail, ramp: colorRamp(a.colors ?? ['#ff7a1a', '#ffd24d', '#3fd0ff']), len, size, jit});
   }
 
   // ---- shimmer
@@ -266,6 +315,11 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
       f.meshes.forEach((m) => (m.visible = fr > 0.015));
       f.mat.alphaTest = 1 - 0.62 * fr;
     }
+    for (const c of crystals) {
+      const fr = evalPart(scene, byId[c.a.part], t).frost;
+      c.mat.uniforms.progress.value = fr;
+      c.mat.uniforms.time.value = t;
+    }
 
     // flows
     for (const f of flows) {
@@ -279,25 +333,45 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
       const speed = a.speed ?? 0.35;
       const posAttr = f.halo.geometry.getAttribute('position') as THREE.BufferAttribute;
       const colAttr = f.halo.geometry.getAttribute('color') as THREE.BufferAttribute;
+      const du = (f.size * 2.6) / f.len; // ghost spacing along the path
       for (let i = 0; i < f.n; i++) {
-        let u = i / f.n + (Math.max(0, x) * speed) / f.len;
-        u = u - Math.floor(u);
-        if (a.reverse) u = 1 - u;
-        curve.getPointAt(u, tmpP).applyMatrix4(wm);
-        curve.getTangentAt(u, tmpT).transformDirection(wm);
-        if (a.reverse) tmpT.negate();
-        tmpQ.setFromUnitVectors(Y, tmpT);
-        const s = env * (0.75 + 0.25 * Math.sin(i * 2.3 + t * 3));
-        tmpS.setScalar(Math.max(1e-4, s));
-        tmpM.compose(tmpP, tmpQ, tmpS);
-        f.core.setMatrixAt(i, tmpM);
-        f.ramp(u, tmpC);
-        f.core.setColorAt(i, tmpC);
-        posAttr.setXYZ(i, tmpP.x, tmpP.y, tmpP.z);
-        colAttr.setXYZ(i, tmpC.r * env, tmpC.g * env, tmpC.b * env);
+        const j = f.jit[i];
+        let u0 = (i + 0.4 * (j - 1)) / f.n + (Math.max(0, x) * speed * (0.92 + 0.08 * j)) / f.len;
+        u0 = u0 - Math.floor(u0);
+        for (let k = 0; k <= f.trail; k++) {
+          let u = u0 - k * du;
+          u = u - Math.floor(u);
+          if (a.reverse) u = 1 - u;
+          curve.getPointAt(u, tmpP).applyMatrix4(wm);
+          curve.getTangentAt(u, tmpT).transformDirection(wm);
+          if (a.reverse) tmpT.negate();
+          tmpQ.setFromUnitVectors(Y, tmpT);
+          const fade = Math.pow(0.72, k);
+          const sc = env * j * (0.8 + 0.2 * Math.sin(i * 2.3 + t * 3)) * (k ? 0.9 * fade : 1);
+          tmpS.setScalar(Math.max(1e-4, sc));
+          tmpM.compose(tmpP, tmpQ, tmpS);
+          f.ramp(u, tmpC);
+          if (k === 0) {
+            f.core.setMatrixAt(i, tmpM);
+            f.core.setColorAt(i, tmpC);
+            const b = env * (0.6 + 0.4 * j);
+            posAttr.setXYZ(i, tmpP.x, tmpP.y, tmpP.z);
+            colAttr.setXYZ(i, tmpC.r * b, tmpC.g * b, tmpC.b * b);
+          } else if (f.ghosts) {
+            const gi = i * f.trail + k - 1;
+            f.ghosts.setMatrixAt(gi, tmpM);
+            tmpC.multiplyScalar(0.75 * fade * env);
+            f.ghosts.setColorAt(gi, tmpC);
+          }
+        }
       }
       f.core.instanceMatrix.needsUpdate = true;
       if (f.core.instanceColor) f.core.instanceColor.needsUpdate = true;
+      if (f.ghosts) {
+        f.ghosts.instanceMatrix.needsUpdate = true;
+        if (f.ghosts.instanceColor) f.ghosts.instanceColor.needsUpdate = true;
+        f.ghosts.visible = env > 0.002;
+      }
       posAttr.needsUpdate = true;
       colAttr.needsUpdate = true;
       f.core.visible = f.halo.visible = env > 0.002;
@@ -334,11 +408,12 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
       const sz = box.getSize(tmpS);
       const isLamp = p.type === 'lamp';
       const level = isLamp ? (anims.some((a) => a.type === 'glow' && a.part === p.id) ? st.glow : 1) : st.glow;
-      const base = isLamp ? 0.12 + (p.radius ?? 0.03) * 5 : Math.max(sz.x, sz.y, sz.z) * 1.6;
-      h.sprite.scale.setScalar(base);
+      // with real bloom the sprites only need to suggest a glow, so they are smaller and fainter
+      const base = isLamp ? 0.12 + (p.radius ?? 0.03) * 5 : Math.max(sz.x, sz.y, sz.z) * (bloomOn ? 1.1 : 1.6);
+      h.sprite.scale.setScalar(base * (bloomOn && isLamp ? 0.6 : 1));
       const mat = h.sprite.material as THREE.SpriteMaterial;
       if (!isLamp) mat.color.set(st.glowColor ?? '#ff8a2a');
-      mat.opacity = Math.min(1, (isLamp ? 0.3 : 0.45) * level) * (n.node.visible ? 1 : 0);
+      mat.opacity = Math.min(1, (isLamp ? 0.3 : 0.45) * level) * (n.node.visible ? 1 : 0) * (bloomOn ? 0.45 : 1);
       h.sprite.visible = mat.opacity > 0.003;
     }
   };
@@ -354,3 +429,99 @@ export const buildWorld = (scene: MachineScene): BuiltWorld => {
 };
 
 const isGlowMat = (m: THREE.Material) => !!m.userData.glow;
+
+/** matrix of `o` relative to `stop` (an ancestor), from the objects' own local transforms */
+const relMatrix = (o: THREE.Object3D, stop: THREE.Object3D) => {
+  const mm = new THREE.Matrix4();
+  let cur: THREE.Object3D | null = o;
+  while (cur && cur !== stop) {
+    cur.updateMatrix();
+    mm.premultiply(cur.matrix);
+    cur = cur.parent;
+  }
+  return mm;
+};
+
+/** area-weighted random points on the meshes' surfaces, in `frame`'s coordinates, with a birth time and size each */
+const crystalPoints = (meshes: THREE.Mesh[], frame: THREE.Object3D, n: number, seed: number) => {
+  const rnd = seeded(seed);
+  const tris: {a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; nrm: THREE.Vector3; area: number}[] = [];
+  for (const me of meshes) {
+    if ((me.material as THREE.Material).transparent) continue;
+    const g = me.geometry;
+    const pos = g.getAttribute('position');
+    if (!pos) continue;
+    const mm = relMatrix(me, frame);
+    const idx = g.index;
+    const triCount = idx ? idx.count / 3 : pos.count / 3;
+    const step = Math.max(1, Math.floor(triCount / 4000));
+    for (let i = 0; i < triCount; i += step) {
+      const ia = idx ? idx.getX(3 * i) : 3 * i;
+      const ib = idx ? idx.getX(3 * i + 1) : 3 * i + 1;
+      const ic = idx ? idx.getX(3 * i + 2) : 3 * i + 2;
+      const a = new THREE.Vector3().fromBufferAttribute(pos, ia).applyMatrix4(mm);
+      const b = new THREE.Vector3().fromBufferAttribute(pos, ib).applyMatrix4(mm);
+      const c = new THREE.Vector3().fromBufferAttribute(pos, ic).applyMatrix4(mm);
+      const nrm = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a));
+      const area = nrm.length() / 2;
+      if (area < 1e-9) continue;
+      tris.push({a, b, c, nrm: nrm.normalize(), area});
+    }
+  }
+  const total = tris.reduce((s, x) => s + x.area, 0);
+  const P = new Float32Array(n * 3);
+  const B = new Float32Array(n);
+  const S = new Float32Array(n);
+  for (let i = 0; i < n && tris.length; i++) {
+    let r = rnd() * total;
+    let tri = tris[0];
+    for (const x of tris) {
+      r -= x.area;
+      if (r <= 0) {
+        tri = x;
+        break;
+      }
+    }
+    let u = rnd();
+    let v = rnd();
+    if (u + v > 1) (u = 1 - u), (v = 1 - v);
+    const p = tri.a.clone().addScaledVector(new THREE.Vector3().subVectors(tri.b, tri.a), u).addScaledVector(new THREE.Vector3().subVectors(tri.c, tri.a), v).addScaledVector(tri.nrm, 0.003);
+    P.set([p.x, p.y, p.z], i * 3);
+    B[i] = rnd() * 0.8;
+    S[i] = 0.006 + 0.012 * rnd() * rnd();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setAttribute('birth', new THREE.BufferAttribute(B, 1));
+  g.setAttribute('sz', new THREE.BufferAttribute(S, 1));
+  return g;
+};
+
+const crystalMaterial = (color: string, pixelRatio: number) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    clipping: true,
+    uniforms: {map: {value: crystalTex()}, progress: {value: 0}, time: {value: 0}, col: {value: new THREE.Color(color)}, scale: {value: (1920 * pixelRatio) / (2 * Math.tan((19 * Math.PI) / 180))}},
+    vertexShader: `attribute float birth; attribute float sz; uniform float progress; uniform float scale; uniform float time; varying float vA; varying float vR;
+      #include <clipping_planes_pars_vertex>
+      void main(){
+        #include <begin_vertex>
+        #include <project_vertex>
+        #include <clipping_planes_vertex>
+        float g = smoothstep(birth, birth + 0.22, progress);
+        vA = g * (0.75 + 0.25 * sin(time * 3.0 + birth * 40.0));
+        vR = birth * 37.0;
+        gl_PointSize = max(0.0, sz * g * scale / -mvPosition.z);
+      }`,
+    fragmentShader: `uniform sampler2D map; uniform vec3 col; varying float vA; varying float vR;
+      #include <clipping_planes_pars_fragment>
+      void main(){
+        #include <clipping_planes_fragment>
+        vec2 p = gl_PointCoord - 0.5; float c = cos(vR), s = sin(vR);
+        vec2 q = vec2(c*p.x - s*p.y, s*p.x + c*p.y) + 0.5;
+        float a = texture2D(map, q).a * vA;
+        if (a < 0.02) discard;
+        gl_FragColor = vec4(col * 1.25, a);
+      }`,
+  });

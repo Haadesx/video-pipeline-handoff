@@ -1,10 +1,15 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {useThree} from '@react-three/fiber';
+import {useFrame, useThree} from '@react-three/fiber';
+import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type {MachineScene, Word} from './types';
+import type {Grade, MachineScene, Word} from './types';
+import {buildFg, type FgFrame} from './fg';
 import {applyPose, buildTimeline, cameraAt, partById, projectToScreen, sceneFrames, shotAt, worldPoint, type CamPose} from './eval';
 import {buildEnv} from './env';
 import {buildWorld} from './world';
@@ -24,40 +29,77 @@ const ACCENT = '#ffd84d';
 const FONT = '"Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif';
 
 // ---------------------------------------------------------------- 3D stage
-const Stage: React.FC<{scene: MachineScene; t: number; pose: CamPose}> = ({scene, t, pose}) => {
-  const {gl, scene: three, camera} = useThree();
+const Stage: React.FC<{scene: MachineScene; t: number; pose: CamPose; fg: FgFrame}> = ({scene, t, pose, fg}) => {
+  const {gl, scene: three, camera, size} = useThree();
   const env = React.useMemo(() => buildEnv(scene), [scene]);
   const world = React.useMemo(() => buildWorld(scene), [scene]);
+  const fgl = React.useMemo(() => buildFg(scene.render?.pixelRatio ?? 1), [scene]);
   const envMap = React.useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
     const rt = pm.fromScene(new RoomEnvironment(), 0.04);
     pm.dispose();
     return rt;
   }, [gl]);
+  const bloom = scene.render?.bloom;
+  const composer = React.useMemo(() => {
+    if (!bloom) return null;
+    const pr = gl.getPixelRatio();
+    const rt = new THREE.WebGLRenderTarget(size.width * pr, size.height * pr, {type: THREE.HalfFloatType, samples: scene.render?.antialias === false ? 0 : 4});
+    const c = new EffectComposer(gl, rt);
+    c.setPixelRatio(pr);
+    c.setSize(size.width, size.height);
+    c.addPass(new RenderPass(three, camera));
+    // bloom works on a half-resolution chain internally; strength/radius/threshold from the scene
+    c.addPass(new UnrealBloomPass(new THREE.Vector2(size.width * pr * 0.5, size.height * pr * 0.5), bloom.strength ?? 0.6, bloom.radius ?? 0.5, bloom.threshold ?? 0.82));
+    c.addPass(new OutputPass());
+    return c;
+  }, [bloom, gl, three, camera, size.width, size.height, scene.render?.antialias]);
   React.useEffect(() => () => {
     world.dispose();
     envMap.dispose();
-  }, [world, envMap]);
+    composer?.dispose();
+  }, [world, envMap, composer]);
+  // with bloom, this (priority 1) replaces R3F's own render
+  useFrame(() => {
+    if (composer) composer.render();
+  }, composer ? 1 : 0);
 
   // everything below is a pure function of t, applied before R3F renders the frame
   gl.localClippingEnabled = true;
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = env.exposure;
   gl.shadowMap.enabled = scene.render?.shadows !== false;
-  gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  gl.shadowMap.type = scene.render?.softShadows === false ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   three.environment = envMap.texture;
   three.environmentIntensity = env.envIntensity;
   three.background = env.background;
   three.fog = env.fog;
   world.update(t);
+  fgl.update(scene, fg);
   applyPose(camera as THREE.PerspectiveCamera, pose);
 
   return (
     <>
       <primitive object={env.group} />
       <primitive object={world.root} />
+      <primitive object={fgl.points} />
     </>
   );
+};
+
+// ---------------------------------------------------------------- colour grade (CSS on the 3D layer only)
+const gradeAt = (scene: MachineScene, si: number, u: number): Required<Omit<Grade, 'tint'>> & {tint: string} => {
+  const base = scene.grade ?? {};
+  const g = {...base, ...(scene.shots[si].grade ?? {})};
+  const to = scene.shots[si].grade?.to;
+  const v = (k: 'exposure' | 'saturation' | 'contrast' | 'tintAmount', def: number) => {
+    const a = (g[k] as number | undefined) ?? def;
+    const b = (to?.[k] as number | undefined) ?? a;
+    return a + (b - a) * u;
+  };
+  let tint = g.tint ?? '#ffffff';
+  if (to?.tint) tint = '#' + new THREE.Color(tint).lerp(new THREE.Color(to.tint), u).getHexString();
+  return {exposure: v('exposure', 1), saturation: v('saturation', 1), contrast: v('contrast', 1), tintAmount: v('tintAmount', 0), tint};
 };
 
 // ---------------------------------------------------------------- captions + sfx helpers
@@ -80,7 +122,8 @@ export const linesToWords = (lines: {at: number; text: string; out?: number}[], 
 };
 
 const collectCues = (s: MachineScene, starts: number[]): Cue[] => {
-  const raw: Cue[] = (s.sfx ?? []).map((c) => ({t: c.at, kind: c.kind, gain: c.gain ?? 1, why: 'explicit'}));
+  const KIT = ['whoosh', 'whip', 'pop', 'tick', 'zap', 'hum', 'riser', 'thud'];
+  const raw: Cue[] = (s.sfx ?? []).filter((c) => KIT.includes(c.kind)).map((c) => ({t: c.at, kind: c.kind as Cue['kind'], gain: c.gain ?? 1, why: 'explicit'}));
   if (s.audio?.autoSfx !== false) {
     s.shots.forEach((sh, i) => {
       if (i > 0) raw.push({t: starts[i], kind: 'whoosh', gain: 0.5, why: `cut ${sh.id}`});
@@ -118,12 +161,24 @@ export const MachineFilm: React.FC<MachineFilmProps> = ({scene, debug, times}) =
   const emphasis = React.useMemo(() => [...(scene.captions?.emphasis ?? []), ...(scene.captions?.lines ?? []).map((l) => l.key).filter((k): k is string => !!k)], [scene]);
   const cues = React.useMemo(() => collectCues(scene, tl.starts), [scene, tl.starts]);
   const r = scene.render ?? {};
+  // foreground layer frame: a box between the camera and its target, fixed for the shot (taken mid-shot)
+  const fg = React.useMemo<FgFrame>(() => {
+    const mid = cameraAt(scene, byId, tl, tl.starts[si] + scene.shots[si].duration * 0.5);
+    const dist = mid.pos.distanceTo(mid.target);
+    return {si, lt: 0, center: mid.pos.clone().lerp(mid.target, 0.42), extent: Math.max(0.12, dist * 0.55), cam: mid.pos.clone()};
+  }, [scene, byId, tl, si]);
+  const fgNow: FgFrame = {...fg, lt, cam: pose.pos};
+  const gr = gradeAt(scene, si, Math.min(1, Math.max(0, lt / shot.duration)));
+  const filter = `brightness(${gr.exposure.toFixed(3)}) contrast(${gr.contrast.toFixed(3)}) saturate(${gr.saturation.toFixed(3)})`;
 
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <ThreeCanvas width={width} height={height} dpr={r.pixelRatio ?? 1} gl={{antialias: r.antialias ?? true, powerPreference: 'high-performance'}} shadows={r.shadows === false ? false : "soft"} camera={{fov: 38, near: 0.02, far: 400, position: [0, 1.5, 4]}}>
-        <Stage scene={scene} t={t} pose={pose} />
-      </ThreeCanvas>
+      <AbsoluteFill style={{filter}}>
+        <ThreeCanvas width={width} height={height} dpr={r.pixelRatio ?? 1} gl={{antialias: r.bloom ? false : r.antialias ?? true, powerPreference: 'high-performance'}} shadows={r.shadows === false ? false : r.softShadows === false ? true : 'soft'} camera={{fov: 38, near: 0.02, far: 400, position: [0, 1.5, 4]}}>
+          <Stage scene={scene} t={t} pose={pose} fg={fgNow} />
+        </ThreeCanvas>
+        {gr.tintAmount > 0.001 ? <AbsoluteFill style={{background: gr.tint, mixBlendMode: 'soft-light', opacity: Math.min(1, gr.tintAmount)}} /> : null}
+      </AbsoluteFill>
 
       {(shot.callouts ?? []).map((c, i) => {
         const p = projectToScreen(cam, worldPoint(scene, byId, c.part, t, c.offset ?? [0, 0, 0]));

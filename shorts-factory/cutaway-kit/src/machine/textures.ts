@@ -260,3 +260,60 @@ export const windowTex = () =>
     ])
       g.beginPath(), g.arc(x, y, r, 0, Math.PI * 2), g.fill();
   });
+
+/** six-armed ice crystal with a soft core: frost sprites and snow motes */
+export const crystalTex = () =>
+  canvasTex('crystal', 128, 128, (g) => {
+    g.translate(64, 64);
+    const r = g.createRadialGradient(0, 0, 0, 0, 0, 22);
+    r.addColorStop(0, 'rgba(255,255,255,0.95)');
+    r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r;
+    g.fillRect(-64, -64, 128, 128);
+    g.strokeStyle = 'rgba(255,255,255,0.95)';
+    g.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      g.save();
+      g.rotate((i * Math.PI) / 3);
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -56);
+      g.stroke();
+      g.lineWidth = 3;
+      for (const [y, l] of [
+        [-24, 13],
+        [-40, 9],
+      ]) {
+        g.beginPath();
+        g.moveTo(0, y);
+        g.lineTo(-l, y - l);
+        g.moveTo(0, y);
+        g.lineTo(l, y - l);
+        g.stroke();
+      }
+      g.restore();
+    }
+  });
+
+/** printed plate: text centred on a coloured ground with a thin border (labels, badges, carton print) */
+export const labelTex = (text: string, ground: string, ink: string, w = 512, h = 192) =>
+  canvasTex(`label|${text}|${ground}|${ink}|${w}x${h}`, w, h, (g) => {
+    g.fillStyle = ground;
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = ink;
+    g.globalAlpha = 0.5;
+    g.lineWidth = Math.max(3, h * 0.03);
+    g.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h - h * 0.16);
+    g.globalAlpha = 1;
+    g.fillStyle = ink;
+    const lines = text.split('\n');
+    let size = (h * 0.62) / lines.length;
+    g.font = `800 ${size}px "Inter", "Helvetica Neue", Arial, sans-serif`;
+    const widest = Math.max(...lines.map((l) => g.measureText(l).width));
+    if (widest > w * 0.84) size *= (w * 0.84) / widest;
+    g.font = `800 ${size}px "Inter", "Helvetica Neue", Arial, sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
+  });

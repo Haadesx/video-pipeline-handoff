@@ -84,6 +84,27 @@ def make(name):
     elif name == "riser":
         t = _t(0.9)
         x, level = (_sweep(t, 220, 1300) * 0.5 + _noise(len(t), 5, 600, 5000) * 0.5) * (t / t[-1]) ** 2, 0.10
+    elif name == "hiss":  # gas forced through a small orifice: bright noise, quick attack, long tail
+        t = _t(1.3)
+        x = _noise(len(t), 6, 2500, 11000) * np.minimum(1, t / 0.03) * np.exp(-t * 2.2) * (1 + 0.15 * np.sin(2 * np.pi * 23 * t))
+        level = 0.09
+    elif name == "door_open":  # gasket unsticks (soft pop), then a short low creak of the hinge
+        t = _t(0.9)
+        x = _sweep(t, 90, 60) * np.exp(-t * 9) * 0.6 + _noise(len(t), 7, 200, 1400) * np.exp(-t * 40) * 0.8
+        x += np.sin(2 * np.pi * (340 + 60 * np.sin(2 * np.pi * 3 * t)) * t) * np.exp(-((t - 0.35) / 0.18) ** 2) * 0.25
+        level = 0.2
+    elif name == "door_close":  # padded thud and the latch click
+        t = _t(0.5)
+        x = _sweep(t, 110, 45) * np.exp(-t * 16) + _noise(len(t), 8, 150, 900) * np.exp(-t * 50) * 0.5
+        k = int(0.06 * RATE)
+        x[k:] += (_noise(len(t) - k, 10, 2000, 7000) * np.exp(-t[: len(t) - k] * 160)) * 0.5
+        level = 0.24
+    elif name == "compressor":  # a fridge compressor starting: mains hum with a mechanical rattle, swelling in
+        t = _t(2.6)
+        x = (np.sin(2 * np.pi * 50 * t) + 0.7 * np.sin(2 * np.pi * 100 * t) + 0.3 * np.sin(2 * np.pi * 150 * t))
+        x = x * (1 + 0.25 * np.sign(np.sin(2 * np.pi * 25 * t))) + _noise(len(t), 11, 300, 1500) * 0.15
+        x *= np.minimum(1, t / 0.4) * np.minimum(1, (t[-1] - t) / 0.6)
+        level = 0.12
     else:
         return None
     return (x / np.abs(x).max() * level).astype(np.float32)

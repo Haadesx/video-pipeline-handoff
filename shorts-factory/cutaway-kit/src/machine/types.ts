@@ -11,7 +11,7 @@
 
 export type V3 = [number, number, number];
 
-export const ENV_PRESETS = ['sky', 'workshop', 'studio', 'kitchen'] as const;
+export const ENV_PRESETS = ['sky', 'workshop', 'studio', 'kitchen', 'night'] as const; // night: dark kitchen, cold/warm rim lights
 export type EnvPreset = (typeof ENV_PRESETS)[number];
 
 export const MATERIALS = [
@@ -61,6 +61,12 @@ export const PART_TYPES = [
   'arrow', // 3D arrow along +X (rotate it): length, radius
   'lamp', // small glowing bulb that also lights the scene: radius, intensity, light
   'figure', // stylised mannequin, centre at the hips: height, pose
+  'jar', // glass jar with a coloured lid and contents: radius, height
+  'carrot', // tapered root with leaves, along +Y: length, radius
+  'lettuce', // leafy head: radius
+  'eggs', // egg tray with eggs: size [w,-,d], count
+  'label', // flat printed plate with text: size [w,h,-], text, color (plate) and ink
+  'hand', // stylised mannequin hand + forearm, fingers along +Y: length (hand+arm), pose open/grip/point
 ] as const;
 export type PartType = (typeof PART_TYPES)[number];
 
@@ -99,6 +105,10 @@ export type Part = {
   light?: string; // lamp light colour
   pose?: 'stand' | 'point' | 'reach' | 'walk';
   handle?: boolean; // door/cabinet: add a handle (default true for door)
+  seams?: boolean; // cabinet/door/box: dark panel seam grooves (default false)
+  text?: string; // label (and carton): printed text
+  ink?: string; // label: text colour (default '#1b1f24')
+  grip?: 'open' | 'grip' | 'point'; // hand pose
 };
 
 export const EASES = ['standard', 'smooth', 'decel', 'accel', 'linear', 'sine', 'snap', 'overshoot'] as const;
@@ -134,11 +144,14 @@ export type Anim =
       size?: number; // particle radius, m
       shape?: 'dot' | 'dash' | 'arrow';
       reverse?: boolean;
+      trail?: number; // ghost copies behind each particle (0..6, default 0; 3 reads as a streak)
+      jitter?: number; // 0..1 random size/brightness variation per particle (default 0.25)
+      glow?: number; // halo strength multiplier (default 1)
     })
   // heat waves rising above the part
   | (AnimBase & {type: 'shimmer'; part: string; height?: number; color?: string})
   // ice crystals growing over the part's surface over `dur`
-  | (AnimBase & {type: 'frost'; part: string})
+  | (AnimBase & {type: 'frost'; part: string; crystals?: number; color?: string}) // crystals: sprite count growing on the surface (default 0 = film only)
   // emissive glow (level 0..3), optionally pulsing at `pulse` Hz; also dims/brightens lamps
   | (AnimBase & {type: 'glow'; part: string; color?: string; level?: number; pulse?: number})
   // cutaway: a clipping plane sweeps from `from` to `to` (world metres along axis), removing the `side` half
@@ -176,7 +189,12 @@ export type Shot = {
     to?: CamSpec; // for move 'to'
     ease?: EaseName; // default 'smooth'
     drift?: number; // hand-held drift strength, 0..2 (default 1)
+    spin?: number; // extra constant orbit, degrees per second, on top of the move (default 0)
+    punch?: number; // the shot starts this fraction of dist further out and snaps in over punchDur (default 0)
+    punchDur?: number; // seconds (default 0.55)
   };
+  fg?: ShotFg; // foreground particle layer (overrides env.fg)
+  grade?: Grade & {to?: Grade}; // colour grade for this shot; `to` is reached at the shot end
   callouts?: ShotCallout[];
   pill?: {text: string; at?: number; out?: number}; // black rounded label at the top (dates, names)
 };
@@ -190,8 +208,26 @@ export type ShotCallout = {
   side?: 'auto' | 'left' | 'right' | 'up' | 'down';
 };
 
+// Foreground particles that drift through the frame near the camera (parallax, depth, motion).
+// motes: slow dust; snow: falling frost crystals; embers: rising warm sparks; none: off.
+export const FG_KINDS = ['motes', 'snow', 'embers', 'none'] as const;
+export type ShotFg = {kind: (typeof FG_KINDS)[number]; color?: string; count?: number; size?: number; speed?: number; opacity?: number};
+
+// Colour grade (post, applied to the 3D picture only, not to captions/callouts).
+export type Grade = {
+  exposure?: number; // brightness multiplier (default 1)
+  saturation?: number; // default 1
+  contrast?: number; // default 1
+  tint?: string; // '#rrggbb' laid over the picture in soft-light
+  tintAmount?: number; // 0..1 (default 0)
+};
+
 export type Word = {text: string; start: number; end: number};
 export type CaptionLine = {at: number; text: string; key?: string; out?: number};
+
+// kit kinds + mixer-only kinds (factory/sound.py): hiss, door_open, door_close, compressor, chime, click
+export const SFX_NAMES = ['whoosh', 'whip', 'pop', 'tick', 'zap', 'hum', 'riser', 'thud', 'hiss', 'door_open', 'door_close', 'compressor', 'chime', 'click'] as const;
+export type SfxName = (typeof SFX_NAMES)[number];
 
 export type MachineScene = {
   version: 1;
@@ -203,7 +239,10 @@ export type MachineScene = {
     fog?: number; // haze density multiplier (default 1)
     exposure?: number; // default 1
     props?: boolean; // preset set dressing (kitchen counters, workshop bench...), default true
+    fg?: ShotFg; // default foreground particle layer for every shot (default none)
+    rim?: number; // rim-light strength multiplier (night preset; default 1)
   };
+  grade?: Grade; // film-wide default grade
   parts: Part[];
   anims?: Anim[];
   shots: Shot[];
@@ -213,7 +252,15 @@ export type MachineScene = {
     emphasis?: string[]; // keywords drawn yellow
     y?: number; // caption centre line (default 1350)
   };
-  sfx?: {at: number; kind: 'whoosh' | 'whip' | 'pop' | 'tick' | 'zap' | 'hum' | 'riser' | 'thud'; gain?: number}[];
+  sfx?: {at: number; kind: SfxName; gain?: number}[];
   audio?: {narration?: string; music?: string; musicGainDb?: number; sfxGainDb?: number; autoSfx?: boolean};
-  render?: {pixelRatio?: number; shadowMap?: number; antialias?: boolean; shadows?: boolean};
+  render?: {
+    pixelRatio?: number;
+    shadowMap?: number;
+    antialias?: boolean;
+    shadows?: boolean;
+    softShadows?: boolean; // PCF soft shadows (default true); false = plain PCF, cheaper
+    shadowMinSize?: number; // metres: parts (and meshes) smaller than this cast no shadow (default 0 = all cast)
+    bloom?: {strength?: number; radius?: number; threshold?: number}; // post bloom on bright/emissive pixels
+  };
 };

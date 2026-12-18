@@ -166,6 +166,8 @@ export const buildEnv = (scene: MachineScene): EnvBuilt => {
     return {group: g, key, fog: new THREE.FogExp2('#c4ccd6', 0.03 * fogK), background: new THREE.Color('#c4ccd6'), envIntensity: 0.8, exposure: scene.env.exposure ?? 1.0};
   }
 
+  if (preset === 'night') return nightKitchen(scene, focus, fogK, props, smap);
+
   // kitchen
   const floorM = new THREE.MeshStandardMaterial({map: tilesTex('floor').clone(), roughness: 0.32});
   floorM.map!.repeat.set(7, 7);
@@ -204,4 +206,62 @@ export const buildEnv = (scene: MachineScene): EnvBuilt => {
   const key = keyLight('#fff4e2', 2.6, [2.2, 4, 3.2], focus, smap, 3);
   g.add(key, key.target, new THREE.HemisphereLight('#fffaf0', '#8c7b66', 0.75));
   return {group: g, key, fog: new THREE.FogExp2('#e8d3bd', 0.03 * fogK), background: new THREE.Color('#e8d3bd'), envIntensity: 0.6, exposure: scene.env.exposure ?? 1.0};
+};
+
+// A kitchen at night: dark navy walls and floor, warm under-cabinet strips, a cool moonlit
+// window, a cool key from the front and two coloured rims from behind (warm right, cold left),
+// so silhouettes read against the dark and the fridge's back glows warm.
+const nightKitchen = (scene: MachineScene, focus: THREE.Vector3, fogK: number, props: boolean, smap: number): EnvBuilt => {
+  const g = new THREE.Group();
+  const rim = scene.env.rim ?? 1;
+  const floorM = new THREE.MeshStandardMaterial({map: tilesTex('floor').clone(), roughness: 0.22, color: '#4a5468'});
+  floorM.map!.repeat.set(7, 7);
+  floorM.map!.needsUpdate = true;
+  const wallM = lam({color: '#22324a'});
+  const zBack = -2.6;
+  room(g, 9, 3, 9, floorM, wallM, lam({color: '#121a26'}), zBack);
+  // moonlit window
+  const win = windowPane(1.4, 1.2);
+  (win.material as THREE.MeshBasicMaterial).color.set('#4f74b8');
+  win.position.set(focus.x + 1.6, 1.65, zBack + 0.01);
+  g.add(win);
+  const frame = lam({color: '#2c3a50'});
+  g.add(m(new RoundedBoxGeometry(1.52, 0.06, 0.08, 2, 0.02), frame, [focus.x + 1.6, 2.28, zBack + 0.04]));
+  g.add(m(new RoundedBoxGeometry(1.52, 0.06, 0.14, 2, 0.02), frame, [focus.x + 1.6, 1.02, zBack + 0.06]));
+  g.add(m(new RoundedBoxGeometry(0.05, 1.2, 0.08, 2, 0.02), frame, [focus.x + 1.6, 1.65, zBack + 0.04]));
+  if (props) {
+    const cab = lam({color: '#2e4a52'});
+    const top = new THREE.MeshStandardMaterial({color: '#3a3f47', roughness: 0.3});
+    const strip = new THREE.MeshBasicMaterial({color: '#ffc27a', toneMapped: false});
+    const x0 = -4.5 + 0.32;
+    for (let i = 0; i < 6; i++) {
+      const z = zBack + 0.35 + i * 0.62;
+      g.add(m(new RoundedBoxGeometry(0.6, 0.86, 0.6, 2, 0.015), cab, [x0, 0.45, z]));
+      g.add(m(new RoundedBoxGeometry(0.02, 0.06, 0.2, 2, 0.008), makeMaterial('chrome'), [x0 + 0.31, 0.78, z]));
+      g.add(m(new RoundedBoxGeometry(0.36, 0.7, 0.6, 2, 0.015), cab, [-4.5 + 0.18, 2.1, z]));
+    }
+    g.add(m(new RoundedBoxGeometry(0.66, 0.05, 3.8, 2, 0.015), top, [x0, 0.9, zBack + 0.35 + 1.55]));
+    g.add(m(new THREE.BoxGeometry(0.03, 0.015, 3.7), strip, [-4.5 + 0.34, 1.74, zBack + 0.35 + 1.55], undefined, false));
+    const under = new THREE.PointLight('#ffb066', 3.5, 4, 1.6);
+    under.position.set(-3.9, 1.5, zBack + 1.9);
+    g.add(under);
+    g.add(m(new THREE.CylinderGeometry(0.1, 0.08, 0.18, 20), lam({color: '#c26a45'}), [x0, 1.02, zBack + 0.6]));
+    g.add(m(new THREE.SphereGeometry(0.17, 16, 12), lam({color: '#3f7a44'}), [x0, 1.2, zBack + 0.6]));
+    g.add(m(new THREE.CylinderGeometry(0.09, 0.11, 0.2, 24), makeMaterial('chrome'), [x0, 1.03, zBack + 2.4]));
+    // a pendant lamp glow far behind (bokeh-ish accent in wide shots)
+    const pend = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({color: '#ffcf8a', toneMapped: false}));
+    pend.position.set(focus.x - 1.4, 2.35, focus.z - 1.6);
+    g.add(pend);
+  }
+  const key = keyLight('#d6e4ff', 1.7, [1.6, 4, 3.6], focus, smap, 3);
+  const warmRim = new THREE.DirectionalLight('#ff8a3a', 2.6 * rim);
+  warmRim.position.copy(focus).add(new THREE.Vector3(3.2, 2.2, -4));
+  warmRim.target.position.copy(focus);
+  const coldRim = new THREE.DirectionalLight('#4fb8ff', 2.0 * rim);
+  coldRim.position.copy(focus).add(new THREE.Vector3(-3.6, 2.6, -3));
+  coldRim.target.position.copy(focus);
+  const backGlow = new THREE.PointLight('#ff7a2a', 2.2 * rim, 2.6, 1.6); // warm light pooling behind the fridge
+  backGlow.position.set(focus.x, 0.9, focus.z - 1.1);
+  g.add(key, key.target, warmRim, warmRim.target, coldRim, coldRim.target, backGlow, new THREE.HemisphereLight('#3e5679', '#1a130e', 0.55));
+  return {group: g, key, fog: new THREE.FogExp2('#0d1520', 0.05 * fogK), background: new THREE.Color('#0b111b'), envIntensity: 0.32, exposure: scene.env.exposure ?? 1.1};
 };

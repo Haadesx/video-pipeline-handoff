@@ -48,6 +48,9 @@ SFX_MAP = {
     "hum": "hum", "drone": "hum", "motor": "hum",
     "riser": "riser", "rise": "riser", "swell": "riser",
     "thud": "thud", "boom": "thud", "hit": "thud", "impact": "thud", "bass": "thud",
+    "hiss": "hiss", "steam": "hiss", "spray": "hiss",
+    "dooropen": "door_open", "door_open": "door_open", "doorclose": "door_close", "door_close": "door_close", "slam": "door_close",
+    "compressor": "compressor", "fridge": "compressor",
 }
 TREF = re.compile(r"(w|s|e):(.+?)(?:#(\d+))?(?:@(\w+))?([+-]\d*\.?\d+)?")
 LREF = re.compile(r"w:(.+?)(?:#(\d+))?([+-]\d*\.?\d+)?")
