@@ -1,0 +1,1613 @@
+{
+ "version": 1,
+ "fps": 30,
+ "env": {
+  "preset": "kitchen",
+  "focus": [
+   0,
+   0.9,
+   -0.1
+  ]
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "type": "cabinet",
+   "pos": [
+    0,
+    0.93,
+    0
+   ],
+   "size": [
+    0.75,
+    1.8,
+    0.7
+   ],
+   "wall": 0.05,
+   "material": "enamel",
+   "color": "#bcd8e4"
+  },
+  {
+   "id": "liner",
+   "type": "cabinet",
+   "pos": [
+    0,
+    0.93,
+    0.012
+   ],
+   "size": [
+    0.64,
+    1.68,
+    0.6
+   ],
+   "wall": 0.012,
+   "material": "white_plastic",
+   "color": "#c7d6de"
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "pos": [
+    0,
+    0.93,
+    0.386
+   ],
+   "size": [
+    0.75,
+    1.8,
+    0.07
+   ],
+   "hinge": "left",
+   "swing": 110,
+   "bins": 3,
+   "material": "enamel",
+   "color": "#bcd8e4"
+  },
+  {
+   "id": "lamp",
+   "type": "lamp",
+   "pos": [
+    0,
+    1.7,
+    0.12
+   ],
+   "radius": 0.022,
+   "intensity": 0.8
+  },
+  {
+   "id": "shelf1",
+   "type": "shelf",
+   "pos": [
+    0,
+    0.52,
+    0.02
+   ],
+   "size": [
+    0.62,
+    0.01,
+    0.56
+   ]
+  },
+  {
+   "id": "shelf2",
+   "type": "shelf",
+   "pos": [
+    0,
+    0.92,
+    0.02
+   ],
+   "size": [
+    0.62,
+    0.01,
+    0.56
+   ]
+  },
+  {
+   "id": "shelf3",
+   "type": "shelf",
+   "pos": [
+    0,
+    1.27,
+    0.02
+   ],
+   "size": [
+    0.62,
+    0.01,
+    0.56
+   ]
+  },
+  {
+   "id": "apple1",
+   "type": "apple",
+   "pos": [
+    -0.22,
+    0.57,
+    0.1
+   ],
+   "radius": 0.045
+  },
+  {
+   "id": "apple2",
+   "type": "apple",
+   "pos": [
+    -0.13,
+    0.57,
+    0.17
+   ],
+   "radius": 0.043,
+   "color": "#7cb342"
+  },
+  {
+   "id": "apple3",
+   "type": "apple",
+   "pos": [
+    -0.21,
+    0.57,
+    -0.08
+   ],
+   "radius": 0.045
+  },
+  {
+   "id": "carton",
+   "type": "carton",
+   "pos": [
+    -0.06,
+    0.625,
+    0.0
+   ],
+   "size": [
+    0.08,
+    0.21,
+    0.08
+   ]
+  },
+  {
+   "id": "bottle",
+   "type": "bottle",
+   "pos": [
+    -0.18,
+    1.055,
+    -0.02
+   ],
+   "radius": 0.036,
+   "height": 0.26
+  },
+  {
+   "id": "cheese",
+   "type": "box",
+   "pos": [
+    0.12,
+    0.96,
+    0.06
+   ],
+   "size": [
+    0.16,
+    0.07,
+    0.11
+   ],
+   "material": "food",
+   "color": "#f2c94c",
+   "bevel": 0.012
+  },
+  {
+   "id": "jar",
+   "type": "can",
+   "pos": [
+    0.14,
+    1.33,
+    -0.04
+   ],
+   "radius": 0.042,
+   "height": 0.11,
+   "material": "food",
+   "color": "#d94f3d"
+  },
+  {
+   "id": "evap_plate",
+   "type": "box",
+   "pos": [
+    0,
+    1.52,
+    -0.295
+   ],
+   "size": [
+    0.56,
+    0.36,
+    0.012
+   ],
+   "material": "brushed_steel",
+   "bevel": 0.004
+  },
+  {
+   "id": "evaporator",
+   "type": "condenser",
+   "pos": [
+    0,
+    1.52,
+    -0.27
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.02
+   ],
+   "rows": 7,
+   "radius": 0.0065,
+   "wire": 0,
+   "material": "copper",
+   "color": "#c9d4dc"
+  },
+  {
+   "id": "condenser",
+   "type": "condenser",
+   "pos": [
+    0,
+    1.0,
+    -0.42
+   ],
+   "size": [
+    0.6,
+    1.2,
+    0.03
+   ],
+   "rows": 12,
+   "radius": 0.0065
+  },
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "pos": [
+    0.12,
+    0.17,
+    -0.52
+   ],
+   "radius": 0.11,
+   "height": 0.25
+  },
+  {
+   "id": "fan",
+   "type": "fan",
+   "pos": [
+    -0.23,
+    0.2,
+    -0.55
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "radius": 0.085,
+   "blades": 5,
+   "material": "black_plastic",
+   "color": "#4a5260"
+  },
+  {
+   "id": "fan_motor",
+   "type": "cylinder",
+   "pos": [
+    -0.19,
+    0.2,
+    -0.55
+   ],
+   "radius": 0.032,
+   "length": 0.05,
+   "axis": "x",
+   "material": "painted_metal",
+   "color": "#30343a"
+  },
+  {
+   "id": "discharge",
+   "type": "tube",
+   "points": [
+    [
+     0.1585,
+     0.3,
+     -0.52
+    ],
+    [
+     0.1585,
+     0.36,
+     -0.52
+    ],
+    [
+     -0.36,
+     0.36,
+     -0.52
+    ],
+    [
+     -0.36,
+     0.4,
+     -0.42
+    ],
+    [
+     -0.3,
+     0.4,
+     -0.42
+    ]
+   ],
+   "radius": 0.006,
+   "bend": 0.03
+  },
+  {
+   "id": "liquid_line",
+   "type": "tube",
+   "points": [
+    [
+     -0.3,
+     1.6,
+     -0.42
+    ],
+    [
+     -0.34,
+     1.6,
+     -0.42
+    ],
+    [
+     -0.34,
+     1.7,
+     -0.42
+    ],
+    [
+     -0.25,
+     1.7,
+     -0.42
+    ],
+    [
+     -0.25,
+     1.7,
+     -0.3
+    ],
+    [
+     -0.25,
+     1.67,
+     -0.27
+    ]
+   ],
+   "radius": 0.005,
+   "bend": 0.025
+  },
+  {
+   "id": "valve",
+   "type": "valve",
+   "pos": [
+    -0.29,
+    1.7,
+    -0.42
+   ],
+   "radius": 0.016,
+   "axis": "x"
+  },
+  {
+   "id": "suction",
+   "type": "tube",
+   "points": [
+    [
+     -0.25,
+     1.37,
+     -0.27
+    ],
+    [
+     -0.25,
+     1.3,
+     -0.31
+    ],
+    [
+     -0.25,
+     1.3,
+     -0.47
+    ],
+    [
+     0.087,
+     1.3,
+     -0.47
+    ],
+    [
+     0.087,
+     0.4,
+     -0.47
+    ],
+    [
+     0.087,
+     0.3,
+     -0.5
+    ]
+   ],
+   "radius": 0.0075,
+   "bend": 0.04
+  },
+  {
+   "id": "air_left",
+   "type": "path",
+   "points": [
+    [
+     -0.18,
+     1.38,
+     -0.2
+    ],
+    [
+     -0.18,
+     1.2,
+     -0.05
+    ],
+    [
+     -0.18,
+     1.02,
+     0.12
+    ],
+    [
+     -0.18,
+     0.98,
+     0.22
+    ]
+   ],
+   "bend": 0.1
+  },
+  {
+   "id": "air_right",
+   "type": "path",
+   "points": [
+    [
+     0.05,
+     1.38,
+     -0.2
+    ],
+    [
+     0.05,
+     1.15,
+     -0.04
+    ],
+    [
+     0.05,
+     0.64,
+     0.12
+    ],
+    [
+     0.05,
+     0.58,
+     0.24
+    ]
+   ],
+   "bend": 0.12
+  },
+  {
+   "id": "air_low",
+   "type": "path",
+   "points": [
+    [
+     -0.25,
+     0.9,
+     -0.22
+    ],
+    [
+     -0.25,
+     0.72,
+     -0.05
+    ],
+    [
+     -0.25,
+     0.62,
+     0.2
+    ]
+   ],
+   "bend": 0.1
+  },
+  {
+   "id": "evap_cover",
+   "type": "box",
+   "pos": [
+    0,
+    1.52,
+    -0.235
+   ],
+   "size": [
+    0.6,
+    0.36,
+    0.014
+   ],
+   "material": "white_plastic",
+   "color": "#e6edf1",
+   "bevel": 0.006
+  },
+  {
+   "id": "heat_milk",
+   "type": "path",
+   "points": [
+    [
+     -0.06,
+     0.76,
+     0.0
+    ],
+    [
+     -0.06,
+     0.95,
+     -0.08
+    ],
+    [
+     -0.04,
+     1.18,
+     -0.18
+    ],
+    [
+     -0.02,
+     1.4,
+     -0.245
+    ]
+   ],
+   "bend": 0.12
+  },
+  {
+   "id": "spill1",
+   "type": "path",
+   "points": [
+    [
+     -0.2,
+     1.05,
+     0.12
+    ],
+    [
+     -0.2,
+     1.0,
+     0.42
+    ],
+    [
+     -0.2,
+     0.7,
+     0.72
+    ],
+    [
+     -0.2,
+     0.12,
+     0.98
+    ],
+    [
+     -0.2,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
+  },
+  {
+   "id": "spill2",
+   "type": "path",
+   "points": [
+    [
+     0.0,
+     0.8,
+     0.12
+    ],
+    [
+     0.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.0,
+     0.49999999999999994,
+     0.72
+    ],
+    [
+     0.0,
+     0.12,
+     0.98
+    ],
+    [
+     0.0,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
+  },
+  {
+   "id": "spill3",
+   "type": "path",
+   "points": [
+    [
+     0.2,
+     0.55,
+     0.12
+    ],
+    [
+     0.2,
+     0.5,
+     0.42
+    ],
+    [
+     0.2,
+     0.29999999999999993,
+     0.72
+    ],
+    [
+     0.2,
+     0.12,
+     0.98
+    ],
+    [
+     0.2,
+     0.04,
+     1.4
+    ]
+   ],
+   "bend": 0.15
+  }
+ ],
+ "anims": [
+  {
+   "type": "open",
+   "part": "door",
+   "at": -0.6,
+   "dur": 0.4
+  },
+  {
+   "type": "glow",
+   "part": "lamp",
+   "at": 0,
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "carton",
+   "at": 0.2,
+   "out": "w:Boiling",
+   "color": "#ff7a2a",
+   "level": 0.35,
+   "pulse": 0.6
+  },
+  {
+   "type": "flow",
+   "part": "heat_milk",
+   "at": "w:heat@s02_heat",
+   "out": "e:s02_heat",
+   "colors": [
+    "#ff8a2a",
+    "#ffb347",
+    "#ffd27a"
+   ],
+   "speed": 0.12,
+   "count": 14,
+   "size": 0.012,
+   "shape": "dot"
+  },
+  {
+   "type": "pump",
+   "part": "compressor",
+   "at": 0,
+   "rate": 2.6
+  },
+  {
+   "type": "spin",
+   "part": "fan",
+   "at": 0,
+   "axis": "z",
+   "rps": 1.6
+  },
+  {
+   "type": "move",
+   "part": "evap_cover",
+   "at": "w:Hidden+0.25",
+   "dur": 1.0,
+   "by": [
+    0,
+    0,
+    0.6
+   ],
+   "ease": "standard"
+  },
+  {
+   "type": "disappear",
+   "part": "evap_cover",
+   "at": "w:Hidden+1.0",
+   "dur": 0.4
+  },
+  {
+   "type": "flow",
+   "part": "evaporator",
+   "at": "w:pipe",
+   "colors": [
+    "#6fe3ff",
+    "#38b6ff",
+    "#2c8cff"
+   ],
+   "speed": 0.16,
+   "count": 30,
+   "reverse": true
+  },
+  {
+   "type": "flow",
+   "part": "evaporator",
+   "at": "w:strange",
+   "colors": [
+    "#2f8cff",
+    "#6fc4ff"
+   ],
+   "speed": 0.09,
+   "count": 46,
+   "size": 0.0065,
+   "shape": "dot"
+  },
+  {
+   "type": "frost",
+   "part": "shelf3",
+   "at": "s:s04_boils",
+   "dur": 3.0
+  },
+  {
+   "type": "glow",
+   "part": "evaporator",
+   "at": "w:strange",
+   "out": "e:s05_colder",
+   "color": "#5fd8ff",
+   "level": 0.45,
+   "pulse": 1.4
+  },
+  {
+   "type": "flow",
+   "part": "heat_milk",
+   "at": "s:s06_soak",
+   "out": "e:s07_milk",
+   "colors": [
+    "#ff8a2a",
+    "#ffb347",
+    "#ffd27a"
+   ],
+   "speed": 0.22,
+   "count": 22,
+   "size": 0.012,
+   "shape": "dot"
+  },
+  {
+   "type": "glow",
+   "part": "carton",
+   "at": "w:warmth",
+   "out": "e:s07_milk",
+   "color": "#5fc8ff",
+   "level": 0.3
+  },
+  {
+   "type": "frost",
+   "part": "carton",
+   "at": "w:warmth",
+   "dur": 2.6
+  },
+  {
+   "type": "flow",
+   "part": "air_left",
+   "at": "s:s07_milk+0.0",
+   "out": "e:s16_loop",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.3,
+   "count": 12,
+   "size": 0.007,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "air_right",
+   "at": "s:s07_milk+0.3",
+   "out": "e:s16_loop",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.3,
+   "count": 16,
+   "size": 0.007,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "air_low",
+   "at": "s:s07_milk+0.6",
+   "out": "e:s16_loop",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.3,
+   "count": 10,
+   "size": 0.007,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "suction",
+   "at": "s:s08_gas",
+   "colors": [
+    "#7cc4ff",
+    "#ffb36b",
+    "#ff8a3a"
+   ],
+   "speed": 0.4,
+   "count": 40
+  },
+  {
+   "type": "section",
+   "parts": [
+    "compressor"
+   ],
+   "axis": "x",
+   "side": "+",
+   "to": 0.12,
+   "at": "s:s09_squeeze",
+   "dur": 1.0,
+   "out": "e:s09_squeeze",
+   "cap": "#e8603c",
+   "from": 0.3
+  },
+  {
+   "type": "flow",
+   "part": "discharge",
+   "at": "w:squeezes",
+   "colors": [
+    "#ff3d1a",
+    "#ff6a1a"
+   ],
+   "speed": 0.3
+  },
+  {
+   "type": "glow",
+   "part": "compressor",
+   "at": "w:hot@s09_squeeze",
+   "out": "e:s09_squeeze",
+   "color": "#ff3d1a",
+   "level": 0.8,
+   "pulse": 1.5
+  },
+  {
+   "type": "glow",
+   "part": "discharge",
+   "at": "w:hot@s09_squeeze",
+   "out": "e:s10_coils",
+   "color": "#ff5a1c",
+   "level": 0.9,
+   "pulse": 1.2
+  },
+  {
+   "type": "flow",
+   "part": "condenser",
+   "at": "s:s10_coils",
+   "colors": [
+    "#ff5a1c",
+    "#ff9a2e",
+    "#ffc24d",
+    "#ffd98a"
+   ],
+   "speed": 0.35,
+   "count": 70
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": "w:hotter",
+   "out": "e:s12_leaving",
+   "color": "#ff6a1c",
+   "level": 0.75,
+   "pulse": 0.7
+  },
+  {
+   "type": "shimmer",
+   "part": "condenser",
+   "at": "w:spills",
+   "out": "e:s12_leaving",
+   "height": 0.5
+  },
+  {
+   "type": "section",
+   "parts": [
+    "cabinet",
+    "liner",
+    "door",
+    "shelf1",
+    "shelf2",
+    "shelf3",
+    "apple1",
+    "apple2",
+    "apple3",
+    "carton",
+    "bottle",
+    "cheese",
+    "jar",
+    "evap_plate",
+    "evaporator"
+   ],
+   "axis": "x",
+   "side": "+",
+   "to": 0.02,
+   "at": "s:s12_leaving-0.1",
+   "dur": 0.8,
+   "out": "e:s12_leaving",
+   "cap": "#f0a23a",
+   "from": 0.55
+  },
+  {
+   "type": "flow",
+   "part": "heat_milk",
+   "at": "s:s12_leaving",
+   "out": "e:s12_leaving",
+   "colors": [
+    "#ff8a2a",
+    "#ffb347"
+   ],
+   "speed": 0.25,
+   "count": 22,
+   "size": 0.01,
+   "shape": "dot"
+  },
+  {
+   "type": "flow",
+   "part": "liquid_line",
+   "at": "s:s13_liquid",
+   "colors": [
+    "#ffc65a",
+    "#ffd98a",
+    "#41d2ff",
+    "#7fe8ff"
+   ],
+   "stops": [
+    0,
+    0.45,
+    0.55,
+    1
+   ],
+   "speed": 0.18,
+   "count": 14,
+   "size": 0.007,
+   "shape": "dot"
+  },
+  {
+   "type": "glow",
+   "part": "valve",
+   "at": "w:valve",
+   "out": "e:s14_valve",
+   "color": "#9fe6ff",
+   "level": 0.5,
+   "pulse": 2.0
+  },
+  {
+   "type": "frost",
+   "part": "liquid_line",
+   "at": "w:pressure",
+   "dur": 2.4
+  },
+  {
+   "type": "frost",
+   "part": "evap_plate",
+   "at": "w:freezing",
+   "dur": 4.0
+  },
+  {
+   "type": "frost",
+   "part": "evaporator",
+   "at": "w:freezing+0.3",
+   "dur": 4.0
+  },
+  {
+   "type": "glow",
+   "part": "evaporator",
+   "at": "s:s16_loop+0.60",
+   "out": "s:s16_loop+1.35",
+   "color": "#5fd8ff",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "suction",
+   "at": "s:s16_loop+1.15",
+   "out": "s:s16_loop+1.90",
+   "color": "#7cc4ff",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "compressor",
+   "at": "s:s16_loop+1.70",
+   "out": "s:s16_loop+2.45",
+   "color": "#ff3d1a",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "discharge",
+   "at": "s:s16_loop+2.25",
+   "out": "s:s16_loop+3.00",
+   "color": "#ff5a1c",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": "s:s16_loop+2.80",
+   "out": "s:s16_loop+3.55",
+   "color": "#ff6a1c",
+   "level": 1.0
+  },
+  {
+   "type": "glow",
+   "part": "liquid_line",
+   "at": "s:s16_loop+3.35",
+   "out": "s:s16_loop+4.10",
+   "color": "#9fe6ff",
+   "level": 1.0
+  },
+  {
+   "type": "section",
+   "parts": [
+    "cabinet",
+    "liner",
+    "door",
+    "shelf1",
+    "shelf2",
+    "shelf3",
+    "apple1",
+    "apple2",
+    "apple3",
+    "carton",
+    "bottle",
+    "cheese",
+    "jar",
+    "evap_plate",
+    "evaporator"
+   ],
+   "axis": "x",
+   "side": "+",
+   "to": 0.02,
+   "at": "s:s16_loop-0.1",
+   "dur": 0.8,
+   "out": "e:s16_loop-0.3",
+   "cap": "#f0a23a",
+   "from": 0.55
+  },
+  {
+   "type": "flow",
+   "part": "spill1",
+   "at": "s:s17_kitchen+0.0",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "spill2",
+   "at": "s:s17_kitchen+0.2",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "flow",
+   "part": "spill3",
+   "at": "s:s17_kitchen+0.4",
+   "colors": [
+    "#bff1ff",
+    "#7fe0ff"
+   ],
+   "speed": 0.45,
+   "count": 16,
+   "size": 0.012,
+   "shape": "dash"
+  },
+  {
+   "type": "glow",
+   "part": "condenser",
+   "at": "s:s17_kitchen",
+   "color": "#ff6a1c",
+   "level": 0.9,
+   "pulse": 0.7
+  },
+  {
+   "type": "shimmer",
+   "part": "condenser",
+   "at": "s:s17_kitchen",
+   "height": 0.9
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01_hook",
+   "cam": {
+    "look": "carton",
+    "dist": 0.6,
+    "yaw": -8,
+    "pitch": 14,
+    "fov": 40,
+    "move": "pull",
+    "amount": 1.0
+   },
+   "pill": {
+    "text": "How a fridge works",
+    "at": 0.15
+   }
+  },
+  {
+   "id": "s02_heat",
+   "cam": {
+    "look": [
+     -0.04,
+     1.0,
+     -0.08
+    ],
+    "dist": 1.15,
+    "yaw": 12,
+    "pitch": 6,
+    "fov": 38,
+    "move": "to",
+    "to": {
+     "look": [
+      -0.03,
+      1.3,
+      -0.2
+     ],
+     "dist": 1.05,
+     "yaw": 4,
+     "pitch": -4
+    }
+   },
+   "callouts": [
+    {
+     "part": "carton",
+     "text": "Milk",
+     "at": "w:milk",
+     "offset": [
+      0,
+      0.06,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03_pipe",
+   "cam": {
+    "look": "evaporator",
+    "dist": 1.05,
+    "yaw": 8,
+    "pitch": -10,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.25
+   },
+   "callouts": [
+    {
+     "part": "evaporator",
+     "text": "Evaporator",
+     "at": "w:pipe+0.2",
+     "offset": [
+      0.12,
+      -0.08,
+      0.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04_boils",
+   "cam": {
+    "look": "evaporator",
+    "dist": 0.9,
+    "yaw": -16,
+    "pitch": 4,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.25
+   }
+  },
+  {
+   "id": "s05_colder",
+   "cam": {
+    "look": [
+     0,
+     1.4,
+     -0.12
+    ],
+    "dist": 0.95,
+    "yaw": 30,
+    "pitch": 2,
+    "fov": 40,
+    "move": "orbit",
+    "amount": -24
+   },
+   "callouts": [
+    {
+     "part": "evaporator",
+     "text": "Boils at \u221226 \u00b0C",
+     "at": "w:minus",
+     "offset": [
+      0.1,
+      0.05,
+      0.01
+     ]
+    },
+    {
+     "part": "shelf3",
+     "text": "Freezer \u221218 \u00b0C",
+     "at": "w:colder",
+     "offset": [
+      0.15,
+      0,
+      0.1
+     ],
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "s06_soak",
+   "cam": {
+    "look": [
+     -0.04,
+     1.05,
+     -0.12
+    ],
+    "dist": 1.2,
+    "yaw": -12,
+    "pitch": 8,
+    "fov": 40,
+    "move": "orbit",
+    "amount": 14
+   }
+  },
+  {
+   "id": "s07_milk",
+   "cam": {
+    "look": "carton",
+    "dist": 0.72,
+    "yaw": -10,
+    "pitch": 12,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.3
+   },
+   "callouts": [
+    {
+     "part": "carton",
+     "text": "Heat leaving",
+     "at": "w:warmth",
+     "offset": [
+      0,
+      0.06,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08_gas",
+   "cam": {
+    "look": [
+     0.087,
+     1.2,
+     -0.47
+    ],
+    "dist": 0.85,
+    "yaw": 150,
+    "pitch": 8,
+    "fov": 38,
+    "move": "to",
+    "to": {
+     "look": [
+      0.1,
+      0.38,
+      -0.5
+     ],
+     "dist": 0.8,
+     "yaw": 138,
+     "pitch": 18
+    }
+   },
+   "callouts": [
+    {
+     "part": "suction",
+     "text": "Warm gas",
+     "at": "w:gas",
+     "offset": [
+      0.087,
+      1.0,
+      -0.47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09_squeeze",
+   "cam": {
+    "look": "compressor",
+    "dist": 0.72,
+    "yaw": 70,
+    "pitch": 16,
+    "fov": 38,
+    "move": "push",
+    "amount": 0.32
+   },
+   "callouts": [
+    {
+     "part": "compressor",
+     "text": "Compressor",
+     "at": "w:pump",
+     "offset": [
+      0,
+      -0.05,
+      0
+     ],
+     "side": "left"
+    },
+    {
+     "part": "compressor",
+     "text": "Piston",
+     "at": "w:squeezes",
+     "offset": [
+      0,
+      0.07,
+      0
+     ],
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "s10_coils",
+   "cam": {
+    "look": [
+     0,
+     1.0,
+     -0.42
+    ],
+    "dist": 2.0,
+    "yaw": 166,
+    "pitch": 6,
+    "fov": 38,
+    "move": "orbit",
+    "amount": 32
+   },
+   "callouts": [
+    {
+     "part": "condenser",
+     "text": "Condenser",
+     "at": "w:coils",
+     "offset": [
+      0.1,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11_touch",
+   "cam": {
+    "look": [
+     0.1,
+     0.85,
+     -0.42
+    ],
+    "dist": 0.55,
+    "yaw": 200,
+    "pitch": 4,
+    "fov": 40,
+    "move": "truck",
+    "amount": 0.28
+   },
+   "callouts": [
+    {
+     "part": "condenser",
+     "text": "Warm to touch",
+     "at": "w:back+0.3",
+     "offset": [
+      0.05,
+      -0.1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12_leaving",
+   "cam": {
+    "look": [
+     0,
+     0.95,
+     -0.25
+    ],
+    "dist": 2.7,
+    "yaw": 82,
+    "pitch": 18,
+    "fov": 38,
+    "move": "orbit",
+    "amount": -28
+   },
+   "callouts": [
+    {
+     "part": "carton",
+     "text": "Milk's heat",
+     "at": "w:heat",
+     "offset": [
+      0,
+      0.06,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13_liquid",
+   "cam": {
+    "look": [
+     -0.3,
+     1.6,
+     -0.42
+    ],
+    "dist": 0.6,
+    "yaw": 200,
+    "pitch": 10,
+    "fov": 40,
+    "move": "orbit",
+    "amount": -25
+   },
+   "callouts": [
+    {
+     "part": "liquid_line",
+     "text": "Liquid again",
+     "at": "w:liquid",
+     "offset": [
+      -0.34,
+      1.65,
+      -0.42
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s14_valve",
+   "cam": {
+    "look": "valve",
+    "dist": 0.4,
+    "yaw": 200,
+    "pitch": 16,
+    "fov": 40,
+    "move": "push",
+    "amount": 0.35
+   },
+   "callouts": [
+    {
+     "part": "valve",
+     "text": "Expansion valve",
+     "at": "w:valve"
+    }
+   ]
+  },
+  {
+   "id": "s15_drop",
+   "cam": {
+    "look": [
+     -0.25,
+     1.68,
+     -0.36
+    ],
+    "dist": 0.5,
+    "yaw": 232,
+    "pitch": -14,
+    "fov": 40,
+    "move": "orbit",
+    "amount": -34
+   },
+   "callouts": [
+    {
+     "part": "liquid_line",
+     "text": "Pressure drops",
+     "at": "w:drops",
+     "offset": [
+      -0.25,
+      1.7,
+      -0.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16_loop",
+   "cam": {
+    "look": [
+     0,
+     0.95,
+     -0.25
+    ],
+    "dist": 3.0,
+    "yaw": 100,
+    "pitch": 24,
+    "fov": 38,
+    "move": "orbit",
+    "amount": -42
+   },
+   "pill": {
+    "text": "Refrigeration cycle",
+    "at": 0.3
+   }
+  },
+  {
+   "id": "s17_kitchen",
+   "cam": {
+    "look": [
+     0,
+     0.9,
+     0.1
+    ],
+    "dist": 4.3,
+    "yaw": 38,
+    "pitch": 9,
+    "fov": 40,
+    "move": "orbit",
+    "amount": 22
+   }
+  }
+ ],
+ "captions": {
+  "y": 1350,
+  "emphasis": [
+   "cold",
+   "heat",
+   "milk",
+   "pipe",
+   "liquid",
+   "minus",
+   "boils",
+   "boiling",
+   "colder",
+   "freezer",
+   "warmth",
+   "gas",
+   "pump",
+   "hot",
+   "hotter",
+   "coils",
+   "warm",
+   "leaving",
+   "valve",
+   "pressure",
+   "freezing",
+   "loop",
+   "warmer",
+   "door"
+  ]
+ },
+ "sfx": [
+  {
+   "at": "s:s09_squeeze",
+   "kind": "hum",
+   "gain": 0.7
+  },
+  {
+   "at": "w:hot@s09_squeeze",
+   "kind": "zap",
+   "gain": 0.5
+  },
+  {
+   "at": "s:s17_kitchen",
+   "kind": "thud",
+   "gain": 0.7
+  }
+ ],
+ "audio": {
+  "autoSfx": true,
+  "sfxGainDb": -12
+ },
+ "render": {
+  "pixelRatio": 0.75,
+  "shadowMap": 1024,
+  "antialias": true
+ },
+ "_note": "plan: shots get durations, captions and narration from the episode via tools/episode_to_machine.py"
+}

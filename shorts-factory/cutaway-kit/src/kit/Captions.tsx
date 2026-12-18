@@ -170,11 +170,15 @@ const ChunkCaption: React.FC<{chunks: CaptionChunk[]; t: number; style?: Caption
   );
 };
 
-export const Captions: React.FC<{words: Word[]; t: number; style?: CaptionStyle; accent: string; font: string}> = ({words, t, style, accent, font}) => {
-  const chunkMode = style?.mode === 'chunk';
+// `mode` prop (MachineFilm) and `style.mode` (WorldFilm, from episode_to_world.py) select the same chunk
+// renderer; in chunk mode `style.emphasis` doubles as the keyword list when no keywords are given.
+export const Captions: React.FC<{words: Word[]; t: number; style?: CaptionStyle; accent: string; font: string; mode?: 'karaoke' | 'line' | 'chunk'}> = ({words, t, style, accent, font, mode}) => {
+  const chunkMode = (mode ?? style?.mode) === 'chunk';
+  const kw = style?.keywords ?? style?.emphasis ?? [];
   const made = React.useMemo(
-    () => (chunkMode ? style?.chunks ?? chunkCaptions(words, style?.keywords ?? []) : []),
-    [chunkMode, style?.chunks, style?.keywords, words],
+    () => (chunkMode ? style?.chunks ?? chunkCaptions(words, kw, 0.35, style?.maxWords ?? 4) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [chunkMode, style?.chunks, kw.join('|'), style?.maxWords, words],
   );
   const chunks = React.useMemo(() => chunkWords(words, style?.maxWords ?? 3, style?.maxChars ?? 18), [words, style?.maxWords, style?.maxChars]);
   if (chunkMode) return <ChunkCaption chunks={made} t={t} style={style} accent={accent} font={font} />;
