@@ -221,6 +221,8 @@ def produce(topic, folder):
         save(folder / "script.json", script)
         return clock
     clock = step(folder / "clock.json", speak)
+    if isinstance(clock, dict):  # the hand-made episodes keep their scenes beside visual beats and voice notes: {"scenes": [...], "beats": [...]}
+        clock = clock["scenes"]
 
     recent = [h.get("world") for h in history() if h["status"] == "finished"][-2:]
     plan = step(folder / "plan.json", lambda: art.plan(script, topic, facts, recent, log, folder / "plan-draft.json"))

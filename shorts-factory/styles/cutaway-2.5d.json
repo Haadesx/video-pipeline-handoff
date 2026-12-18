@@ -35,7 +35,11 @@
    14
   ],
   "step_fps": 30,
-  "i2v": false
+  "i2v": false,
+  "beat_every": [
+   2,
+   4
+  ]
  },
  "shots": {
   "min": 10,

@@ -43,6 +43,12 @@ def good_plan():
     shots[1].update(callouts=[dict(anchor="grid", text="ELECTRODE GRID", word=5)], fx=[dict(type="trace", path=["grid", "display"], word=8)])
     shots[4].update(callouts=[dict(anchor="contact", text="CHARGE SHIFTS", word=5)], fx=[dict(type="pulse", anchor="contact", word=3)])
     shots[6].update(callouts=[dict(anchor="chip", text="CHIP", word=1)], fx=[dict(type="particles", anchor="chip", preset="charge", word=3)])
+    clock = json.loads((EPISODE / "clock.json").read_text())
+    for s, c in zip(shots, clock):  # the style asks for a camera beat every 2 to 4 s: the long shots make two moves, the short ones keep the old from/to
+        if c["dur"] >= 5:
+            a, b = s.pop("from"), s.pop("to")
+            mid = min(range(len(c["words"])), key=lambda k: abs(c["words"][k]["start"] - c["dur"] / 2))
+            s.update(move=[s["move"], "push"], beats=[a, dict(cx=a["cx"], cy=(a["cy"] + b["cy"]) / 2, z=round(a["z"] * 1.1, 3), word=mid), dict(b, word="end")])
     return json.loads(json.dumps(dict(anchors=ANCHORS, shots=shots)))  # a fresh copy each time: a test spoils its own
 
 
@@ -159,6 +165,12 @@ def test_world_film_end_to_end():
     assert plan["shots"][0]["callouts"][0]["text"] == "COVER GLASS" and plan["shots"][0]["callouts"][0]["at"] == clock[0]["words"][2]["start"]
     assert not plan["shots"][4]["callouts"] and not plan["shots"][4]["fx"], "the shot the fact checker rejected kept its tags"
     assert all(len(c["text"]) <= world.TAG for s in plan["shots"] for c in s["callouts"])
+    long = [i for i, c in enumerate(clock) if c["dur"] >= 5]
+    assert all(len(plan["shots"][i]["camera"]["keys"]) == 3 for i in long) and all("from" in s["camera"] for i, s in enumerate(plan["shots"]) if i not in long)
+    built = json.loads((folder / "world.json").read_text())
+    for i in long:
+        ts = [k["t"] for k in built["shots"][i]["camera"]["keys"]]
+        assert ts[0] == 0 and ts == sorted(ts) and abs(ts[-1] - built["shots"][i]["duration"]) < 1e-3, ts
     sfx = json.loads((folder / "sfx.json").read_text())
     assert sfx and all(e["name"] in ("whoosh", "pop", "zap", "tick", "thud", "hum", "riser") for e in sfx), sfx
     film = json.loads((folder / "film.json").read_text())
@@ -222,7 +234,11 @@ def test_director_is_held_to_the_picture():
     refused(lambda v: v["shots"][0].update(transition="move"), "first shot arrives with a cut")
     refused(lambda v: v["shots"][2].update(callouts=[dict(anchor="display", text="A", word=1)] * 4), "at most 3 callouts")
     refused(lambda v: v["shots"][1]["callouts"][0].update(text="THE ELECTRODE GRID WIRES"), "at most 18")
-    refused(lambda v: v["shots"][3]["to"].update(z=9), "z 1.0 to 4.0")
+    refused(lambda v: v["shots"][3]["beats"][2].update(z=9), "z 1.0 to 4.0")
+    refused(lambda v: v["shots"][2]["to"].update(z=9), "z 1.0 to 4.0")
+    refused(lambda v: v["shots"][3].update(move="push", beats=None, **{"from": v["shots"][3]["beats"][0], "to": v["shots"][3]["beats"][2]}), "give it 2 to 3 camera moves")
+    refused(lambda v: v["shots"][3]["beats"][1].update(word=1), "needs at least 1.2 s")
+    refused(lambda v: v["shots"][3]["beats"][1].update(v["shots"][3]["beats"][0]), "hardly moves")
     refused(lambda v: v["shots"][1].update(transition="whip"), "whip is for a big jump")
     refused(lambda v: v["shots"][6]["callouts"][0].update(anchor="glass"), "out of the picture or under the captions")
 

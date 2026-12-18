@@ -247,11 +247,76 @@ def xform(pose, depth, w, h):
     return lambda x, y: (x * s + W / 2 - lx * s, y * s + H / 2 - ly * s)
 
 
-def pose_at(shot, u):
-    ease = 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
+def cam_keys(shot, dur=1.0):
+    """A shot's camera as [(t in seconds, pose)], from any of its forms: the kit's camera.keys, camera.from/to, or the director's own keys or from/to."""
     cam = shot.get("camera") or shot
-    a, b = cam["from"], cam["to"]
-    return dict(cx=a["cx"] + (b["cx"] - a["cx"]) * ease, cy=a["cy"] + (b["cy"] - a["cy"]) * ease, z=math.exp(math.log(a["z"]) + (math.log(b["z"]) - math.log(a["z"])) * ease))
+    if cam.get("keys"):
+        return [(float(k["t"]), k) for k in sorted(cam["keys"], key=lambda k: float(k["t"]))]
+    return [(0.0, cam["from"]), (float(dur), cam["to"])]
+
+
+def pose_at(shot, u, dur=1.0):
+    """The camera at fraction u of the shot, eased between its beats as the kit eases them (sine)."""
+    keys, t = cam_keys(shot, dur), min(1, max(0, u)) * dur
+    if t <= keys[0][0]:
+        return {k: keys[0][1][k] for k in ("cx", "cy", "z")}
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t <= t1:
+            ease = 0.5 - 0.5 * math.cos(math.pi * ((t - t0) / (t1 - t0) if t1 > t0 else 1))
+            return dict(cx=a["cx"] + (b["cx"] - a["cx"]) * ease, cy=a["cy"] + (b["cy"] - a["cy"]) * ease,
+                        z=math.exp(math.log(a["z"]) + (math.log(b["z"]) - math.log(a["z"])) * ease))
+    return {k: keys[-1][1][k] for k in ("cx", "cy", "z")}
+
+
+def beats(s, c, grammar, every, i, w, h):
+    """The director's camera for one shot as timed keys. "beats" is a list of 2 to 4 poses: the first where the shot starts, each next one with
+    the "word" (or "end") on which the camera arrives there. The older "from" and "to" is one move over the whole shot and still reads."""
+    def pose(p, where):
+        q = {k: float(p[k]) for k in ("cx", "cy", "z")}
+        if not (0 <= q["cx"] <= w and 0 <= q["cy"] <= h and ZOOM[0] <= q["z"] <= ZOOM[1]):
+            raise ValueError(f"shot {i} {where}: cx 0 to {w}, cy 0 to {h}, z {ZOOM[0]} to {ZOOM[1]}; got {q}")
+        return q
+    dur, words = c["dur"], c["words"]
+    raw = s.get("beats") or s.get("keys")
+    if not raw:
+        keys = [dict(pose(s["from"], "from"), t=0.0), dict(pose(s["to"], "to"), t=round(dur, 3))]
+    else:
+        raw = llm.many(raw)
+        if not 2 <= len(raw) <= 4:
+            raise ValueError(f"shot {i}: beats are 2 to 4 camera poses (1 to 3 moves); got {len(raw)}")
+        keys = [dict(pose(raw[0], "beat 1"), t=0.0)]
+        for j, b in enumerate(raw[1:], 2):
+            at = b.get("word", b.get("at", "end"))
+            if str(at).lower() == "end":
+                t = dur
+            else:
+                try:
+                    t = words[int(at)]["start"]
+                except (ValueError, TypeError, IndexError):
+                    raise ValueError(f"shot {i} beat {j}: word is a number from 0 to {len(words) - 1}, or \"end\"")
+            keys.append(dict(pose(b, f"beat {j}"), t=round(t, 3)))
+    moves = list(zip(keys, keys[1:]))
+    kinds = s.get("move")
+    kinds = llm.many(kinds) if isinstance(kinds, list) else [kinds] * len(moves)
+    if len(kinds) != len(moves) or any(k not in grammar for k in kinds):
+        raise ValueError(f"shot {i}: move is one of {grammar}" + (f", or a list of {len(moves)} of them, one per move" if len(moves) > 1 else ""))
+    lo, hi = every or (0, 0)
+    span = max(1.0, 0.6 * lo)
+    for j, (a, b) in enumerate(moves, 1):
+        if b["t"] - a["t"] < span:
+            raise ValueError(f"shot {i}: move {j} lasts {b['t'] - a['t']:.1f} s; each move needs at least {span:.1f} s, so put its beat on a later word")
+        if len(moves) > 1 and abs(b["cx"] - a["cx"]) < 24 and abs(b["cy"] - a["cy"]) < 24 and max(a["z"], b["z"]) / min(a["z"], b["z"]) < 1.06:
+            raise ValueError(f"shot {i}: move {j} hardly moves; each beat goes somewhere new (24 px or 6% zoom at least)")
+    if every:
+        if dur - keys[-1]["t"] > hi:
+            raise ValueError(f"shot {i}: the camera stops {dur - keys[-1]['t']:.1f} s before the shot ends; put the last beat later")
+        most = min(3, max(1, int(dur // lo)))
+        need = min(most, max(1, math.ceil((dur - 1) / hi)))
+        if not need <= len(moves) <= most:
+            raise ValueError(f"shot {i} lasts {dur:.1f} s: give it {need if need == most else f'{need} to {most}'} camera move{'s' * (most > 1)}, a new beat every {lo:g} to {hi:g} s; it has {len(moves)}")
+    s["move"] = kinds[0] if len(kinds) == 1 else kinds
+    s["keys"], s["from"], s["to"] = keys, {k: keys[0][k] for k in ("cx", "cy", "z")}, {k: keys[-1][k] for k in ("cx", "cy", "z")}
+    s.pop("beats", None)
 
 
 def direct(folder, painting, layout, script, facts, clock, style, log):
@@ -261,7 +326,7 @@ def direct(folder, painting, layout, script, facts, clock, style, log):
     depth = dict(zip([L["id"] for L in layout["layers"]], spread([L["depth"] for L in layout["layers"]], style)))  # as the kit will film them
     owner = which(folder, layout)
     grammar = (style.get("motion") or {}).get("grammar") or ["push", "tilt", "truck"]
-    poses = ("from", "to")
+    every = (style.get("motion") or {}).get("beat_every")  # [shortest, longest] seconds between camera beats; unset: one move per shot is enough
 
     def check(v):
         anchors = {re.sub(r"[^a-z0-9_]+", "_", str(n).lower()).strip("_"): a for n, a in (v["anchors"].items() if isinstance(v["anchors"], dict) else ((a["name"], a) for a in v["anchors"]))}
@@ -282,12 +347,7 @@ def direct(folder, painting, layout, script, facts, clock, style, log):
                 raise ValueError(f"shot {i}: transition is cut, move or whip")
             if i == 1 and s["transition"] != "cut":
                 raise ValueError("the first shot arrives with a cut")
-            if s.get("move") not in grammar:
-                raise ValueError(f"shot {i}: move is one of {grammar}")
-            for end in poses:
-                p = s[end] = {k: float(s[end][k]) for k in ("cx", "cy", "z")}
-                if not (0 <= p["cx"] <= w and 0 <= p["cy"] <= h and ZOOM[0] <= p["z"] <= ZOOM[1]):
-                    raise ValueError(f"shot {i} {end}: cx 0 to {w}, cy 0 to {h}, z {ZOOM[0]} to {ZOOM[1]}; got {p}")
+            beats(s, c, grammar, every, i, w, h)
             if s["transition"] == "whip" and before and not (abs(s["from"]["cy"] - before["cy"]) > h / 4 or abs(s["from"]["cx"] - before["cx"]) > w / 3
                                                             or max(s["from"]["z"], before["z"]) / min(s["from"]["z"], before["z"]) > 1.8):
                 raise ValueError(f"shot {i}: a whip is for a big jump across the picture; for this short one use move")
@@ -308,7 +368,7 @@ def direct(folder, painting, layout, script, facts, clock, style, log):
                 if not 0 < len(t["text"]) <= TAG:
                     raise ValueError(f"shot {i}: the tag '{t['text']}' has {len(t['text'])} characters; at most {TAG}")
                 a = anchors[t["anchor"]]
-                x, y = xform(pose_at(s, words[t["word"]]["start"] / c["dur"]), depth[a["layer"]], w, h)(a["x"], a["y"])
+                x, y = xform(pose_at(s, words[t["word"]]["start"] / c["dur"], c["dur"]), depth[a["layer"]], w, h)(a["x"], a["y"])
                 if not (SAFE[0] <= x <= SAFE[2] and SAFE[1] <= y <= SAFE[3]):
                     raise ValueError(f"shot {i}: when '{t['text']}' appears its part is at screen ({x:.0f}, {y:.0f}), out of the picture or under the captions; move the camera or the word")
             for f in s["fx"]:
@@ -323,6 +383,8 @@ def direct(folder, painting, layout, script, facts, clock, style, log):
     lines = "\n".join(f"{i}. ({c['dur']:.1f} s) \"{s['say']}\"\n   words: " + " ".join(f"{k}:{x['text']}" for k, x in enumerate(c["words"]))
                       for i, (s, c) in enumerate(zip(script["shots"], clock), 1))
     parts = "\n".join(f"- {p['name']} ({p['where']}), spoken of in shots {p['shots']}" for p in painting["parts"])
+    beat_rule = (f"A new beat every {every[0]:g} to {every[1]:g} seconds: a 3 s shot makes one move, a 6 s shot two or three, each to a different framing. "
+                 if every else "One slow move per shot is enough; a long shot may make two or three. ")
     task = f"""You direct the camera of an explainer Short that is filmed inside ONE painted picture, {w} by {h} pixels, tall. The FIRST image is that picture with a grid in its own pixels. The SECOND is the same grid over the depth layers: each colour is one layer, L0 the farthest, {layout['layers'][-1]['id']} the nearest. The camera never leaves the picture; near layers slide against far ones as it moves.
 
 THE SCRIPT, one shot per line, with its length and its words numbered from 0:
@@ -337,25 +399,25 @@ THE PARTS THE PAINTER WAS ASKED FOR (find them in the picture; a part you cannot
 Write:
 "anchors": the points the film needs, each on a part you SEE in the picture, read off the grid: {{"name": {{"x": 0, "y": 0, "part": "what is at that pixel"}}}}.
 "shots": one per line of the script, in order. Each:
-- "move": {" | ".join(grammar)}. push goes closer or farther (z changes), tilt travels up or down (cy changes), truck travels sideways (cx changes).
-- "from" and "to": the camera at the start and the end of the shot: "cx", "cy" the picture pixel in the middle of the screen, "z" the zoom, {ZOOM[0]} shows the whole height of the picture, 2 shows half of it, at most {ZOOM[1]}.
+- "beats": the camera's poses through the shot, 2 to 4 of them, so the shot makes 1 to 3 moves. A pose is "cx", "cy" (the picture pixel in the middle of the screen) and "z" (the zoom: {ZOOM[0]} shows the whole height of the picture, 2 shows half of it, at most {ZOOM[1]}). The first pose is where the shot starts. Every later pose has "word": the number of the word on which the camera arrives there, or "end" for the end of the shot.
+- "move": for each move, in order, one of {" | ".join(grammar)}: a list, or one word when the shot makes one move. push goes closer or farther (z changes), tilt travels up or down (cy changes), truck travels sideways (cx changes).
 - "transition": how the shot arrives. The first shot is "cut". Then "move" almost always: the camera glides on from where it was. "whip" only for a big jump to a far part of the picture. "cut" again only for a hard change of subject.
 - "callouts": 0 to 3 tags, each {{"anchor": "...", "text": "SHORT UPPERCASE NAME, at most {TAG} characters", "word": the number of the word that names that part, or the one just after it}}. A tag names a part the line speaks of, in the line's own words or the plain name of the part. Never a claim the line does not make.
 - "fx": 0 to 3 effects, each with "type" and "word": "glow" or "pulse" on an "anchor" where something happens, "trace" or "flow" along a "path" of two to five anchors that the thing really travels, "particles" on an "anchor" with "preset": {" | ".join(PARTICLES)}. An effect shows only what the line says happens, where the facts say it happens.
 
 How to film it:
 - The first shot is close on the part the first line is about, already moving in; within the next shots the camera shows what it belongs to.
-- Every shot moves: a still camera is a photograph. One move per shot, slow; the next shot starts near where this one ended.
+- Every shot moves: a still camera is a photograph. {beat_rule}Each beat lands on the word it is about: push in as the line names a part, tilt on to the next part as the line turns to it, pull back on the payoff. The next shot starts near where this one ended.
 - When a tag appears, its part is on the screen, not in the bottom fifth where the captions are.
 - The last shot pulls back so the whole world is seen, with what the film explained now visible in it.
 
-JSON: {{"anchors": {{"glass": {{"x": 520, "y": 640, "part": "the cover glass where the finger presses"}}}}, "shots": [{{"move": "push", "from": {{"cx": 576, "cy": 700, "z": 2.2}}, "to": {{"cx": 560, "cy": 760, "z": 2.6}}, "transition": "cut", "callouts": [{{"anchor": "glass", "text": "COVER GLASS", "word": 2}}], "fx": [{{"type": "glow", "anchor": "glass", "word": 5}}]}}]}}"""
+JSON: {{"anchors": {{"glass": {{"x": 520, "y": 640, "part": "the cover glass where the finger presses"}}}}, "shots": [{{"move": ["push", "tilt"], "beats": [{{"cx": 576, "cy": 700, "z": 2.2}}, {{"cx": 560, "cy": 760, "z": 2.6, "word": 4}}, {{"cx": 560, "cy": 980, "z": 2.5, "word": "end"}}], "transition": "cut", "callouts": [{{"anchor": "glass", "text": "COVER GLASS", "word": 2}}], "fx": [{{"type": "glow", "anchor": "glass", "word": 5}}]}}]}}"""
     v = ask_json("world-direct", task, check, images=maps(folder, layout), temperature=0.4, effort="low", max_tokens=24000)
 
     def shows(s):
         tags = "; ".join(f"the tag \"{t['text']}\" points at {v['anchors'][t['anchor']]['part']}" for t in s["callouts"])
         fx = "; ".join(f"a {f['type']} " + (f"at {v['anchors'][f['anchor']]['part']}" if "anchor" in f else "from " + " to ".join(v["anchors"][a]["part"] for a in f["path"])) for f in s["fx"])
-        return f"The camera {dict(push='pushes in or out', tilt='tilts up or down', truck='trucks sideways').get(s['move'], 'moves')} through the painted cutaway. " + (tags + ". " if tags else "") + (f"Effects: {fx}." if fx else "")
+        return f"The camera {" then ".join(dict(push='pushes in or out', tilt='tilts up or down', truck='trucks sideways').get(m, 'moves') for m in llm.many(s['move']))} through the painted cutaway. " + (tags + ". " if tags else "") + (f"Effects: {fx}." if fx else "")
     for bad in story.inspect(dict(shots=[dict(say=w_["say"], show=shows(s)) for w_, s in zip(script["shots"], v["shots"])]), facts):
         i = int(bad["line"])
         log(f"the tags and effects of shot {i + 1} went beyond the facts ({str(bad.get('why'))[:100]}); they go")
@@ -371,6 +433,14 @@ def spread(depths, style):
 
 def key(folder):
     return "ep-" + re.sub(r"[^a-z0-9]+", "-", folder.name.lower()).strip("-")
+
+
+def camera(s, c):
+    """One move over the whole shot stays the kit's from/to, as before; beats become the kit's timed keys, each eased in and out."""
+    keys = s.get("keys") or []
+    if len(keys) <= 2 and (not keys or abs(keys[-1]["t"] - c["dur"]) < 1e-3):
+        return {"from": s["from"], "to": s["to"], "shake": 0.3}
+    return {"keys": [dict({k: b[k] for k in ("cx", "cy", "z")}, t=round(min(b["t"], c["dur"]), 3), ease="sine") for b in keys], "shake": 0.3}
 
 
 def world_plan(folder, v, layout, script, clock, style):
@@ -390,7 +460,7 @@ def world_plan(folder, v, layout, script, clock, style):
                 e["preset"] = f["preset"]
             fx.append(e)
         shots.append(dict(id=f"shot{i}", beat=script["shots"][i - 1]["say"], _move=s["move"], transition=dict(type=s["transition"]),
-                          camera={"from": s["from"], "to": s["to"], "shake": 0.3},
+                          camera=camera(s, c),
                           callouts=[dict(anchor=t["anchor"], text=t["text"], at=at(t)) for t in s["callouts"]], fx=fx))
     return dict(version=1, title=script.get("title", ""), fps=FPS, width=W, height=H,
                 set=dict(width=layout["size"][0], height=layout["size"][1], background=palette.get("bg", "#04060e"), plate="world/world.png",  # the whole picture under the bands hides their seams

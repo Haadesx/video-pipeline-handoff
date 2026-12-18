@@ -16,6 +16,8 @@ to clock scene i. This fills:
                             down the frame (see caption_chunks / pick_keywords below)
 
 Plan conveniences, all resolved here so the renderer sees plain numbers:
+  - a shot's camera is from/to (one move) or keys: timed poses, so a 6 s shot can make
+    2-3 moves (a beat every 2-4 s); keys must run forward inside the shot
   - any `at` / `out` / camera key `t` may be "w:<word>" (first spoken word in the
     shot that matches, case and punctuation ignored), "w:<word>#2" (2nd match),
     with an optional "+0.2" / "-0.1" offset, or "end" (= shot duration)
@@ -298,6 +300,9 @@ def main():
         cam = shot["camera"]
         for j, key in enumerate(cam.get("keys", [])):
             key["t"] = R(key["t"], f"camera key {j}")
+        ts = [k["t"] for k in cam.get("keys", [])]
+        if ts and (ts != sorted(ts) or ts[0] < 0 or ts[-1] > dur + 1e-3 or len(set(ts)) < len(ts)):
+            raise SystemExit(f"{shot['id']}: camera keys must run forward inside the shot's {dur:.2f} s; got times {ts}")
         for c in shot.get("callouts", []):
             c["at"] = R(c["at"], f"callout {c['text']}")
             if "out" in c:
