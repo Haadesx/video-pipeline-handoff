@@ -12,12 +12,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import art, film as stage, llm, package, research, story, voice
+from . import art, film as stage, llm, package, research, story, voice, world
 from .llm import CFG, ROOT, BudgetSpent, ModelError, RealMoney, load, save
 
-EPISODES, HISTORY = ROOT / "episodes", ROOT / "history.jsonl"
+EPISODES, HISTORY, STYLES = ROOT / "episodes", ROOT / "history.jsonl", ROOT / "styles"
 LOW, HIGH = 32, 58  # seconds
-STEPS = ("pages.json", "facts.json", "script.json", "clock.json", "plan-draft.json", "plan.json", "cast.json", "set.json", "takes.json", "shots.json", "silent.mp4", "sfx.json", "words.json")
+STEPS = ("pages.json", "facts.json", "script.json", "clock.json", "plan-draft.json", "plan.json", "cast.json", "set.json", "takes.json", "shots.json", "silent.mp4", "sfx.json", "words.json",
+         "world-prompt.json", "world-image.json", "world-layers.json", "world-plan.json", "world.json", "world-film.json", "world-review.json")  # the cutaway world's own steps, after everything the drawn film has, so switching a film's style never deletes what was paid for
 
 
 class Drop(Exception):
@@ -71,10 +72,10 @@ def assemble(plan, clock, cast, shots):
     return art.page(plan, clock, cast, dict(enumerate(shots)), voice.captions(clock))
 
 
-def watch(script, film, clock, folder, log):
+def watch(script, film, clock, folder, log, shoot=None):
     """A stranger watches the whole film once, start to finish, and says where they would have left."""
     times = [round(c["start"] + c["dur"] * k, 2) for c in clock for k in (0.08, 0.5, 0.92)]
-    files, report = stage.shoot(film, times, folder / "watch", width=540)
+    files, report = (shoot or stage.shoot)(film, times, folder / "watch", width=540)
     if len(files) < len(times):
         raise ModelError(f"the assembled film does not play: {report['problems']}")
     sheets = [stage.sheet(files[a:a + 9], folder / "watch" / f"sheet-{a}.jpg", cols=3, width=330, labels=[f"shot {1 + (a + k) // 3}" for k in range(len(files[a:a + 9]))])
@@ -110,11 +111,11 @@ JSON: {{"shots": [{{"shot": 1, "shows": "yes", "wrong": ""}}], "changed": ["..."
     return v
 
 
-def untrue(script, facts, film, clock, folder, log):
+def untrue(script, facts, film, clock, folder, log, shoot=None):
     """The shots whose picture is not how the thing really works. The viewer judges taste; this reader judges only truth, and has to think for it: without thinking it sees nothing."""
     count = [max(4, min(8, round(1.6 * c["dur"]))) for c in clock]
     times = [round(c["start"] + c["dur"] * (k + 0.5) / n, 2) for c, n in zip(clock, count) for k in range(n)]
-    files, report = stage.shoot(film, times, folder / "truth", width=540)
+    files, report = (shoot or stage.shoot)(film, times, folder / "truth", width=540)
     if len(files) < len(times):
         raise ModelError(f"the assembled film does not play: {report['problems']}")
     sheets, at = [], 0
@@ -145,6 +146,30 @@ JSON: {{"shots": [{{"shot": 1, "seen": "...", "true": true, "problem": ""}}]}}""
     for s in false:
         log(f"not true in shot {s['shot']}: {s['problem'][:220]}")
     return false
+
+
+def look(name):
+    """The style a film is made in, from styles/<name>.json. No name, or "drawn", is the factory's own: drawings animated in a page."""
+    if not name or name == "drawn":
+        return {}
+    style = load(STYLES / f"{name}.json")
+    if style is None:
+        raise ValueError(f"no style called {name}; there are {', '.join(sorted(p.stem for p in STYLES.glob('*.json')))} and drawn")
+    return style
+
+
+def reviewed(script, facts, film, clock, folder, log):
+    """The same two readers as for a drawn film, on photographs of the rendered world. Nothing is redone: a world film they do not like is kept and marked weak."""
+    view = dict(score=0, would_leave="nobody watched it", ending="", redo=[], false=[], shots=[])
+    try:
+        view = watch(script, film, clock, folder, log, world.frames(folder))
+        view["false"] = untrue(script, facts, film, clock, folder, log, world.frames(folder))
+    except Exception as e:  # the film is complete without a second opinion
+        if llm.down(e):
+            raise
+        log(f"the review stopped early: {type(e).__name__}: {e}")
+    rows = view.get("shots") or [{}] * len(clock)
+    return dict(shots=[dict(score=None, seen=": ".join(x for x in (str(r.get("shows") or ""), str(r.get("wrong") or "")) if x)) for r in rows], view=view)
 
 
 def produce(topic, folder):
@@ -199,6 +224,16 @@ def produce(topic, folder):
 
     recent = [h.get("world") for h in history() if h["status"] == "finished"][-2:]
     plan = step(folder / "plan.json", lambda: art.plan(script, topic, facts, recent, log, folder / "plan-draft.json"))
+
+    style = look(topic.get("style"))
+    if style.get("renderer") == "WorldFilm":  # one painted world filmed by the cutaway kit's camera, instead of drawings animated in a page
+        film = save(folder / "film.json", world.make(topic, script, facts, clock, plan, style, folder, step, log))
+        done = step(folder / "world-review.json", lambda: reviewed(script, facts, film, clock, folder, log))
+        result = package.build(folder, folder / "out", topic, script, facts, pages, clock, film, done, minutes=(time.time() - began) / 60, log=log)
+        for junk in ("watch", "truth"):
+            shutil.rmtree(folder / junk, ignore_errors=True)
+        log(f"{result['verdict'].upper()} in {(time.time() - began) / 60:.0f} min, ${llm.ledger.usd:.2f} at list price: {result['film']}")
+        return save(receipt, result)
 
     def build():
         (folder / "props").mkdir(exist_ok=True)
@@ -319,7 +354,7 @@ def hold():
     return next(m for m in range(0, 600, 5) if not dear(now + 60 * m) and not dear(now + 60 * (m + 45))), "the provider charges double now or soon"
 
 
-def make(films, hours, wish=None):
+def make(films, hours, wish=None, style=None):
     """Keep making films until there are enough of them, twice as many were tried, or the time is up."""
     finish = time.time() + hours * 3600  # counted from now, so a run that had to wait for another does not spill into the day
     lock = alone(patient=True)
@@ -328,6 +363,10 @@ def make(films, hours, wish=None):
     v, s = CFG["voice"], CFG["search"]
     needed = [stage.CHROME, v["python"], v["model"], v["whisper"], v["whisper_model"], s["python"], s["hermes"] + "/plugins/web/keyless_mcp.py"]
     missing = [p for p in needed if not Path(p).exists()] + [t for t in ("node", "ffmpeg", "ffprobe") if not shutil.which(t)]
+    style = style or CFG.get("style")
+    if look(style).get("renderer") == "WorldFilm":  # a new film would stop at its first picture, after an hour of paid work
+        missing += [str(p) for p in (world.KIT / "node_modules", *(world.TOOLS / t for t in ("build_layers.py", "episode_to_world.py", "check_world.py", "render_world.py"))) if not p.exists()]
+        missing += ["art.world_cmd in config.json (the world picture is painted by Krea2)"] * (not world.conf("world_cmd"))
     since = f"{datetime.now() - timedelta(hours=12):%Y-%m-%d %H:%M}"  # a night that was killed and started again is still one night
     if missing:  # waiting will not bring these back, unlike a network
         morning(since, f"Could not start. Missing on this Mac: {', '.join(missing)}.")
@@ -358,6 +397,8 @@ def make(films, hours, wish=None):
                     rest()
                     continue
             topic = topic or queue.pop(0)
+            if style and "slug" not in topic:  # a new film; one that was begun keeps the style it was begun in
+                topic["style"] = style
             slug = topic.setdefault("slug", f"{datetime.now():%Y%m%d-%H%M}-" + re.sub(r"[^a-z0-9]+", "-", topic["title"].lower()).strip("-")[:48].strip("-"))
             result = produce(topic, EPISODES / slug)
             remember(topic, slug, "finished" if result["verdict"] == "ready" else "weak", result["why"])
@@ -440,8 +481,10 @@ def main():
     m.add_argument("--films", type=int, default=2)
     m.add_argument("--hours", type=float, default=8)
     m.add_argument("--topic", help="make this one first instead of choosing")
+    m.add_argument("--style", help="the look of new films: a name in styles/ (cutaway-2.5d) or drawn; default config.json style, else drawn")
     r = sub.add_parser("resume", help="continue an interrupted film")
     r.add_argument("slug")
+    r.add_argument("--style", help="finish it in this style instead of the one it was begun in")
     sub.add_parser("status", help="what was made, dropped or left unfinished")
     sub.add_parser("check", help="ten seconds of self-checks, offline")
     a = p.parse_args()
@@ -457,11 +500,16 @@ def main():
             sys.exit(f"not now: {reason}. Try again in {wait} min, or leave it to ./sf make.")
         folder = EPISODES / a.slug
         topic = json.loads((folder / "topic.json").read_text())
+        if a.style:
+            look(a.style)
+            topic["style"] = a.style
         result = produce(topic, folder)
         if a.slug not in {h["slug"] for h in history() if h["status"] in ("finished", "weak")}:
             remember(topic, a.slug, "finished" if result["verdict"] == "ready" else "weak", result["why"])
         return print(json.dumps(result, ensure_ascii=False, indent=1))
-    sys.exit(make(a.films, a.hours, a.topic))
+    if a.style:
+        look(a.style)  # a typo is told now, not after the first film
+    sys.exit(make(a.films, a.hours, a.topic, a.style))
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ import subprocess
 import textwrap
 from pathlib import Path
 
-from . import film as stage, llm, voice
+from . import film as stage, llm, voice, world
 
 
 def measure(path):
@@ -89,7 +89,11 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
 
     w, page = words(folder, topic, script, facts, log)
     shot = clock[min(max(1, int(w["cover_shot"])), len(clock)) - 1]
-    files, _ = stage.shoot({**film, "captions": [], "title": w["cover"]}, [round(shot["start"] + shot["dur"] * 0.8, 2)], folder / "cover", png=True)
+    painted = film.get("renderer") == "WorldFilm"  # a cutaway world rendered by the kit, not a page of drawings
+    if painted:
+        files = world.cover(folder, film, w["cover"], round(shot["start"] + shot["dur"] * 0.8, 2), log)
+    else:
+        files, _ = stage.shoot({**film, "captions": [], "title": w["cover"]}, [round(shot["start"] + shot["dur"] * 0.8, 2)], folder / "cover", png=True)
     if files:
         files[0].replace(out / "cover.png")
     (out / "captions.srt").write_text(voice.srt(film["captions"]))
@@ -101,12 +105,12 @@ def build(folder, out, topic, script, facts, pages, clock, film, done, minutes, 
         stills.append(frames / f"{k:02d}.jpg")
     stage.sheet(stills, out / "contact-sheet.jpg", cols=10, width=200, labels=[f"{t:.0f}s" for t in times])
     description = (w["description"].strip() + "\n\nSources:\n" + "\n".join(f"- {p['title']} ({p['publisher']}): {p['url']}" for p in cited)
-                   + "\n\nAnimated with code. Narrated by a synthetic voice.")
+                   + ("\n\nIllustrated with an image model and animated with code. Narrated by a synthetic voice." if painted else "\n\nAnimated with code. Narrated by a synthetic voice."))
     view = done["view"]
     why = "; ".join(m["faults"] + [f"not true in shot {s['shot']}: {s['problem']}" for s in view.get("false", [])] + ([f"the viewer gave it {view['score']:.0f}/10: {view['would_leave']}" if view["score"] else view["would_leave"]] if view["score"] < llm.CFG["ready_at"] else []))
     verdict = "weak" if why else "ready"
     (out / "youtube.json").write_text(json.dumps(dict(status="waiting for your review, nothing has been uploaded", verdict=verdict, title=w["titles"][0], other_titles=w["titles"][1:],
-                                                      description=description, tags=w["tags"], synthetic_voice=True, category="Science & Technology"), ensure_ascii=False, indent=1))
+                                                      description=description, tags=w["tags"], synthetic_voice=True, **({"synthetic_images": True} if painted else {}), category="Science & Technology"), ensure_ascii=False, indent=1))
     by_id = {p["id"]: p for p in pages}
     (out / "sources.md").write_text(f"# {script['title']}\n\n" + "\n".join(
         f"**{i + 1}.** {s['say']}\n" + "".join(f"- {f['fact']}\n" + "".join(f"  - {by_id[q['source']]['publisher']}: \"{q['quote']}\" ({by_id[q['source']]['url']})\n" for q in f["support"])

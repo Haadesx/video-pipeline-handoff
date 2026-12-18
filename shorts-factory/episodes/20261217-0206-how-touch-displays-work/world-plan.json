@@ -1,0 +1,965 @@
+{
+ "_note": "World plan for episode_to_world.py: shot i = clock scene i. No durations, words or audio here; times are 'w:<word>' (spoken word in that shot, +/- offset) or shot-local seconds. Set px = world.png pixels (1152x2048). Anchor layer 'auto' = depth band at that pixel.",
+ "version": 1,
+ "title": "Why won't your phone read ski gloves?",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "set": {
+  "width": 1152,
+  "height": 2048,
+  "background": "#04060e",
+  "parallax": "worldfilm",
+  "layersJson": "world/touch/layers.json",
+  "depthRange": [
+   0.7,
+   0.8
+  ],
+  "plate": "../../experiments/world-pilot-touch/world.png",
+  "_plate": "opaque full image under the bands: their feathered seams composite to <100 % alpha and showed dark contour lines",
+  "_depthRange": "squeezed: full-spread depths tore the single-image bands at z > 1.5 (first debug render)",
+  "layers": [
+   {
+    "id": "L0",
+    "depth": 0.0123,
+    "src": "world/touch/layer_0.png"
+   },
+   {
+    "id": "L1",
+    "depth": 0.1802,
+    "src": "world/touch/layer_1.png"
+   },
+   {
+    "id": "L2",
+    "depth": 0.3582,
+    "src": "world/touch/layer_2.png"
+   },
+   {
+    "id": "L3",
+    "depth": 0.4599,
+    "src": "world/touch/layer_3.png"
+   },
+   {
+    "id": "L4",
+    "depth": 0.5786,
+    "src": "world/touch/layer_4.png"
+   },
+   {
+    "id": "L5",
+    "depth": 0.7727,
+    "src": "world/touch/layer_5.png"
+   }
+  ]
+ },
+ "anchors": {
+  "contact": {
+   "x": 530,
+   "y": 598,
+   "layer": "auto",
+   "_part": "fingertip on the cover glass, warm glow"
+  },
+  "pad": {
+   "x": 560,
+   "y": 548,
+   "layer": "auto",
+   "_part": "fingertip pad"
+  },
+  "skin": {
+   "x": 640,
+   "y": 470,
+   "layer": "auto",
+   "_part": "finger skin above the pad"
+  },
+  "glass": {
+   "x": 790,
+   "y": 690,
+   "layer": "auto",
+   "_part": "cover glass top surface"
+  },
+  "glassEdge": {
+   "x": 640,
+   "y": 975,
+   "layer": "auto",
+   "_part": "cover glass front edge"
+  },
+  "grid": {
+   "x": 760,
+   "y": 1110,
+   "layer": "auto",
+   "_part": "exposed electrode lattice"
+  },
+  "X": {
+   "x": 675,
+   "y": 1150,
+   "layer": "auto",
+   "_part": "one wire crossing"
+  },
+  "wire1a": {
+   "x": 610,
+   "y": 1020,
+   "layer": "auto"
+  },
+  "wire1b": {
+   "x": 690,
+   "y": 1180,
+   "layer": "auto"
+  },
+  "wire2a": {
+   "x": 760,
+   "y": 1000,
+   "layer": "auto"
+  },
+  "wire2b": {
+   "x": 815,
+   "y": 1110,
+   "layer": "auto"
+  },
+  "rowA": {
+   "x": 500,
+   "y": 1204,
+   "layer": "auto"
+  },
+  "rowB": {
+   "x": 980,
+   "y": 1055,
+   "layer": "auto"
+  },
+  "display": {
+   "x": 400,
+   "y": 1330,
+   "layer": "auto",
+   "_part": "lit display layer"
+  },
+  "lightA": {
+   "x": 470,
+   "y": 1390,
+   "layer": "auto"
+  },
+  "lightB": {
+   "x": 560,
+   "y": 1200,
+   "layer": "auto"
+  },
+  "lightC": {
+   "x": 640,
+   "y": 985,
+   "layer": "auto"
+  },
+  "lightD": {
+   "x": 720,
+   "y": 760,
+   "layer": "auto"
+  },
+  "flexA": {
+   "x": 905,
+   "y": 1300,
+   "layer": "auto"
+  },
+  "flexB": {
+   "x": 955,
+   "y": 1395,
+   "layer": "auto"
+  },
+  "chip": {
+   "x": 830,
+   "y": 1532,
+   "layer": "auto",
+   "_part": "square chip on the board"
+  },
+  "t2": {
+   "x": 790,
+   "y": 770,
+   "layer": "auto",
+   "_part": "second touch point on the glass"
+  }
+ },
+ "shots": [
+  {
+   "id": "s1-hook",
+   "transition": {
+    "type": "cut"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 640,
+      "cy": 740,
+      "z": 1.7,
+      "px": 30,
+      "py": 0
+     },
+     {
+      "t": "w:finger",
+      "cx": 580,
+      "cy": 660,
+      "z": 2.05,
+      "px": 0,
+      "ease": "sine"
+     },
+     {
+      "t": "end",
+      "cx": 545,
+      "cy": 610,
+      "z": 2.45,
+      "px": -25,
+      "py": 10,
+      "ease": "sine"
+     }
+    ],
+    "shake": 0.4
+   },
+   "callouts": [
+    {
+     "anchor": "glass",
+     "text": "COVER GLASS",
+     "at": "w:glass",
+     "side": "right",
+     "dx": -60,
+     "dy": -170
+    },
+    {
+     "anchor": "contact",
+     "text": "CHARGE",
+     "at": "w:electricity",
+     "side": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "anchor": "contact",
+     "at": "w:glass",
+     "radius": 90,
+     "color": "#7dfefc",
+     "pulse": 1.6
+    },
+    {
+     "type": "particles",
+     "anchor": "pad",
+     "at": "w:leaking",
+     "preset": "charge",
+     "rate": 18
+    },
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:electricity",
+     "rings": 2,
+     "period": 0.3,
+     "color": "#7dfefc"
+    }
+   ]
+  },
+  {
+   "id": "s2-grid",
+   "transition": {
+    "type": "move",
+    "dur": 0.7
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 620,
+      "cy": 860,
+      "z": 1.55
+     },
+     {
+      "t": "w:grid",
+      "cx": 660,
+      "cy": 1040,
+      "z": 1.75,
+      "ease": "standard"
+     },
+     {
+      "t": "end",
+      "cx": 690,
+      "cy": 1120,
+      "z": 2.05,
+      "px": -25,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "grid",
+     "text": "ELECTRODE GRID",
+     "at": "w:grid",
+     "side": "right"
+    },
+    {
+     "anchor": "X",
+     "text": "CROSSING",
+     "at": "w:crossing",
+     "side": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "wire1a",
+      "X",
+      "wire1b"
+     ],
+     "at": "w:hair-thin",
+     "dur": 0.7,
+     "color": "#7dfefc",
+     "width": 7
+    },
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "wire2a",
+      "wire2b"
+     ],
+     "at": "w:clear",
+     "dur": 0.6,
+     "color": "#7dfefc",
+     "width": 7
+    },
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "rowA",
+      "X",
+      "rowB"
+     ],
+     "at": "w:crossing",
+     "dur": 0.8,
+     "color": "#7dfefc",
+     "width": 7
+    },
+    {
+     "type": "pulse",
+     "anchor": "X",
+     "at": "w:again",
+     "rings": 2,
+     "period": 0.35,
+     "color": "#7dfefc"
+    }
+   ]
+  },
+  {
+   "id": "s3-clear",
+   "transition": {
+    "type": "move",
+    "dur": 0.6
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 560,
+      "cy": 1250,
+      "z": 1.5
+     },
+     {
+      "t": "end",
+      "cx": 620,
+      "cy": 1000,
+      "z": 1.5,
+      "py": -20,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "grid",
+     "text": "CLEAR SHEET",
+     "at": "w:clear",
+     "side": "right"
+    },
+    {
+     "anchor": "display",
+     "text": "DISPLAY",
+     "at": "w:picture",
+     "dx": 90,
+     "dy": -120
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "anchor": "display",
+     "at": "w:picture",
+     "radius": 150,
+     "color": "#ffb347",
+     "pulse": 0.8
+    },
+    {
+     "type": "flow",
+     "layer": "L5",
+     "path": [
+      "lightA",
+      "lightB",
+      "lightC",
+      "lightD"
+     ],
+     "at": "w:still",
+     "color": "#ffb347",
+     "count": 10,
+     "speed": 420
+    }
+   ]
+  },
+  {
+   "id": "s4-zoom",
+   "transition": {
+    "type": "move",
+    "dur": 0.6
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 700,
+      "cy": 1100,
+      "z": 1.6
+     },
+     {
+      "t": "w:cross+0.4",
+      "cx": 680,
+      "cy": 1150,
+      "z": 2.55,
+      "ease": "emphasized"
+     },
+     {
+      "t": "end",
+      "cx": 670,
+      "cy": 1140,
+      "z": 2.75,
+      "px": 15,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "X",
+     "text": "CROSSING",
+     "at": "w:cross",
+     "side": "left",
+     "out": "w:charge"
+    },
+    {
+     "anchor": "X",
+     "text": "TINY CHARGE",
+     "at": "w:charge",
+     "dx": 120,
+     "dy": -130
+    }
+   ],
+   "fx": [
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "wire1a",
+      "X",
+      "wire1b"
+     ],
+     "at": "w:wires",
+     "dur": 0.5,
+     "color": "#7dfefc",
+     "width": 5
+    },
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "rowA",
+      "X",
+      "rowB"
+     ],
+     "at": "w:cross",
+     "dur": 0.5,
+     "color": "#7dfefc",
+     "width": 5
+    },
+    {
+     "type": "glow",
+     "anchor": "X",
+     "at": "w:charge",
+     "radius": 55,
+     "color": "#7dfefc",
+     "pulse": 2.2
+    },
+    {
+     "type": "particles",
+     "anchor": "X",
+     "at": "w:waits",
+     "preset": "charge",
+     "rate": 8
+    }
+   ]
+  },
+  {
+   "id": "s5-press",
+   "transition": {
+    "type": "cut"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 580,
+      "cy": 660,
+      "z": 2.1
+     },
+     {
+      "t": "w:shifts+0.4",
+      "cx": 560,
+      "cy": 640,
+      "z": 2.3,
+      "ease": "sine"
+     },
+     {
+      "t": "w:chip-0.1",
+      "cx": 820,
+      "cy": 1440,
+      "z": 1.9,
+      "ease": "standard"
+     },
+     {
+      "t": "end",
+      "cx": 810,
+      "cy": 1490,
+      "z": 2.15,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "contact",
+     "text": "CHARGE SHIFTS",
+     "at": "w:shifts",
+     "side": "right",
+     "out": "w:shifts+0.8"
+    },
+    {
+     "anchor": "chip",
+     "text": "CHIP",
+     "at": "w:chip",
+     "side": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:press",
+     "rings": 3,
+     "period": 0.25,
+     "color": "#7dfefc"
+    },
+    {
+     "type": "glow",
+     "anchor": "contact",
+     "at": "w:stored",
+     "out": "w:A",
+     "radius": 100,
+     "color": "#7dfefc",
+     "pulse": 3
+    },
+    {
+     "type": "trace",
+     "layer": "L5",
+     "path": [
+      "contact",
+      "lightC",
+      "X",
+      "flexA",
+      "flexB",
+      "chip"
+     ],
+     "at": "w:shifts+0.3",
+     "dur": 1.0,
+     "color": "#7dfefc",
+     "width": 8
+    },
+    {
+     "type": "glow",
+     "anchor": "chip",
+     "at": "w:reads",
+     "radius": 90,
+     "color": "#7dfefc",
+     "pulse": 2
+    }
+   ]
+  },
+  {
+   "id": "s6-skin",
+   "transition": {
+    "type": "move",
+    "dur": 0.6
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 640,
+      "cy": 560,
+      "z": 2.3
+     },
+     {
+      "t": "w:too",
+      "cx": 600,
+      "cy": 560,
+      "z": 2.5,
+      "ease": "sine"
+     },
+     {
+      "t": "w:grid",
+      "cx": 600,
+      "cy": 790,
+      "z": 2.0,
+      "ease": "standard"
+     },
+     {
+      "t": "end",
+      "cx": 610,
+      "cy": 800,
+      "z": 2.1,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "skin",
+     "text": "YOUR SKIN",
+     "at": "w:skin",
+     "side": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "anchor": "pad",
+     "at": "w:skin",
+     "radius": 120,
+     "color": "#7dfefc",
+     "pulse": 1.4
+    },
+    {
+     "type": "particles",
+     "anchor": "skin",
+     "at": "w:electricity",
+     "out": "w:That's",
+     "preset": "charge",
+     "rate": 16
+    },
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:notice",
+     "rings": 3,
+     "period": 0.3,
+     "color": "#7dfefc"
+    }
+   ]
+  },
+  {
+   "id": "s7-scan",
+   "transition": {
+    "type": "cut"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 810,
+      "cy": 1480,
+      "z": 2.05
+     },
+     {
+      "t": "w:times",
+      "cx": 700,
+      "cy": 1130,
+      "z": 1.7,
+      "ease": "standard"
+     },
+     {
+      "t": "w:finds",
+      "cx": 650,
+      "cy": 930,
+      "z": 1.6,
+      "ease": "sine"
+     },
+     {
+      "t": "end",
+      "cx": 580,
+      "cy": 700,
+      "z": 1.9,
+      "ease": "standard"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "grid",
+     "text": "SCANNING",
+     "at": "w:scans",
+     "side": "right",
+     "out": "w:finds"
+    },
+    {
+     "anchor": "contact",
+     "text": "TOUCH FOUND",
+     "at": "w:touch",
+     "side": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "anchor": "chip",
+     "at": 0.1,
+     "out": "w:many",
+     "radius": 80,
+     "color": "#7dfefc",
+     "pulse": 4
+    },
+    {
+     "type": "flow",
+     "layer": "L5",
+     "path": [
+      "wire1a",
+      "wire1b"
+     ],
+     "at": "w:scans",
+     "out": "w:finds",
+     "color": "#7dfefc",
+     "count": 5,
+     "speed": 600
+    },
+    {
+     "type": "flow",
+     "layer": "L5",
+     "path": [
+      "rowA",
+      "rowB"
+     ],
+     "at": "w:grid",
+     "out": "w:finds",
+     "color": "#7dfefc",
+     "count": 8,
+     "speed": 900
+    },
+    {
+     "type": "flow",
+     "layer": "L5",
+     "path": [
+      "wire2a",
+      "wire2b"
+     ],
+     "at": "w:times",
+     "out": "w:finds",
+     "color": "#7dfefc",
+     "count": 4,
+     "speed": 600
+    },
+    {
+     "type": "glow",
+     "anchor": "contact",
+     "at": "w:finds",
+     "radius": 110,
+     "color": "#7dfefc",
+     "pulse": 2
+    },
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:touch",
+     "rings": 2,
+     "period": 0.3,
+     "color": "#ffd84d"
+    }
+   ],
+   "_transition": "was a whip; the whip blur plus a fast chip-to-grid move left ~0.5 s of smeared frames"
+  },
+  {
+   "id": "s8-two",
+   "transition": {
+    "type": "move",
+    "dur": 0.6
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 620,
+      "cy": 640,
+      "z": 1.6,
+      "px": 30
+     },
+     {
+      "t": "w:glow",
+      "cx": 680,
+      "cy": 720,
+      "z": 1.85,
+      "px": 0,
+      "ease": "sine"
+     },
+     {
+      "t": "end",
+      "cx": 720,
+      "cy": 770,
+      "z": 2.15,
+      "px": -35,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "contact",
+     "text": "TOUCH 1",
+     "at": "w:points",
+     "side": "left"
+    },
+    {
+     "anchor": "t2",
+     "text": "TOUCH 2",
+     "at": "w:points+0.25",
+     "side": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:land",
+     "rings": 2,
+     "period": 0.3,
+     "color": "#7dfefc"
+    },
+    {
+     "type": "pulse",
+     "anchor": "t2",
+     "at": "w:land+0.1",
+     "rings": 2,
+     "period": 0.3,
+     "color": "#7dfefc"
+    },
+    {
+     "type": "glow",
+     "anchor": "contact",
+     "at": "w:glow",
+     "radius": 100,
+     "color": "#7dfefc",
+     "pulse": 1.5
+    },
+    {
+     "type": "glow",
+     "anchor": "t2",
+     "at": "w:glow+0.1",
+     "radius": 100,
+     "color": "#7dfefc",
+     "pulse": 1.5
+    },
+    {
+     "type": "particles",
+     "anchor": "t2",
+     "at": "w:knows",
+     "preset": "charge",
+     "rate": 10
+    }
+   ]
+  },
+  {
+   "id": "s9-glove",
+   "transition": {
+    "type": "cut"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "cx": 576,
+      "cy": 1000,
+      "z": 1.05
+     },
+     {
+      "t": "w:gloves",
+      "cx": 590,
+      "cy": 900,
+      "z": 1.25,
+      "ease": "sine"
+     },
+     {
+      "t": "w:glove",
+      "cx": 570,
+      "cy": 680,
+      "z": 2.0,
+      "ease": "emphasized"
+     },
+     {
+      "t": "end",
+      "cx": 600,
+      "cy": 820,
+      "z": 1.8,
+      "ease": "sine"
+     }
+    ]
+   },
+   "callouts": [
+    {
+     "anchor": "contact",
+     "text": "CHARGE BLOCKED",
+     "at": "w:keeps",
+     "side": "right"
+    },
+    {
+     "anchor": "grid",
+     "text": "GRID",
+     "at": "w:grid-0.2",
+     "side": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "glow",
+     "anchor": "contact",
+     "at": "w:glove",
+     "radius": 110,
+     "color": "#8a8f99",
+     "pulse": 0.6
+    },
+    {
+     "type": "pulse",
+     "anchor": "contact",
+     "at": "w:off",
+     "rings": 1,
+     "period": 0.3,
+     "color": "#8a8f99"
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "size": 88,
+  "maxWords": 3,
+  "maxChars": 16,
+  "emphasis": [
+   "ELECTRICITY",
+   "CHARGE",
+   "CHIP",
+   "GLOVES",
+   "GLOVE",
+   "SKIN"
+  ]
+ },
+ "audio": {
+  "sfxGainDb": -8,
+  "autoSfx": true
+ }
+}
