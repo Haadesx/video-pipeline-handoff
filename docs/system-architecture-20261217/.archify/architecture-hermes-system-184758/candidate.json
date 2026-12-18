@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Hermes \u2014 system overview (2026-12-17)",
+  "locale": "en",
+  "output": "hermes-system.html"
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "desktop",
+   "type": "frontend",
+   "label": "Hermes Desktop",
+   "sublabel": "chat + preview panes",
+   "drilldowns": [
+    {
+     "href": "turn-flow.html",
+     "label": "One turn, step by step",
+     "diagram_type": "workflow"
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "backend",
+   "label": "Hermes gateway",
+   "sublabel": "pid 73540 \u00b7 :8642 / :9120",
+   "drilldowns": [
+    {
+     "href": "turn-flow.html",
+     "label": "Turn workflow",
+     "diagram_type": "workflow"
+    },
+    {
+     "href": "memory-stack.html",
+     "label": "Memory & retrieval",
+     "diagram_type": "dataflow"
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "type": "frontend",
+   "label": "Dashboard",
+   "sublabel": "tailnet :9119"
+  },
+  {
+   "id": "sessions",
+   "type": "database",
+   "label": "Sessions & ledgers",
+   "sublabel": "transcripts \u00b7 actions.jsonl"
+  },
+  {
+   "id": "skills",
+   "type": "backend",
+   "label": "Skills library",
+   "sublabel": "894 SKILL.md \u00b7 gate top-3"
+  },
+  {
+   "id": "plugins",
+   "type": "backend",
+   "label": "Plugins",
+   "sublabel": "20 enabled"
+  },
+  {
+   "id": "mcp",
+   "type": "backend",
+   "label": "MCP servers",
+   "sublabel": "7 servers"
+  },
+  {
+   "id": "memory",
+   "type": "database",
+   "label": "Memory stack",
+   "sublabel": "hot + Hindsight + KB",
+   "drilldowns": [
+    {
+     "href": "memory-stack.html",
+     "label": "Memory & retrieval",
+     "diagram_type": "dataflow"
+    }
+   ]
+  },
+  {
+   "id": "cron",
+   "type": "backend",
+   "label": "Cron scheduler",
+   "sublabel": "63 enabled / 164 jobs",
+   "drilldowns": [
+    {
+     "href": "cron-automation.html",
+     "label": "Scheduled automation",
+     "diagram_type": "workflow"
+    }
+   ]
+  },
+  {
+   "id": "launchd",
+   "type": "backend",
+   "label": "launchd agents",
+   "sublabel": "18 ai.hermes.* entries"
+  },
+  {
+   "id": "providers",
+   "type": "cloud",
+   "label": "Cloud LLMs",
+   "sublabel": "OpenCode Go \u00b7 OpenRouter \u00b7 DeepSeek"
+  },
+  {
+   "id": "rig",
+   "type": "cloud",
+   "label": "ai-rig GPU plane",
+   "sublabel": "router :11500 \u00b7 Qwen4 35B",
+   "drilldowns": [
+    {
+     "href": "rig-plane.html",
+     "label": "ai-rig internals",
+     "diagram_type": "architecture"
+    }
+   ]
+  },
+  {
+   "id": "delegation",
+   "type": "backend",
+   "label": "Subagents & kanban",
+   "sublabel": "delegate_task \u00b7 10 slots"
+  },
+  {
+   "id": "aux",
+   "type": "database",
+   "label": "Auxilary drive",
+   "sublabel": "/Volumes/Auxilary \u00b7 820 GiB used",
+   "drilldowns": [
+    {
+     "href": "projects-tree.html",
+     "label": "Project workspaces"
+    }
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "type": "messagebus",
+   "label": "WhatsApp bridge",
+   "sublabel": "node :3000 \u00b7 delivery"
+  },
+  {
+   "id": "consult",
+   "type": "external",
+   "label": "ChatGPT bridge",
+   "sublabel": "browser consult"
+  }
+ ],
+ "connections": [
+  {
+   "id": "c-desktop-gateway",
+   "from": "desktop",
+   "to": "gateway",
+   "label": "chat turn"
+  },
+  {
+   "id": "c-dashboard-gateway",
+   "from": "dashboard",
+   "to": "gateway",
+   "label": "state read"
+  },
+  {
+   "id": "c-gateway-sessions",
+   "from": "gateway",
+   "to": "sessions",
+   "label": "store transcript"
+  },
+  {
+   "id": "c-gateway-skills",
+   "from": "gateway",
+   "to": "skills",
+   "label": "skill gate"
+  },
+  {
+   "id": "c-gateway-plugins",
+   "from": "gateway",
+   "to": "plugins",
+   "label": "hooks"
+  },
+  {
+   "id": "c-gateway-mcp",
+   "from": "gateway",
+   "to": "mcp",
+   "label": "tool calls"
+  },
+  {
+   "id": "c-gateway-memory",
+   "from": "gateway",
+   "to": "memory",
+   "label": "context in/out"
+  },
+  {
+   "id": "c-gateway-providers",
+   "from": "gateway",
+   "to": "providers",
+   "label": "chat completions"
+  },
+  {
+   "id": "c-gateway-rig",
+   "from": "gateway",
+   "to": "rig",
+   "label": "local models"
+  },
+  {
+   "id": "c-gateway-delegation",
+   "from": "gateway",
+   "to": "delegation",
+   "label": "delegate_task"
+  },
+  {
+   "id": "c-gateway-aux",
+   "from": "gateway",
+   "to": "aux",
+   "label": "project files"
+  },
+  {
+   "id": "c-gateway-whatsapp",
+   "from": "gateway",
+   "to": "whatsapp",
+   "label": "deliver"
+  },
+  {
+   "id": "c-whatsapp-gateway",
+   "from": "whatsapp",
+   "to": "gateway",
+   "label": "inbound msgs"
+  },
+  {
+   "id": "c-gateway-consult",
+   "from": "gateway",
+   "to": "consult",
+   "label": "consult (MCP)"
+  },
+  {
+   "id": "c-cron-gateway",
+   "from": "cron",
+   "to": "gateway",
+   "label": "agent jobs"
+  },
+  {
+   "id": "c-cron-aux",
+   "from": "cron",
+   "to": "aux",
+   "label": "local reports"
+  },
+  {
+   "id": "c-launchd-gateway",
+   "from": "launchd",
+   "to": "gateway",
+   "label": "start \u00b7 keepalive"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Measured 2026-12-17 18:39 EST",
+   "items": [
+    "MacBook (M2 Max, 32 GB) = sole control plane; macOS 27.3",
+    "~/.hermes = 90.4 GB \u00b7 894 SKILL.md \u00b7 158 skill dirs",
+    "cron: 164 jobs, 63 enabled (53 no_agent) \u00b7 launchd: 18 hermes entries",
+    "7 MCP servers \u00b7 20 plugins enabled \u00b7 7 providers \u00b7 11 profiles"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Two machines, one tailnet",
+   "items": [
+    "Mac gateway :8642 and :9120; dashboard :9119 on tailnet IP",
+    "ai-rig RTX 5090 (32.6 GB): router :11500, qwen4-basalt :8096, bridge :4000",
+    "tailnet: vareshs-mbp-3, ai-rig, iphone182, varesh-desktop (offline 1d), vareshs-macbook-pro (offline 97d)"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Storage split",
+   "items": [
+    "/Volumes/Auxilary: 1.9 TiB volume, 820 GiB used; 320 entries under Hermes/",
+    "Biggest: hermes_trading_project 18.2 GB \u00b7 shorts-factory 8.2 GB \u00b7 research 4.7 GB \u00b7 layercairn 3.1 GB",
+    "Main disk /: 926 GiB (13 GiB used on the system volume)"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "State at capture",
+   "items": [
+    "qwen4-basalt.service active (GPU 24.1 GB used); ComfyUI baseline service inactive",
+    "Cron delivery: 55 local, 4 whatsapp, 2 bot-chat",
+    "Conversational entry is the desktop app; cron and launchd are the always-on paths"
+   ]
+  }
+ ]
+}

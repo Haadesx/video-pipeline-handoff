@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1fdd2846-c9cb-46a1-a800-08e64611ebcb",
+  "status": "failed",
+  "command": "deliver",
+  "stage": "render",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700c/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/turn-flow.html",
+  "artifact": {
+    "sha256": "74427cc6f81f6ad46e113f3a311e78ddb42b89da74aed69482667525a873c2f9",
+    "bytes": 951888
+  },
+  "error": "Workflow edge \"e13\" cannot satisfy route preset \"return-left\": candidate violates perpendicular endpoint-side direction."
+}

@@ -1,0 +1,144 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "meta": {
+  "title": "Storage layout \u2014 ~/.hermes and /Volumes/Auxilary/Hermes",
+  "locale": "en",
+  "output": "projects-tree.html"
+ },
+ "layout": {
+  "direction": "down"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "Hermes storage",
+   "sublabel": "system drive + Auxilary drive"
+  },
+  {
+   "id": "hhome",
+   "label": "~/.hermes",
+   "sublabel": "90.4 GB",
+   "parent": "root"
+  },
+  {
+   "id": "auxh",
+   "label": "/Volumes/Auxilary/Hermes",
+   "sublabel": "320 entries",
+   "parent": "root"
+  },
+  {
+   "id": "agent",
+   "label": "hermes-agent",
+   "sublabel": "7.7 GB \u00b7 code + venv",
+   "parent": "hhome"
+  },
+  {
+   "id": "installs",
+   "label": "installs",
+   "sublabel": "14.4 GB \u00b7 PM environments",
+   "parent": "hhome"
+  },
+  {
+   "id": "profiles",
+   "label": "profiles",
+   "sublabel": "22.4 GB \u00b7 11 profiles",
+   "parent": "hhome"
+  },
+  {
+   "id": "skills",
+   "label": "skills",
+   "sublabel": "12.6 GB \u00b7 894 SKILL.md",
+   "parent": "hhome"
+  },
+  {
+   "id": "cache",
+   "label": "cache",
+   "sublabel": "5.1 GB",
+   "parent": "hhome"
+  },
+  {
+   "id": "xbrl",
+   "label": "xbrl_cache",
+   "sublabel": "5.1 GB",
+   "parent": "hhome"
+  },
+  {
+   "id": "checkpoints",
+   "label": "checkpoints",
+   "sublabel": "3.6 GB",
+   "parent": "hhome"
+  },
+  {
+   "id": "tools",
+   "label": "tools",
+   "sublabel": "2.6 GB",
+   "parent": "hhome"
+  },
+  {
+   "id": "venvs",
+   "label": "venvs",
+   "sublabel": "1.4 GB",
+   "parent": "hhome"
+  },
+  {
+   "id": "trading",
+   "label": "hermes_trading_project",
+   "sublabel": "18.2 GB \u00b7 paper trading",
+   "parent": "auxh"
+  },
+  {
+   "id": "shorts",
+   "label": "shorts-factory",
+   "sublabel": "8.2 GB \u00b7 YouTube pipeline",
+   "parent": "auxh"
+  },
+  {
+   "id": "research",
+   "label": "research",
+   "sublabel": "4.7 GB",
+   "parent": "auxh"
+  },
+  {
+   "id": "layercairn",
+   "label": "layercairn-20261201",
+   "sublabel": "3.1 GB \u00b7 private IP",
+   "parent": "auxh"
+  },
+  {
+   "id": "projects",
+   "label": "projects",
+   "sublabel": "1.5 GB",
+   "parent": "auxh"
+  },
+  {
+   "id": "skydive",
+   "label": "skydive-harnesses-20261216",
+   "sublabel": "1.1 GB",
+   "parent": "auxh"
+  },
+  {
+   "id": "jobhunt",
+   "label": "job-hunt",
+   "sublabel": "0.41 GB",
+   "parent": "auxh"
+  },
+  {
+   "id": "sysmap",
+   "label": "system-architecture-20261217",
+   "sublabel": "this map",
+   "parent": "auxh"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Measured 2026-12-17",
+   "items": [
+    "~/.hermes 90.4 GB; /Volumes/Auxilary/Hermes top-8 projects shown by size",
+    "Auxilary volume 1.9 TiB: 820 GiB used, 1.1 TiB available",
+    "Main disk /: 926 GiB (system volume shows 13 GiB used)"
+   ]
+  }
+ ]
+}

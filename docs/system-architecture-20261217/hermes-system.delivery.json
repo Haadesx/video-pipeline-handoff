@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3d09f778-d876-4f45-b589-a63811326b11",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/architecture-hermes-system-184758/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/hermes-system.html",
+  "specification": {
+    "sha256": "99aa6dc45b0cb853900e13be04403a58bb63176760d995a600bff726d4b11faf",
+    "bytes": 6349
+  },
+  "artifact": {
+    "sha256": "15118b7da9bd4d52f6ec8f1736920eae87b6461550eb7102c291be0d4ea92d4a",
+    "bytes": 969557
+  }
+}

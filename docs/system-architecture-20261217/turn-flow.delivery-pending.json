@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "1fdd2846-c9cb-46a1-a800-08e64611ebcb",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700c/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/turn-flow.html"
+}

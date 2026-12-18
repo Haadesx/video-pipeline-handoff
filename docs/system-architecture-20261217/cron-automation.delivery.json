@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "41787937-f1b6-4f41-b9e3-3199b62e5405",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-cron-automation-185042/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/cron-automation.html",
+  "specification": {
+    "sha256": "d9d365c687dfc52dbcb22adaea77887c39754e4daa24f8ac564eef0032f2c1ab",
+    "bytes": 3044
+  },
+  "artifact": {
+    "sha256": "dbab15a5761c95d89f1e6f059b1fe58cb18e8a98f559bfcac62bfc074b9e194c",
+    "bytes": 938736
+  }
+}

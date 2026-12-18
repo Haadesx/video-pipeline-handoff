@@ -1,0 +1,211 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "Memory & retrieval \u2014 how context is stored and reloaded",
+  "locale": "en",
+  "output": "memory-stack.html",
+  "parentHref": "hermes-system.html"
+ },
+ "stages": [
+  {
+   "label": "Conversation"
+  },
+  {
+   "label": "Write path"
+  },
+  {
+   "label": "Stores"
+  },
+  {
+   "label": "Retrieval"
+  },
+  {
+   "label": "Next turn"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "turn",
+   "type": "frontend",
+   "label": "Turn transcript",
+   "sublabel": "gateway \u00b7 sessions",
+   "stage": 0,
+   "row": 1
+  },
+  {
+   "id": "retain",
+   "type": "backend",
+   "label": "Hindsight retain",
+   "sublabel": "facts + entities",
+   "stage": 1,
+   "row": 0
+  },
+  {
+   "id": "kbsync",
+   "type": "backend",
+   "label": "KB sync",
+   "sublabel": "files \u2192 chunks",
+   "stage": 1,
+   "row": 1
+  },
+  {
+   "id": "memtool",
+   "type": "backend",
+   "label": "memory tool",
+   "sublabel": "curated writes",
+   "stage": 1,
+   "row": 2
+  },
+  {
+   "id": "hot",
+   "type": "database",
+   "label": "Hot memory",
+   "sublabel": "MEMORY.md + USER.md",
+   "stage": 2,
+   "row": 0
+  },
+  {
+   "id": "hbank",
+   "type": "database",
+   "label": "Hindsight bank",
+   "sublabel": "Postgres :5433 \u00b7 hermes-default",
+   "stage": 2,
+   "row": 1
+  },
+  {
+   "id": "kb",
+   "type": "database",
+   "label": "KB vectors",
+   "sublabel": "7667 files \u00b7 6511 vectors",
+   "stage": 2,
+   "row": 2
+  },
+  {
+   "id": "holo",
+   "type": "database",
+   "label": "Fact store",
+   "sublabel": "memory_store.db \u00b7 299 facts",
+   "stage": 2,
+   "row": 3
+  },
+  {
+   "id": "brain",
+   "type": "database",
+   "label": "Brain graph",
+   "sublabel": "55 entities \u00b7 20,951 relations",
+   "stage": 2,
+   "row": 4
+  },
+  {
+   "id": "recall",
+   "type": "backend",
+   "label": "Recall",
+   "sublabel": "recall \u00b7 kb_search \u00b7 session_search",
+   "stage": 3,
+   "row": 1
+  },
+  {
+   "id": "prompt",
+   "type": "frontend",
+   "label": "Prompt context",
+   "sublabel": "injected every turn",
+   "stage": 4,
+   "row": 1
+  }
+ ],
+ "flows": [
+  {
+   "from": "turn",
+   "to": "retain",
+   "label": "episode",
+   "variant": "emphasis"
+  },
+  {
+   "from": "turn",
+   "to": "kbsync",
+   "label": "files changed"
+  },
+  {
+   "from": "turn",
+   "to": "memtool",
+   "label": "explicit save"
+  },
+  {
+   "from": "retain",
+   "to": "hbank",
+   "label": "retain"
+  },
+  {
+   "from": "kbsync",
+   "to": "kb",
+   "label": "embed"
+  },
+  {
+   "from": "memtool",
+   "to": "hot",
+   "label": "curate"
+  },
+  {
+   "from": "hbank",
+   "to": "recall",
+   "label": "semantic search"
+  },
+  {
+   "from": "kb",
+   "to": "recall",
+   "label": "kb_search"
+  },
+  {
+   "from": "holo",
+   "to": "recall",
+   "label": "fact lookup"
+  },
+  {
+   "from": "brain",
+   "to": "recall",
+   "label": "entity links"
+  },
+  {
+   "from": "recall",
+   "to": "prompt",
+   "label": "top hits",
+   "variant": "emphasis"
+  },
+  {
+   "from": "hot",
+   "to": "prompt",
+   "label": "always loaded",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Measured 2026-12-17",
+   "items": [
+    "Hot files: MEMORY.md 14,849 / 14,900 chars; USER.md 9,749 / 10,000 chars",
+    "KB index: 7,667 files, 6,511 vectors (sqlite-vec, 45.6 MB)",
+    "Fact store: 299 facts; Brain: 55 entities, 20,951 relation lines"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Which memory answers which question",
+   "items": [
+    "memories / preferences: memory tool \u2192 MEMORY.md, USER.md (always in prompt)",
+    "cross-session observations: hindsight_recall / hindsight_reflect (Postgres :5433, API :8888)",
+    "documents: kb_search \u2192 kb_read (knowledge_idx.db, MCP knowledge-base)",
+    "session detail: session_search (SQLite transcripts)"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Background writers",
+   "items": [
+    "launchd ai.hermes.kb.reindex every :00/:30; cron hindsight-* jobs prune and summarize",
+    "cron memory-prefill-generator writes the prefill file read at session start"
+   ]
+  }
+ ]
+}

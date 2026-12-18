@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700a/candidate.json",
+    "sha256": "891052d3829ea70a7d2b0731febd475969ed203e047e2676ecb4a52b2cd0947b",
+    "bytes": 4844
+  },
+  "artifact": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/turn-flow.html",
+    "sha256": "3a2b3af164ca5fde0c21fdf5573cbea3a04fa903ed9be9439b940d0178c86efe",
+    "bytes": 951882
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700a/review-2/turn-flow.finalize.json",
+    "summaryReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700a/review-2/turn-flow.finalize-summary.json",
+    "browserCheckReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-turn-flow-185700a/review-2/turn-flow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-17T23:48:13.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9039,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

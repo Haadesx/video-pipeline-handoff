@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "94bf386e-d9ad-4bcd-b582-c6a7185f5269",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/dataflow-memory-stack-185042/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/memory-stack.html",
+  "specification": {
+    "sha256": "2f4214e570f944aa5469eac31355c604fa1d6c994fba25ae9b397cc5d4d9a566",
+    "bytes": 4021
+  },
+  "artifact": {
+    "sha256": "2fdf5741257cc5f890088a315f025d43a4fdf8820eb65bec13a57e1ca3e20d52",
+    "bytes": 943011
+  }
+}

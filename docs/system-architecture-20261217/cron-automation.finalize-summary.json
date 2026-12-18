@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/workflow-cron-automation-185042/candidate.json",
+    "sha256": "d9d365c687dfc52dbcb22adaea77887c39754e4daa24f8ac564eef0032f2c1ab",
+    "bytes": 3044
+  },
+  "artifact": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/cron-automation.html",
+    "sha256": "dbab15a5761c95d89f1e6f059b1fe58cb18e8a98f559bfcac62bfc074b9e194c",
+    "bytes": 938736
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/cron-automation.finalize.json",
+    "summaryReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/cron-automation.finalize-summary.json",
+    "browserCheckReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/cron-automation.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-17T23:48:13.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3737,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

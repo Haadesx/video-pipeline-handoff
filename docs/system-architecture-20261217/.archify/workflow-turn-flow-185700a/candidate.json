@@ -1,0 +1,273 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "One Hermes turn \u2014 message to reply",
+  "locale": "en",
+  "output": "turn-flow.html",
+  "parentHref": "hermes-system.html"
+ },
+ "lanes": [
+  {
+   "id": "chan",
+   "label": "Channel"
+  },
+  {
+   "id": "gw",
+   "label": "Hermes gateway"
+  },
+  {
+   "id": "ctx",
+   "label": "Stores & providers"
+  }
+ ],
+ "phases": [
+  {
+   "id": "in",
+   "label": "Receive",
+   "fromCol": 0,
+   "toCol": 0
+  },
+  {
+   "id": "asm",
+   "label": "Assemble",
+   "fromCol": 1,
+   "toCol": 2
+  },
+  {
+   "id": "act",
+   "label": "Think + act",
+   "fromCol": 3,
+   "toCol": 4
+  },
+  {
+   "id": "fin",
+   "label": "Deliver",
+   "fromCol": 5,
+   "toCol": 5
+  }
+ ],
+ "mainPath": [
+  "inbox",
+  "ingress",
+  "skilgate",
+  "ctxpack",
+  "modelcall",
+  "persist",
+  "reply"
+ ],
+ "nodes": [
+  {
+   "id": "inbox",
+   "lane": "chan",
+   "col": 0,
+   "type": "messagebus",
+   "label": "Inbound message",
+   "sublabel": "desktop \u00b7 WhatsApp \u00b7 cron"
+  },
+  {
+   "id": "reply",
+   "lane": "chan",
+   "col": 5,
+   "type": "messagebus",
+   "label": "Reply / push",
+   "sublabel": "chat \u00b7 WhatsApp"
+  },
+  {
+   "id": "ingress",
+   "lane": "gw",
+   "col": 0,
+   "type": "backend",
+   "label": "Gateway ingress",
+   "sublabel": "session key \u00b7 profile"
+  },
+  {
+   "id": "skilgate",
+   "lane": "gw",
+   "col": 1,
+   "type": "backend",
+   "label": "Skill gate",
+   "sublabel": "search \u2192 top 3 skills"
+  },
+  {
+   "id": "ctxpack",
+   "lane": "gw",
+   "col": 2,
+   "type": "backend",
+   "label": "Context assembly",
+   "sublabel": "memory \u00b7 session \u00b7 tools"
+  },
+  {
+   "id": "modelcall",
+   "lane": "gw",
+   "col": 3,
+   "type": "cloud",
+   "label": "Model call",
+   "sublabel": "provider \u00b7 streaming"
+  },
+  {
+   "id": "tools",
+   "lane": "gw",
+   "col": 4,
+   "type": "backend",
+   "label": "Tool loop",
+   "sublabel": "terminal \u00b7 browser \u00b7 MCP"
+  },
+  {
+   "id": "persist",
+   "lane": "gw",
+   "col": 5,
+   "type": "database",
+   "label": "Persist turn",
+   "sublabel": "transcript \u00b7 ledger"
+  },
+  {
+   "id": "sessdb",
+   "lane": "ctx",
+   "col": 0,
+   "type": "database",
+   "label": "Session store",
+   "sublabel": "SQLite \u00b7 transcripts"
+  },
+  {
+   "id": "skills",
+   "lane": "ctx",
+   "col": 1,
+   "type": "backend",
+   "label": "Skills + plugins",
+   "sublabel": "894 skills \u00b7 20 plugins"
+  },
+  {
+   "id": "memset",
+   "lane": "ctx",
+   "col": 2,
+   "type": "database",
+   "label": "Memory stack",
+   "sublabel": "hot + Hindsight + KB"
+  },
+  {
+   "id": "providers",
+   "lane": "ctx",
+   "col": 3,
+   "type": "cloud",
+   "label": "Providers",
+   "sublabel": "OpenCode Go \u00b7 OpenRouter"
+  },
+  {
+   "id": "mcpsrv",
+   "lane": "ctx",
+   "col": 4,
+   "type": "backend",
+   "label": "MCP servers",
+   "sublabel": "alpaca \u00b7 KB \u00b7 graphify"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "inbox",
+   "to": "ingress",
+   "label": "message",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "ingress",
+   "to": "skilgate",
+   "label": "classify task",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "skilgate",
+   "to": "ctxpack",
+   "label": "load skills",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "ctxpack",
+   "to": "modelcall",
+   "label": "prompt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "modelcall",
+   "to": "persist",
+   "label": "final text",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "persist",
+   "to": "reply",
+   "label": "deliver",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "modelcall",
+   "to": "tools",
+   "label": "tool_use",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "ingress",
+   "to": "sessdb",
+   "label": "load session"
+  },
+  {
+   "id": "e9",
+   "from": "skilgate",
+   "to": "skills",
+   "label": "top 3"
+  },
+  {
+   "id": "e10",
+   "from": "ctxpack",
+   "to": "memset",
+   "label": "retrieve"
+  },
+  {
+   "id": "e11",
+   "from": "modelcall",
+   "to": "providers",
+   "label": "chat completions"
+  },
+  {
+   "id": "e12",
+   "from": "tools",
+   "to": "mcpsrv",
+   "label": "MCP calls"
+  },
+  {
+   "id": "e13",
+   "from": "tools",
+   "to": "modelcall",
+   "label": "tool_result",
+   "variant": "dashed",
+   "role": "return"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "What the gate does",
+   "items": [
+    "Every user message runs skill_search.py first; top 3 skills load before the reply",
+    "11 profiles swap skills/plugins/cron/memories per session",
+    "Context = hot memory + session + skill text + tool schemas"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Tool loop",
+   "items": [
+    "Tools run inside the gateway process (terminal, files, browser, MCP, delegate)",
+    "delegate_task fans out to 10 children, depth 2; model_map picks the worker model"
+   ]
+  }
+ ]
+}

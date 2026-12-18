@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f3cc5849-65c8-4d17-9d54-e52dab7cad86",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/architecture-rig-plane-185042/candidate.json",
+  "output": "/Volumes/Auxilary/Hermes/system-architecture-20261217/rig-plane.html",
+  "specification": {
+    "sha256": "815fa38ceec5dd5a42d16a41b2b50897a626958e21ea5538cde6e04c4ec679b6",
+    "bytes": 3020
+  },
+  "artifact": {
+    "sha256": "7a619fabb335b663cea24b28ec5a704c8b7a0d9cb42be3c87cf26ef51e5162e1",
+    "bytes": 944345
+  }
+}

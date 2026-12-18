@@ -1,0 +1,166 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Scheduled automation \u2014 cron jobs to delivery",
+  "locale": "en",
+  "output": "cron-automation.html",
+  "parentHref": "hermes-system.html"
+ },
+ "lanes": [
+  {
+   "id": "sched",
+   "label": "Scheduler"
+  },
+  {
+   "id": "run",
+   "label": "Execution"
+  },
+  {
+   "id": "land",
+   "label": "Outputs"
+  }
+ ],
+ "phases": [
+  {
+   "id": "tick",
+   "label": "Tick",
+   "fromCol": 0,
+   "toCol": 0
+  },
+  {
+   "id": "run",
+   "label": "Run job",
+   "fromCol": 1,
+   "toCol": 2
+  },
+  {
+   "id": "land",
+   "label": "Land + deliver",
+   "fromCol": 3,
+   "toCol": 5
+  }
+ ],
+ "mainPath": [
+  "cron",
+  "noagent",
+  "state",
+  "deliver"
+ ],
+ "nodes": [
+  {
+   "id": "cron",
+   "lane": "sched",
+   "col": 0,
+   "type": "backend",
+   "label": "Cron scheduler",
+   "sublabel": "63 enabled / 164 jobs"
+  },
+  {
+   "id": "noagent",
+   "lane": "run",
+   "col": 1,
+   "type": "backend",
+   "label": "no_agent scripts",
+   "sublabel": "53 enabled"
+  },
+  {
+   "id": "agentjob",
+   "lane": "run",
+   "col": 2,
+   "type": "cloud",
+   "label": "Agent jobs",
+   "sublabel": "10 enabled"
+  },
+  {
+   "id": "state",
+   "lane": "land",
+   "col": 3,
+   "type": "database",
+   "label": "State + reports",
+   "sublabel": "~/.hermes/state"
+  },
+  {
+   "id": "guardian",
+   "lane": "land",
+   "col": 4,
+   "type": "security",
+   "label": "Guardian report",
+   "sublabel": "cadence safety net"
+  },
+  {
+   "id": "deliver",
+   "lane": "land",
+   "col": 5,
+   "type": "messagebus",
+   "label": "Delivery",
+   "sublabel": "55 local \u00b7 5 WhatsApp"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c1",
+   "from": "cron",
+   "to": "noagent",
+   "label": "spawns",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c2",
+   "from": "cron",
+   "to": "agentjob",
+   "label": "agent prompt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c3",
+   "from": "noagent",
+   "to": "state",
+   "label": "writes"
+  },
+  {
+   "id": "c4",
+   "from": "agentjob",
+   "to": "state",
+   "label": "writes"
+  },
+  {
+   "id": "c5",
+   "from": "state",
+   "to": "guardian",
+   "label": "checks"
+  },
+  {
+   "id": "c6",
+   "from": "guardian",
+   "to": "deliver",
+   "label": "alerts"
+  },
+  {
+   "id": "c7",
+   "from": "state",
+   "to": "deliver",
+   "label": "flush reports"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Measured 2026-12-17",
+   "items": [
+    "cron/jobs.json: 164 jobs, 63 enabled (53 no_agent, 10 agent)",
+    "Delivery of enabled jobs: 55 local, 4 whatsapp:14707585500, 2 bot-chat, 1 whatsapp wildcard",
+    "launchd: 18 ai.hermes.* entries (gateway, dashboard, kb.reindex, evening.*, guardian\u2026)"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Shape of the fleet",
+   "items": [
+    "Watchdogs + audits + backups dominate the enabled set (guardian, system-watchman, gateway-storm-watch)",
+    "Agent jobs are rare: jarvis-briefing, eod-wrap, daily-research-tech-report, commitment-miner",
+    "Schedulers are separate processes from the chat turn; they enter the gateway as a prompt or a script"
+   ]
+  }
+ ]
+}

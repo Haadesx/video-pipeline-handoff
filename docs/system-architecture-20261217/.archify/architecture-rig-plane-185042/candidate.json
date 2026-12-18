@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "ai-rig \u2014 the GPU plane",
+  "locale": "en",
+  "output": "rig-plane.html",
+  "parentHref": "hermes-system.html"
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "mac",
+   "type": "external",
+   "label": "Mac control plane",
+   "sublabel": "gateway \u00b7 ssh hermes-linux"
+  },
+  {
+   "id": "router",
+   "type": "backend",
+   "label": "ai-rig router :11500",
+   "sublabel": "OpenAI-compatible front door"
+  },
+  {
+   "id": "bridge",
+   "type": "backend",
+   "label": "ai-rig bridge :4000",
+   "sublabel": "Anthropic format \u00b7 LiteLLM"
+  },
+  {
+   "id": "qwen4",
+   "type": "backend",
+   "label": "qwen4-basalt :8096",
+   "sublabel": "Qwen4-35B A3B \u00b7 262k ctx"
+  },
+  {
+   "id": "comfy",
+   "type": "backend",
+   "label": "ComfyUI :8188",
+   "sublabel": "Krea2 \u00b7 Wan 2.2 \u00b7 RIFE"
+  },
+  {
+   "id": "blender",
+   "type": "backend",
+   "label": "Blender lab",
+   "sublabel": "/srv/ai/blender-lab-20261217"
+  },
+  {
+   "id": "ollama",
+   "type": "backend",
+   "label": "Ollama :11434",
+   "sublabel": "Ollama models"
+  },
+  {
+   "id": "gpu",
+   "type": "backend",
+   "label": "RTX 5090 \u00b7 32.6 GB",
+   "sublabel": "one engine at a time"
+  },
+  {
+   "id": "disk",
+   "type": "database",
+   "label": "Rig disk /",
+   "sublabel": "1.8 TiB \u00b7 802 GB used"
+  }
+ ],
+ "connections": [
+  {
+   "id": "r1",
+   "from": "mac",
+   "to": "router",
+   "label": "tailnet HTTPS"
+  },
+  {
+   "id": "r2",
+   "from": "bridge",
+   "to": "router",
+   "label": "routes to"
+  },
+  {
+   "id": "r3",
+   "from": "router",
+   "to": "qwen4",
+   "label": "swap engine"
+  },
+  {
+   "id": "r4",
+   "from": "router",
+   "to": "ollama",
+   "label": "swap engine"
+  },
+  {
+   "id": "r5",
+   "from": "qwen4",
+   "to": "gpu",
+   "label": "24.1 GB in use"
+  },
+  {
+   "id": "r6",
+   "from": "comfy",
+   "to": "gpu",
+   "label": "render jobs"
+  },
+  {
+   "id": "r7",
+   "from": "blender",
+   "to": "gpu",
+   "label": "Cycles"
+  },
+  {
+   "id": "r8",
+   "from": "ollama",
+   "to": "gpu",
+   "label": "serves"
+  },
+  {
+   "id": "r9",
+   "from": "mac",
+   "to": "comfy",
+   "label": "ssh \u00b7 :8188"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Measured 2026-12-17 18:52 EST",
+   "items": [
+    "Services: ai-rig-router, ai-rig-bridge, qwen4-basalt active; comfyui baseline inactive",
+    "GPU: RTX 5090, 24,121 MiB / 32,607 MiB used",
+    "Disk: 1.8 TiB, 802 GB used; /srv/ai/comfy/output 3.1 GB"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Basalt v0.7.3 engine",
+   "items": [
+    "qwen4-basalt: Qwen4-35B-A3B abliterated (SC117 NVFP4 pack), --max-context 262144, --vision dynamic",
+    "Binds tailnet 100.116.103.79:8096; router binds 100.116.103.79:11500 only"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Media path",
+   "items": [
+    "Krea2 text2img via ComfyUI (LoRA-free path used for illustrations)",
+    "Wan 2.2 i2v needs the full-stack ComfyUI (custom nodes); the baseline service disables them"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/.archify/architecture-rig-plane-185042/candidate.json",
+    "sha256": "815fa38ceec5dd5a42d16a41b2b50897a626958e21ea5538cde6e04c4ec679b6",
+    "bytes": 3020
+  },
+  "artifact": {
+    "path": "/Volumes/Auxilary/Hermes/system-architecture-20261217/rig-plane.html",
+    "sha256": "7a619fabb335b663cea24b28ec5a704c8b7a0d9cb42be3c87cf26ef51e5162e1",
+    "bytes": 944345
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/rig-plane.finalize.json",
+    "summaryReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/rig-plane.finalize-summary.json",
+    "browserCheckReceipt": "/Volumes/Auxilary/Hermes/system-architecture-20261217/rig-plane.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-17T23:48:13.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4264,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
