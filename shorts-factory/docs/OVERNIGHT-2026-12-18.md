@@ -38,6 +38,8 @@ Checking that film frame by frame turned up a camera fault. It had about 0.5 s o
 
 On that stretch this took one-colour frames from 15 to 0. It is on by default; `render.lensGuard: false` turns it off.
 
+The whole film was then made again through the pipeline with the guard on (47 min). Output: `/mnt/project-files/video-pipeline/overnight/pipeline-run-v2/`. The new one-colour check finds no stretches in it, and its contact sheet has no blank frames. This is the film to watch.
+
 ## Measured against the references
 
 All numbers come from the same script. Motion is the mean absolute frame difference at 90×160 grey.
@@ -49,7 +51,8 @@ All numbers come from the same script. Motion is the mean absolute frame differe
 | Ink reel | 17.9 / 6.1 | 23.7% | 12.8 | 79 | −14.0 | 1 |
 | Our touch film (yesterday) | 4.20 / 2.48 | 4.5% | 3.3 | 3 | −14.0 | 18 |
 | Fridge v2 (first 3D pass) | 5.10 / 1.79 | 7.5% | 9.1 | 9 | −21.3 | 24 |
-| **Fridge v3 (tonight)** | **6.21 / 4.05** | **0.4%** | **13.4** | **20** | **−14.2** | **0** |
+| Fridge v3 (kit render) | 6.21 / 4.05 | 0.4% | 13.4 | 20 | −14.2 | 0 |
+| **Fridge, pipeline run v2 (tonight)** | **6.31 / 4.13** | **0.2%** | **14.6** | **20** | **−14.3** | **0** |
 
 ## What still falls short
 
