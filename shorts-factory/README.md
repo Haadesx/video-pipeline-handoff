@@ -64,6 +64,8 @@ Nothing stops the night except five crashes in a row, or a missing program at th
 
 ## Settings (`config.json`)
 
+Which model, voice and painter answer is chosen in a settings file: `SF_CONFIG=profiles/rig.json ./sf make ...` (the rig), `SF_CONFIG=profiles/cloud.json` (no model at all), or a `config.local.json` of your own. See [docs/BACKENDS.md](docs/BACKENDS.md).
+
 `model` (any OpenAI-style endpoint; `parallel` is how many requests it sends at once, 8 of the 20 your plan allows), `double_price` (when no film starts), `usd_per_film` (hard cap at list price, counted from what the provider reports), `art.takes` and `art.rounds` (how hard it tries per shot), `ready_at` (the bar), `voice.name`, `search.engines`.
 
 It borrows three things from elsewhere on this Mac: the voice and Whisper models in `../video-factory`, the free search adapter in `~/.hermes/hermes-agent`, and the headless Chrome in `~/.cache/hyperframes` (or set `SF_CHROME`).
