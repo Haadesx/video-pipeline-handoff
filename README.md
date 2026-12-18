@@ -47,7 +47,7 @@
 | **Mac** — MacBook Pro M2 Max | Hermes control plane, `/Volumes/Auxilary` (1.9 TB; 863 GiB used, 1.0 TiB free at 2026-12-17), all repos, Remotion renders, Qwen3-TTS on MPS, whisper, ffmpeg | local |
 | **ai-rig** — `hermes-linux`, Ryzen 9 9950X3D + RTX 5090 32 GB, 96 GB RAM | Basalt v0.7.3 LLM engine, ComfyUI (Krea2 stills, Wan 2.2 i2v), Blender lab | `ssh hermes-linux` (Tailscale) |
 
-ai-rig LLM router: **`http://100.116.103.79:11500/v1`** (router swaps engines per model id; it also answers on the tailnet name `ai-rig.tail6d5242.ts.net`). Auth via the router API key (`config.json` `model.key_cmd`; do not print it). The router holds one LLM engine at a time.
+ai-rig LLM router: **`http://100.116.103.79:11500/v1`** (router swaps engines per model id; it also answers on the tailnet name `ai-rig.tail6d5242.ts.net`). **Reachable only from devices on the Tailscale tailnet (i.e. this Mac — the router binds to that tailnet IP only); a cloud VM has no route to it.** Auth via the router API key (`config.json` `model.key_cmd`; do not print it). The router holds one LLM engine at a time.
 
 ### 2.2 Models on ai-rig (measured)
 
