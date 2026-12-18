@@ -189,29 +189,19 @@ def loudness(path):
 
 
 def mix(folder, events, video, out):
-    """Voice plus a quiet bed and effects, brought to streaming loudness, joined to the silent film."""
+    """The film's sound (sound.mixdown: voice, a continuous ducked music bed, room tone, effects, -14 LUFS, true peak
+    under -1 dBTP) joined to the silent film. The encoder moves peaks and level a little, so the delivered file is measured."""
     folder, out = Path(folder), Path(out)
-    voice = read(folder / "narration.wav")
-    voice = voice / (np.abs(voice).max() or 1) * 0.8
-    bed = sound.room(len(voice)) + sound.bed(len(voice))
-    for e in events:
-        fx = sound.make(e["name"])
-        if fx is None or not isinstance(e["at"], (int, float)) or not 0 <= e["at"] * RATE < len(bed):
-            continue  # a sound at no particular time is not worth a film
-        at = int(e["at"] * RATE)
-        n = min(len(fx), len(bed) - at)
-        bed[at: at + n] += fx[:n] * min(1.5, max(0, e.get("gain") or 1))
-    write(folder / "mix.wav", voice + np.clip(bed, -0.3, 0.3))
-    m = loudness(folder / "mix.wav")
-    norm = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-            f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    seconds = float(json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", video]).stdout)["format"]["duration"])
+    sound.mixdown(folder / "narration.wav", events, folder / "mix.wav", duration=seconds,
+                  seed=int(sum(map(ord, folder.name))) % 997)  # each film its own chords and tempo, the same on every rerun
     gain = 0.0
-    for _ in range(3):  # the limiter and the encoder both move the level a little, so measure the delivered file
+    for _ in range(3):
         run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", folder / "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-             "-af", f"{norm},aresample={RATE},volume={gain:.2f}dB,alimiter=limit=0.79:level=disabled:attack=5:release=60",
+             "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=disabled:attack=5:release=60",
              "-c:a", "aac", "-b:a", "192k", "-ar", str(RATE), "-movflags", "+faststart", out], timeout=600)
-        now = float(loudness(out)["input_i"])
-        if abs(now + 14) <= 0.7:
+        m = sound.measure(out)
+        if abs(m["lufs"] + 14) <= 0.5 and (m["true_peak"] or -99) <= -1.0:
             break
-        gain += -14 - now
-    return now
+        gain += -14 - m["lufs"] - max(0.0, (m["true_peak"] or -99) + 1.0)  # a peak over the ceiling costs a little level
+    return m["lufs"]
