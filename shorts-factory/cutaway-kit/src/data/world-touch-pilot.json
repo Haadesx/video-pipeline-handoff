@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "title": "How a touchscreen feels your finger \u2014 cutaway world",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "set": {
+  "width": 1080,
+  "height": 1920,
+  "background": "#04060e",
+  "layers": [
+   {
+    "id": "L0",
+    "depth": 0.0123,
+    "src": "world/touch/layer_0.png"
+   },
+   {
+    "id": "L1",
+    "depth": 0.1802,
+    "src": "world/touch/layer_1.png"
+   },
+   {
+    "id": "L2",
+    "depth": 0.3582,
+    "src": "world/touch/layer_2.png"
+   },
+   {
+    "id": "L3",
+    "depth": 0.4599,
+    "src": "world/touch/layer_3.png"
+   },
+   {
+    "id": "L4",
+    "depth": 0.5786,
+    "src": "world/touch/layer_4.png"
+   },
+   {
+    "id": "L5",
+    "depth": 0.7727,
+    "src": "world/touch/layer_5.png"
+   }
+  ],
+  "parallax": "worldfilm"
+ },
+ "anchors": {
+  "s1_c0": {
+   "x": 515.6,
+   "y": 660.9,
+   "layer": "L2"
+  },
+  "s2_c0": {
+   "x": 328.1,
+   "y": 1031.2,
+   "layer": "L4"
+  },
+  "s3_c0": {
+   "x": 484.7,
+   "y": 569.1,
+   "layer": "L3"
+  },
+  "fx0": {
+   "x": 484.7,
+   "y": 569.1,
+   "layer": "L3"
+  }
+ },
+ "shots": [
+  {
+   "id": "shot1",
+   "duration": 3.6,
+   "camera": {
+    "keys": [
+     {
+      "cx": 540,
+      "cy": 960,
+      "z": 1.0,
+      "px": 0,
+      "py": 0,
+      "t": 0
+     },
+     {
+      "cx": 540,
+      "cy": 950,
+      "z": 1.1,
+      "px": -36,
+      "py": 16,
+      "t": 3.6,
+      "ease": "sweep"
+     }
+    ],
+    "shake": 0
+   },
+   "callouts": [
+    {
+     "anchor": "s1_c0",
+     "text": "COVER GLASS",
+     "at": 1.0,
+     "tag": [
+      277.22,
+      506.0
+     ]
+    }
+   ],
+   "fx": [],
+   "transition": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "shot2",
+   "duration": 3.2,
+   "camera": {
+    "keys": [
+     {
+      "cx": 540,
+      "cy": 950,
+      "z": 1.1,
+      "px": -36,
+      "py": 16,
+      "t": 0
+     },
+     {
+      "cx": 487,
+      "cy": 853,
+      "z": 1.45,
+      "px": -64,
+      "py": 28,
+      "t": 3.2,
+      "ease": "sweep"
+     }
+    ],
+    "shake": 0
+   },
+   "callouts": [
+    {
+     "anchor": "s2_c0",
+     "text": "ELECTRODE GRID",
+     "at": 0.5333333333333333,
+     "tag": [
+      332.28,
+      1286.0
+     ]
+    }
+   ],
+   "fx": [],
+   "transition": {
+    "type": "move",
+    "dur": 0.01
+   }
+  },
+  {
+   "id": "shot3",
+   "duration": 3.2,
+   "camera": {
+    "keys": [
+     {
+      "cx": 487,
+      "cy": 853,
+      "z": 1.45,
+      "px": -64,
+      "py": 28,
+      "t": 0
+     },
+     {
+      "cx": 492,
+      "cy": 630,
+      "z": 1.58,
+      "px": 10,
+      "py": -10,
+      "t": 3.2,
+      "ease": "sweep"
+     }
+    ],
+    "shake": 0
+   },
+   "callouts": [
+    {
+     "anchor": "s3_c0",
+     "text": "TOUCH = CHARGE",
+     "at": 0.4,
+     "tag": [
+      898.28,
+      466.0
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "anchor": "fx0",
+     "at": 0.4,
+     "rings": 3,
+     "period": 0.8666666666666667,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "glow",
+     "anchor": "fx0",
+     "at": 0.4,
+     "out": 3.0,
+     "radius": 90,
+     "color": "#ffb347"
+    }
+   ],
+   "transition": {
+    "type": "move",
+    "dur": 0.01
+   }
+  }
+ ],
+ "words": [
+  {
+   "text": "A",
+   "start": 0.333,
+   "end": 0.66
+  },
+  {
+   "text": "touchscreen",
+   "start": 0.689,
+   "end": 1.016
+  },
+  {
+   "text": "is",
+   "start": 1.044,
+   "end": 1.372
+  },
+  {
+   "text": "a",
+   "start": 1.4,
+   "end": 1.727
+  },
+  {
+   "text": "stack",
+   "start": 1.756,
+   "end": 2.083
+  },
+  {
+   "text": "of",
+   "start": 2.111,
+   "end": 2.438
+  },
+  {
+   "text": "glass",
+   "start": 2.467,
+   "end": 2.794
+  },
+  {
+   "text": "and",
+   "start": 2.822,
+   "end": 3.149
+  },
+  {
+   "text": "light.",
+   "start": 3.178,
+   "end": 3.505
+  },
+  {
+   "text": "The",
+   "start": 3.667,
+   "end": 3.98
+  },
+  {
+   "text": "electrode",
+   "start": 4.007,
+   "end": 4.321
+  },
+  {
+   "text": "grid",
+   "start": 4.348,
+   "end": 4.662
+  },
+  {
+   "text": "senses",
+   "start": 4.689,
+   "end": 5.002
+  },
+  {
+   "text": "your",
+   "start": 5.03,
+   "end": 5.343
+  },
+  {
+   "text": "finger",
+   "start": 5.37,
+   "end": 5.684
+  },
+  {
+   "text": "through",
+   "start": 5.711,
+   "end": 6.025
+  },
+  {
+   "text": "the",
+   "start": 6.052,
+   "end": 6.365
+  },
+  {
+   "text": "glass.",
+   "start": 6.393,
+   "end": 6.706
+  },
+  {
+   "text": "Your",
+   "start": 6.867,
+   "end": 7.123
+  },
+  {
+   "text": "finger",
+   "start": 7.145,
+   "end": 7.402
+  },
+  {
+   "text": "steals",
+   "start": 7.424,
+   "end": 7.681
+  },
+  {
+   "text": "a",
+   "start": 7.703,
+   "end": 7.96
+  },
+  {
+   "text": "little",
+   "start": 7.982,
+   "end": 8.238
+  },
+  {
+   "text": "charge",
+   "start": 8.261,
+   "end": 8.517
+  },
+  {
+   "text": "\u2014",
+   "start": 8.539,
+   "end": 8.796
+  },
+  {
+   "text": "the",
+   "start": 8.818,
+   "end": 9.075
+  },
+  {
+   "text": "grid",
+   "start": 9.097,
+   "end": 9.353
+  },
+  {
+   "text": "knows",
+   "start": 9.376,
+   "end": 9.632
+  },
+  {
+   "text": "where.",
+   "start": 9.655,
+   "end": 9.911
+  }
+ ],
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 16,
+  "y": 1644,
+  "size": 88,
+  "emphasis": [
+   "CHARGE",
+   "ELECTRODE",
+   "GRID",
+   "STACK"
+  ]
+ },
+ "style": {
+  "accent": "#ffd84d"
+ },
+ "audio": {
+  "sfxGainDb": -8,
+  "autoSfx": true
+ }
+}
