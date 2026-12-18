@@ -8,6 +8,26 @@ from pathlib import Path
 from . import film as stage, llm, machine, voice, world
 
 
+def flat_stretches(path, fps=30, min_s=0.15, std_max=12.0):
+    """Stretches (start s, length s) where the picture is one flat colour, e.g. the camera inside a prop.
+    Grey 90x160, the caption band (rows 95-125) left out so burned-in words do not hide a blank picture."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=90:160,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    if not raw:
+        return []
+    d = np.frombuffer(raw, np.uint8)[: len(raw) // 14400 * 14400].reshape(-1, 160, 90).astype(np.float32)
+    flat = np.concatenate([d[:, :95], d[:, 125:]], 1).std(axis=(1, 2)) < std_max
+    out, start = [], None
+    for i, f in enumerate(list(flat) + [False]):
+        if f and start is None:
+            start = i
+        elif not f and start is not None:
+            if (i - start) / fps >= min_s:
+                out.append((round(start / fps, 2), round((i - start) / fps, 2)))
+            start = None
+    return out
+
+
 def measure(path):
     """What the finished file really is, read back from disk."""
     probe = json.loads(voice.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate,duration", "-of", "json", path]).stdout)
@@ -18,11 +38,12 @@ def measure(path):
     loud = voice.loudness(path)
     m = dict(width=video["width"], height=video["height"], fps=video["avg_frame_rate"], seconds=round(float(video["duration"]), 2),
              sound_minus_picture=round(float(audio["duration"]) - float(video["duration"]), 3), lufs=float(loud["input_i"]),
-             peak=float(loud["input_tp"]), black_stretches=black)
+             peak=float(loud["input_tp"]), black_stretches=black, flat_stretches=flat_stretches(path))
     m["faults"] = [text for bad, text in [
         ((m["width"], m["height"]) != (1080, 1920), "not 1080x1920"), (m["fps"] != "30/1", "not 30 fps"),
         (not 32 <= m["seconds"] <= 59, "not 32 to 58 seconds"), (abs(m["sound_minus_picture"]) > 0.1, "sound and picture end apart"),
-        (abs(m["lufs"] + 14) > 1.5, "loudness off"), (m["peak"] > -0.5, "sound may clip"), (black > 0, "black frames")] if bad]
+        (abs(m["lufs"] + 14) > 1.5, "loudness off"), (m["peak"] > -0.5, "sound may clip"), (black > 0, "black frames"),
+        (bool(m["flat_stretches"]), f"one-colour frames at {', '.join(f'{a}s' for a, _ in m['flat_stretches'])}")] if bad]
     return m
 
 

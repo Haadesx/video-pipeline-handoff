@@ -57,7 +57,7 @@ All numbers come from the same script. Motion is the mean absolute frame differe
 - **No real bloom or depth of field.** These were dropped because they cost +50% render time on a CPU. On the Mac's GPU they are worth turning back on.
 - **The evaporator close-ups (shots 3–5) still look abstract.** The coil grids can shimmer.
 - **In shot 17 the hand slightly clips the door handle.**
-- **Nothing in the pipeline watches the film when the vision backend is `none`.** On the rig, the critic model does it. A cheap blank-frame and still-frame check in the package report would catch faults like the camera one above without any model; it isn't built yet.
+- **Nothing in the pipeline watches the film when the vision backend is `none`.** On the rig, the critic model does it. The package step now checks every film for one-colour frames with no model; it would have marked the first pipeline film weak. A wrong-looking shot that is not blank still needs the critic.
 - **The voice is a stand-in.** It is Piper (CC0), clear but synthetic. Use Qwen3-TTS or Kokoro on the rig for real films.
 - **Render time:** 44 min on 4 cloud CPUs. A Mac GPU should be much faster.
 - **Only tested on one topic.** The model-written plan path has only been proven with the replay fixture. The rig model has not written a machine plan yet, because the cloud can't reach the rig.
