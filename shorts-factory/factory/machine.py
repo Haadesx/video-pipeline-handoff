@@ -122,28 +122,13 @@ def assemble(folder):
 
 
 def cues(scene):
-    """The kit's own sound cues (MachineFilm.tsx collectCues), as events for the factory's mixer."""
-    starts, t = [], 0.0
-    for s in scene["shots"]:
-        starts.append(t)
-        t += s["duration"]
-    raw = [dict(t=c["at"], kind=c["kind"], gain=c.get("gain", 1), why="explicit") for c in scene.get("sfx", [])]
-    if (scene.get("audio") or {}).get("autoSfx") is not False:
-        for i, s in enumerate(scene["shots"]):
-            raw += [dict(t=starts[i], kind="whoosh", gain=0.5, why="cut")] * (i > 0)
-            raw += [dict(t=starts[i] + c.get("at", 0.3), kind="pop", gain=0.6, why="callout") for c in s.get("callouts", [])]
-            if s.get("pill"):
-                raw.append(dict(t=starts[i] + s["pill"].get("at", 0.2), kind="tick", gain=0.8, why="pill"))
-        raw += [dict(t=a["at"], kind="riser", gain=0.5, why="section") for a in scene.get("anims", []) if a["type"] == "section"]
-    raw.sort(key=lambda c: c["t"])
-    kept = []
-    for c in raw:
-        if kept and c["t"] - kept[-1]["t"] < 0.25:
-            if c["why"] == "explicit":
-                kept[-1] = c
-            continue
-        kept.append(c)
-    return [dict(name=SOUND.get(c["kind"], c["kind"]), at=round(c["t"], 3), gain=c["gain"]) for c in kept]
+    """Sound cues for the factory's mixer. One source of truth: cutaway-kit/tools/machine_sfx.py
+    (whoosh per cut, pop per callout, tick per pill, riser per section, explicit scene sfx win)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("machine_sfx", KIT / "tools" / "machine_sfx.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.cues(scene)
 
 
 def remotion(composition, out, props, frames=None):
