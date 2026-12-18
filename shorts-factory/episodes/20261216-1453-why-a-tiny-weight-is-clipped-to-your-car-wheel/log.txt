@@ -1,0 +1,54 @@
+14:53:40 === Why a tiny weight is clipped to your car wheel
+14:53:48 read 6 independent pages: performanceplustire.com, ecocenter.org, engineerfix.com, derekweaver.com, continental-tires.com, centurymanufacture.com
+14:54:27 16 facts proposed, 16 quoted correctly by two publishers, 12 confirmed
+14:56:59 picked script 1: Script 1 has the fastest hook: a myth correction tied to a tiny visible object. The final reframe—the clip works at highway speed, not at rest—is easy to rememb
+14:58:32 line 8 wrong: The clip isn't balancing your wheel at rest. It's balancing it at high (It says the weight does not balance the wheel at rest, but F7 and F8 say it is placed until balance is restore)
+14:58:32 line 3 clumsy: Inside sits a heavy spot. Spin the wheel and it gets pulled outward. (“Inside sits a heavy spot” sounds written rather than spoken, and “it” could mean the wheel or the spot.)
+14:58:32 line 7 clumsy: A tiny weight clips on the far side. Its pull cancels the heavy spot's (“Far side” is vague and “clips on” sounds slightly off; the listener needs the opposite side made clear.)
+14:58:32 line 1 clumsy: Set the car down and the wheel looks fine. (“Set the car down” assumes the car was raised, which the listener has no reason to picture yet.)
+14:58:32 line 9 clumsy: Some wheels get one on each side. Without them, tires and steering par (“One” is too vague when heard once, and “each side” needs its antecedent made explicit.)
+14:59:17 every line checked against the facts after 1 repairs
+14:59:36 spoken: 43.9 s
+15:27:31 === Why a tiny weight is clipped to your car wheel
+15:45:16 the plan has 1 holes; in shots [1, 2, 7] no handle moves: let the viewer see each step begin in the shot that speaks of it, and something happen in the very first
+15:55:04 the plan has 5 holes; the end of shot 8 and the end of shot 9: The fast-spin state drags the heavy patch outward while the cancellation state makes the same patch sit flush; the end of shot 10: The fast-spin state again drags the heavy patch outward while the two-weight cancellation state says the heavy patch is flush and ; shot 8 shows something false: The picture puts the heavy patch at 5 o'clock and the clip at 10 o'clock, which are only 150° apart rather than the exac; shot 9 shows something false: The picture again places the clip at 10 o'clock and the heavy patch at 5 o'clock and calls them opposite, but they are 1; shot 10 shows something false: The picture puts both weights at 10 o'clock while the heavy patch is at 5 o'clock and calls them opposite; F7 requires 
+16:00:34 === Why a tiny weight is clipped to your car wheel
+16:06:33 the plan has 8 holes; the beginning of shot 9: The steering rig is shaking while the wheel stands still and its pull is cancelled, although shudder requires a strong outwar; the cut from shot 8 to shot 9: The cutaway cover snaps from open to closed even though the new words only establish that the wheel is standing still, ; shot 8: The wheel is spinning fast both before and after the action, so the fingertip is shown pressing a small clip onto a fast-moving rim instead of; shot 9: The shot begins with the steering wheel already shaking while the road wheel stands still and the heavy pull is cancelled, then makes the shak; shot 10: The closed cover hides the cutaway and both inner and outer rim faces, and the bald wear patch appears only after the weights have already ca; in shots [1, 2] no handle moves: let the viewer see each step begin in the shot that speaks of it, and something happen in the very first; shot 7 shows something false: The picture invents a fixed marker that touches the spinning rim and leaves one dot at the heavy spot, whereas F6 says t; shot 9 shows something false: The picture shows the steering rig still shuddering and the coffee rippled while the wheel is still, which contradicts F
+16:12:45 the plan has 8 holes; the beginning of shot 8 and the beginning of shot 10: The force-sensor pad bends and its white indicator dot shows while the wheel is stopped and ther; the end of shot 8: The opposite clip has cancelled the heavy spot's pull, so the spinning hub sensor should not still be bending under pull pulses. Af; the beginning of shot 9: The sensor pad is bent by pull pulses and the indicator dot is visible although the wheel is stopped and has no pull. In shot; the end of shot 9: With the clip balancing the wheel at speed, there is no net pull pulse to bend the hub sensor even though measure remains on. In sh; the end of shot 10: The sensor pad bends and its dot shows despite the wheel being stationary and no pull being present. In shot 10, set measure to 0 ; the cut from shot 2 to shot 3: The visible clip weight is on the rim at the end of shot 2 and has vanished at the start of shot 3 without anyone takin; shot 10: The rim is shown seating the two clip weights itself, although a rim only holds them and something else must press them into place; no finger; shot 5 shows something false: SHOWS has the rim visibly bending toward the heavy patch; F2/F3 say the heavy spot is pulled outward with increasing cen
+16:14:24 world paper; props car-wheel-open, steering-rig, fingertip, hand-grip; handles cover, spin, pull, weight, measure, pair, shiver
+16:14:24 prop fingertip: from the shelf
+16:14:24 prop hand-grip: from the shelf
+16:19:10 prop car-wheel-open: 8/10, a stranger called it "A big car wheel"
+16:22:30 prop steering-rig: 8/10, a stranger called it "A steering wheel with a coffee cup"
+16:23:51 handles of steering-rig: 2 of 2 moments are as planned
+16:24:15 handles of car-wheel-open: 10 of 10 moments are as planned
+16:24:28 the place: The wheel's lower edge meets the lit top edge of the pale concrete floor, so it stands firmly with a soft contact shadow; the cream garage w
+16:24:43 shot 2: 4/10, A finger touches the top of a stationary wheel once and leaves; the wheel sits still with a small brass clip o
+16:24:44 shot 6: 3/10, A driver's hands hold a steering wheel with a cup of coffee beside it while the camera slowly moves closer; no
+16:24:45 shot 5: 6/10, A tire on a stand spins up and the dark section on its side glows orange.
+16:24:45 shot 4: 4/10, A cutaway wheel sits still with a dark patch on its right side, then amber streaks glow over the patch as the 
+16:24:47 shot 8: 4/10, A fingertip hovers over a wheel, then a small brass clip appears on the opposite rim while the wheel remains s
+16:24:50 shot 1: 4/10, A finger covers the left side of a wheel, then disappears and a small gold block is sitting on the rim, with n
+16:24:50 shot 9: 4/10, A tire with a brass clip and a dark patch is shown, briefly enlarged, with a steering wheel and coffee cup app
+16:24:50 shot 10: 4/10, A fingertip hovers near a wheel, then the view cuts to two brass weights on the rim, and finally the wheel is 
+16:24:51 shot 7: 3/10, A wheel sits on a shelf, the view cuts to a close-up of the same wheel, and a small white dot appears on the r
+16:24:59 shot 3: 6/10, A finger lifts a small brass clip off a covered wheel, the cover slides away, and the open tire shows a dark h
+16:25:14 shot 4: 4 to 6/10, A wheel sits still, then its spokes blur as it spins and orange streaks glow at the right edge of the tire.
+16:25:15 shot 1: 4 to 5/10, A finger rests on a small gold clip on a wheel rim, then the finger is gone and the clip sits on the rim while
+16:25:21 shot 8: 4 to 5/10, A fingertip brings a small brass clip to the left edge of a wheel rim, the clip sits opposite a dark patch ins
+16:25:22 shot 2: 4 to 3/10, A wheel floats in front of a shelf and a finger hovers over it, then the finger disappears and the wheel stays
+16:25:25 shot 7: 3 to 4/10, A cutaway tire slides into close-up, orange streaks flare from a dark patch on its side, and a white dot appea
+16:25:29 shot 6: 3 to 3/10, A driver's hands hold a steering wheel with a cup of coffee beside it while the camera slowly moves closer; no
+16:25:51 shot 2: 3 to 4/10, A loose wheel with a brass clip sits in a beige room while a finger hovers above it and then disappears; in B 
+16:26:03 a stranger watched it: 4/10. I would swipe away during shot 3, when the wheel segment detaches and flies off with no clear cause, because the film stops showing a believable physical event and starts looking like unrelated graphics.
+16:26:03 redo shot 3: The detached black arc flying off is confusing and does not match 'No wheel is born perfectly balanced.'
+16:26:03 redo shot 6: The steering wheel does not visibly shudder, so the caption's effect is only read, not seen.
+16:26:03 redo shot 10: The caption promises a weight inside and out and wear of tires and steering parts, but the picture shows only one clip a
+16:26:25 shot 10: 4 to 4/10, A finger hovers by a wheel, a close-up shows two brass clips on the rim, then the wheel sits with two clips on
+16:26:26 shot 3: 6 to 6/10, A finger lifts a small brass clip off a wheel rim, a cover slides off the wheel and sits on the floor, and the
+16:26:27 shot 6: 3 to 3/10, A steering wheel with two hands on it and a cup of coffee beside the hub slowly gets bigger, with nothing movi
+16:26:37 a stranger watched it: 3/10. I would swipe away at shot 3: the finger poking the wheel and the flying black crescent do not show 'no wheel is born perfectly balanced', and the wheel has already changed from the clean wheel in shot 1.
+16:26:37 the film was better before the redo, so that version stays
+16:26:37 filming every frame
+16:28:57 weak: the viewer gave it 4/10: I would swipe away during shot 3, when the wheel segment detaches and flies off with no clear cause, because the film stops showing a believable physical event and starts looking like unrelated graphics.
+16:28:57 WEAK in 28 min, $0.46 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/out/why-a-tiny-weight-is-clipped-to-your-car-wheel.mp4

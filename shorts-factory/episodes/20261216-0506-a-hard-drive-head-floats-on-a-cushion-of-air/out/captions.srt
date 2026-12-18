@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:00,937
+You think your hard
+
+2
+00:00:00,937 --> 00:00:02,780
+drive's head touches the disk.
+
+3
+00:00:02,780 --> 00:00:03,780
+It floats.
+
+4
+00:00:04,013 --> 00:00:05,233
+Pop the cover off and
+
+5
+00:00:05,233 --> 00:00:07,066
+the disk is already spinning.
+
+6
+00:00:07,293 --> 00:00:08,243
+A small arm swings
+
+7
+00:00:08,243 --> 00:00:10,092
+the head across the disk,
+
+8
+00:00:10,092 --> 00:00:10,753
+with a clear gap
+
+9
+00:00:10,753 --> 00:00:11,980
+under the head.
+
+10
+00:00:12,223 --> 00:00:13,583
+The spinning disk drags
+
+11
+00:00:13,583 --> 00:00:14,664
+air around with it.
+
+12
+00:00:14,893 --> 00:00:16,153
+It gets dragged right
+
+13
+00:00:16,153 --> 00:00:17,101
+under the head.
+
+14
+00:00:17,627 --> 00:00:19,157
+Air piles up under the
+
+15
+00:00:19,157 --> 00:00:20,438
+head and pushes it up.
+
+16
+00:00:20,960 --> 00:00:21,810
+That air cushion
+
+17
+00:00:21,810 --> 00:00:22,920
+has a name:
+
+18
+00:00:22,920 --> 00:00:24,110
+an air bearing.
+
+19
+00:00:24,347 --> 00:00:25,607
+That tiny gap under
+
+20
+00:00:25,607 --> 00:00:26,436
+the head is
+
+21
+00:00:26,436 --> 00:00:27,866
+called the flying height.
+
+22
+00:00:28,393 --> 00:00:29,443
+In modern drives,
+
+23
+00:00:29,443 --> 00:00:30,683
+that gap is less
+
+24
+00:00:30,683 --> 00:00:32,471
+than five nanometers.
+
+25
+00:00:32,713 --> 00:00:33,573
+The disk isn't
+
+26
+00:00:33,573 --> 00:00:34,918
+carrying the head.
+
+27
+00:00:34,918 --> 00:00:36,191
+The air it drags is.

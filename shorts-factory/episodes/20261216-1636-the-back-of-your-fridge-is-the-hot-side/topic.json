@@ -1,0 +1,13 @@
+{
+ "title": "The back of your fridge is the hot side",
+ "belief": "The fridge makes cold; the warmth behind it is just the motor overheating.",
+ "mechanism": "A pump carries heat from inside to the back coils: refrigerant boils cold inside and is squeezed hot outside, where it dumps the heat into the room.",
+ "last_line": "Your fridge is not a cold box; it is a heat pump with the cold end inside.",
+ "object": "fridge-open",
+ "searches": [
+  "fridge back coils warm heat pump evaporator condenser",
+  "refrigerator moves heat from inside to back",
+  "why refrigerator back is hot phase change"
+ ],
+ "slug": "20261216-1636-the-back-of-your-fridge-is-the-hot-side"
+}

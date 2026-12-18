@@ -1,0 +1,24 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "How a Vinyl Record Stores Music",
+ "other_titles": [
+  "The Physics of Vinyl Grooves",
+  "From Air to Groove to Sound"
+ ],
+ "description": "See how air vibrations become physical grooves and back again. The journey of sound from cutting lathe to speaker cone.\n\nSources:\n- How does vinyl work and does it sound better? - BBC Bitesize (bbc.co.uk): https://www.bbc.co.uk/bitesize/articles/zshdg2p\n- How Does a Vinyl Record Make Sound? (yamaha.com): https://hub.yamaha.com/audio/vinyl/how-does-a-vinyl-record-make-sound/\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "how vinyl records work",
+  "vinyl record manufacturing process",
+  "physics of sound waves",
+  "cutting lathe vinyl",
+  "vinyl stamper creation",
+  "how a needle reads vinyl",
+  "analog audio technology",
+  "vinyl pressing process",
+  "sound wave visualization",
+  "record grooves explained"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

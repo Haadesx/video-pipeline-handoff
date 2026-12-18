@@ -1,0 +1,23 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "title": "A Flame Holds Your Gas Valve Open",
+ "other_titles": [
+  "Two Metals Keep Your Pilot Lit",
+  "How a Thermocouple Holds a Gas Valve"
+ ],
+ "description": "A pilot flame is doing more than burning. Something tiny inside the valve is deciding whether the gas stays on.\n\nSources:\n- Thermocouples – Basic HVAC (bccampus.ca): https://pressbooks.bccampus.ca/basichvac/chapter/thermocouple/\n- Standing pilots and thermocouples · GAS-220 Lesson 2 · HSM University (hsmuniversity.org): https://hsmuniversity.org/us/course/gas-220-controls-ignition-systems-and-wiring-diagrams/lesson-2-standing-pilots-and-thermocouples\n- Thermocouples and How to Test Them – Johnstone Supply Support (johnstonehvac.biz): https://support.johnstonehvac.biz/hc/en-us/articles/360020068334-Thermocouples-and-How-to-Test-Them\n- Thermocouple | Boilers.ca (boilers.ca): https://boilers.ca/components/thermocouple/\n- Thermocouple and thermopile – HVAC Basics (hvacbasics.com): https://hvacbasics.com/thermocouple-and-thermopile/\n- Flame Supervision Devices (FSD): A CKR1 Guide | PlumbMate (plumbmatemastery.co.uk): https://plumbmatemastery.co.uk/blog/gas-flame-supervision-devices.html\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "thermocouple",
+  "how a thermocouple works",
+  "gas valve",
+  "pilot light",
+  "gas furnace pilot",
+  "thermocouple voltage",
+  "electromagnet gas valve",
+  "pilot flame sensor",
+  "water heater pilot",
+  "gas appliance safety"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

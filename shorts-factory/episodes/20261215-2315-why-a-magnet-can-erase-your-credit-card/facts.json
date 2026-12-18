@@ -1,0 +1,86 @@
+[
+ {
+  "fact": "A magnetic stripe is a thin layer of tiny iron-based particles on a card.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The stripe is made up of tiny magnetic particles in a resin."
+   },
+   {
+    "source": "S3",
+    "quote": "Magnetic stripes are thin layers of ferrous oxide applied to the surface of the card ."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "Each particle has a magnetic north pole and a magnetic south pole.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "Each oxide particle has a magnetic north and magnetic south pole."
+   },
+   {
+    "source": "S2",
+    "quote": "each particle acts as a tiny bar magnet"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The pattern of magnetic transitions along the stripe is read as data.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "It is these transitions that are read and interpreted as data."
+   },
+   {
+    "source": "S5",
+    "quote": "When the card is swiped, the moving stripe induces a voltage in the reader head, and the resulting signal is decoded into account numbers, expiry dates or door codes."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "A strong enough external magnetic field can flip the polarity of the particles on the stripe.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "when the magnetic stripe is placed in a very strong external magnetic field (of the opposite polarity – so if the magnetic stripe was N-S, the external field is aligned S-N) then the polarity of the particle(s) on the stripe are flipped."
+   },
+   {
+    "source": "S6",
+    "quote": "A strong enough magnetic current, applied too close to the magnetic stripe, can rearrange or erase the magnetized iron particles."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "Low-coercivity stripes are easier to erase than high-coercivity stripes.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Hence, low coercivity magnetic stripes are easier to encode information on, and easier to erase information on."
+   },
+   {
+    "source": "S5",
+    "quote": "Low-coercivity hotel key cards can be wiped by even weak magnets, while high-coercivity bank cards are far more resistant."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "Low-coercivity stripes are usually made of iron oxide.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Standard low coercivity stripes use iron oxide as the material to make the particles"
+   },
+   {
+    "source": "S2",
+    "quote": "Low coercivity magnetic stripes are usually made of iron oxide."
+   }
+  ],
+  "id": "F6"
+ }
+]

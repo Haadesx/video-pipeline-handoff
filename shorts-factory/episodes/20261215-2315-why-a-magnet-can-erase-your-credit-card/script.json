@@ -1,0 +1,73 @@
+{
+ "title": "Why a magnet can wipe your card clean",
+ "shots": [
+  {
+   "say": "Your card's stripe isn't ink. It's a thin skin of iron dust.",
+   "tone": "hook",
+   "show": "The view zooms into a card corner, where the dark stripe appears as a thin layer packed with tiny grey specks.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "Swipe the card, and a small scanner reads the pattern as the stripe slides past.",
+   "tone": "normal",
+   "show": "The card slides through a reader. A small scanner sits at the stripe, picking up the pattern as the card moves past.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "But every speck in it is its own tiny magnet, with a north and south end.",
+   "tone": "normal",
+   "show": "Zoom in. Each speck is drawn as a little bar, one end painted north, the other south, packed close together.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "Your account number is written in how they point.",
+   "tone": "normal",
+   "show": "The specks sit in a row, arrows along the stripe, then groups snapping to point the other way, over and over, as the scanner passes.",
+   "facts": [
+    "F3",
+    "F2"
+   ]
+  },
+  {
+   "say": "Now bring a strong enough magnet close. Its field shoves the specks and flips some.",
+   "tone": "normal",
+   "show": "A bar magnet slides in from the edge and stops just above the stripe. The row of specks twists, and several arrows spin to point backwards.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "Flip enough of them, and the reader loses the pattern.",
+   "tone": "reveal",
+   "show": "The magnet passes. Behind it the row is scrambled, the arrows pointing every which way. The reader head sweeps across and the blink lamp stays dark.",
+   "facts": [
+    "F4",
+    "F3"
+   ]
+  },
+  {
+   "say": "Some stripes fight back harder. The rusty ones give up first.",
+   "tone": "normal",
+   "show": "A magnet drags across two card stripes. One row of specks holds its arrows; the other row tumbles and points every which way.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "The card isn't broken. Its tiny magnets have just been turned around.",
+   "tone": "reveal",
+   "show": "The card lies clean and unmarked on a table. Magnified, its stripe specks still sit there, arrows twisted backwards, no scratch anywhere.",
+   "facts": [
+    "F2",
+    "F4"
+   ]
+  }
+ ]
+}

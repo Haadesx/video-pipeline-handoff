@@ -1,0 +1,44 @@
+16:36:28 === The back of your fridge is the hot side
+16:36:46 read 6 independent pages: daikin.co.uk, eec.org.au, physicstribune.com, ifixit.com, fermi.ai, goinsidemachines.com
+16:36:56 14 facts proposed, 14 quoted correctly by two publishers, 10 confirmed
+16:37:43 picked script 1: Script 1 opens fastest with a clear physical premise, keeps a clean heat-out/cold-in chain, and lands on a memorable reframe. Script 0 has a great tactile hook 
+16:38:35 line 2 false picture: Inside, liquid in the pipe boils into gas and steals heat from your fo (The picture shows cold mist moving from the food into the pipe, implying that cold is being removed and collec)
+16:38:35 line 8 clumsy: The pump's own work tags along as heat. (“The pump's own work tags along as heat” is an odd personification, and a bright lay listener may not know wha)
+16:38:35 line 4 clumsy: That hot gas runs through coils on the back and gives heat away. (“gives heat away” is awkward word order; a storyteller would say the gas releases its heat.)
+16:39:22 line 8 false picture: Squeezing costs energy, and the pump turns that energy into heat. (The picture shows the extra heat leaving the pump body directly and joining the outdoor plume, bypassing the c)
+16:39:34 every line checked against the facts after 2 repairs
+16:40:12 spoken: 44.5 s
+16:48:38 the plan has 1 holes; shot 10: The hand enters from the right, so it would have to cross the solid back wall to reach the milk inside before touching the coils outside. Hav
+16:52:35 the plan has 1 holes; shot 6: The back condenser coil is an opaque outside pipe, so the refrigerant turning to liquid inside it cannot be seen from the side. In shot 6, hav
+16:53:53 world paper; props fridge-open, hand-point; handles pull, phase, squeeze, shimmer, glow, valve, cold
+16:53:53 prop fridge-open: from the shelf
+16:53:53 prop hand-point: from the shelf
+16:57:19 handles of fridge-open: 11 of 11 moments are as planned
+16:57:34 the place: The fridge's feet sit directly on the lit top edge of the honey-coloured wooden floor, with a soft contact shadow rather than a floating ova
+16:57:54 shot 3: 6/10, A fridge interior where a blue pipe fills with bubbles while a warm halo around a milk bottle fades and a fain
+16:57:56 shot 9: 7/10, A fridge's compressor squeezes red gas smaller and brighter, and orange heat glows off the coils on the back a
+16:57:56 shot 5: 7/10, A fridge's back coil heats up from amber to red-orange and a red-orange plume rises off it into the kitchen.
+16:57:58 shot 4: 6/10, A fridge is shown, then a close-up of its compressor where a piston pushes in and the gas inside glows red-ora
+16:58:02 shot 2: 4/10, A hand hovers beside the back of a fridge while a faint orange haze glows behind it; nothing touches and nothi
+16:58:03 shot 7: 5/10, A close-up of a fridge's pipework: a small valve with an orange bead opens, and a pale blue splash and shards 
+16:58:04 shot 6: 5/10, a fridge with a glowing red coil on its back; small dark beads appear in the pipe at the lower right and a few
+16:58:05 shot 1: 7/10, A glowing orange blob is pulled out of a fridge's food compartment, through its back, and out into the room, l
+16:58:05 shot 10: 4/10, A cutaway fridge with a glowing red coil on its back and a faint blue haze inside; a finger drops in from the 
+16:58:08 shot 8: 5/10, A fridge is shown whole, then the camera pushes in on its back coils as they glow orange and a soft plume rise
+16:58:31 shot 7: 5 to 4/10, A fridge interior with blue spheres and a small valve; at three seconds pale blue flakes and a streak appear o
+16:58:34 shot 9: 7 to 7/10, A fridge's compressor squeezes its red gas smaller while bubbles run up the pipe and the coils at the back glo
+16:58:36 shot 6: 5 to 5/10, A fridge with a red-hot coil on its back; a few dark drops appear in the lower pipe and fall to the floor whil
+16:58:39 shot 10: 4 to 4/10, A cutaway fridge with a glowing red coil on its back and a faint blue haze inside; a finger briefly pokes down
+16:58:41 shot 1: 7 to 7/10, A glowing orange blob is pulled out of a fridge's food shelves, through the back coils, and floats off to the 
+16:58:43 shot 4: 6 to 5/10, A fridge is shown, then the camera zooms into a small box at its base where a bar slides across a window that 
+16:58:48 shot 8: 5 to 5/10, a fridge with a glowing coil on its side; the camera pushes in on the coil and in C a red-orange plume rises f
+16:58:51 shot 2: 4 to 4/10, A hand reaches down and rests a finger on the orange coil at the back of a fridge while a faint orange haze si
+16:58:52 shot 5: 7 to 7/10, A fridge with orange coils on its back glows warmer and gives off a rising orange plume of heat.
+16:58:59 shot 3: 6 to 7/10, A fridge's inside pipe fills with bubbles while an orange streak of heat leaves the milk bottle and runs into 
+16:59:19 shot 1: 7 to 6/10, A glowing orange blob slides out of a fridge's food shelves, passes over the coils on the back and floats off 
+16:59:19 shot 9: 7 to 6/10, A fridge is shown in close-up, then the camera pulls back to show the whole fridge while the compressor at the
+16:59:20 shot 3: 7 to 7/10, an orange streak of warmth lifts off a glowing milk bottle and slides across the fridge into a pipe whose bead
+16:59:23 shot 4: 5 to 7/10, A fridge is shown, then the camera pushes in on a small cylinder at its base whose piston slides in and whose 
+16:59:28 shot 10: 4 to 5/10, A fridge with glowing coils and a rising orange plume; a finger comes down from the top and rests on the coils
+16:59:28 shot 7: 4 to 6/10, A small orange bead sits in a valve, then a pale blue jet and crystals appear on the pipe to the right of the 
+16:59:29 shot 2: 4 to 5/10, A hand reaches down and touches the orange coil on the back of a fridge, and the coil glows a little warmer.

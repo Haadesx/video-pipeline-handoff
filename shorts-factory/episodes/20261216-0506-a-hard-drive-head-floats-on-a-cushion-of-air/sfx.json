@@ -1,0 +1,147 @@
+[
+ {
+  "name": "hum",
+  "at": 0.05,
+  "gain": 0.5
+ },
+ {
+  "name": "riser",
+  "at": 0.6,
+  "gain": 0.6
+ },
+ {
+  "name": "whoosh",
+  "at": 1.9700000000000002,
+  "gain": 0.7
+ },
+ {
+  "name": "hum",
+  "at": 3.8832999999999998,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 4.0133,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 5.3033,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 7.1833,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 7.8033,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 10.263300000000001,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 12.083300000000001,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 12.5333,
+  "gain": 1
+ },
+ {
+  "name": "riser",
+  "at": 13.5333,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 15.2233,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 16.1533,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 16.7633,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 17.366699999999998,
+  "gain": 1
+ },
+ {
+  "name": "riser",
+  "at": 19.1667,
+  "gain": 1
+ },
+ {
+  "name": "pop",
+  "at": 19.6237,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 20.7,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 21.301,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 21.86,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 24.246699999999997,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 25.566699999999997,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 27.055699999999998,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 28.1333,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 31.1333,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 32.5333,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 34.9533,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 35.833299999999994,
+  "gain": 1
+ }
+]

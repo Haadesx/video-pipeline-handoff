@@ -1,0 +1,13 @@
+{
+ "title": "A clock's tick is a brake, not a gear",
+ "belief": "The second hand moves because the gears turn steadily; the tick is just the sound of time passing.",
+ "mechanism": "The escape wheel tries to spin continuously, but a swinging lever catches one tooth and releases one tooth, stopping and starting the gear train each swing.",
+ "last_line": "Your clock doesn't count by moving — it measures time by repeatedly stopping itself.",
+ "object": "clock-open",
+ "searches": [
+  "clock escapement stops and releases gear train",
+  "why clock ticks escapement mechanism",
+  "escapement wheel lever tick brake"
+ ],
+ "slug": "20261216-0527-a-clock-s-tick-is-a-brake-not-a-gear"
+}

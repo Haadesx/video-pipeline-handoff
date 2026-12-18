@@ -1,0 +1,144 @@
+{
+ "shots": [
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(130 956) scale(0.34)\"></g>\n</g>",
+   "js": "const clip = S.at('clip');\nS.pose({ weight: 1 }, clip + 0.08, 0.14);\nS.shake('#car-wheel-open', clip + 0.1, 0.4, 5);\nS.to('#fingertip', { y: 40, duration: 0.5, ease: 'sine.inOut' }, 0.05);\nS.to('#fingertip', { y: 0, duration: 0.5, ease: 'sine.inOut' }, 1.15);\nS.to('#fingertip', { opacity: 0, duration: 0.3 }, 1.6);\nS.sfx('click', clip + 0.08);",
+   "score": 5.0,
+   "seen": "A finger rests on a small gold clip on a wheel rim, then the finger is gone and the clip sits on the rim while the wheel stays still."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"axle-stand\">\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"var(--body2)\"/>\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"url(#tube)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"var(--body)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"url(#shade)\"/>\n    <ellipse cx=\"290\" cy=\"1258\" rx=\"70\" ry=\"12\" fill=\"var(--dark)\" opacity=\"0.35\" filter=\"url(#soft)\"/>\n  </g>\n  <path id=\"heavy-patch\" d=\"M452 892 C486 900 502 950 498 996 C494 1040 470 1068 444 1066 C462 1020 466 950 452 892 Z\" fill=\"#1E1F24\" opacity=\"0.55\" filter=\"url(#soft)\"/>\n  <ellipse id=\"press-shade\" cx=\"430\" cy=\"1000\" rx=\"26\" ry=\"9\" fill=\"#3A2E22\" opacity=\"0.22\" filter=\"url(#soft)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(470 560) scale(0.62)\"></g>\n</g>",
+   "js": "// frame the wheel large and high: the rim and the brass clip weight must read\nS.look('#car-wheel-open', 0.92, 0, 0);\nS.cam({ x: 300, y: 900, z: 1.15 }, 0.0, 0.9, 'sine.out');\n\n// the fingertip comes down onto the rim's upper-right edge and presses\nS.to('#fingertip', { x: -8, y: 12, duration: 0.45, ease: 'sine.out' }, 0.10);\nS.to('#press-shade', { opacity: 0.34, attr: { rx: 32 }, duration: 0.45, ease: 'sine.out' }, 0.10);\n\n// the wheel rocks on its axle: a small decaying wobble that dies as the finger presses\nconst rock = { v: 1 };\nS.tl.to(rock, { v: 0, duration: 1.05, ease: 'power2.out' }, 0.45);\nS.frame(t => {\n  const a = rock.v * 0.55 * Math.sin(t * 22) * Math.exp(-t * 1.2);\n  S.$('#car-wheel-open').setAttribute('transform', `translate(290 967) rotate(${a}) scale(0.665)`);\n});\n\n// slow push toward the rim and the clip weight while the narrator says \"still\"\nS.cam({ x: 330, y: 950, z: 1.18 }, 0.6, 1.1, 'sine.inOut');\n\n// the fingertip lifts away, the wheel stands true\nS.to('#fingertip', { x: 40, y: -160, duration: 0.6, ease: 'sine.in' }, 1.70);\nS.to('#press-shade', { opacity: 0, duration: 0.5 }, 1.70);\nS.cam({ x: 300, y: 960, z: 1.05 }, 2.05, 0.9, 'sine.inOut');\nS.sfx('tick', 0.12).sfx('thud', 0.5, 0.5);",
+   "score": 4.0,
+   "seen": "A loose wheel with a brass clip sits in a beige room while a finger hovers above it and then disappears; in B the wheel rests on a small stand."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(197 872) scale(0.30)\"></g>\n  <g id=\"haze\" opacity=\"0\" fill=\"none\" stroke=\"#FF9A2E\" stroke-width=\"9\" stroke-linecap=\"round\" filter=\"url(#soft)\">\n    <path d=\"M470 1002 Q492 962 486 912\" opacity=\".55\"/>\n    <path d=\"M494 1010 Q518 964 510 906\" opacity=\".4\"/>\n  </g>\n</g>",
+   "js": "const pluck = 0.6;\n// fingertip comes down on the clip weight, presses (the run-up), then flicks it off\nS.to('#fingertip', { x: 6, y: 10, duration: 0.22, ease: 'power2.in' }, S.at('No') - 0.05);\nS.to('#fingertip', { x: 14, y: -22, duration: 0.3, ease: 'power2.out' }, pluck);\nS.to('#fingertip', { x: 40, y: -90, duration: 0.5, ease: 'power1.out' }, pluck + 0.35);\nS.pose({ weight: 0 }, pluck + 0.06, 0.35);\nS.sfx('click', S.at('No') + 0.12).sfx('pop', pluck + 0.06);\n// the cover slides out of the picture, the heavy patch is revealed, a thin amber outline shows on it\nS.look('.tire-window, .cover', 0.62, 1.05, 0.85);\nS.pose({ cover: 1 }, S.at('born') + 0.1, 0.85);\nS.to('#haze', { opacity: 0.5, duration: 0.8 }, 1.55);\nS.to('#haze', { opacity: 0.35, duration: 0.6 }, 2.0);\nS.cam({ z: 1.06 }, 1.9, 0.7, 'sine.out');\nS.sfx('whoosh', S.at('born') + 0.1);",
+   "score": 6.0,
+   "seen": "A finger lifts a small brass clip off a covered wheel, the cover slides away, and the open tire shows a dark heavy patch on the opposite side."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"haze\" fill=\"none\" stroke=\"#FF9A2E\" stroke-linecap=\"round\" filter=\"url(#soft)\" opacity=\"0\">\n    <path d=\"M470 893 L506 884\" stroke-width=\"13\"/>\n    <path d=\"M476 925 L514 920\" stroke-width=\"15\"/>\n    <path d=\"M474 958 L512 960\" stroke-width=\"15\"/>\n    <path d=\"M470 990 L506 998\" stroke-width=\"13\"/>\n    <path d=\"M462 1018 L494 1030\" stroke-width=\"11\"/>\n  </g>\n</g>",
+   "js": "const spinAt = S.at('Spin'), pullAt = S.at('gets');\n// Frame larger and centered from the start, whole wheel visible\nS.cam({ z: 1.45, x: 290, y: 967 }, 0, 0.01, 'none');\nS.cam({ z: 1.55, x: 290, y: 967 }, 0.2, 1.1, 'sine.inOut');              // lean toward the heavy spot\n// Spin: rotate spokes/rim progressively from 0 to 3.4s, blur builds\nconst spinAngle = S.val(0), blur = S.val(0);\nS.tl.to(spinAngle, { v: 1, duration: 3.4, ease: 'power1.inOut' }, 0);\nS.tl.to(blur, { v: 1, duration: 1.7, ease: 'power1.in' }, 1.7);\nS.pose({ spin: 0.5 }, spinAt, 1.6);                                     // handle spin up halfway\n// Pull outward: patch strains toward outer edge, haze grows\nS.pose({ pull: 0.5 }, pullAt, 1.1);\nS.to('#haze', { opacity: 0.85, duration: 1.1 }, pullAt);\nconst strain = S.val(0);\nS.tl.to(strain, { v: 1, duration: 1.1, ease: 'sine.out' }, pullAt);\nS.frame(t => {\n  const k = strain.v, sa = spinAngle.v, bl = blur.v;\n  // rotate the rim/spokes: apply to .spin group (rotate about axle 0,0 in wheel coords)\n  const spinEl = S.$('.spin');\n  if (spinEl) {\n    const deg = sa * 720;\n    spinEl.setAttribute('transform', `rotate(${deg})`);\n    spinEl.setAttribute('opacity', 1 - 0.35 * bl);\n    spinEl.setAttribute('filter', bl > 0.05 ? `url(#blur)` : 'none');\n  }\n  // haze streaks pulse outward, growing from the patch\n  S.$$('#haze path').forEach((p, i) => {\n    const pulse = 0.5 + 0.5 * Math.sin(t * 9 - i * 1.1);\n    const len = 0.35 + 0.65 * k * (0.6 + 0.4 * pulse);\n    const [x0, y0, x1, y1] = [[470,893,506,884],[476,925,514,920],[474,958,512,960],[470,990,506,998],[462,1018,494,1030]][i];\n    const ax = x0 + (x1 - x0) * len, ay = y0 + (y1 - y0) * len;\n    p.setAttribute('d', `M${x0 + 3 * pulse * k} ${y0} L${ax + 4 * pulse * k} ${ay}`);\n    p.setAttribute('stroke-width', 11 + 6 * k * pulse);\n  });\n});\nS.shake('#car-wheel-open', pullAt + 0.35, 0.35, 4);\nS.shake('#car-wheel-open', pullAt + 0.95, 0.4, 3);\n// Gentle push keeping whole wheel in frame\nS.cam({ z: 1.5, x: 290, y: 967 }, pullAt + 0.6, 1.2, 'sine.inOut');\nS.sfx('whoosh', spinAt, 0.7).sfx('hum', spinAt + 0.5, 1.2).sfx('tick', pullAt + 0.4);",
+   "score": 6.0,
+   "seen": "A wheel sits still, then its spokes blur as it spins and orange streaks glow at the right edge of the tire."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"ripples\" fill=\"none\" stroke=\"#FF9A3C\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#soft)\">\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n  </g>\n</g>",
+   "js": "const spinWord = S.at('spins'), pullWord = S.at('pull');\nS.cam({ z: 1.06 }, 0, 1.3, 'sine.out');\nS.pose({ spin: 1 }, spinWord, 0.9);                                   // the wheel winds up to full speed\nS.look('.pull, .spin', 0.62, 0.22, 0.8);                              // on rim and heavy patch before \"faster\"\nS.cam({ z: 1.16 }, 1.9, 1.6, 'sine.inOut');                           // a slow push while the pull builds\nS.pose({ pull: 1 }, pullWord, 0.85);                                  // the patch strains outward, streaks pulse\nS.look('.pull-haze', 0.5, 2.05, 0.5);                                 // close on the outward streaks before \"pull\"\nS.shake('#car-wheel-open', pullWord, 0.35, 5);                        // the wheel shudders, rim stays round\nS.sfx('hum', 0.2, 2.4).sfx('whoosh', 0.8, 0.9);\nS.frame(t => {\n  const k = S.clamp((t - 0.9) / 1.6), amp = (1 + 1.6 * k) * (1 + 0.5 * Math.sin(t * 9));\n  S.$$('#ripples path').forEach((p, i) => {\n    const r = 60 + 34 * i + 18 * Math.sin(t * 6 + i * 1.7);\n    const cx = 484, cy = 960;                                          // over the heavy patch in the window\n    p.setAttribute('d', `M${cx - r} ${cy} A${r} ${r * 0.82} 0 0 1 ${cx + r} ${cy}`);\n    p.setAttribute('opacity', S.clamp((k - 0.25) * 1.4) * (0.55 + 0.25 * Math.sin(t * 11 + i)));\n    p.setAttribute('stroke-width', 5 + 3 * amp);\n  });\n  S.$('#ripples').setAttribute('opacity', S.clamp((k - 0.25) * 1.6));\n});",
+   "score": 6.0,
+   "seen": "A tire on a stand spins up and the dark section on its side glows orange."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"cup-ripple\" cx=\"132\" cy=\"1099\" rx=\"30\" ry=\"3.2\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"2.4\" opacity=\"0\"/>\n</g>",
+   "js": "const speed = S.at('speed'), shud = S.at('shudders');\n// first half second: the camera drifts in on the rim and the cup\nS.cam({ x: 540, y: 980, z: 1.14 }, 0.16, 1.0, 'sine.inOut');\n// the shiver turns on with the wheel: run-up tremble, then full shiver\nS.pose({ shiver: 0.18 }, speed - 0.12, 0.08);\nS.pose({ shiver: 1 }, speed + 0.04, 0.34);\nS.cam({ x: 560, y: 1000, z: 1.28 }, shud + 0.05, 0.9, 'sine.inOut');\n// coffee surface answers the shiver, a beat after the wheel\nS.to('#cup-ripple', { opacity: 0.7, duration: 0.25 }, shud + 0.02);\nS.frame(t => {\n  const on = S.clamp((t - (shud + 0.02)) / 0.3);          // ripple arrives just after the rim\n  const r = S.$('#cup-ripple');\n  r.setAttribute('ry', 3.2 + 2.4 * on * (0.6 + 0.4 * Math.sin(t * 11)));\n  r.setAttribute('rx', 30 + 6 * on * Math.sin(t * 9 + 1));\n});\nS.sfx('hum', speed + 0.05, 0.5).sfx('tick', shud + 0.02, 0.6);",
+   "score": 3.0,
+   "seen": "A driver's hands hold a steering wheel with a cup of coffee beside it while the camera slowly moves closer; nothing moves."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"amber\" filter=\"url(#glow)\" opacity=\"0\">\n    <path d=\"M500 920 L545 895 L560 915 L515 935 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M505 955 L556 950 L558 972 L506 975 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M498 990 L545 1010 L538 1032 L492 1008 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M488 895 L520 862 L535 876 L502 910 Z\" fill=\"#FF9A2E\"/>\n  </g>\n  <circle id=\"dotglow\" cx=\"376\" cy=\"955\" r=\"16\" fill=\"#fff\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"padbend\" transform=\"translate(310 967)\">\n    <rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#5A6B7A\" opacity=\"0.0\"/>\n  </g>\n</g>",
+   "js": "const spin = S.at('spins'), find = S.at('finds'), heavy = S.at('heavy');\nconst rot = S.val(0), pullV = S.val(0), bend = S.val(0), spinUp = S.val(0);\nS.cam({ z: 1.15 }, 0, 0.01);\nS.to('.cover', { x: 700, opacity: 0, duration: 0.8, ease: 'power2.in' }, 0.15);\nS.cam({ z: 1.75 }, 0.45, 0.9, 'sine.inOut');\nS.tl.to(spinUp, { v: 1, duration: 1.3, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(rot, { v: 1500, duration: 3.0, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(pullV, { v: 0.5, duration: 0.9 }, spin + 0.55);\nS.look('.pull, .measure', 0.62, spin + 0.7, 0.8);\nS.to('#amber', { opacity: 0.85, duration: 0.6 }, spin + 0.6);\nS.tl.to(bend, { v: 1, duration: 0.3 }, find - 0.15);\nS.pose({ measure: 1 }, find - 0.15, 0.3);\nS.to('#dotglow', { opacity: 0.7, duration: 0.25 }, find);\nS.tl.to(pullV, { v: 0.72, duration: 0.3, yoyo: true, repeat: 3 }, heavy);\nS.shake('#car-wheel-open', heavy, 0.3, 4);\nS.look('.pull, .measure', 0.68, heavy + 0.05, 0.6);\nS.to('#dotglow', { attr: { r: 22 }, duration: 0.5, yoyo: true, repeat: 3 }, find + 0.2);\nS.frame(t => {\n  const sp = spinUp.v, pv = pullV.v, pu = 0.5 + 0.5 * Math.sin(t * 9);\n  S.$$('.spin').forEach(el => {\n    el.setAttribute('transform', `rotate(${rot.v})`);\n    el.setAttribute('opacity', 1 - 0.55 * sp);\n  });\n  S.$$('.spin-blur').forEach(el => el.setAttribute('opacity', 0.6 * sp));\n  S.$('#amber').setAttribute('opacity', S.clamp(pv * 1.6, 0, 0.9) * (0.7 + 0.3 * pu));\n  S.$('#amber').setAttribute('transform', `translate(505 955) scale(${0.85 + 0.25 * pv * (0.8 + 0.4 * pu)}) translate(-505 -955)`);\n  const b = S.clamp(bend.v * pv * 1.4, 0, 1);\n  S.$('#padbend').setAttribute('transform', `translate(310 967) scale(${1 + 0.12 * b}) rotate(${3 * b * (0.5 + 0.5 * pu)}) translate(-310 -967)`);\n  S.$('#dotglow').setAttribute('opacity', (0.45 + 0.3 * pu) * S.clamp((t - find) / 0.25, 0, 1));\n});\nS.sfx('hum', spin, 0.8).sfx('tick', find).sfx('thud', heavy, 0.5);",
+   "score": 4.0,
+   "seen": "A cutaway tire slides into close-up, orange streaks flare from a dark patch on its side, and a white dot appears on the rim."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(150 800) scale(0.42)\"></g>\n  <g id=\"held-clip\" transform=\"translate(150 958) scale(0.665)\">\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"#D9A441\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#sheen)\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#shade)\"/>\n    <rect x=\"-16\" y=\"-8\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#8A5F1E\" opacity=\".55\"/>\n  </g>\n</g>",
+   "js": "const seat = S.at('clips'), opp = S.at('opposite'), pull = S.at('pull');\nS.cam({ x: 330, y: 955, z: 2.1 }, 0.1, 0.85, 'sine.inOut');              // push to the rim edge opposite the patch\nS.to('#fingertip', { opacity: 1, duration: 0.18 }, 0.12);\nS.to('#fingertip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);   // finger comes down onto rim edge\nS.to('#held-clip', { opacity: 1, duration: 0.12 }, 0.12);\nS.to('#held-clip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);\nS.pose({ weight: 1 }, seat, 0.14);                                        // clip seats on the spoken word\nS.to('#held-clip', { opacity: 0, duration: 0.1 }, seat + 0.02);\nS.shake('#car-wheel-open', seat + 0.02, 0.22, 5);\nS.to('#fingertip', { y: -1, duration: 0.3, ease: 'power2.out' }, seat + 0.2);\nS.to('#fingertip', { opacity: 0, duration: 0.25 }, seat + 0.35);\nS.look('.pull', 0.45, opp, 0.75);                                         // show the heavy spot opposite\nS.cam({ x: 300, y: 960, z: 1.55 }, pull - 0.1, 0.9, 'sine.inOut');\nS.pose({ spin: 1 }, pull, 1.1);                                           // wheel spins up, smooth\nS.look('#car-wheel-open', 0.92, S.at(\"spot's\") + 0.1, 0.75);\nS.cam({ z: 1.12 }, S.at(\"spot's\") + 0.15, 0.55, 'sine.inOut');\nS.sfx('click', seat).sfx('whoosh', pull, 0.5).sfx('hum', pull + 0.3, 0.4);",
+   "score": 5.0,
+   "seen": "A fingertip brings a small brass clip to the left edge of a wheel rim, the clip sits opposite a dark patch inside the tire, and the wheel is shown close up and then small again without visibly spinning."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"rig-hold\" transform=\"translate(760 1160) scale(0.5)\">\n    <g id=\"steering-rig\" data-cast=\"steering-rig\"></g>\n  </g>\n</g>",
+   "js": "const go = S.at('highway'), stop = S.at('shudder');\nS.look('.spin', 0.6, 0, 0.9);                                             // the wheel is the star, there from frame one\nS.cam({ z: 1.18 }, 3.6, 1.1, 'sine.inOut');                              // lean in on the spin-up\nS.pose({ spin: 1 }, go, 1.15);                                          // the wheel blurs up to highway speed\nS.pose({ pull: 0.08 }, go + 0.25, 0.5).pose({ pull: 0.04 }, go + 1.0, 0.6);  // the clip weight holds the pull down to a shadow\nS.frame(t => {                                                           // the steering rig and the hands answer to the spin\n  const k = S.clamp((t - (go + 0.4)) / 1.2);\n  S.$('#rig-hold').setAttribute('transform', `translate(${760 + 2 * k * Math.sin(t * 34)} ${1160 + 1.5 * k * Math.sin(t * 41)}) scale(0.5)`);\n});\nS.look('#car-wheel-open', 0.92, stop - 0.6, 0.9);                        // back out to the whole wheel and the steady coffee\nS.sfx('whoosh', go).sfx('hum', go + 0.5);",
+   "score": 4.0,
+   "seen": "A tire with a brass clip and a dark patch is shown, briefly enlarged, with a steering wheel and coffee cup appearing and disappearing at the edges."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(178 742) scale(0.55)\"></g>\n</g>",
+   "js": "const seat = S.at('weight'), outw = S.at('out');\nS.cam({ z: 1.12 }, 0, 1.1, 'sine.out');\nS.look('.pair', 0.42, 0.2, 0.7);\nS.to('#fingertip', { y: 760, duration: 0.5, ease: 'sine.inOut' }, 0.35);\nS.pose({ pair: 1 }, seat, 0.9);\nS.to('#fingertip', { y: 700, opacity: 0, duration: 0.55, ease: 'sine.in' }, outw + 0.1);\nS.cam({ x: 330, y: 940, z: 1.05 }, 2.3, 0.9, 'sine.inOut');\nS.cam({ z: 1.0 }, 5.2, 1.1, 'sine.inOut');\nS.sfx('click', seat + 0.8).sfx('pop', outw + 0.15);",
+   "score": 4.0,
+   "seen": "A fingertip hovers near a wheel, then the view cuts to two brass weights on the rim, and finally the wheel is shown from farther away with the weights attached."
+  }
+ ],
+ "view": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "partly",
+    "wrong": "The caption says 'tiny clip on your wheel', but the clip is not visible in the first frame; only a finger enters from the top. The wheel is shown, but the named clip is missing at the moment the words refer to it."
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "no",
+    "wrong": "The words say no wheel is born perfectly balanced, but the picture shows a finger touching the wheel and then a detached black arc flying off to the right. No imbalance or heavy spot is shown; the event is a confusing breakaway of a wheel segment."
+   },
+   {
+    "shot": 4,
+    "shows": "partly",
+    "wrong": "The heavy spot inside is not shown as a distinct object; the wheel blurs and an orange glow appears at the rim, but the 'spot' is not identifiable. The outward pull is suggested by glow and motion, not clearly shown as a physical event."
+   },
+   {
+    "shot": 5,
+    "shows": "partly",
+    "wrong": "The faster spin and harder pull are suggested by blur and orange streaks, but the heavy spot itself is not visible, so the cause is not clearly shown. A detached black arc also appears at the right in the first frame, which is unexplained."
+   },
+   {
+    "shot": 6,
+    "shows": "partly",
+    "wrong": "The steering wheel and hands are shown, but the wheel does not visibly shudder; the frames are nearly identical. The caption says 'it shudders', but no shaking motion is drawn."
+   },
+   {
+    "shot": 7,
+    "shows": "partly",
+    "wrong": "A machine is named, but no machine is shown; only the wheel and orange marks appear. The heavy spot is indicated by glow, not by a clearly identifiable heavy object."
+   },
+   {
+    "shot": 8,
+    "shows": "partly",
+    "wrong": "The tiny weight is shown clipping on, but the 'opposite side' relationship to the heavy spot is not clear because the heavy spot is not visibly marked in the same frame. The clip appears on the left while the dark heavy area is on the right, but the connection is weak."
+   },
+   {
+    "shot": 9,
+    "shows": "partly",
+    "wrong": "The clip is visible, but the claim that it does almost nothing at rest and stops the shudder at speed is not shown as a visible cause-and-effect event; the steering wheel appears without a clear shudder or its removal."
+   },
+   {
+    "shot": 10,
+    "shows": "partly",
+    "wrong": "The caption mentions a weight inside and out, but only one clip is clearly visible; the inside weight is not shown. The wear of tires and steering parts is stated but not depicted."
+   }
+  ],
+  "changed": [
+   "The wheel's black outer arc/segment appears attached in shots 1–2, then detaches and flies off in shot 3, and reappears as a separate black arc in shots 5 and 7; it is not consistently part of the wheel.",
+   "The wheel changes from a clean silver five-spoke rim in shots 1–3 to a blurred, dark-centered wheel in shot 4, then back to a silver rim in later shots; the heavy spot is never a consistent visible object.",
+   "The steering wheel appears only in shots 6 and 9, with no consistent connection to the wheel shown in the other shots.",
+   "The clip is absent in shot 1, appears as a small yellow clip in shot 2, disappears in shots 3–7, and reappears in shots 8–10; its position and visibility change without a clear continuous action."
+  ],
+  "score": 4.0,
+  "would_leave": "I would swipe away during shot 3, when the wheel segment detaches and flies off with no clear cause, because the film stops showing a believable physical event and starts looking like unrelated graphics.",
+  "ending": "The last shot leaves a wheel with a small yellow clip and a caption about wear, but the promised inside-and-out weights and the wear of tires and steering parts are not shown; it feels like an unfinished explanation rather than a payoff.",
+  "redo": [
+   {
+    "shot": 3,
+    "why": "The detached black arc flying off is confusing and does not match 'No wheel is born perfectly balanced.'",
+    "do": "Show the wheel intact with a clearly marked heavy spot or uneven mass inside, and show the imbalance as a subtle wobble or off-center weight rather than a piece breaking off."
+   },
+   {
+    "shot": 6,
+    "why": "The steering wheel does not visibly shudder, so the caption's effect is only read, not seen.",
+    "do": "Draw the steering wheel and hands shaking side to side with motion lines or vibration, and show the wheel spinning fast in the same frame or a clear inset."
+   },
+   {
+    "shot": 10,
+    "why": "The caption promises a weight inside and out and wear of tires and steering parts, but the picture shows only one clip and no wear.",
+    "do": "Show both an inner and outer weight on the wheel, then show worn tire tread or a steering component with visible wear marks."
+   }
+  ]
+ }
+}

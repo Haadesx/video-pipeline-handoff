@@ -1,0 +1,43 @@
+{
+ "svg": "<g class=\"world\">\n  <rect id=\"wallshade\" x=\"820\" y=\"150\" width=\"230\" height=\"720\" rx=\"40\" fill=\"#8A5A3A\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"streak\" opacity=\"0\" filter=\"url(#glow)\">\n    <ellipse cx=\"0\" cy=\"0\" rx=\"46\" ry=\"22\" fill=\"#FF4A12\"/>\n    <ellipse cx=\"0\" cy=\"0\" rx=\"26\" ry=\"11\" fill=\"#FFD86A\"/>\n  </g>\n  <g id=\"plume-grow\" opacity=\"0\">\n    <ellipse cx=\"880\" cy=\"600\" rx=\"74\" ry=\"170\" fill=\"#FF4A12\" opacity=\"0.85\" filter=\"url(#blur)\"/>\n    <ellipse cx=\"880\" cy=\"590\" rx=\"46\" ry=\"150\" fill=\"#FF8A2E\" opacity=\"0.9\" filter=\"url(#soft)\"/>\n    <ellipse cx=\"880\" cy=\"580\" rx=\"26\" ry=\"130\" fill=\"#FFD45A\" opacity=\"0.8\" filter=\"url(#soft)\"/>\n  </g>\n  <g id=\"wisps\" fill=\"#FF5A1A\" opacity=\"0\" filter=\"url(#soft)\">\n    <path d=\"M850 720 C840 650 864 600 850 530 C838 470 864 430 852 380 C844 340 862 310 858 280 C874 340 880 400 866 460 C856 510 878 560 866 620 C858 670 874 700 850 720Z\"/>\n    <path d=\"M898 710 C890 650 910 600 898 540 C890 480 912 440 900 390 C894 350 908 320 904 290 C920 350 926 410 912 470 C902 520 922 570 910 630 C904 675 918 700 898 710Z\"/>\n  </g>\n</g>",
+ "js": "const sq = S.at('squeeze'), ex = S.at('extra');\nS.cam({ z: 1.1 }, 0, 0.6, 'sine.out');                                 // wide enough from frame 0: chamber and coils in view\nS.look('.compressor, .hot-coil', 0.86, 1.1, 0.7);                       // settle on both, nothing cropped\nS.pose({ squeeze: 1 }, sq, 0.7);                                       // piston drives in, chamber shrinks, gas reddens\nconst p = S.val(0), g = S.val(0);\nS.tl.to(p, { v: 1, duration: 1.35, ease: 'sine.inOut' }, 1.15)\n    .to(g, { v: 1, duration: 0.85, ease: 'sine.out' }, 2.1);           // coil glow ramps only after the streak lands\nS.frame(t => {\n  const k = S.clamp(p.v);\n  // a long streak, not a dot: it climbs the pipe from the chamber (690,1085) to the coil top (790,278)\n  const x = 690 + 100 * k + 14 * Math.sin(k * 9), y = 1085 - 807 * k;\n  const o = k > 0 && k < 1 ? Math.min(1, Math.sin(k * Math.PI) * 2.2) : 0;\n  S.$('#streak').setAttribute('transform', `translate(${x} ${y}) rotate(${-52 + 18 * Math.sin(k * 6)})`);\n  S.$('#streak').setAttribute('opacity', o);\n  S.$('#wallshade').setAttribute('opacity', 0.32 * g.v);\n  S.$('#plume-grow').setAttribute('opacity', 0.9 * g.v);\n  S.$('#plume-grow').setAttribute('transform', `translate(0 ${600 - 600 * g.v * 0}) scale(1 ${0.72 + 0.42 * g.v + 0.03 * Math.sin(t * 6)}) translate(0 ${-600})`);\n  S.$('#wisps').setAttribute('opacity', 0.95 * g.v);\n});\nS.pose({ glow: 1 }, 2.1, 0.85);                                        // glow 0.6 -> 1 as heat arrives\nS.to('#wisps', { opacity: 0.95, duration: 0.9 }, ex - 0.1);\nS.cam({ z: 1.24 }, 3.2, 1.9, 'sine.inOut');                            // slow push on the thickening plume\nS.sfx('thud', sq).sfx('whoosh', 1.2, 0.7).sfx('hum', 2.2, 0.5);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/take13/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [],
+ "lost": 0,
+ "broken": false,
+ "n": 13,
+ "score": 6.0,
+ "seen": "A fridge is shown in close-up, then the camera pulls back to show the whole fridge while the compressor at the bottom glows red and the coils on the back glow and give off an orange haze.",
+ "keep": "The pull-back from the compressor close-up to the whole fridge, with the compressor and coils staying in the same relative positions, reads clearly.",
+ "fixes": [
+  {
+   "kind": "BROKEN",
+   "when": "1.7",
+   "what": "The bright red pulse is an oval floating in the air just to the right of the blue pipe, not on it, so it looks like a stray shape.",
+   "do": "Draw the pulse as a bright segment inside the pipe itself, travelling up the pipe from the compressor to the top of the coils."
+  },
+  {
+   "kind": "WEAK",
+   "when": "3.5",
+   "what": "The plume at the right of the fridge barely changes between 3.5s and 5.2s, so the 'thicker and taller' ending is not visible.",
+   "do": "Make the plume at 5.2s clearly wider and taller than at 3.5s, with a brighter core near the coils."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "0.0",
+   "what": "The compressor close-up is so tight that the chamber and piston are cut off at the left and top edges, and the red gas fill is hard to tell from the red piston block.",
+   "do": "Pull the close-up back slightly so the whole compressor housing is in frame, and tint the gas a brighter orange-red than the piston."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot09/review16.jpg",
+ "look": "Partly. The chamber does shrink and the gas does brighten from 0.0s to 1.7s, and the coils and plume do grow from 1.7s to 5.2s. But the pulse that should travel up the pipe is drawn as a detached oval beside the pipe rather than inside it, and the plume growth between 3.5s and 5.2s is slight. The piston block sits inside the compressor housing and the pipe joins the housing at its right end, so they touch; the travelling pulse in C at 1.7s is a separate orange oval floating in the air just right of the pipe, about 0.02 of the frame width off the pipe and not on it."
+}

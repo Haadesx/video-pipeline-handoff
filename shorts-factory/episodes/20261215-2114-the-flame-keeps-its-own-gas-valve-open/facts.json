@@ -1,0 +1,170 @@
+[
+ {
+  "fact": "A thermocouple is made of two different metals joined at one end.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "A thermocouple is two wires of different metals joined at one end, the hot junction ."
+   },
+   {
+    "source": "S4",
+    "quote": "A thermocouple is two dissimilar metal wires joined at a tip."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The pilot flame heats the joined tip of the thermocouple.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "When one junction is subjected to presence of heat at the pilot light flame, a small DC current flows through the cold junction of the thermocouple"
+   },
+   {
+    "source": "S5",
+    "quote": "One end sits in the flame, and the other threaded end is connected to the gas valve."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The voltage from a pilot thermocouple is only a few tens of millivolts.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "A pilot thermocouple produces only a few tens of millivolts, but it can drive a useful current through a very low resistance circuit."
+   },
+   {
+    "source": "S6",
+    "quote": "The flame heats the tip of the thermocouple, which generates a small voltage (a few tens of millivolts)."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "That small voltage drives a current through a coil in the gas valve.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The thermocouple's lead is a tube with a center conductor, and its end screws into the gas valve, where the current flows through the coil of a small electromagnet"
+   },
+   {
+    "source": "S5",
+    "quote": "With an applied flame to the hot junction, a small voltage (millivolts) is generated to power the electromagnet coil"
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The current energises an electromagnet that holds the gas valve open.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "That voltage travels to the gas valve, where it powers a small electromagnet that holds the safety valve open."
+   },
+   {
+    "source": "S6",
+    "quote": "That tiny voltage energises an electromagnet holding the gas valve open."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "When the pilot flame goes out, the thermocouple cools and its voltage falls.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "If the pilot goes out, the thermocouple cools, its voltage falls, and within a short time the magnet can no longer hold the valve against its spring."
+   },
+   {
+    "source": "S6",
+    "quote": "when the flame goes out, the thermocouple cools, the voltage falls away, the magnet releases and the valve drops out"
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "Without enough current, the magnet releases and the valve closes.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "If the pilot goes out, the heat that is generating the potential (voltage) is lost, thus current stops flowing to the pilot valve solenoid, and the pilot valve is closed"
+   },
+   {
+    "source": "S5",
+    "quote": "If the flame goes out, the solenoid will close and stop the flow of gas as the thermocouple will not generate the amount of voltage (millivolts) to hold it open."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "The valve closing can be heard as a click.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The valve snaps shut, often with an audible click"
+   },
+   {
+    "source": "S3",
+    "quote": "There will be an audible \"click\" when the magnet shuts down."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The valve does not close instantly because the thermocouple must cool first.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The time between the pilot going out and the valve closing is called the drop-out time . A thermocouple is not instant: it has to cool before its voltage falls far enough."
+   },
+   {
+    "source": "S6",
+    "quote": "Built-in delay: short heat-up/cool-down, so cut-off isn't instant (normal)."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "The valve is meant to close within a set time after the flame is lost.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The allowable \"drop out\" time is 180 seconds. It is more likely to be 90 to 120 seconds."
+   },
+   {
+    "source": "S5",
+    "quote": "The thermocouple must shut de-energize the coil within 90 seconds."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "A pilot that lights but will not stay lit can mean the thermocouple is not making enough voltage.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "The result is a pilot that lights but will not hold, or a main burner that will not fire even though the pilot looks fine."
+   },
+   {
+    "source": "S5",
+    "quote": "A pilot that lights and then drops out is the classic thermocouple call."
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "A weak or misaimed pilot flame can cause the same symptom as a worn thermocouple.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "A pilot flame that is too small, yellow or misaligned heats the tip poorly, which mimics a failed thermocouple"
+   },
+   {
+    "source": "S5",
+    "quote": "A weak, lazy, or misaimed pilot will not heat the first half-inch of the hot junction, so a new thermocouple will read low for the same reason."
+   }
+  ],
+  "id": "F12"
+ }
+]

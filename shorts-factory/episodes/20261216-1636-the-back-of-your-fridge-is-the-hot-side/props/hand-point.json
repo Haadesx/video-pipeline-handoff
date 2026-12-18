@@ -1,0 +1,19 @@
+{
+ "name": "hand-point",
+ "what": "a hand with its index finger stretched out, pointing straight down, sleeve cuff at the top. Rotate the whole group to point another way (rotate(90) points left, rotate(-90) right, rotate(180) up). Keep the sleeve end (or the cut top of the finger) out of the frame, it never ends in mid-air",
+ "parts": "finger: the stretched index finger, its tip at -115,400; thumb; cuff: the sleeve",
+ "box": [
+  -263,
+  -400,
+  182,
+  400
+ ],
+ "score": 9,
+ "svg": "<g class=\"thumb\"><path d=\"M-120 -170C-190 -130 -246 -40 -262 50C-270 96 -236 124 -202 108C-176 96 -168 60 -150 20L-110 -60Z\" fill=\"#EBAE85\"/><path d=\"M-120 -170C-190 -130 -246 -40 -262 50C-270 96 -236 124 -202 108C-176 96 -168 60 -150 20L-110 -60Z\" fill=\"url(#shadeX)\" opacity=\".5\"/><path d=\"M-250 48q4 -34 26 -42q18 10 10 44q-16 22 -36 -2z\" fill=\"#FCE6D8\"/></g>\n<path d=\"M-118 -280C-140 -200 -172 -110 -172 0C-172 60 -150 92 -110 92H140C170 92 180 50 178 0C174 -100 146 -200 122 -280Z\" fill=\"#EBAE85\"/><path d=\"M-118 -280C-140 -200 -172 -110 -172 0C-172 60 -150 92 -110 92H140C170 92 180 50 178 0C174 -100 146 -200 122 -280Z\" fill=\"url(#shadeX)\" opacity=\".5\"/>\n<path d=\"M112 -10V93.0A35.0 35.0 0 0 0 182 93.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M112 -10V93.0A35.0 35.0 0 0 0 182 93.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M126 0V93.0\" stroke=\"#F8CDAB\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M26 -10V126.0A42.0 42.0 0 0 0 110 126.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M26 -10V126.0A42.0 42.0 0 0 0 110 126.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M43 0V126.0\" stroke=\"#F8CDAB\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-62 -10V138.0A44.0 44.0 0 0 0 26 138.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M-62 -10V138.0A44.0 44.0 0 0 0 26 138.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M-44 0V138.0\" stroke=\"#F8CDAB\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".6\"/>\n<path d=\"M-62 60v70M26 60v66M111 50v44\" stroke=\"#CF8560\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".75\"/>\n<g class=\"finger\"><path d=\"M-164 -10V351.0A49.0 49.0 0 0 0 -66 351.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M-164 -10V351.0A49.0 49.0 0 0 0 -66 351.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M-144 0V351.0\" stroke=\"#F8CDAB\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-144 96q29 12 59 0M-139 112q24 9 47 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M-144 226q29 12 59 0M-139 242q24 9 47 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M-144 304q29 -14 59 0v41a29 31 0 0 1 -59 0z\" fill=\"#FCE6D8\"/><path d=\"M-135 312q10 -6 20 -4v33\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".8\"/></g>\n<path d=\"M-118 -30q18 -16 38 0M-24 -34q16 -14 34 0M62 -32q14 -14 32 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".5\"/>\n<g class=\"cuff\"><path d=\"M-152 -400H152L140 -262Q0 -232 -140 -262Z\" fill=\"var(--b)\"/><path d=\"M-152 -400H152L140 -262Q0 -232 -140 -262Z\" fill=\"url(#shade)\"/><path d=\"M-143 -300Q0 -270 143 -300L140 -262Q0 -232 -140 -262Z\" fill=\"#fff\" opacity=\".28\"/></g>",
+ "tip": [
+  -115,
+  400,
+  0,
+  -1
+ ]
+}

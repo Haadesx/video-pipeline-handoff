@@ -1,0 +1,1339 @@
+{
+ "world": "reef",
+ "cast": {
+  "kettle-whole": "<defs>\n  <clipPath id=\"kbody\">\n    <path d=\"M -150 -260 Q -150 -290 -120 -290 L 120 -290 Q 150 -290 150 -260 L 150 300 Q 150 330 120 330 L -120 330 Q -150 330 -150 300 Z\"/>\n  </clipPath>\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.20\"/>\n    <stop offset=\"0.45\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.20\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.32\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0.28\"/>\n    <stop offset=\"0.3\" stop-color=\"#ffffff\" stop-opacity=\"0.14\"/>\n    <stop offset=\"0.55\" stop-color=\"#ffffff\" stop-opacity=\"0.04\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.34\"/>\n  </linearGradient>\n</defs>\n\n<!-- Base: power cradle seated under body -->\n<g class=\"base\">\n  <ellipse cx=\"0\" cy=\"352\" rx=\"215\" ry=\"44\" fill=\"var(--body2)\"/>\n  <ellipse cx=\"0\" cy=\"344\" rx=\"215\" ry=\"44\" fill=\"var(--body)\"/>\n  <ellipse cx=\"0\" cy=\"344\" rx=\"215\" ry=\"44\" fill=\"url(#sheen)\"/>\n  <ellipse cx=\"0\" cy=\"334\" rx=\"182\" ry=\"34\" fill=\"var(--body2)\"/>\n  <ellipse cx=\"0\" cy=\"328\" rx=\"182\" ry=\"34\" fill=\"var(--body)\"/>\n  <ellipse cx=\"0\" cy=\"328\" rx=\"182\" ry=\"34\" fill=\"url(#tube)\"/>\n  <ellipse cx=\"0\" cy=\"322\" rx=\"160\" ry=\"26\" fill=\"var(--dark)\"/>\n  <ellipse cx=\"0\" cy=\"318\" rx=\"120\" ry=\"16\" fill=\"var(--ink)\"/>\n  <ellipse cx=\"0\" cy=\"318\" rx=\"120\" ry=\"16\" fill=\"url(#shade)\"/>\n</g>\n\n<!-- Spout: short solid pouring lip attached to upper left wall -->\n<g class=\"spout\">\n  <path d=\"M -150 -210 L -212 -238 Q -230 -244 -232 -222 L -150 -140 Z\" fill=\"var(--body2)\"/>\n  <path d=\"M -150 -210 L -212 -238 Q -230 -244 -232 -222 L -150 -140 Z\" fill=\"url(#sheen)\"/>\n  <path d=\"M -150 -140 L -232 -222 L -220 -196 L -152 -118 Z\" fill=\"var(--body2)\"/>\n  <path d=\"M -150 -140 L -232 -222 L -220 -196 L -152 -118 Z\" fill=\"url(#shade)\"/>\n  <path d=\"M -160 -200 L -208 -226 Q -220 -232 -222 -216 L -160 -160 Z\" fill=\"var(--ink)\"/>\n</g>\n\n<!-- Main body: matte charcoal -->\n<g class=\"kettle-body\">\n  <path d=\"M -150 -260 Q -150 -290 -120 -290 L 120 -290 Q 150 -290 150 -260 L 150 300 Q 150 330 120 330 L -120 330 Q -150 330 -150 300 Z\" fill=\"var(--body)\"/>\n  <path d=\"M -150 -260 Q -150 -290 -120 -290 L 120 -290 Q 150 -290 150 -260 L 150 300 Q 150 330 120 330 L -120 330 Q -150 330 -150 300 Z\" fill=\"url(#tube)\"/>\n  <path d=\"M -150 -260 Q -150 -290 -120 -290 L 120 -290 Q 150 -290 150 -260 L 150 300 Q 150 330 120 330 L -120 330 Q -150 330 -150 300 Z\" fill=\"url(#shade)\"/>\n  <!-- water level window -->\n  <rect x=\"-120\" y=\"-200\" width=\"24\" height=\"360\" rx=\"12\" fill=\"var(--dark)\"/>\n  <rect x=\"-116\" y=\"-190\" width=\"16\" height=\"340\" rx=\"8\" fill=\"var(--ink)\"/>\n  <rect x=\"-116\" y=\"60\" width=\"16\" height=\"160\" rx=\"8\" fill=\"var(--b)\" opacity=\"0.7\"/>\n</g>\n\n<!-- Top rim -->\n<g class=\"top-rim\">\n  <rect x=\"-150\" y=\"-300\" width=\"300\" height=\"26\" rx=\"10\" fill=\"var(--body2)\"/>\n  <rect x=\"-150\" y=\"-300\" width=\"300\" height=\"26\" rx=\"10\" fill=\"url(#sheen)\"/>\n  <rect x=\"-130\" y=\"-296\" width=\"260\" height=\"10\" rx=\"5\" fill=\"var(--dark)\" opacity=\"0.5\"/>\n</g>\n\n<!-- Lid: dark charcoal -->\n<g class=\"lid\">\n  <rect x=\"-140\" y=\"-330\" width=\"280\" height=\"36\" rx=\"14\" fill=\"var(--body2)\"/>\n  <rect x=\"-140\" y=\"-330\" width=\"280\" height=\"36\" rx=\"14\" fill=\"url(#sheen)\"/>\n  <rect x=\"-130\" y=\"-326\" width=\"260\" height=\"12\" rx=\"6\" fill=\"var(--body)\" opacity=\"0.35\"/>\n</g>\n\n<!-- Lid knob -->\n<g class=\"lid-knob\">\n  <rect x=\"-22\" y=\"-380\" width=\"44\" height=\"56\" rx=\"14\" fill=\"var(--dark)\"/>\n  <rect x=\"-22\" y=\"-380\" width=\"44\" height=\"56\" rx=\"14\" fill=\"url(#sheen)\"/>\n  <rect x=\"-16\" y=\"-374\" width=\"14\" height=\"44\" rx=\"7\" fill=\"var(--body)\" opacity=\"0.25\"/>\n</g>\n\n<!-- Handle -->\n<g class=\"handle\">\n  <path d=\"M 150 -220 Q 260 -210 270 -80 L 270 120 Q 265 200 190 220 L 150 220 L 150 170 L 185 170 Q 220 165 225 115 L 225 -70 Q 220 -150 150 -160 Z\" fill=\"var(--dark)\"/>\n  <path d=\"M 150 -220 Q 260 -210 270 -80 L 270 120 Q 265 200 190 220 L 150 220 L 150 170 L 185 170 Q 220 165 225 115 L 225 -70 Q 220 -150 150 -160 Z\" fill=\"url(#sheen)\"/>\n  <path d=\"M 150 -220 Q 260 -210 270 -80 L 270 120 Q 265 200 190 220 L 150 220 L 150 170 L 185 170 Q 220 165 225 115 L 225 -70 Q 220 -150 150 -160 Z\" fill=\"url(#shadeX)\"/>\n  <rect x=\"222\" y=\"-60\" width=\"10\" height=\"160\" rx=\"5\" fill=\"var(--body2)\" opacity=\"0.6\"/>\n</g>\n\n<!-- Single rocker switch low on front -->\n<g class=\"switch-rocker\">\n  <rect x=\"-80\" y=\"238\" width=\"88\" height=\"48\" rx=\"14\" fill=\"var(--dark)\"/>\n  <rect x=\"-80\" y=\"238\" width=\"88\" height=\"48\" rx=\"14\" fill=\"url(#sheen)\"/>\n  <rect x=\"-72\" y=\"246\" width=\"36\" height=\"32\" rx=\"8\" fill=\"var(--a)\"/>\n  <rect x=\"-72\" y=\"246\" width=\"36\" height=\"32\" rx=\"8\" fill=\"url(#sheen)\"/>\n  <rect x=\"-32\" y=\"246\" width=\"32\" height=\"32\" rx=\"8\" fill=\"var(--ink)\"/>\n  <rect x=\"-32\" y=\"246\" width=\"32\" height=\"32\" rx=\"8\" fill=\"url(#shade)\"/>\n</g>\n\n<!-- Indicator light -->\n<g class=\"indicator\">\n  <circle cx=\"60\" cy=\"262\" r=\"12\" fill=\"var(--dark)\"/>\n  <circle cx=\"60\" cy=\"262\" r=\"8\" fill=\"var(--good)\"/>\n  <circle cx=\"57\" cy=\"259\" r=\"3\" fill=\"#ffffff\" opacity=\"0.6\"/>\n</g>",
+  "kettle-open": "<defs>\n  <clipPath id=\"kettleClip\">\n    <rect x=\"-280\" y=\"-320\" width=\"560\" height=\"680\" rx=\"60\"/>\n  </clipPath>\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.25\"/>\n    <stop offset=\"40%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.3\"/>\n  </linearGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.3\"/>\n    <stop offset=\"30%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.3\"/>\n  </linearGradient>\n  <linearGradient id=\"ball\" x1=\"0.2\" y1=\"0.15\" x2=\"0.8\" y2=\"0.9\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"50%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n</defs>\n\n<!-- Main kettle body silhouette -->\n<g class=\"kettle-body\">\n  <!-- Outer body shape -->\n  <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"var(--body)\"/>\n  <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shade)\"/>\n  <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shadeX)\"/>\n  <!-- Top surface highlight -->\n  <rect x=\"-260\" y=\"-270\" width=\"520\" height=\"40\" rx=\"20\" fill=\"var(--body2)\" opacity=\"0.4\"/>\n</g>\n\n<!-- Cutaway interior background -->\n<g class=\"interior\">\n  <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"var(--ink)\"/>\n  <!-- Cut rim -->\n  <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"18\"/>\n</g>\n\n<!-- Water in lower half -->\n<g class=\"water\">\n  <rect x=\"-240\" y=\"-20\" width=\"480\" height=\"340\" rx=\"30\" fill=\"#1a6b7a\" opacity=\"0.75\"/>\n  <!-- Water surface wave -->\n  <path d=\"M-240,-20 Q-120,-40 0,-20 Q120,0 240,-20 L240,40 Q120,20 0,40 Q-120,60 -240,40 Z\" fill=\"#2a8a9a\" opacity=\"0.5\"/>\n  <!-- Water highlight -->\n  <rect x=\"-220\" y=\"-10\" width=\"200\" height=\"12\" rx=\"6\" fill=\"#40b0c0\" opacity=\"0.4\"/>\n</g>\n\n<!-- Heating element coil at bottom -->\n<g class=\"heating-element\">\n  <!-- Element base plate -->\n  <rect x=\"-200\" y=\"260\" width=\"400\" height=\"40\" rx=\"12\" fill=\"var(--dark)\"/>\n  <!-- Glow around element -->\n  <rect x=\"-190\" y=\"240\" width=\"380\" height=\"70\" rx=\"20\" fill=\"#ff6020\" opacity=\"0.25\"/>\n  <!-- Coil spirals -->\n  <path d=\"M-160,280 Q-140,240 -120,280 Q-100,320 -80,280 Q-60,240 -40,280 Q-20,320 0,280 Q20,240 40,280 Q60,320 80,280 Q100,240 120,280 Q140,320 160,280\" fill=\"none\" stroke=\"#ff8040\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n  <path d=\"M-160,280 Q-140,240 -120,280 Q-100,320 -80,280 Q-60,240 -40,280 Q-20,320 0,280 Q20,240 40,280 Q60,320 80,280 Q100,240 120,280 Q140,320 160,280\" fill=\"none\" stroke=\"#ffcc40\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n  <!-- Element glow overlay -->\n  <rect x=\"-170\" y=\"250\" width=\"340\" height=\"50\" rx=\"15\" fill=\"#ff6020\" opacity=\"0.15\"/>\n</g>\n\n<!-- Steam tube running down right side -->\n<g class=\"steam-tube\">\n  <!-- Tube outer -->\n  <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"var(--body2)\"/>\n  <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"url(#tube)\"/>\n  <!-- Tube inner channel -->\n  <rect x=\"170\" y=\"-210\" width=\"10\" height=\"400\" rx=\"5\" fill=\"var(--ink)\"/>\n  <!-- Tube connection to lid -->\n  <ellipse cx=\"175\" cy=\"-220\" rx=\"20\" ry=\"10\" fill=\"var(--dark)\"/>\n</g>\n\n<!-- Bimetallic strip chamber near base -->\n<g class=\"bimetallic-chamber\">\n  <!-- Chamber housing -->\n  <rect x=\"120\" y=\"180\" width=\"140\" height=\"100\" rx=\"14\" fill=\"var(--dark)\"/>\n  <rect x=\"120\" y=\"180\" width=\"140\" height=\"100\" rx=\"14\" fill=\"url(#shade)\"/>\n  <!-- Chamber interior -->\n  <rect x=\"130\" y=\"190\" width=\"120\" height=\"80\" rx=\"8\" fill=\"var(--ink)\"/>\n  <!-- Bimetallic strip - pale steel layer -->\n  <rect x=\"140\" y=\"210\" width=\"90\" height=\"12\" rx=\"4\" fill=\"#c0c8d0\"/>\n  <!-- Bimetallic strip - copper layer -->\n  <rect x=\"140\" y=\"222\" width=\"90\" height=\"12\" rx=\"4\" fill=\"#b87333\"/>\n  <!-- Strip bond line -->\n  <rect x=\"140\" y=\"220\" width=\"90\" height=\"3\" fill=\"#8a5a20\"/>\n  <!-- Strip bend indicator -->\n  <path d=\"M230,216 Q245,210 250,200\" fill=\"none\" stroke=\"#c0c8d0\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <path d=\"M230,228 Q248,224 255,216\" fill=\"none\" stroke=\"#b87333\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n</g>\n\n<!-- Lever linking strip to switch -->\n<g class=\"lever\">\n  <!-- Lever arm -->\n  <rect x=\"250\" y=\"200\" width=\"60\" height=\"12\" rx=\"5\" fill=\"var(--body2)\" transform=\"rotate(-15,250,206)\"/>\n  <rect x=\"250\" y=\"200\" width=\"60\" height=\"12\" rx=\"5\" fill=\"url(#sheen)\" transform=\"rotate(-15,250,206)\"/>\n  <!-- Lever pivot -->\n  <circle cx=\"255\" cy=\"206\" r=\"8\" fill=\"var(--dark)\"/>\n  <circle cx=\"255\" cy=\"206\" r=\"4\" fill=\"var(--body2)\"/>\n  <!-- Lever tip touching strip -->\n  <circle cx=\"248\" cy=\"210\" r=\"6\" fill=\"var(--a)\"/>\n</g>\n\n<!-- Switch rocker at base -->\n<g class=\"switch-rocker\">\n  <!-- Switch housing -->\n  <rect x=\"280\" y=\"170\" width=\"80\" height=\"50\" rx=\"10\" fill=\"var(--dark)\"/>\n  <rect x=\"280\" y=\"170\" width=\"80\" height=\"50\" rx=\"10\" fill=\"url(#shade)\"/>\n  <!-- Rocker button -->\n  <rect x=\"292\" y=\"178\" width=\"56\" height=\"34\" rx=\"8\" fill=\"var(--body2)\"/>\n  <rect x=\"292\" y=\"178\" width=\"56\" height=\"34\" rx=\"8\" fill=\"url(#sheen)\"/>\n  <!-- Rocker indicator -->\n  <rect x=\"310\" y=\"186\" width=\"20\" height=\"8\" rx=\"4\" fill=\"var(--good)\"/>\n  <!-- Switch contacts -->\n  <rect x=\"296\" y=\"204\" width=\"8\" height=\"8\" rx=\"2\" fill=\"var(--a)\"/>\n  <rect x=\"336\" y=\"204\" width=\"8\" height=\"8\" rx=\"2\" fill=\"var(--dark)\"/>\n</g>\n\n<!-- Lid dome -->\n<g class=\"lid\">\n  <!-- Lid outer dome -->\n  <path d=\"M-250,-280 Q-250,-360 0,-360 Q250,-360 250,-280 Z\" fill=\"var(--body)\"/>\n  <path d=\"M-250,-280 Q-250,-360 0,-360 Q250,-360 250,-280 Z\" fill=\"url(#shade)\"/>\n  <!-- Lid rim -->\n  <rect x=\"-260\" y=\"-290\" width=\"520\" height=\"20\" rx=\"10\" fill=\"var(--body2)\"/>\n  <!-- Steam opening in lid -->\n  <ellipse cx=\"175\" cy=\"-310\" rx=\"18\" ry=\"10\" fill=\"var(--ink)\"/>\n  <ellipse cx=\"175\" cy=\"-310\" rx=\"14\" ry=\"7\" fill=\"var(--dark)\"/>\n  <!-- Lid handle knob -->\n  <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"var(--dark)\"/>\n  <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"url(#ball)\"/>\n  <ellipse cx=\"0\" cy=\"-370\" rx=\"18\" ry=\"8\" fill=\"var(--body2)\" opacity=\"0.5\"/>\n</g>\n\n<!-- Handle on right side -->\n<g class=\"handle\">\n  <!-- Handle outer -->\n  <path d=\"M250,-200 Q340,-200 340,-100 L340,100 Q340,160 280,160\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"36\" stroke-linecap=\"round\"/>\n  <path d=\"M250,-200 Q340,-200 340,-100 L340,100 Q340,160 280,160\" fill=\"none\" stroke=\"var(--body)\" stroke-width=\"24\" stroke-linecap=\"round\"/>\n  <!-- Handle highlight -->\n  <path d=\"M260,-190 Q330,-190 330,-100\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.2\"/>\n  <!-- Handle grip texture -->\n  <rect x=\"320\" y=\"-60\" width=\"20\" height=\"100\" rx=\"10\" fill=\"var(--dark)\" opacity=\"0.3\"/>\n</g>\n\n<!-- Spout on left side -->\n<g class=\"spout\">\n  <!-- Spout body -->\n  <path d=\"M-250,-200 L-320,-240 L-330,-220 L-260,-180 Z\" fill=\"var(--body)\"/>\n  <path d=\"M-250,-200 L-320,-240 L-330,-220 L-260,-180 Z\" fill=\"url(#shade)\"/>\n  <!-- Spout opening -->\n  <ellipse cx=\"-325\" cy=\"-230\" rx=\"12\" ry=\"8\" fill=\"var(--ink)\" transform=\"rotate(-20,-325,-230)\"/>\n  <!-- Spout highlight -->\n  <path d=\"M-260,-195 L-315,-232\" stroke=\"#ffffff\" stroke-width=\"4\" opacity=\"0.2\" stroke-linecap=\"round\"/>\n</g>\n\n<!-- Base plate -->\n<g class=\"base\">\n  <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"var(--dark)\"/>\n  <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"url(#shade)\"/>\n  <!-- Base feet -->\n  <rect x=\"-240\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n  <rect x=\"190\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n</g>\n\n<!-- Electrical cord indicator -->\n<g class=\"cord\">\n  <path d=\"M280,350 Q320,360 340,380 Q360,400 380,390\" fill=\"none\" stroke=\"var(--dark)\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n  <path d=\"M280,350 Q320,360 340,380 Q360,400 380,390\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n</g>\n\n<!-- Detail seams and screws -->\n<g class=\"details\">\n  <!-- Body seam -->\n  <rect x=\"-250\" y=\"100\" width=\"500\" height=\"6\" rx=\"3\" fill=\"var(--body2)\" opacity=\"0.5\"/>\n  <!-- Screws -->\n  <circle cx=\"-220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/>\n  <circle cx=\"-220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n  <circle cx=\"220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/>\n  <circle cx=\"220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n  <circle cx=\"-220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/>\n  <circle cx=\"-220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n  <circle cx=\"220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/>\n  <circle cx=\"220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n  <!-- Water level marks -->\n  <rect x=\"-235\" y=\"80\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n  <rect x=\"-235\" y=\"140\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n  <rect x=\"-235\" y=\"200\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n</g>",
+  "fingertip": "<path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"#EBAE85\"/><path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"url(#shadeX)\" opacity=\".7\"/>\n<path d=\"M-96 -390V120C-96 170 -90 210 -76 246\" fill=\"none\" stroke=\"#F8CDAB\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".55\"/>\n<path class=\"nail\" d=\"M-152 10C-176 60 -182 190 -128 296C-112 312 -98 300 -104 280C-124 210 -128 100 -116 30C-118 8 -142 -4 -152 10Z\" fill=\"#FCE6D8\"/><path d=\"M-150 40C-162 110 -158 190 -130 258\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".9\"/>\n<path d=\"M158 -96C120 -84 92 -90 70 -108M158 -60C128 -50 104 -54 86 -66\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/>\n<g class=\"prints\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".45\"><path d=\"M-40 356C20 382 96 350 118 268\"/><path d=\"M-24 326C22 346 76 322 92 262\"/><path d=\"M-6 298C22 308 54 294 64 254\"/></g>",
+  "hand-grip": "<path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"#EBAE85\"/><path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"url(#shade)\" opacity=\".55\"/>\n<g class=\"fingers\"><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"#EBAE85\"/><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-218.0 -174H10\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-178 -186q-10 36 0 72\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"#EBAE85\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-239.0 -75H20\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-200 -88q-10 37 0 74\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"#EBAE85\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-231.0 23H16\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-190 12q-10 35 0 70\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"#EBAE85\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-206.0 117H4\" stroke=\"#F8CDAB\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-160 108q-10 30 0 60\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n<path d=\"M30 -150q14 26 0 52M42 -50q14 26 0 52M36 48q14 24 0 48M24 136q10 18 0 34\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".55\"/>\n<g class=\"thumb\"><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"#EBAE85\"/><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"url(#shade)\" opacity=\".45\"/><path d=\"M-172 -248q34 -14 58 -4q4 22 -10 38q-36 -2 -52 -12q-6 -12 4 -22z\" fill=\"#FCE6D8\"/></g>\n<g class=\"cuff\"><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"var(--b)\"/><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"url(#shade)\"/><path d=\"M196 -140Q232 -152 250 -152Q228 0 250 155Q226 152 196 144Q176 0 196 -140Z\" fill=\"#fff\" opacity=\".28\"/></g>"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 2.8333,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.06
+    },
+    {
+     "text": "kettle",
+     "start": 0.24
+    },
+    {
+     "text": "switches",
+     "start": 0.57
+    },
+    {
+     "text": "off",
+     "start": 1.05
+    },
+    {
+     "text": "without",
+     "start": 1.39
+    },
+    {
+     "text": "ever",
+     "start": 1.67
+    },
+    {
+     "text": "touching",
+     "start": 1.86
+    },
+    {
+     "text": "the",
+     "start": 2.33
+    },
+    {
+     "text": "water.",
+     "start": 2.5
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"slice\">\n    <rect x=\"76\" y=\"380\" width=\"178\" height=\"800\" rx=\"34\"/>\n  </clipPath>\n  <linearGradient id=\"waterG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#9FE6D8\" stop-opacity=\"0.85\"/>\n    <stop offset=\"1\" stop-color=\"#2C6E72\" stop-opacity=\"0.95\"/>\n  </linearGradient>\n  <linearGradient id=\"steamG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#FFF1DC\"/>\n    <stop offset=\"0.4\" stop-color=\"#E8FBF2\"/>\n    <stop offset=\"1\" stop-color=\"#CFF3E6\" stop-opacity=\"0.75\"/>\n  </linearGradient>\n  <linearGradient id=\"counterG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#1B4A4E\"/>\n    <stop offset=\"1\" stop-color=\"#0A2429\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"far\">\n  <g fill=\"#0E3A3F\" opacity=\"0.55\">\n    <rect x=\"-90\" y=\"120\" width=\"290\" height=\"1700\" rx=\"60\"/>\n    <rect x=\"900\" y=\"120\" width=\"290\" height=\"1700\" rx=\"60\"/>\n    <circle cx=\"130\" cy=\"1500\" r=\"200\"/>\n    <circle cx=\"980\" cy=\"1560\" r=\"240\"/>\n  </g>\n  <g fill=\"#12474C\" opacity=\"0.5\">\n    <rect x=\"330\" y=\"150\" width=\"70\" height=\"900\" rx=\"30\"/>\n    <rect x=\"760\" y=\"220\" width=\"60\" height=\"830\" rx=\"26\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <!-- counter: lit top edge, front face runs to bottom of frame -->\n  <rect x=\"0\" y=\"1180\" width=\"1080\" height=\"150\" fill=\"url(#counterG)\"/>\n  <rect x=\"0\" y=\"1180\" width=\"1080\" height=\"14\" fill=\"#3C7E82\" opacity=\"0.55\"/>\n  <rect x=\"0\" y=\"1330\" width=\"1080\" height=\"590\" fill=\"#08202A\"/>\n  <rect x=\"0\" y=\"1330\" width=\"1080\" height=\"590\" fill=\"url(#shade)\" opacity=\"0.6\"/>\n\n  <!-- shadow of the empty cradle on the counter -->\n  <ellipse cx=\"430\" cy=\"1250\" rx=\"250\" ry=\"30\" fill=\"#000\" opacity=\"0.35\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <!-- the empty base cradle left behind on the counter -->\n    <g id=\"cradle\">\n      <ellipse cx=\"430\" cy=\"1232\" rx=\"236\" ry=\"40\" fill=\"var(--body2)\"/>\n      <ellipse cx=\"430\" cy=\"1222\" rx=\"236\" ry=\"40\" fill=\"var(--body)\"/>\n      <ellipse cx=\"430\" cy=\"1222\" rx=\"236\" ry=\"40\" fill=\"url(#sheen)\"/>\n      <ellipse cx=\"430\" cy=\"1210\" rx=\"200\" ry=\"30\" fill=\"var(--body2)\"/>\n      <ellipse cx=\"430\" cy=\"1204\" rx=\"200\" ry=\"30\" fill=\"var(--body)\"/>\n      <ellipse cx=\"430\" cy=\"1204\" rx=\"200\" ry=\"30\" fill=\"url(#tube)\"/>\n      <ellipse cx=\"430\" cy=\"1196\" rx=\"176\" ry=\"24\" fill=\"var(--dark)\"/>\n      <ellipse cx=\"430\" cy=\"1192\" rx=\"132\" ry=\"15\" fill=\"var(--ink)\"/>\n      <ellipse cx=\"430\" cy=\"1192\" rx=\"132\" ry=\"15\" fill=\"url(#shade)\"/>\n    </g>\n\n    <g id=\"k\" data-cast=\"kettle-whole\" transform=\"translate(430 800) scale(1.12)\"></g>\n\n    <!-- cutaway slice on the left, away from the hand -->\n    <g id=\"cutaway\">\n      <rect x=\"60\" y=\"364\" width=\"210\" height=\"832\" rx=\"44\" fill=\"var(--body2)\"/>\n      <rect x=\"60\" y=\"364\" width=\"210\" height=\"832\" rx=\"44\" fill=\"url(#sheen)\" opacity=\"0.5\"/>\n      <rect x=\"76\" y=\"380\" width=\"178\" height=\"800\" rx=\"34\" fill=\"var(--ink)\"/>\n      <g clip-path=\"url(#slice)\">\n        <!-- lid tube -->\n        <rect x=\"120\" y=\"396\" width=\"90\" height=\"330\" rx=\"24\" fill=\"#12343A\" opacity=\"0.9\"/>\n        <rect x=\"120\" y=\"396\" width=\"90\" height=\"330\" rx=\"24\" fill=\"url(#tube)\" opacity=\"0.6\"/>\n        <!-- water -->\n        <rect id=\"water\" x=\"76\" y=\"760\" width=\"178\" height=\"420\" fill=\"url(#waterG)\"/>\n        <path id=\"wave\" d=\"M76 760 Q120 748 165 760 T254 760\" fill=\"none\" stroke=\"#D7FFF2\" stroke-width=\"6\" opacity=\"0.75\"/>\n        <g id=\"bubbles\" fill=\"#E8FFF8\" opacity=\"0.8\">\n          <circle class=\"bub\" cx=\"110\" cy=\"1080\" r=\"10\"/>\n          <circle class=\"bub\" cx=\"165\" cy=\"1050\" r=\"8\"/>\n          <circle class=\"bub\" cx=\"215\" cy=\"1100\" r=\"11\"/>\n          <circle class=\"bub\" cx=\"135\" cy=\"1140\" r=\"7\"/>\n          <circle class=\"bub\" cx=\"190\" cy=\"1160\" r=\"9\"/>\n          <circle class=\"bub\" cx=\"105\" cy=\"1180\" r=\"6\"/>\n          <circle class=\"bub\" cx=\"230\" cy=\"1040\" r=\"6\"/>\n        </g>\n        <!-- heating element -->\n        <g id=\"element\">\n          <path d=\"M100 1040 q16 -28 32 0 q16 28 32 0 q16 -28 32 0 q16 28 32 0 q16 -28 32 0\" fill=\"none\" stroke=\"#4A4A4A\" stroke-width=\"13\" stroke-linecap=\"round\"/>\n          <path id=\"elemGlow\" d=\"M100 1040 q16 -28 32 0 q16 28 32 0 q16 -28 32 0 q16 28 32 0 q16 -28 32 0\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"15\" stroke-linecap=\"round\" filter=\"url(#glow)\" opacity=\"0.95\"/>\n        </g>\n        <!-- steam ribbon -->\n        <path id=\"steam\" d=\"\" fill=\"none\" stroke=\"url(#steamG)\" stroke-width=\"30\" stroke-linecap=\"round\" filter=\"url(#glow)\" opacity=\"0.92\"/>\n        <path id=\"steamCore\" d=\"\" fill=\"none\" stroke=\"#FFD9B0\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n      </g>\n    </g>\n  </g>\n\n  <!-- hand-grip in front of the handle -->\n  <g id=\"hand\" transform=\"translate(620 700) scale(1.02)\">\n    <g id=\"handInner\">\n      <path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"#EBAE85\"/>\n      <path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"url(#shade)\" opacity=\".55\"/>\n      <g class=\"fingers\">\n        <path d=\"M30 -200H-218A50 50 0 0 0 -218 -100H30Z\" fill=\"#EBAE85\"/>\n        <path d=\"M30 -200H-218A50 50 0 0 0 -218 -100H30Z\" fill=\"url(#shade)\" opacity=\".6\"/>\n        <path d=\"M-218 -174H10\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M-178 -186q-10 36 0 72\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M40 -102H-239A51 51 0 0 0 -239 0H40Z\" fill=\"#EBAE85\"/>\n        <path d=\"M40 -102H-239A51 51 0 0 0 -239 0H40Z\" fill=\"url(#shade)\" opacity=\".6\"/>\n        <path d=\"M-239 -75H20\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M-200 -88q-10 37 0 74\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M36 -2H-231A49 49 0 0 0 -231 96H36Z\" fill=\"#EBAE85\"/>\n        <path d=\"M36 -2H-231A49 49 0 0 0 -231 96H36Z\" fill=\"url(#shade)\" opacity=\".6\"/>\n        <path d=\"M-231 23H16\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M-190 12q-10 35 0 70\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M24 94H-206A44 44 0 0 0 -206 182H24Z\" fill=\"#EBAE85\"/>\n        <path d=\"M24 94H-206A44 44 0 0 0 -206 182H24Z\" fill=\"url(#shade)\" opacity=\".6\"/>\n        <path d=\"M-206 117H4\" stroke=\"#F8CDAB\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".6\"/>\n        <path d=\"M-160 108q-10 30 0 60\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/>\n      </g>\n      <path d=\"M30 -150q14 26 0 52M42 -50q14 26 0 52M36 48q14 24 0 48M24 136q10 18 0 34\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".55\"/>\n      <g class=\"thumb\">\n        <path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"#EBAE85\"/>\n        <path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"url(#shade)\" opacity=\".45\"/>\n        <path d=\"M-172 -248q34 -14 58 -4q4 22 -10 38q-36 -2 -52 -12q-6 -12 4 -22z\" fill=\"#FCE6D8\"/>\n        <path d=\"M-30 -214q26 10 40 30\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".5\"/>\n      </g>\n      <g class=\"cuff\">\n        <path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"var(--b)\"/>\n        <path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"url(#shade)\"/>\n        <path d=\"M196 -140Q232 -152 250 -152Q228 0 250 155Q226 152 196 144Q176 0 196 -140Z\" fill=\"#fff\" opacity=\".28\"/>\n      </g>\n    </g>\n  </g>\n</g>",
+   "js": "const switchAt = S.at('switches'), offAt = S.at('off'), touchAt = S.at('touching');\n\n// One consistent framing: kettle hangs from the grip, lifted clear of the cradle.\nconst hang = S.val(0);      // vertical settle offset\nconst tilt = S.val(-5);     // degrees, already tilted on frame zero\nS.frame(t => {\n  S.$('#k').setAttribute('transform', `translate(430 ${800 + hang.v}) rotate(${tilt.v} 430 800) scale(1.12)`);\n\n  // steam: one continuous curling ribbon up the lid tube, peach core\n  const t0 = t * 2.2;\n  let d = 'M165 740 ';\n  for (let i = 0; i < 6; i++) {\n    const y = 740 - i * 56;\n    const x = 165 + Math.sin(t0 + i * 1.1) * 22;\n    d += `Q${x + 26} ${y - 28} ${x} ${y - 56} `;\n  }\n  S.$('#steam').setAttribute('d', d);\n  S.$('#steamCore').setAttribute('d', d);\n\n  // bubbles rise and recycle, rolling water\n  S.$$('.bub').forEach((b, i) => {\n    const speed = 70 - i * 6;\n    const yy = 1180 - ((t * speed + i * 90) % 400);\n    b.setAttribute('cy', yy);\n    b.setAttribute('cx', 96 + ((i * 31) % 130) + Math.sin(t * 3 + i) * 7);\n  });\n  // water surface wobble\n  S.$('#wave').setAttribute('d', `M76 760 Q120 ${748 + Math.sin(t * 4) * 5} 165 760 T254 760`);\n});\n\n// gentle hanging sway from the start\nS.tl.to(tilt, { v: -7, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0);\nS.tl.to(hang, { v: 4, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0);\n\n// switch rocker snaps up\nS.to('#k .switch-rocker', { rotation: -22, svgOrigin: '430 800', duration: 0.14, ease: 'back.out(3)' }, switchAt);\nS.sfx('click', switchAt);\n\n// heating element glow dies\nS.to('#elemGlow', { opacity: 0.05, duration: 0.45, ease: 'power2.out' }, switchAt + 0.05);\n\n// indicator light dims\nS.to('#k .indicator circle:nth-child(2)', { opacity: 0.15, duration: 0.3 }, offAt);\n\n// kettle settles a little in the fist\nS.tl.to(hang, { v: 14, duration: 0.3, ease: 'power2.out' }, offAt).to(hang, { v: 10, duration: 0.25, ease: 'sine.inOut' }, offAt + 0.3);\nS.tl.to(tilt, { v: -1.5, duration: 0.3, ease: 'power2.out' }, offAt);\nS.fromTo('#handInner', { scale: 1 }, { scale: 0.97, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }, offAt);\n\n// faint idle sway through the hold\nS.tl.to(hang, { v: 12, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, touchAt);\nS.tl.to(tilt, { v: -2.5, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, touchAt);\n\n// last curl of steam\nS.to('#steam', { strokeWidth: 34, duration: 0.4, ease: 'sine.out' }, touchAt);\nS.sfx('hum', switchAt + 0.1);",
+   "enter": "cut"
+  },
+  {
+   "id": "s2",
+   "start": 2.8333,
+   "dur": 2.8333,
+   "words": [
+    {
+     "text": "Press",
+     "start": 0.18
+    },
+    {
+     "text": "it,",
+     "start": 0.33
+    },
+    {
+     "text": "and",
+     "start": 0.72
+    },
+    {
+     "text": "the",
+     "start": 0.79
+    },
+    {
+     "text": "metal",
+     "start": 0.99
+    },
+    {
+     "text": "under",
+     "start": 1.32
+    },
+    {
+     "text": "the",
+     "start": 1.65
+    },
+    {
+     "text": "water",
+     "start": 1.84
+    },
+    {
+     "text": "starts",
+     "start": 2.18
+    },
+    {
+     "text": "to",
+     "start": 2.61
+    },
+    {
+     "text": "heat.",
+     "start": 2.64
+    }
+   ],
+   "svg": "<defs>\n  <radialGradient id=\"warmHalo\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\n    <stop offset=\"0%\" stop-color=\"#ffb060\" stop-opacity=\"0.9\"/>\n    <stop offset=\"55%\" stop-color=\"#ff7a30\" stop-opacity=\"0.35\"/>\n    <stop offset=\"100%\" stop-color=\"#ff6020\" stop-opacity=\"0\"/>\n  </radialGradient>\n  <linearGradient id=\"waterGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#2a8a9a\" stop-opacity=\"0.85\"/>\n    <stop offset=\"100%\" stop-color=\"#0d4652\" stop-opacity=\"0.95\"/>\n  </linearGradient>\n  <clipPath id=\"kettleClip\">\n    <rect x=\"-280\" y=\"-320\" width=\"560\" height=\"680\" rx=\"60\"/>\n  </clipPath>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\"0.5\" fill=\"#0a2a33\">\n    <rect x=\"-80\" y=\"120\" width=\"230\" height=\"1500\" rx=\"60\"/>\n    <rect x=\"930\" y=\"120\" width=\"230\" height=\"1500\" rx=\"60\"/>\n  </g>\n  <g opacity=\"0.35\" fill=\"#0e3540\">\n    <circle cx=\"180\" cy=\"1480\" r=\"150\"/>\n    <circle cx=\"880\" cy=\"1560\" r=\"180\"/>\n    <circle cx=\"520\" cy=\"1700\" r=\"210\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <rect x=\"0\" y=\"1180\" width=\"1080\" height=\"800\" fill=\"#0a2a33\"/>\n  <ellipse cx=\"540\" cy=\"1300\" rx=\"470\" ry=\"70\" fill=\"#000\" opacity=\"0.4\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <g id=\"k\" data-cast=\"kettle-open\" transform=\"translate(540 760) scale(1.34)\">\n      <g class=\"kettle-body\">\n        <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"var(--body)\"/>\n        <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shade)\"/>\n        <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shadeX)\"/>\n        <rect x=\"-260\" y=\"-270\" width=\"520\" height=\"40\" rx=\"20\" fill=\"var(--body2)\" opacity=\"0.4\"/>\n      </g>\n      <g class=\"interior\">\n        <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"var(--ink)\"/>\n        <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"18\"/>\n      </g>\n      <g class=\"water\">\n        <rect x=\"-240\" y=\"-20\" width=\"480\" height=\"340\" rx=\"30\" fill=\"url(#waterGrad)\"/>\n        <path id=\"surface\" d=\"M-240,-20 Q-120,-40 0,-20 Q120,0 240,-20 L240,40 Q120,20 0,40 Q-120,60 -240,40 Z\" fill=\"#2a8a9a\" opacity=\"0.5\"/>\n        <rect x=\"-220\" y=\"-10\" width=\"200\" height=\"12\" rx=\"6\" fill=\"#40b0c0\" opacity=\"0.4\"/>\n      </g>\n      <g class=\"heating-element\">\n        <rect x=\"-200\" y=\"260\" width=\"400\" height=\"40\" rx=\"12\" fill=\"var(--dark)\"/>\n        <rect id=\"halo\" x=\"-200\" y=\"220\" width=\"400\" height=\"110\" rx=\"40\" fill=\"url(#warmHalo)\" opacity=\"0\"/>\n        <path id=\"coilGlow\" d=\"M-160,280 Q-140,240 -120,280 Q-100,320 -80,280 Q-60,240 -40,280 Q-20,320 0,280 Q20,240 40,280 Q60,320 80,280 Q100,240 120,280 Q140,320 160,280\" fill=\"none\" stroke=\"#ff7a30\" stroke-width=\"22\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#glow)\"/>\n        <path id=\"coil\" d=\"M-160,280 Q-140,240 -120,280 Q-100,320 -80,280 Q-60,240 -40,280 Q-20,320 0,280 Q20,240 40,280 Q60,320 80,280 Q100,240 120,280 Q140,320 160,280\" fill=\"none\" stroke=\"#6a7078\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n        <path id=\"coilHot\" d=\"M-160,280 Q-140,240 -120,280 Q-100,320 -80,280 Q-60,240 -40,280 Q-20,320 0,280 Q20,240 40,280 Q60,320 80,280 Q100,240 120,280 Q140,320 160,280\" fill=\"none\" stroke=\"#ffcc40\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0\"/>\n      </g>\n      <g class=\"steam-tube\">\n        <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"var(--body2)\"/>\n        <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"url(#tube)\"/>\n        <rect x=\"170\" y=\"-210\" width=\"10\" height=\"400\" rx=\"5\" fill=\"var(--ink)\"/>\n        <ellipse cx=\"175\" cy=\"-220\" rx=\"20\" ry=\"10\" fill=\"var(--dark)\"/>\n      </g>\n      <g class=\"bimetallic-chamber\">\n        <rect x=\"120\" y=\"180\" width=\"140\" height=\"100\" rx=\"14\" fill=\"var(--dark)\"/>\n        <rect x=\"120\" y=\"180\" width=\"140\" height=\"100\" rx=\"14\" fill=\"url(#shade)\"/>\n        <rect x=\"130\" y=\"190\" width=\"120\" height=\"80\" rx=\"8\" fill=\"var(--ink)\"/>\n        <rect x=\"140\" y=\"210\" width=\"90\" height=\"12\" rx=\"4\" fill=\"#c0c8d0\"/>\n        <rect x=\"140\" y=\"222\" width=\"90\" height=\"12\" rx=\"4\" fill=\"#b87333\"/>\n        <rect x=\"140\" y=\"220\" width=\"90\" height=\"3\" fill=\"#8a5a20\"/>\n        <path d=\"M230,216 Q245,210 250,200\" fill=\"none\" stroke=\"#c0c8d0\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n        <path d=\"M230,228 Q248,224 255,216\" fill=\"none\" stroke=\"#b87333\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n      </g>\n      <g class=\"lever\">\n        <rect x=\"250\" y=\"200\" width=\"60\" height=\"12\" rx=\"5\" fill=\"var(--body2)\" transform=\"rotate(-15,250,206)\"/>\n        <rect x=\"250\" y=\"200\" width=\"60\" height=\"12\" rx=\"5\" fill=\"url(#sheen)\" transform=\"rotate(-15,250,206)\"/>\n        <circle cx=\"255\" cy=\"206\" r=\"8\" fill=\"var(--dark)\"/>\n        <circle cx=\"255\" cy=\"206\" r=\"4\" fill=\"var(--body2)\"/>\n        <circle cx=\"248\" cy=\"210\" r=\"6\" fill=\"var(--a)\"/>\n      </g>\n      <g class=\"switch-rocker\" id=\"rocker\">\n        <rect x=\"270\" y=\"160\" width=\"120\" height=\"80\" rx=\"14\" fill=\"var(--dark)\"/>\n        <rect x=\"270\" y=\"160\" width=\"120\" height=\"80\" rx=\"14\" fill=\"url(#shade)\"/>\n        <rect id=\"rockerBtn\" x=\"285\" y=\"170\" width=\"90\" height=\"58\" rx=\"12\" fill=\"var(--body)\"/>\n        <rect x=\"285\" y=\"170\" width=\"90\" height=\"58\" rx=\"12\" fill=\"url(#sheen)\"/>\n        <rect id=\"rockerLed\" x=\"315\" y=\"186\" width=\"30\" height=\"12\" rx=\"6\" fill=\"#556068\"/>\n        <rect x=\"290\" y=\"222\" width=\"14\" height=\"14\" rx=\"4\" fill=\"var(--a)\"/>\n        <rect x=\"356\" y=\"222\" width=\"14\" height=\"14\" rx=\"4\" fill=\"var(--dark)\"/>\n      </g>\n      <g class=\"lid\">\n        <path d=\"M-250,-280 Q-250,-360 0,-360 Q250,-360 250,-280 Z\" fill=\"var(--body)\"/>\n        <path d=\"M-250,-280 Q-250,-360 0,-360 Q250,-360 250,-280 Z\" fill=\"url(#shade)\"/>\n        <rect x=\"-260\" y=\"-290\" width=\"520\" height=\"20\" rx=\"10\" fill=\"var(--body2)\"/>\n        <ellipse cx=\"175\" cy=\"-310\" rx=\"18\" ry=\"10\" fill=\"var(--ink)\"/>\n        <ellipse cx=\"175\" cy=\"-310\" rx=\"14\" ry=\"7\" fill=\"var(--dark)\"/>\n        <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"var(--dark)\"/>\n        <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"url(#ball)\"/>\n        <ellipse cx=\"0\" cy=\"-370\" rx=\"18\" ry=\"8\" fill=\"var(--body2)\" opacity=\"0.5\"/>\n      </g>\n      <g class=\"handle\">\n        <path d=\"M250,-200 Q340,-200 340,-100 L340,100 Q340,160 280,160\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"36\" stroke-linecap=\"round\"/>\n        <path d=\"M250,-200 Q340,-200 340,-100 L340,100 Q340,160 280,160\" fill=\"none\" stroke=\"var(--body)\" stroke-width=\"24\" stroke-linecap=\"round\"/>\n        <path d=\"M260,-190 Q330,-190 330,-100\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.2\"/>\n        <rect x=\"320\" y=\"-60\" width=\"20\" height=\"100\" rx=\"10\" fill=\"var(--dark)\" opacity=\"0.3\"/>\n      </g>\n      <g class=\"spout\">\n        <path d=\"M-250,-200 L-320,-240 L-330,-220 L-260,-180 Z\" fill=\"var(--body)\"/>\n        <path d=\"M-250,-200 L-320,-240 L-330,-220 L-260,-180 Z\" fill=\"url(#shade)\"/>\n        <ellipse cx=\"-325\" cy=\"-230\" rx=\"12\" ry=\"8\" fill=\"var(--ink)\" transform=\"rotate(-20,-325,-230)\"/>\n      </g>\n      <g class=\"base\">\n        <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"var(--dark)\"/>\n        <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"url(#shade)\"/>\n        <rect x=\"-240\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n        <rect x=\"190\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n      </g>\n      <g class=\"cord\">\n        <path d=\"M280,350 Q320,360 340,380 Q360,400 380,390\" fill=\"none\" stroke=\"var(--dark)\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n        <path d=\"M280,350 Q320,360 340,380 Q360,400 380,390\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n      </g>\n      <g class=\"details\">\n        <rect x=\"-250\" y=\"100\" width=\"500\" height=\"6\" rx=\"3\" fill=\"var(--body2)\" opacity=\"0.5\"/>\n        <circle cx=\"-220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/>\n        <circle cx=\"-220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n        <circle cx=\"220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/>\n        <circle cx=\"220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n        <circle cx=\"-220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/>\n        <circle cx=\"-220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n        <circle cx=\"220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/>\n        <circle cx=\"220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n        <rect x=\"-235\" y=\"80\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n        <rect x=\"-235\" y=\"140\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n        <rect x=\"-235\" y=\"200\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#40b0c0\" opacity=\"0.6\"/>\n      </g>\n\n      <g clip-path=\"url(#kettleClip)\">\n        <path id=\"steamRibbon\" d=\"M170,-300 C150,-260 190,-230 168,-190 C150,-150 186,-120 164,-80 C148,-40 182,-10 160,30\" fill=\"none\" stroke=\"#d8fff0\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\"0.55\" filter=\"url(#soft)\"/>\n        <path id=\"steamCore\" d=\"M170,-300 C150,-260 190,-230 168,-190 C150,-150 186,-120 164,-80 C148,-40 182,-10 160,30\" fill=\"none\" stroke=\"#ffd0a0\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.35\" filter=\"url(#soft)\"/>\n        <g id=\"bubbles\" opacity=\"0.95\"></g>\n        <g id=\"ripples\" fill=\"none\" stroke=\"#9fe8f0\" stroke-width=\"5\"></g>\n      </g>\n\n      <g id=\"finger\" transform=\"translate(335 -150) scale(0.42)\">\n        <g id=\"fingerInner\">\n          <path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"#EBAE85\"/>\n          <path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"url(#shadeX)\" opacity=\".7\"/>\n          <path d=\"M-96 -390V120C-96 170 -90 210 -76 246\" fill=\"none\" stroke=\"#F8CDAB\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".55\"/>\n          <path d=\"M-60 -80C-20 -60 40 -60 80 -80\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".6\"/>\n          <path d=\"M-50 -50C-10 -30 50 -30 90 -50\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".45\"/>\n          <path class=\"nail\" d=\"M-152 10C-176 60 -182 190 -128 296C-112 312 -98 300 -104 280C-124 210 -128 100 -116 30C-118 8 -142 -4 -152 10Z\" fill=\"#FCE6D8\"/>\n          <path d=\"M-150 40C-162 110 -158 190 -130 258\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".9\"/>\n          <path d=\"M158 -96C120 -84 92 -90 70 -108M158 -60C128 -50 104 -54 86 -66\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/>\n          <g class=\"prints\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".45\">\n            <path d=\"M-40 356C20 382 96 350 118 268\"/>\n            <path d=\"M-24 326C22 346 76 322 92 262\"/>\n            <path d=\"M-6 298C22 308 54 294 64 254\"/>\n          </g>\n        </g>\n      </g>\n    </g>\n  </g>\n</g>",
+   "js": "const press = S.at('Press');          // 0.18\nconst metal = S.at('metal');          // 0.99\nconst water = S.at('water');          // 1.84\nconst starts = S.at('starts');        // 2.18\nconst heat = S.at('heat');            // 2.64\n\n// fingertip local y inside kettle group\nconst fy = S.val(-150);\nS.tl.to(fy, { v: 2, duration: 0.18, ease: 'power2.in' }, 0)\n  .to(fy, { v: 2, duration: 0.14 }, press + 0.18)\n  .to(fy, { v: 14, duration: 0.14, ease: 'power2.in' }, press + 0.32)\n  .to(fy, { v: 14, duration: 0.04 }, press + 0.46)\n  .to(fy, { v: -80, duration: 0.34, ease: 'power2.out' }, press + 0.50);\n\n// rocker: 0 = up, 1 = down\nconst rock = S.val(0);\nS.tl.to(rock, { v: 1, duration: 0.14, ease: 'power3.in' }, press + 0.32);\nS.tl.to(rock, { v: 0.88, duration: 0.08, ease: 'power2.out' }, press + 0.46);\nS.tl.to(rock, { v: 1, duration: 0.10, ease: 'power1.out' }, press + 0.54);\n\n// element glow starts only after rocker fully down\nconst hot = S.val(0);\nS.tl.to(hot, { v: 1, duration: 0.55, ease: 'power2.out' }, press + 0.50);\nS.tl.to(hot, { v: 1.15, duration: 0.6, ease: 'sine.inOut' }, metal + 0.5);\n\n// bubbles: 3 clear columns + scatter\nconst BUB = 34;\nconst bubbles = [];\nfor (let i = 0; i < BUB; i++) {\n  const col = i % 3;\n  const cx = [-110, 0, 110][col];\n  bubbles.push({\n    x: cx + (S.rand(i * 3 + 1) - 0.5) * 30,\n    delay: 1.0 + S.rand(i * 5 + 2) * 1.4,\n    speed: 0.55 + S.rand(i * 7 + 3) * 0.35,\n    r: 12 + S.rand(i * 11 + 4) * 10,\n    wob: S.rand(i * 13 + 5) * 6.28\n  });\n}\n\nS.frame(t => {\n  S.$('#finger').setAttribute('transform', `translate(335 ${fy.v}) scale(0.42)`);\n\n  const ang = -24 + rock.v * 50;\n  S.$('#rocker').setAttribute('transform', `rotate(${ang} 335 205)`);\n  S.$('#rockerLed').setAttribute('fill', rock.v > 0.6 ? 'var(--good)' : '#556068');\n\n  const g = S.clamp(hot.v, 0, 1.2);\n  S.$('#halo').setAttribute('opacity', (g * 0.9).toFixed(3));\n  S.$('#coilGlow').setAttribute('opacity', (g * 0.95).toFixed(3));\n  S.$('#coilHot').setAttribute('opacity', (g * 0.9).toFixed(3));\n  const col = g < 0.02 ? '#6a7078' : `rgb(${Math.round(106 + 149 * g)},${Math.round(112 + 30 * g)},${Math.round(120 - 60 * g)})`;\n  S.$('#coil').setAttribute('stroke', col);\n\n  const s = Math.sin(t * 1.6) * 6;\n  const d = `M${170 + s * 0.3},-300 C${150 + s},-260 ${190 - s},-230 ${168 + s * 0.5},-190 C${150 + s},-150 ${186 - s},-120 ${164 + s * 0.4},-80 C${148 + s},-40 ${182 - s},-10 ${160 + s * 0.2},30`;\n  S.$('#steamRibbon').setAttribute('d', d);\n  S.$('#steamCore').setAttribute('d', d);\n\n  let out = '';\n  for (let i = 0; i < BUB; i++) {\n    const b = bubbles[i];\n    const age = t - b.delay;\n    if (age < 0) continue;\n    const local = 280 - age * b.speed * 150;\n    if (local < -10) continue;\n    const bx = b.x + Math.sin(age * 3 + b.wob) * 14;\n    const bb = 1 - local / 300;\n    const rr = b.r * (0.6 + 0.4 * bb);\n    out += `<circle cx=\"${bx.toFixed(1)}\" cy=\"${local.toFixed(1)}\" r=\"${rr.toFixed(1)}\" fill=\"#d8fff0\" opacity=\"${(0.55 + 0.35 * bb).toFixed(2)}\"/>`;\n    out += `<circle cx=\"${(bx - rr * 0.3).toFixed(1)}\" cy=\"${(local - rr * 0.3).toFixed(1)}\" r=\"${(rr * 0.32).toFixed(1)}\" fill=\"#ffffff\" opacity=\"0.85\"/>`;\n  }\n  S.$('#bubbles').innerHTML = out;\n\n  let rip = '';\n  const rt = t - (starts + 0.1);\n  if (rt > 0) {\n    for (let k = 0; k < 3; k++) {\n      const a = (rt * 0.9 + k * 0.33) % 1;\n      const rx = 30 + a * 200;\n      const o = (1 - a) * 0.7;\n      rip += `<ellipse cx=\"0\" cy=\"-12\" rx=\"${rx.toFixed(1)}\" ry=\"${(rx * 0.16).toFixed(1)}\" opacity=\"${o.toFixed(2)}\"/>`;\n    }\n  }\n  S.$('#ripples').innerHTML = rip;\n});\n\nS.cam({ x: 540, y: 760, z: 1 }, 0, 0.01);\nS.cam({ x: 540, y: 800, z: 1.06 }, water + 0.1, 0.9);\n\nS.sfx('click', press + 0.32);\nS.sfx('hum', press + 0.55);\nS.sfx('whoosh', starts + 0.05);",
+   "enter": "zoom"
+  },
+  {
+   "id": "s3",
+   "start": 5.6667,
+   "dur": 4.7,
+   "words": [
+    {
+     "text": "When",
+     "start": 0.14
+    },
+    {
+     "text": "the",
+     "start": 0.27
+    },
+    {
+     "text": "water",
+     "start": 0.48
+    },
+    {
+     "text": "boils,",
+     "start": 0.81
+    },
+    {
+     "text": "steam",
+     "start": 1.4
+    },
+    {
+     "text": "gathers",
+     "start": 1.62
+    },
+    {
+     "text": "at",
+     "start": 2.09
+    },
+    {
+     "text": "the",
+     "start": 2.23
+    },
+    {
+     "text": "top",
+     "start": 2.43
+    },
+    {
+     "text": "and",
+     "start": 2.81
+    },
+    {
+     "text": "is",
+     "start": 2.9
+    },
+    {
+     "text": "carried",
+     "start": 3.05
+    },
+    {
+     "text": "down",
+     "start": 3.46
+    },
+    {
+     "text": "a",
+     "start": 3.71
+    },
+    {
+     "text": "narrow",
+     "start": 3.77
+    },
+    {
+     "text": "channel.",
+     "start": 4.14
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"steamGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffd9b0\"/>\n    <stop offset=\"35%\" stop-color=\"#e8fff4\"/>\n    <stop offset=\"100%\" stop-color=\"#c8f5e0\"/>\n  </linearGradient>\n  <linearGradient id=\"steamGrad2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffe6c8\"/>\n    <stop offset=\"50%\" stop-color=\"#eafff5\"/>\n    <stop offset=\"100%\" stop-color=\"#bff0dc\"/>\n  </linearGradient>\n  <radialGradient id=\"surfGlow\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\n    <stop offset=\"0%\" stop-color=\"#ffb070\" stop-opacity=\"0.55\"/>\n    <stop offset=\"100%\" stop-color=\"#ffb070\" stop-opacity=\"0\"/>\n  </radialGradient>\n  <clipPath id=\"chanClip\">\n    <rect x=\"707\" y=\"504\" width=\"12\" height=\"488\" rx=\"6\"/>\n  </clipPath>\n  <clipPath id=\"chamClip\">\n    <rect x=\"659\" y=\"992\" width=\"146\" height=\"97\" rx=\"8\"/>\n  </clipPath>\n  <clipPath id=\"domeClip\">\n    <path d=\"M200 418 Q200 320 500 320 Q800 320 800 418 Z\"/>\n  </clipPath>\n  <clipPath id=\"waterClip\">\n    <rect x=\"200\" y=\"736\" width=\"560\" height=\"330\" rx=\"30\"/>\n  </clipPath>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\"0.55\" fill=\"var(--dark)\">\n    <path d=\"M-80 1150 Q120 980 320 1150 L320 1920 L-80 1920 Z\"/>\n    <path d=\"M760 1150 Q960 950 1180 1150 L1180 1920 L760 1920 Z\"/>\n    <path d=\"M300 1250 Q520 1080 720 1250 L720 1920 L300 1920 Z\" opacity=\"0.6\"/>\n  </g>\n  <g opacity=\"0.35\" fill=\"var(--body2)\">\n    <ellipse cx=\"180\" cy=\"700\" rx=\"60\" ry=\"140\"/>\n    <ellipse cx=\"920\" cy=\"560\" rx=\"46\" ry=\"110\"/>\n    <ellipse cx=\"60\" cy=\"1100\" rx=\"80\" ry=\"180\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <rect x=\"0\" y=\"1180\" width=\"1080\" height=\"740\" fill=\"var(--floor)\"/>\n  <rect x=\"0\" y=\"1180\" width=\"1080\" height=\"60\" fill=\"var(--ink)\" opacity=\"0.25\"/>\n  <ellipse cx=\"520\" cy=\"1200\" rx=\"430\" ry=\"46\" fill=\"#000\" opacity=\"0.4\" filter=\"url(#soft)\"/>\n\n  <!-- HERO: the cutaway kettle prop, fixed size and position for the whole take -->\n  <g data-hero=\"1\">\n    <g id=\"k\" data-cast=\"kettle-open\" transform=\"translate(500 760) scale(1.22)\"></g>\n  </g>\n\n  <!-- soft heat glow over the element -->\n  <ellipse id=\"heatGlow\" cx=\"500\" cy=\"1100\" rx=\"290\" ry=\"70\" fill=\"#ff7a30\" opacity=\"0.30\" filter=\"url(#blur)\"/>\n\n  <!-- rolling water surface: undulating bright line across the middle -->\n  <g clip-path=\"url(#waterClip)\">\n    <path id=\"surfWave\" d=\"\" fill=\"none\" stroke=\"#7fe6f0\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n    <path id=\"surfWave2\" d=\"\" fill=\"none\" stroke=\"#d8fff4\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n\n  <!-- boiling surface glow -->\n  <ellipse id=\"surfGlowEl\" cx=\"450\" cy=\"738\" rx=\"250\" ry=\"34\" fill=\"url(#surfGlow)\"/>\n\n  <!-- bubbles breaking at the surface: bigger, brighter, swelling and popping -->\n  <g id=\"bubbles\" fill=\"none\" stroke=\"#e6fff8\" stroke-width=\"5\" opacity=\"0.9\">\n    <circle class=\"bub\" cx=\"330\" cy=\"740\" r=\"14\"/>\n    <circle class=\"bub\" cx=\"400\" cy=\"730\" r=\"18\"/>\n    <circle class=\"bub\" cx=\"470\" cy=\"742\" r=\"13\"/>\n    <circle class=\"bub\" cx=\"540\" cy=\"732\" r=\"17\"/>\n    <circle class=\"bub\" cx=\"610\" cy=\"740\" r=\"14\"/>\n    <circle class=\"bub\" cx=\"370\" cy=\"720\" r=\"11\"/>\n    <circle class=\"bub\" cx=\"510\" cy=\"718\" r=\"12\"/>\n    <circle class=\"bub\" cx=\"580\" cy=\"722\" r=\"10\"/>\n  </g>\n\n  <!-- steam pool under the lid dome -->\n  <g id=\"domeSteam\" clip-path=\"url(#domeClip)\" opacity=\"0\">\n    <ellipse id=\"poolA\" cx=\"500\" cy=\"400\" rx=\"200\" ry=\"42\" fill=\"#eafff5\" opacity=\"0.55\" filter=\"url(#soft)\"/>\n    <ellipse id=\"poolB\" cx=\"560\" cy=\"392\" rx=\"120\" ry=\"28\" fill=\"#ffd9b0\" opacity=\"0.5\" filter=\"url(#soft)\"/>\n  </g>\n\n  <!-- steam ribbons rising from the surface, bending toward the lid opening -->\n  <path id=\"riseA\" d=\"\" fill=\"none\" stroke=\"url(#steamGrad)\" stroke-width=\"18\" stroke-linecap=\"round\" opacity=\"0.9\"/>\n  <path id=\"riseB\" d=\"\" fill=\"none\" stroke=\"url(#steamGrad2)\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.75\"/>\n  <path id=\"riseC\" d=\"\" fill=\"none\" stroke=\"url(#steamGrad)\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n\n  <!-- lid opening glow -->\n  <ellipse id=\"mouthGlow\" cx=\"713\" cy=\"384\" rx=\"20\" ry=\"12\" fill=\"#ffe6c8\" opacity=\"0\" filter=\"url(#blur)\"/>\n\n  <!-- the narrow channel ribbon, clipped to the tube interior -->\n  <g clip-path=\"url(#chanClip)\">\n    <path id=\"chanRibbon\" d=\"\" fill=\"none\" stroke=\"url(#steamGrad)\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\"0\"/>\n    <path id=\"chanRibbon2\" d=\"\" fill=\"none\" stroke=\"#ffe6c8\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0\"/>\n  </g>\n\n  <!-- base chamber steam fill -->\n  <g clip-path=\"url(#chamClip)\" opacity=\"0\">\n    <g id=\"chamSteam\">\n      <ellipse cx=\"700\" cy=\"1030\" rx=\"70\" ry=\"26\" fill=\"#eafff5\" opacity=\"0.75\" filter=\"url(#soft)\"/>\n      <ellipse cx=\"740\" cy=\"1046\" rx=\"46\" ry=\"18\" fill=\"#ffd9b0\" opacity=\"0.6\" filter=\"url(#soft)\"/>\n    </g>\n  </g>\n\n  <!-- little wisps drifting off the lid -->\n  <g id=\"wisps\" fill=\"#eafff5\" opacity=\"0.35\" filter=\"url(#soft)\">\n    <ellipse class=\"wisp\" cx=\"520\" cy=\"300\" rx=\"26\" ry=\"14\"/>\n    <ellipse class=\"wisp\" cx=\"600\" cy=\"286\" rx=\"20\" ry=\"11\"/>\n    <ellipse class=\"wisp\" cx=\"430\" cy=\"292\" rx=\"18\" ry=\"10\"/>\n  </g>\n</g>",
+   "js": "const boil = S.at('boils'), steamT = S.at('steam'), gather = S.at('gathers');\nconst top = S.at('top'), carried = S.at('carried'), down = S.at('down'), channel = S.at('channel');\n\n// shared values so every ribbon is computed from one place\nconst rise = S.val(0);      // how much steam is pouring off the surface (0..1)\nconst fill = S.val(0);      // how far the ribbon has travelled down the channel (0..1)\nconst pool = S.val(0);      // steam pooled under the lid (0..1)\nconst heat = S.val(0);      // boil intensity (0..1)\n\nS.tl.to(heat, { v: 1, duration: 0.6, ease: 'power1.out' }, boil);\nS.tl.to(rise, { v: 1, duration: 0.9, ease: 'power1.out' }, steamT);\nS.tl.to(pool, { v: 1, duration: 0.7, ease: 'power2.out' }, gather);\nS.tl.to(fill, { v: 1, duration: 1.6, ease: 'power1.inOut' }, 2.3);\n\n// no camera move: the kettle stays at one fixed size and position for the whole take\n\n// steam visible cues\nS.to('#domeSteam', { opacity: 1, duration: 0.5 }, steamT + 0.1);\nS.to('#mouthGlow', { opacity: 1, duration: 0.35 }, top);\nS.to('#chanRibbon', { opacity: 1, duration: 0.25 }, 2.3);\nS.to('#chanRibbon2', { opacity: 1, duration: 0.25 }, 2.35);\nS.to('#chamSteam', { opacity: 1, duration: 0.3 }, 3.85);\n\n// element / surface idle life\nS.idle('#heatGlow', { y: 3, period: 1.6 });\nS.idle('#surfGlowEl', { y: 2, period: 2.1 });\n\nS.frame(t => {\n  // boiling bubbles: swell and pop at the surface, denser after 'boils'\n  const bs = S.$$('.bub');\n  bs.forEach((b, i) => {\n    const speed = 0.9 + (i % 3) * 0.25 + heat.v * 0.5;\n    const ph = (t * speed + S.rand(i) * 2) % 1.6;\n    const u = ph / 1.6;\n    const cy = 748 - u * 34;\n    const r = 8 + u * 16;\n    b.setAttribute('cy', cy.toFixed(1));\n    b.setAttribute('r', r.toFixed(1));\n    b.setAttribute('opacity', (0.95 * (1 - u)).toFixed(2));\n  });\n\n  // rolling water surface: undulating line across the middle\n  const amp = 4 + heat.v * 5;\n  const drawWave = (sel, yBase, a, phase, len) => {\n    const el = S.$(sel);\n    let d = '';\n    for (let i = 0; i <= 28; i++) {\n      const x = 200 + (560 * i) / 28;\n      const y = yBase + Math.sin((x / len) * 6.283 + t * 2.6 + phase) * a;\n      d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);\n    }\n    el.setAttribute('d', d);\n  };\n  drawWave('#surfWave', 736, amp, 0, 220);\n  drawWave('#surfWave2', 730, amp * 0.6, 1.2, 160);\n\n  // rising steam ribbons from the surface to the lid opening (three curling strands)\n  const y0 = 742, yLid = 400;\n  const drawRibbon = (sel, xBase, amp2, phase, prog) => {\n    const el = S.$(sel);\n    const steps = 14;\n    const yEnd = y0 + (yLid - y0) * prog;\n    let d = '';\n    for (let i = 0; i <= steps; i++) {\n      const u = i / steps;\n      const y = y0 + (yEnd - y0) * u;\n      const x = xBase + Math.sin(u * 6.2 + phase + t * 2.4) * amp2 * (0.4 + u * 0.8);\n      d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);\n    }\n    el.setAttribute('d', d);\n    el.setAttribute('opacity', (0.85 * rise.v * prog).toFixed(2));\n  };\n  drawRibbon('#riseA', 430, 26, 0, rise.v * 0.95);\n  drawRibbon('#riseB', 500, 20, 1.7, rise.v * 0.85);\n  drawRibbon('#riseC', 560, 22, 3.1, rise.v * 0.75);\n\n  // steam pooling under the lid, swirling gently\n  const pa = S.$('#poolA'), pb = S.$('#poolB');\n  pa.setAttribute('rx', (160 + 40 * pool.v + Math.sin(t * 2.6) * 14).toFixed(1));\n  pa.setAttribute('cx', (500 + Math.sin(t * 1.7) * 24).toFixed(1));\n  pb.setAttribute('rx', (90 + 30 * pool.v + Math.cos(t * 3.1) * 10).toFixed(1));\n  pb.setAttribute('cx', (560 + Math.cos(t * 1.4) * 20).toFixed(1));\n\n  // the ribbon travelling down the narrow channel\n  const chanTop = 504, chanBot = 992;\n  const head = chanTop + (chanBot - chanTop) * fill.v;\n  const rib = S.$('#chanRibbon'), rib2 = S.$('#chanRibbon2');\n  const steps = 16;\n  let d1 = '', d2 = '';\n  for (let i = 0; i <= steps; i++) {\n    const u = i / steps;\n    const y = chanTop + (head - chanTop) * u;\n    const x = 713 + Math.sin(u * 7 + t * 3.2) * 3.2;\n    d1 += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);\n    const x2 = 713 + Math.sin(u * 7 + t * 3.2 + 1.4) * 2.4;\n    d2 += (i === 0 ? 'M' : 'L') + x2.toFixed(1) + ' ' + (y - 2).toFixed(1);\n  }\n  rib.setAttribute('d', d1);\n  rib2.setAttribute('d', d2);\n\n  // chamber steam pulses as it fills\n  const cs = S.$('#chamSteam');\n  const sc = 0.7 + 0.3 * Math.min(1, fill.v * 1.1);\n  cs.setAttribute('transform', `translate(720 1040) scale(${sc.toFixed(3)}) translate(-720 -1040)`);\n  S.$('#chamSteam ellipse:nth-child(1)').setAttribute('rx', (60 + Math.sin(t * 3) * 8).toFixed(1));\n  S.$('#chamSteam ellipse:nth-child(2)').setAttribute('rx', (40 + Math.cos(t * 2.6) * 6).toFixed(1));\n\n  // little wisps off the lid\n  const ws = S.$$('.wisp');\n  ws.forEach((w, i) => {\n    const ph = (t * 0.5 + i * 0.37) % 1;\n    w.setAttribute('cy', (300 - ph * 46).toFixed(1));\n    w.setAttribute('opacity', (0.35 * (1 - ph)).toFixed(2));\n  });\n});\n\nS.sfx('hum', 0.05);\nS.sfx('pop', boil);\nS.sfx('whoosh', 2.3);",
+   "enter": "cut"
+  },
+  {
+   "id": "s4",
+   "start": 10.3667,
+   "dur": 3.6,
+   "words": [
+    {
+     "text": "At",
+     "start": 0.13
+    },
+    {
+     "text": "the",
+     "start": 0.16
+    },
+    {
+     "text": "far",
+     "start": 0.38
+    },
+    {
+     "text": "end",
+     "start": 0.53
+    },
+    {
+     "text": "sits",
+     "start": 0.73
+    },
+    {
+     "text": "a",
+     "start": 1.0
+    },
+    {
+     "text": "strip",
+     "start": 1.06
+    },
+    {
+     "text": "of",
+     "start": 1.45
+    },
+    {
+     "text": "two",
+     "start": 1.53
+    },
+    {
+     "text": "metals,",
+     "start": 1.73
+    },
+    {
+     "text": "stuck",
+     "start": 2.33
+    },
+    {
+     "text": "face",
+     "start": 2.64
+    },
+    {
+     "text": "to",
+     "start": 2.91
+    },
+    {
+     "text": "face.",
+     "start": 3.07
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"cClip\"><rect x=\"110\" y=\"230\" width=\"860\" height=\"960\" rx=\"64\"/></clipPath>\n  <clipPath id=\"portClip\"><rect x=\"150\" y=\"270\" width=\"180\" height=\"150\" rx=\"16\"/></clipPath>\n  <linearGradient id=\"stGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.95\"/>\n    <stop offset=\"35%\" stop-color=\"#d8f6ec\" stop-opacity=\"0.8\"/>\n    <stop offset=\"70%\" stop-color=\"#b9ece0\" stop-opacity=\"0.65\"/>\n    <stop offset=\"100%\" stop-color=\"#8fd8cc\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n  <linearGradient id=\"coreGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffd2ac\" stop-opacity=\"0.95\"/>\n    <stop offset=\"100%\" stop-color=\"#ffb888\" stop-opacity=\"0.55\"/>\n  </linearGradient>\n  <linearGradient id=\"fillGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#e6fff6\" stop-opacity=\"0.85\"/>\n    <stop offset=\"45%\" stop-color=\"#c4efe2\" stop-opacity=\"0.7\"/>\n    <stop offset=\"100%\" stop-color=\"#9fdcd0\" stop-opacity=\"0.55\"/>\n  </linearGradient>\n  <filter id=\"softEdge\"><feGaussianBlur stdDeviation=\"3\"/></filter>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\"0.5\" fill=\"#08262c\">\n    <rect x=\"-90\" y=\"120\" width=\"260\" height=\"900\" rx=\"60\"/>\n    <rect x=\"910\" y=\"120\" width=\"260\" height=\"900\" rx=\"60\"/>\n    <rect x=\"-90\" y=\"1040\" width=\"1260\" height=\"240\" rx=\"80\"/>\n  </g>\n  <g opacity=\"0.35\" fill=\"#0c3a44\">\n    <circle cx=\"120\" cy=\"620\" r=\"170\"/>\n    <circle cx=\"960\" cy=\"520\" r=\"190\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <!-- chamber outer housing -->\n  <rect x=\"30\" y=\"150\" width=\"1020\" height=\"1120\" rx=\"100\" fill=\"var(--body2)\"/>\n  <rect x=\"30\" y=\"150\" width=\"1020\" height=\"1120\" rx=\"100\" fill=\"url(#shade)\"/>\n  <rect x=\"30\" y=\"150\" width=\"1020\" height=\"1120\" rx=\"100\" fill=\"url(#shadeX)\"/>\n  <!-- housing bolts -->\n  <circle cx=\"70\" cy=\"200\" r=\"13\" fill=\"var(--dark)\"/><circle cx=\"70\" cy=\"200\" r=\"6\" fill=\"var(--body2)\"/>\n  <circle cx=\"1010\" cy=\"200\" r=\"13\" fill=\"var(--dark)\"/><circle cx=\"1010\" cy=\"200\" r=\"6\" fill=\"var(--body2)\"/>\n  <circle cx=\"70\" cy=\"1220\" r=\"13\" fill=\"var(--dark)\"/><circle cx=\"70\" cy=\"1220\" r=\"6\" fill=\"var(--body2)\"/>\n  <circle cx=\"1010\" cy=\"1220\" r=\"13\" fill=\"var(--dark)\"/><circle cx=\"1010\" cy=\"1220\" r=\"6\" fill=\"var(--body2)\"/>\n\n  <!-- chamber interior: clean dark, dry -->\n  <rect x=\"110\" y=\"230\" width=\"860\" height=\"960\" rx=\"64\" fill=\"var(--ink)\"/>\n  <rect x=\"110\" y=\"230\" width=\"860\" height=\"960\" rx=\"64\" fill=\"url(#shade)\"/>\n\n  <g clip-path=\"url(#cClip)\">\n    <!-- back wall panel lines (dry detail) -->\n    <g stroke=\"#0e3a42\" stroke-width=\"6\" opacity=\"0.8\" fill=\"none\">\n      <path d=\"M110 1060 H970\"/><path d=\"M110 1120 H970\"/>\n    </g>\n\n    <!-- steam fill rising from the floor of the chamber -->\n    <g id=\"fill\" opacity=\"0\">\n      <rect id=\"fillRect\" x=\"110\" y=\"1190\" width=\"860\" height=\"10\" fill=\"url(#fillGrad)\"/>\n      <path id=\"fillTop\" d=\"\" fill=\"#e8fff6\" opacity=\"0.8\"/>\n    </g>\n\n    <!-- curling steam ribbons -->\n    <g id=\"curls\" opacity=\"0\" filter=\"url(#softEdge)\">\n      <path id=\"c1\" d=\"\" fill=\"none\" stroke=\"url(#stGrad)\" stroke-width=\"74\" stroke-linecap=\"round\"/>\n      <path id=\"c1c\" d=\"\" fill=\"none\" stroke=\"url(#coreGrad)\" stroke-width=\"26\" stroke-linecap=\"round\" opacity=\"0.8\"/>\n      <path id=\"c2\" d=\"\" fill=\"none\" stroke=\"url(#stGrad)\" stroke-width=\"62\" stroke-linecap=\"round\" opacity=\"0.9\"/>\n      <path id=\"c2c\" d=\"\" fill=\"none\" stroke=\"url(#coreGrad)\" stroke-width=\"20\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n      <path id=\"c3\" d=\"\" fill=\"none\" stroke=\"url(#stGrad)\" stroke-width=\"52\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n    </g>\n\n    <!-- ribbon washing over the strip -->\n    <g id=\"washG\" opacity=\"0\" filter=\"url(#softEdge)\">\n      <path id=\"wash\" d=\"\" fill=\"none\" stroke=\"url(#stGrad)\" stroke-width=\"58\" stroke-linecap=\"round\"/>\n      <path id=\"washC\" d=\"\" fill=\"none\" stroke=\"url(#coreGrad)\" stroke-width=\"20\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n    </g>\n\n    <!-- bimetallic strip: hero -->\n    <g data-hero=\"1\" id=\"strip\">\n      <!-- left anchor block in the wall -->\n      <rect x=\"100\" y=\"640\" width=\"76\" height=\"140\" rx=\"14\" fill=\"var(--dark)\"/>\n      <rect x=\"100\" y=\"640\" width=\"76\" height=\"140\" rx=\"14\" fill=\"url(#shade)\"/>\n      <circle cx=\"138\" cy=\"676\" r=\"11\" fill=\"var(--body2)\"/><circle cx=\"138\" cy=\"676\" r=\"5\" fill=\"var(--dark)\"/>\n      <circle cx=\"138\" cy=\"744\" r=\"11\" fill=\"var(--body2)\"/><circle cx=\"138\" cy=\"744\" r=\"5\" fill=\"var(--dark)\"/>\n      <!-- pale steel top layer -->\n      <rect x=\"160\" y=\"660\" width=\"670\" height=\"42\" rx=\"14\" fill=\"#c9d3db\"/>\n      <rect x=\"160\" y=\"660\" width=\"670\" height=\"42\" rx=\"14\" fill=\"url(#sheen)\"/>\n      <rect x=\"176\" y=\"668\" width=\"640\" height=\"10\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.75\"/>\n      <!-- copper bottom layer -->\n      <rect x=\"160\" y=\"702\" width=\"670\" height=\"42\" rx=\"14\" fill=\"#b87333\"/>\n      <rect x=\"160\" y=\"702\" width=\"670\" height=\"42\" rx=\"14\" fill=\"url(#shade)\"/>\n      <rect x=\"176\" y=\"708\" width=\"640\" height=\"8\" rx=\"4\" fill=\"#e0a066\" opacity=\"0.6\"/>\n      <!-- bond seam -->\n      <rect x=\"160\" y=\"699\" width=\"670\" height=\"6\" fill=\"#7a4a18\"/>\n      <!-- tip cap -->\n      <rect x=\"820\" y=\"660\" width=\"18\" height=\"84\" rx=\"9\" fill=\"#e2e8ee\"/>\n      <rect x=\"820\" y=\"660\" width=\"18\" height=\"84\" rx=\"9\" fill=\"url(#shade)\"/>\n    </g>\n\n    <!-- lever resting against the strip tip -->\n    <g id=\"lever\">\n      <g id=\"leverArm\">\n        <rect x=\"838\" y=\"704\" width=\"110\" height=\"26\" rx=\"12\" fill=\"var(--body2)\"/>\n        <rect x=\"838\" y=\"704\" width=\"110\" height=\"26\" rx=\"12\" fill=\"url(#sheen)\"/>\n        <!-- contact roller at strip tip -->\n        <circle cx=\"840\" cy=\"717\" r=\"20\" fill=\"var(--dark)\"/>\n        <circle cx=\"840\" cy=\"717\" r=\"11\" fill=\"var(--body2)\"/>\n        <circle cx=\"840\" cy=\"717\" r=\"5\" fill=\"var(--a)\"/>\n      </g>\n      <!-- pivot -->\n      <circle cx=\"930\" cy=\"760\" r=\"30\" fill=\"var(--dark)\"/>\n      <circle cx=\"930\" cy=\"760\" r=\"17\" fill=\"var(--body2)\"/>\n      <circle cx=\"930\" cy=\"760\" r=\"8\" fill=\"var(--a)\"/>\n      <rect x=\"908\" y=\"756\" width=\"44\" height=\"8\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/>\n      <!-- latch bar below -->\n      <rect x=\"880\" y=\"880\" width=\"90\" height=\"110\" rx=\"16\" fill=\"var(--dark)\"/>\n      <rect x=\"880\" y=\"880\" width=\"90\" height=\"110\" rx=\"16\" fill=\"url(#shade)\"/>\n      <rect x=\"896\" y=\"900\" width=\"58\" height=\"30\" rx=\"10\" fill=\"var(--body2)\"/>\n      <rect x=\"896\" y=\"900\" width=\"58\" height=\"30\" rx=\"10\" fill=\"url(#sheen)\"/>\n      <rect x=\"900\" y=\"944\" width=\"50\" height=\"14\" rx=\"7\" fill=\"var(--good)\" opacity=\"0.8\"/>\n    </g>\n\n    <!-- inlet port window at top-left, fully inside frame -->\n    <g id=\"port\">\n      <rect x=\"150\" y=\"270\" width=\"180\" height=\"150\" rx=\"16\" fill=\"#07181c\"/>\n      <g clip-path=\"url(#portClip)\">\n        <path id=\"portRibbon\" d=\"\" fill=\"none\" stroke=\"url(#stGrad)\" stroke-width=\"56\" stroke-linecap=\"round\" opacity=\"0\"/>\n        <path id=\"portCore\" d=\"\" fill=\"none\" stroke=\"url(#coreGrad)\" stroke-width=\"20\" stroke-linecap=\"round\" opacity=\"0\"/>\n      </g>\n      <rect x=\"150\" y=\"270\" width=\"180\" height=\"150\" rx=\"16\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"16\"/>\n      <rect x=\"150\" y=\"270\" width=\"180\" height=\"150\" rx=\"16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" opacity=\"0.18\"/>\n    </g>\n\n    <!-- chamber front rim -->\n    <rect x=\"110\" y=\"230\" width=\"860\" height=\"960\" rx=\"64\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"24\"/>\n    <path d=\"M150 300 Q150 274 180 274 L430 274\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" opacity=\"0.16\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- base plate continuing downward to the bottom of the frame -->\n  <rect x=\"30\" y=\"1264\" width=\"1020\" height=\"32\" rx=\"10\" fill=\"var(--dark)\"/>\n  <rect x=\"0\" y=\"1296\" width=\"1080\" height=\"624\" fill=\"var(--floor)\"/>\n  <rect x=\"0\" y=\"1296\" width=\"1080\" height=\"624\" fill=\"url(#shade)\"/>\n  <rect x=\"0\" y=\"1296\" width=\"1080\" height=\"14\" fill=\"var(--dark)\" opacity=\"0.5\"/>\n</g>",
+   "js": "const steam = S.val(0);\nconst wash = S.val(0);\nconst tremble = S.val(0);\n\nconst ribbon = (x0, y0, x1, y1, len, amp, phase, steps) => {\n  let d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;\n  for (let i = 1; i <= steps; i++) {\n    const u = i / steps;\n    const x = x0 + (x1 - x0) * u + Math.sin(u * 6.2 + phase) * amp;\n    const y = y0 + (y1 - y0) * u + Math.cos(u * 5.1 + phase * 1.3) * amp * 0.55;\n    d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;\n  }\n  return d;\n};\n\nS.frame(t => {\n  const s = steam.v;\n  const w = wash.v;\n  const ph = t * 2.6;\n\n  // rising fill: level falls from chamber floor up to just over the strip\n  const level = 1190 - s * 560;\n  S.$('#fill').setAttribute('opacity', S.clamp(s * 1.3).toFixed(3));\n  const fr = S.$('#fillRect');\n  fr.setAttribute('y', level.toFixed(1));\n  fr.setAttribute('height', Math.max(0, 1190 - level).toFixed(1));\n  // wavy top edge of the fill\n  let top = `M110 ${level.toFixed(1)}`;\n  for (let i = 1; i <= 12; i++) {\n    const x = 110 + i * (860 / 12);\n    const y = level + Math.sin(i * 0.9 + ph) * 22;\n    top += ` L${x.toFixed(1)} ${y.toFixed(1)}`;\n  }\n  top += ` L970 ${level.toFixed(1)} L970 ${(level + 46).toFixed(1)} L110 ${(level + 46).toFixed(1)} Z`;\n  S.$('#fillTop').setAttribute('d', top);\n\n  // steam entering through the inlet port window\n  const pr = S.clamp((s - 0.05) * 2.2);\n  S.$('#portRibbon').setAttribute('opacity', (pr * 0.95).toFixed(3));\n  S.$('#portCore').setAttribute('opacity', (pr * 0.85).toFixed(3));\n  const pd = ribbon(160, 300, 320, 400, 0, 14, ph, 8);\n  S.$('#portRibbon').setAttribute('d', pd);\n  S.$('#portCore').setAttribute('d', pd);\n\n  // curling ribbons inside the chamber (rise from floor, curl around the strip)\n  S.$('#curls').setAttribute('opacity', S.clamp(s * 1.5).toFixed(3));\n  const rise = 300 + s * 420;\n  S.$('#c1').setAttribute('d', ribbon(300, 1180, 300 + 40 * Math.sin(ph), 1180 - rise, 0, 58, ph, 16));\n  S.$('#c1c').setAttribute('d', S.$('#c1').getAttribute('d'));\n  S.$('#c2').setAttribute('d', ribbon(560, 1180, 560 + 30 * Math.cos(ph * 0.9), 1180 - rise * 0.9, 0, 46, ph + 1.7, 16));\n  S.$('#c2c').setAttribute('d', S.$('#c2').getAttribute('d'));\n  S.$('#c3').setAttribute('d', ribbon(800, 1180, 800 + 30 * Math.sin(ph + 2), 1180 - rise * 0.8, 0, 40, ph + 3.1, 14));\n\n  // wash ribbon sweeping across both metal layers\n  const wy = 700 + Math.sin(w * Math.PI) * 46;\n  const wd = ribbon(150, wy + 20, 860, wy - 10, 0, 26, ph * 1.4, 14);\n  S.$('#wash').setAttribute('d', wd);\n  S.$('#washC').setAttribute('d', wd);\n  S.$('#washG').setAttribute('opacity', (S.clamp(w * 1.4) * (1 - Math.max(0, w - 0.75) * 2.2)).toFixed(3));\n\n  // tiny lever tremble as steam arrives, never leaves the tip\n  const tr = tremble.v;\n  S.$('#leverArm').setAttribute('transform', `rotate(${(tr * 0.9).toFixed(2)},930,760)`);\n});\n\n// steam begins entering at 0.6s and fills the chamber by 1.8s\nS.tl.to(steam, { v: 1, duration: 1.2, ease: 'power2.out' }, 0.6);\n\n// wash ribbon crosses the strip 1.8 - 2.3\nS.tl.to(wash, { v: 1, duration: 0.9, ease: 'sine.inOut' }, 1.8);\n\n// lever tremble as steam envelops the strip\nS.tl.to(tremble, { v: 1, duration: 0.25, ease: 'sine.out' }, 2.2)\n    .to(tremble, { v: 0.4, duration: 0.5, ease: 'sine.inOut' }, 2.45);\n\nS.sfx('whoosh', 0.6).sfx('hum', 1.8).sfx('tick', 2.3);",
+   "enter": "zoom"
+  },
+  {
+   "id": "s5",
+   "start": 13.9667,
+   "dur": 4.0,
+   "words": [
+    {
+     "text": "Warm",
+     "start": 0.14
+    },
+    {
+     "text": "it,",
+     "start": 0.25
+    },
+    {
+     "text": "and",
+     "start": 0.48
+    },
+    {
+     "text": "one",
+     "start": 0.76
+    },
+    {
+     "text": "metal",
+     "start": 0.87
+    },
+    {
+     "text": "swells",
+     "start": 1.18
+    },
+    {
+     "text": "more",
+     "start": 1.54
+    },
+    {
+     "text": "than",
+     "start": 1.8
+    },
+    {
+     "text": "the",
+     "start": 2.05
+    },
+    {
+     "text": "other.",
+     "start": 2.24
+    },
+    {
+     "text": "The",
+     "start": 2.92
+    },
+    {
+     "text": "strip",
+     "start": 3.02
+    },
+    {
+     "text": "curls.",
+     "start": 3.39
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"chamberClip\">\n    <rect x=\"130\" y=\"320\" width=\"820\" height=\"900\" rx=\"48\"/>\n  </clipPath>\n  <linearGradient id=\"steamGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#fff2e0\" stop-opacity=\"0.95\"/>\n    <stop offset=\"35%\" stop-color=\"#d8f5e8\" stop-opacity=\"0.8\"/>\n    <stop offset=\"100%\" stop-color=\"#b8e8d8\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"steelGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#e8f0f6\"/>\n    <stop offset=\"100%\" stop-color=\"#9aa8b4\"/>\n  </linearGradient>\n  <linearGradient id=\"copperGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#d08a48\"/>\n    <stop offset=\"100%\" stop-color=\"#7a4a18\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\".45\" fill=\"var(--dark)\">\n    <path d=\"M-80 420 Q120 300 320 420 Q520 540 700 420 Q900 300 1160 420 L1160 1330 L-80 1330 Z\"/>\n    <rect x=\"-60\" y=\"640\" width=\"220\" height=\"560\" rx=\"30\"/>\n    <rect x=\"900\" y=\"700\" width=\"240\" height=\"500\" rx=\"30\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <rect x=\"0\" y=\"1560\" width=\"1080\" height=\"360\" fill=\"var(--floor)\"/>\n  <rect x=\"0\" y=\"1560\" width=\"1080\" height=\"360\" fill=\"url(#shade)\" opacity=\".5\"/>\n  <ellipse cx=\"540\" cy=\"1290\" rx=\"480\" ry=\"46\" fill=\"#000\" opacity=\".35\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <!-- housing outer -->\n    <rect x=\"60\" y=\"250\" width=\"960\" height=\"1040\" rx=\"70\" fill=\"var(--body2)\"/>\n    <rect x=\"60\" y=\"250\" width=\"960\" height=\"1040\" rx=\"70\" fill=\"url(#shade)\"/>\n    <!-- interior cut -->\n    <rect x=\"130\" y=\"320\" width=\"820\" height=\"900\" rx=\"48\" fill=\"var(--ink)\"/>\n    <rect x=\"130\" y=\"320\" width=\"820\" height=\"900\" rx=\"48\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"26\"/>\n\n    <g clip-path=\"url(#chamberClip)\">\n      <!-- steam duct at top-left -->\n      <rect x=\"130\" y=\"350\" width=\"130\" height=\"52\" rx=\"16\" fill=\"var(--dark)\"/>\n      <rect x=\"150\" y=\"362\" width=\"90\" height=\"28\" rx=\"12\" fill=\"var(--ink)\"/>\n\n      <!-- steam ribbon: continuous, redrawn each frame -->\n      <path id=\"steamA\" d=\"\" fill=\"none\" stroke=\"url(#steamGrad)\" stroke-width=\"56\" stroke-linecap=\"round\" opacity=\"0.85\" filter=\"url(#soft)\"/>\n      <path id=\"steamB\" d=\"\" fill=\"none\" stroke=\"#ffd8b0\" stroke-width=\"22\" stroke-linecap=\"round\" opacity=\"0.7\" filter=\"url(#soft)\"/>\n\n      <!-- heat glow under strip -->\n      <ellipse id=\"heatGlow\" cx=\"460\" cy=\"930\" rx=\"300\" ry=\"110\" fill=\"#ff8a40\" opacity=\"0\" filter=\"url(#blur)\"/>\n\n      <!-- clamp holding strip at left -->\n      <rect x=\"170\" y=\"866\" width=\"80\" height=\"100\" rx=\"16\" fill=\"var(--dark)\"/>\n      <rect x=\"170\" y=\"866\" width=\"80\" height=\"100\" rx=\"16\" fill=\"url(#sheen)\"/>\n      <circle cx=\"210\" cy=\"894\" r=\"9\" fill=\"var(--body2)\"/>\n      <circle cx=\"210\" cy=\"938\" r=\"9\" fill=\"var(--body2)\"/>\n\n      <!-- bimetallic strip: two bonded layers (drawn each frame) -->\n      <path id=\"steel\" d=\"\" fill=\"none\" stroke=\"url(#steelGrad)\" stroke-width=\"30\" stroke-linecap=\"round\"/>\n      <path id=\"steelTop\" d=\"\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n      <path id=\"copper\" d=\"\" fill=\"none\" stroke=\"url(#copperGrad)\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n      <path id=\"bond\" d=\"\" fill=\"none\" stroke=\"#5a3410\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n\n      <!-- catch / stop block that lever rests against -->\n      <g id=\"catch\">\n        <rect x=\"880\" y=\"790\" width=\"70\" height=\"70\" rx=\"14\" fill=\"var(--dark)\"/>\n        <rect x=\"880\" y=\"790\" width=\"70\" height=\"70\" rx=\"14\" fill=\"url(#sheen)\"/>\n        <rect x=\"890\" y=\"806\" width=\"50\" height=\"12\" rx=\"6\" fill=\"var(--a)\" opacity=\"0.6\"/>\n      </g>\n\n      <!-- lever arm: pivot at (790,900), tip at (700,900) touching strip tip -->\n      <g id=\"lever\">\n        <rect x=\"-10\" y=\"-12\" width=\"160\" height=\"24\" rx=\"11\" fill=\"var(--body2)\"/>\n        <rect x=\"-10\" y=\"-12\" width=\"160\" height=\"24\" rx=\"11\" fill=\"url(#sheen)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"var(--dark)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"var(--body2)\"/>\n        <circle cx=\"-90\" cy=\"0\" r=\"13\" fill=\"var(--a)\"/>\n      </g>\n      <circle id=\"pivot\" cx=\"790\" cy=\"900\" r=\"20\" fill=\"var(--dark)\"/>\n      <circle id=\"pivot2\" cx=\"790\" cy=\"900\" r=\"9\" fill=\"var(--body2)\"/>\n\n      <!-- steam wisp over strip -->\n      <path id=\"wisp\" d=\"\" fill=\"none\" stroke=\"#d8f5e8\" stroke-width=\"18\" stroke-linecap=\"round\" opacity=\"0.5\" filter=\"url(#soft)\"/>\n    </g>\n\n    <!-- bolts on rim -->\n    <circle cx=\"160\" cy=\"342\" r=\"13\" fill=\"var(--dark)\"/>\n    <circle cx=\"920\" cy=\"342\" r=\"13\" fill=\"var(--dark)\"/>\n    <circle cx=\"160\" cy=\"1200\" r=\"13\" fill=\"var(--dark)\"/>\n    <circle cx=\"920\" cy=\"1200\" r=\"13\" fill=\"var(--dark)\"/>\n  </g>\n</g>",
+   "js": "const bend = S.val(0);\nconst warm = S.val(0);\n\n// geometry shared every frame: arc strip, lever, steam\nS.frame(() => {\n  const b = bend.v;\n  const x0 = 210, y0 = 900;               // clamp pivot of strip (left end fixed)\n  const L = 490;                           // flat length\n  const totalAng = b * 0.96;               // curl angle at tip (rad)\n  // build arc: sample points along a curve where angle grows linearly from 0 to totalAng\n  const N = 16;\n  let pts = [];\n  let x = x0, y = y0;\n  const step = L / N;\n  for (let i = 0; i <= N; i++) {\n    pts.push([x, y]);\n    const a = totalAng * (i / N);\n    x += Math.cos(a) * step;\n    y -= Math.sin(a) * step;\n  }\n  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;\n  for (let i = 1; i <= N; i++) d += ` L${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;\n  S.$('#steel').setAttribute('d', d);\n  S.$('#steelTop').setAttribute('d', d);\n  S.$('#copper').setAttribute('d', d);\n  S.$('#bond').setAttribute('d', d);\n\n  const tx = pts[N][0], ty = pts[N][1];     // strip tip\n\n  // lever: pivot fixed at (790,900); arm must reach strip tip.\n  // arm length 90 from pivot toward tip; rotate so arm points at tip.\n  const px = 790, py = 900;\n  const dx = tx - px, dy = ty - py;\n  const rot = Math.atan2(dy, dx) * 180 / Math.PI;\n  // when flat, tip at (700,900) → dx=-90, rot=180deg → arm points left, tip touches strip tip.\n  S.$('#lever').setAttribute('transform', `translate(${px} ${py}) rotate(${rot})`);\n\n  // steam ribbon: continuous curl from duct down over strip\n  const t = S.tl.time();\n  const wob = Math.sin(t * 2.2) * 14;\n  const sx = 210, sy = 402;\n  const s1 = `M${sx} ${sy} C ${sx + 70} ${sy + 140}, ${260 + wob} ${y0 - 280}, ${340} ${y0 - 150} S ${560} ${y0 - 70 + wob} ${630} ${y0 - 40}`;\n  S.$('#steamA').setAttribute('d', s1);\n  const s2 = `M${sx} ${sy} C ${sx + 50} ${sy + 100}, ${250 - wob} ${y0 - 300}, ${330} ${y0 - 180} S ${540} ${y0 - 100 - wob} ${610} ${y0 - 60}`;\n  S.$('#steamB').setAttribute('d', s2);\n  const wisp = `M${tx - 40} ${ty - 60} Q ${tx + 30} ${ty - 150 + wob} ${tx + 120} ${ty - 90}`;\n  S.$('#wisp').setAttribute('d', wisp);\n\n  // heat glow\n  S.$('#heatGlow').setAttribute('opacity', warm.v * 0.55);\n});\n\n// warm-up glow\nS.tl.to(warm, { v: 1, duration: 0.7, ease: 'sine.in' }, S.at('metal') - 0.1);\n\n// bend grows: swelling then full curl\nS.tl.to(bend, { v: 0.35, duration: 0.85, ease: 'sine.inOut' }, S.at('swells'));\nS.tl.to(bend, { v: 0.70, duration: 0.7, ease: 'power2.inOut' }, S.at('other') - 0.1);\nS.tl.to(bend, { v: 0.92, duration: 0.6, ease: 'sine.inOut' }, S.at('strip') - 0.1);\nS.tl.to(bend, { v: 1.0, duration: 0.5, ease: 'power2.inOut' }, S.at('curls'));\nS.tl.to(bend, { v: 0.97, duration: 0.18, ease: 'back.out(2)' }, S.at('curls') + 0.5);\n\n// lever snaps past catch when curl completes\nS.to('#catch', { x: 26, y: -14, duration: 0.16, ease: 'back.out(3)' }, S.at('curls') + 0.4);\nS.fromTo('#lever', { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, S.at('curls') + 0.4);\n\n// steam intensifies slightly as it heats\nS.to('#steamA', { opacity: 0.95, duration: 0.5 }, S.at('metal'));\nS.to('#steamB', { opacity: 0.9, duration: 0.5 }, S.at('metal'));\n\nS.sfx('hum', S.at('metal')).sfx('click', S.at('curls') + 0.4);",
+   "enter": "cut"
+  },
+  {
+   "id": "s6",
+   "start": 17.9667,
+   "dur": 3.0333,
+   "words": [
+    {
+     "text": "That",
+     "start": 0.16
+    },
+    {
+     "text": "bend",
+     "start": 0.35
+    },
+    {
+     "text": "flips",
+     "start": 0.73
+    },
+    {
+     "text": "the",
+     "start": 1.07
+    },
+    {
+     "text": "switch,",
+     "start": 1.38
+    },
+    {
+     "text": "and",
+     "start": 1.97
+    },
+    {
+     "text": "the",
+     "start": 2.24
+    },
+    {
+     "text": "kettle",
+     "start": 2.47
+    },
+    {
+     "text": "clicks",
+     "start": 2.619
+    },
+    {
+     "text": "off.",
+     "start": 2.767
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"deepSea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#0d3a44\" stop-opacity=\"0.35\"/>\n    <stop offset=\"100%\" stop-color=\"#061c22\" stop-opacity=\"0.92\"/>\n  </linearGradient>\n  <radialGradient id=\"waterGlow\" cx=\"0.5\" cy=\"0.72\" r=\"0.6\">\n    <stop offset=\"0%\" stop-color=\"#ff8a40\" stop-opacity=\"0.35\"/>\n    <stop offset=\"100%\" stop-color=\"#ff8a40\" stop-opacity=\"0\"/>\n  </radialGradient>\n  <radialGradient id=\"snapFlash\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\n    <stop offset=\"0%\" stop-color=\"#fff6d8\" stop-opacity=\"0.95\"/>\n    <stop offset=\"100%\" stop-color=\"#fff6d8\" stop-opacity=\"0\"/>\n  </radialGradient>\n</defs>\n<g class=\"far\">\n  <path d=\"M-80 560 Q160 470 360 560 T760 560 T1120 560 V1920 H-80 Z\" fill=\"#0b2f38\" opacity=\".5\"/>\n  <path d=\"M-80 800 Q220 700 470 800 T900 800 T1200 800 V1920 H-80 Z\" fill=\"#092630\" opacity=\".55\"/>\n  <g fill=\"#08202a\" opacity=\".65\">\n    <rect x=\"-40\" y=\"1000\" width=\"300\" height=\"920\" rx=\"40\"/>\n    <rect x=\"840\" y=\"920\" width=\"300\" height=\"1000\" rx=\"40\"/>\n  </g>\n  <g fill=\"none\" stroke=\"#12414d\" stroke-width=\"10\" opacity=\".45\">\n    <path d=\"M120 320 Q240 280 360 320 T600 320\"/>\n    <path d=\"M700 260 Q820 220 940 260 T1180 260\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <rect x=\"50\" y=\"1180\" width=\"980\" height=\"740\" fill=\"url(#deepSea)\"/>\n  <path d=\"M50 1180 Q300 1150 540 1178 T1030 1180 V1920 H50 Z\" fill=\"#0a2a33\"/>\n  <ellipse cx=\"540\" cy=\"1212\" rx=\"420\" ry=\"42\" fill=\"#000\" opacity=\".4\" filter=\"url(#soft)\"/>\n\n  <ellipse id=\"warmPool\" cx=\"540\" cy=\"1080\" rx=\"300\" ry=\"130\" fill=\"url(#waterGlow)\"/>\n\n  <g data-hero=\"1\">\n    <g id=\"k\" data-cast=\"kettle-open\" transform=\"translate(540 700) scale(1.28)\"></g>\n\n    <!-- distinct bent bimetallic strip: pale steel + copper, clearly inside chamber above water -->\n    <g id=\"stripOverlay\">\n      <path id=\"stripSteel\" d=\"M742 1000 Q780 968 812 962\" fill=\"none\" stroke=\"#dfe8f0\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n      <path id=\"stripCopper\" d=\"M742 1014 Q782 982 814 976\" fill=\"none\" stroke=\"#c27a2c\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n      <path id=\"stripBond\" d=\"M742 1007 Q781 975 813 969\" fill=\"none\" stroke=\"#7a4a18\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- enlarged switch housing + lever highlight overlay for readability -->\n    <g id=\"switchOverlay\">\n      <rect x=\"898\" y=\"918\" width=\"102\" height=\"64\" rx=\"12\" fill=\"var(--dark)\" opacity=\".9\"/>\n      <rect x=\"898\" y=\"918\" width=\"102\" height=\"64\" rx=\"12\" fill=\"url(#shade)\"/>\n      <rect id=\"rockerHi\" x=\"912\" y=\"928\" width=\"74\" height=\"44\" rx=\"10\" fill=\"var(--body2)\"/>\n      <rect id=\"rockerHi2\" x=\"912\" y=\"928\" width=\"74\" height=\"44\" rx=\"10\" fill=\"url(#sheen)\"/>\n      <rect id=\"rockerDot\" x=\"934\" y=\"940\" width=\"30\" height=\"12\" rx=\"6\" fill=\"var(--good)\"/>\n      <rect id=\"leverHi\" x=\"820\" y=\"956\" width=\"66\" height=\"16\" rx=\"8\" fill=\"var(--a)\"/>\n      <rect id=\"leverHi2\" x=\"820\" y=\"956\" width=\"66\" height=\"16\" rx=\"8\" fill=\"url(#sheen)\"/>\n      <circle id=\"leverPivot\" cx=\"866\" cy=\"964\" r=\"10\" fill=\"var(--dark)\"/>\n      <circle id=\"leverPivot2\" cx=\"866\" cy=\"964\" r=\"5\" fill=\"var(--body2)\"/>\n    </g>\n\n    <!-- snap flash accent -->\n    <circle id=\"snapFlash\" cx=\"950\" cy=\"950\" r=\"46\" fill=\"url(#snapFlash)\" opacity=\"0\"/>\n  </g>\n\n  <g id=\"steamRibbon\" fill=\"none\" stroke-linecap=\"round\">\n    <path id=\"curl\" d=\"M764 330 q-30 70 6 130 q34 58 -6 112 q-34 48 6 92 q30 38 -6 78\"\n      stroke=\"#e6fff4\" stroke-width=\"18\" opacity=\".7\" filter=\"url(#glow)\"/>\n    <path id=\"curlCore\" d=\"M764 330 q-30 70 6 130 q34 58 -6 112 q-34 48 6 92 q30 38 -6 78\"\n      stroke=\"#ffd6b0\" stroke-width=\"7\" opacity=\".6\"/>\n  </g>\n  <g id=\"wisp\" fill=\"none\" stroke-linecap=\"round\" opacity=\".5\">\n    <path d=\"M470 640 q-24 -60 6 -112 q24 -42 -6 -82\" stroke=\"#dcfff2\" stroke-width=\"10\" filter=\"url(#glow)\"/>\n  </g>\n</g>",
+   "js": "const snap = S.at('switch') - 0.04;\n\nconst rock = S.val(0);\nconst glowV = S.val(1);\nconst bendV = S.val(1);\nconst flash = S.val(0);\n\nS.frame(t => {\n  const breathe = Math.sin(t * 1.4) * 2.0;\n  S.$('#k').setAttribute('transform', `translate(540 ${700 + breathe}) scale(1.28)`);\n\n  const r = rock.v;\n  // rocker overlay flips up around pivot (950,950)\n  S.$('#rockerHi').setAttribute('transform', `rotate(${-34 * r} 950 950)`);\n  S.$('#rockerHi2').setAttribute('transform', `rotate(${-34 * r} 950 950)`);\n  S.$('#rockerDot').setAttribute('transform', `rotate(${-34 * r} 950 950)`);\n\n  // lever snaps up with rocker, trembles before snap\n  const tremble = (t > 0.35 && t < snap) ? Math.sin(t * 42) * 2.5 : 0;\n  const leverRot = -24 + 22 * r - 6 * (bendV.v - 1) + tremble;\n  S.$('#leverHi').setAttribute('transform', `rotate(${leverRot} 866 964)`);\n  S.$('#leverHi2').setAttribute('transform', `rotate(${leverRot} 866 964)`);\n\n  // strip curls more as steam arrives\n  const curl = (bendV.v - 1) * 16;\n  S.$('#stripOverlay').setAttribute('transform', `rotate(${-curl} 742 1007)`);\n\n  // element cooling\n  const g = glowV.v;\n  const rects = S.$$('#k .heating-element rect');\n  if (rects[1]) rects[1].setAttribute('opacity', 0.28 * g);\n  if (rects[3]) rects[3].setAttribute('opacity', 0.18 * g);\n  S.$$('#k .heating-element path').forEach((el, i) => {\n    el.setAttribute('stroke', i === 0\n      ? `rgb(${Math.round(150 + 105 * g)},${Math.round(40 + 88 * g)},${Math.round(28 + 36 * g)})`\n      : `rgb(${Math.round(150 + 105 * g)},${Math.round(80 + 124 * g)},${Math.round(40 + 24 * g)})`);\n    el.setAttribute('opacity', i === 1 ? 0.3 + 0.4 * g : 1);\n  });\n  S.$('#warmPool').setAttribute('opacity', 0.15 + 0.85 * g);\n\n  // snap flash\n  S.$('#snapFlash').setAttribute('opacity', flash.v);\n  S.$('#snapFlash').setAttribute('r', 46 + 30 * (1 - flash.v));\n\n  // steam\n  const drift = Math.sin(t * 2.0) * 9;\n  S.$('#curl').setAttribute('transform', `translate(${drift} 0)`);\n  S.$('#curlCore').setAttribute('transform', `translate(${drift} 0)`);\n  S.$('#wisp').setAttribute('transform', `translate(${Math.sin(t * 1.7) * 12} ${Math.cos(t * 1.3) * 8})`);\n});\n\n// strip bends further as steam keeps arriving\nS.tl.to(bendV, { v: 1.8, duration: 0.7, ease: 'sine.inOut' }, 0.15);\n\n// gentle push-in keeping whole kettle in frame\nS.cam({ x: 620, y: 760, z: 1.12 }, 0.05, 0.9);\n\n// the snap\nS.tl.to(rock, { v: 1, duration: 0.16, ease: 'back.out(3.5)' }, snap);\nS.tl.to(flash, { v: 1, duration: 0.08, ease: 'power2.out' }, snap)\n   .to(flash, { v: 0, duration: 0.3, ease: 'power2.in' }, snap + 0.08);\nS.shake('#k', snap, 0.18, 7);\nS.sfx('click', snap);\n\n// element cools from orange to dull red\nS.tl.to(glowV, { v: 0.14, duration: 0.9, ease: 'power2.out' }, snap + 0.02);\n\n// ease back out\nS.cam({ x: 560, y: 740, z: 1.06 }, 2.0, 0.6);\n\nS.idle('#steamRibbon', { y: 4, period: 3.2 });\nS.sfx('hum', 0.1);",
+   "enter": "cut"
+  },
+  {
+   "id": "s7",
+   "start": 21.0,
+   "dur": 4.2,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.4
+    },
+    {
+     "text": "never",
+     "start": 0.43
+    },
+    {
+     "text": "measured",
+     "start": 0.57
+    },
+    {
+     "text": "the",
+     "start": 1.24
+    },
+    {
+     "text": "water.",
+     "start": 1.46
+    },
+    {
+     "text": "It",
+     "start": 2.11
+    },
+    {
+     "text": "only",
+     "start": 2.27
+    },
+    {
+     "text": "waited",
+     "start": 2.59
+    },
+    {
+     "text": "for",
+     "start": 3.09
+    },
+    {
+     "text": "steam",
+     "start": 3.34
+    },
+    {
+     "text": "to",
+     "start": 3.73
+    },
+    {
+     "text": "arrive.",
+     "start": 3.87
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"waterClip\"><rect x=\"-240\" y=\"-20\" width=\"480\" height=\"340\" rx=\"30\"/></clipPath>\n  <clipPath id=\"chamberIn\"><rect x=\"640\" y=\"190\" width=\"370\" height=\"340\" rx=\"26\"/></clipPath>\n  <linearGradient id=\"chamberLight\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#c8f2e6\" stop-opacity=\"0.45\"/>\n    <stop offset=\"100%\" stop-color=\"#2a8a9a\" stop-opacity=\"0.10\"/>\n  </linearGradient>\n</defs>\n<g class=\"far\">\n  <g opacity=\".45\" fill=\"#0d3b45\">\n    <path d=\"M-40 620 Q160 480 340 620 Q520 760 720 620 Q880 500 1120 620 L1120 1920 L-40 1920 Z\"/>\n    <path d=\"M-40 900 Q180 800 380 900 Q580 1000 800 900 Q960 820 1120 900 L1120 1920 L-40 1920 Z\"/>\n  </g>\n  <g opacity=\".28\" fill=\"#1a5a66\">\n    <circle cx=\"160\" cy=\"300\" r=\"80\"/><circle cx=\"930\" cy=\"140\" r=\"60\"/><circle cx=\"760\" cy=\"90\" r=\"40\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <!-- bench fills the lower part of the frame -->\n  <rect x=\"0\" y=\"1268\" width=\"1080\" height=\"90\" fill=\"#123c46\"/>\n  <rect x=\"0\" y=\"1268\" width=\"1080\" height=\"90\" fill=\"url(#shade)\"/>\n  <rect x=\"0\" y=\"1268\" width=\"1080\" height=\"14\" fill=\"#2a6b78\" opacity=\".6\"/>\n  <rect x=\"80\" y=\"1358\" width=\"80\" height=\"562\" fill=\"#0d2f38\"/>\n  <rect x=\"920\" y=\"1358\" width=\"80\" height=\"562\" fill=\"#0d2f38\"/>\n  <rect x=\"0\" y=\"1358\" width=\"1080\" height=\"562\" fill=\"#0a2c36\"/>\n  <ellipse cx=\"520\" cy=\"1272\" rx=\"430\" ry=\"34\" fill=\"#000\" opacity=\".45\" filter=\"url(#soft)\"/>\n\n  <!-- channel pipe from kettle lid vent up to the chamber (world coords) -->\n  <g id=\"channel\">\n    <path d=\"M700 470 L700 210 Q700 150 760 150 L1010 150\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"72\" stroke-linecap=\"round\"/>\n    <path d=\"M700 470 L700 210 Q700 150 760 150 L1010 150\" fill=\"none\" stroke=\"var(--body)\" stroke-width=\"48\" stroke-linecap=\"round\"/>\n    <path d=\"M700 470 L700 210 Q700 150 760 150 L1010 150\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"26\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- kettle prop -->\n  <g id=\"k\" data-cast=\"kettle-open\" data-hero=\"1\" transform=\"translate(520 800) scale(1.34)\">\n    <g class=\"kettle-body\">\n      <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"var(--body)\"/>\n      <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shade)\"/>\n      <rect x=\"-280\" y=\"-280\" width=\"560\" height=\"640\" rx=\"60\" fill=\"url(#shadeX)\"/>\n      <rect x=\"-260\" y=\"-270\" width=\"520\" height=\"40\" rx=\"20\" fill=\"var(--body2)\" opacity=\"0.4\"/>\n    </g>\n    <g class=\"interior\">\n      <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"var(--ink)\"/>\n      <rect x=\"-250\" y=\"-240\" width=\"500\" height=\"580\" rx=\"40\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"18\"/>\n    </g>\n    <g class=\"water\">\n      <g clip-path=\"url(#waterClip)\">\n        <rect x=\"-240\" y=\"-20\" width=\"480\" height=\"340\" rx=\"30\" fill=\"#1a6b7a\" opacity=\"0.85\"/>\n        <path id=\"wavetop\" d=\"M-240 -20 Q-180 -44 -120 -20 Q-60 4 0 -20 Q60 -44 120 -20 Q180 4 240 -20 L240 60 Q180 40 120 60 Q60 80 0 60 Q-60 40 -120 60 Q-180 80 -240 60 Z\" fill=\"#2a8a9a\" opacity=\"0.55\"/>\n        <rect x=\"-220\" y=\"-10\" width=\"200\" height=\"12\" rx=\"6\" fill=\"#40b0c0\" opacity=\"0.4\"/>\n        <g id=\"bubbles\" fill=\"#c8f2e6\" opacity=\"0.9\">\n          <circle class=\"bub\" cx=\"-150\" cy=\"0\" r=\"9\"/><circle class=\"bub\" cx=\"-90\" cy=\"0\" r=\"13\"/>\n          <circle class=\"bub\" cx=\"-30\" cy=\"0\" r=\"8\"/><circle class=\"bub\" cx=\"30\" cy=\"0\" r=\"11\"/>\n          <circle class=\"bub\" cx=\"90\" cy=\"0\" r=\"7\"/><circle class=\"bub\" cx=\"140\" cy=\"0\" r=\"12\"/>\n          <circle class=\"bub\" cx=\"-120\" cy=\"0\" r=\"6\"/><circle class=\"bub\" cx=\"60\" cy=\"0\" r=\"9\"/>\n        </g>\n      </g>\n    </g>\n    <g class=\"heating-element\">\n      <rect x=\"-200\" y=\"260\" width=\"400\" height=\"40\" rx=\"12\" fill=\"var(--dark)\"/>\n      <rect x=\"-190\" y=\"240\" width=\"380\" height=\"70\" rx=\"20\" fill=\"#ff6020\" opacity=\"0.28\"/>\n      <path d=\"M-160 280 Q-140 240 -120 280 Q-100 320 -80 280 Q-60 240 -40 280 Q-20 320 0 280 Q20 240 40 280 Q60 320 80 280 Q100 240 120 280 Q140 320 160 280\" fill=\"none\" stroke=\"#ff8040\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n      <path d=\"M-160 280 Q-140 240 -120 280 Q-100 320 -80 280 Q-60 240 -40 280 Q-20 320 0 280 Q20 240 40 280 Q60 320 80 280 Q100 240 120 280 Q140 320 160 280\" fill=\"none\" stroke=\"#ffcc40\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n    </g>\n    <g class=\"steam-tube\">\n      <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"var(--body2)\"/>\n      <rect x=\"160\" y=\"-220\" width=\"30\" height=\"420\" rx=\"12\" fill=\"url(#tube)\"/>\n      <rect x=\"170\" y=\"-210\" width=\"10\" height=\"400\" rx=\"5\" fill=\"var(--ink)\"/>\n    </g>\n    <g class=\"lid\">\n      <path d=\"M-250 -280 Q-250 -360 0 -360 Q250 -360 250 -280 Z\" fill=\"var(--body)\"/>\n      <path d=\"M-250 -280 Q-250 -360 0 -360 Q250 -360 250 -280 Z\" fill=\"url(#shade)\"/>\n      <rect x=\"-260\" y=\"-290\" width=\"520\" height=\"20\" rx=\"10\" fill=\"var(--body2)\"/>\n      <ellipse cx=\"134\" cy=\"-310\" rx=\"22\" ry=\"12\" fill=\"var(--ink)\"/>\n      <ellipse cx=\"134\" cy=\"-310\" rx=\"16\" ry=\"8\" fill=\"var(--dark)\"/>\n      <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"var(--dark)\"/>\n      <ellipse cx=\"0\" cy=\"-365\" rx=\"35\" ry=\"18\" fill=\"url(#ball)\"/>\n      <ellipse cx=\"0\" cy=\"-370\" rx=\"18\" ry=\"8\" fill=\"var(--body2)\" opacity=\"0.5\"/>\n    </g>\n    <g class=\"handle\">\n      <path d=\"M250 -200 Q340 -200 340 -100 L340 100 Q340 160 280 160\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"36\" stroke-linecap=\"round\"/>\n      <path d=\"M250 -200 Q340 -200 340 -100 L340 100 Q340 160 280 160\" fill=\"none\" stroke=\"var(--body)\" stroke-width=\"24\" stroke-linecap=\"round\"/>\n      <path d=\"M260 -190 Q330 -190 330 -100\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.2\"/>\n    </g>\n    <g class=\"spout\">\n      <path d=\"M-250 -200 L-320 -240 L-330 -220 L-260 -180 Z\" fill=\"var(--body)\"/>\n      <path d=\"M-250 -200 L-320 -240 L-330 -220 L-260 -180 Z\" fill=\"url(#shade)\"/>\n      <ellipse cx=\"-325\" cy=\"-230\" rx=\"12\" ry=\"8\" fill=\"var(--ink)\" transform=\"rotate(-20 -325 -230)\"/>\n    </g>\n    <g class=\"base\">\n      <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"var(--dark)\"/>\n      <rect x=\"-290\" y=\"340\" width=\"580\" height=\"30\" rx=\"12\" fill=\"url(#shade)\"/>\n      <rect x=\"-240\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n      <rect x=\"190\" y=\"365\" width=\"50\" height=\"15\" rx=\"6\" fill=\"var(--ink)\"/>\n    </g>\n    <g class=\"details\">\n      <circle cx=\"-220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/><circle cx=\"-220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n      <circle cx=\"220\" cy=\"-260\" r=\"8\" fill=\"var(--dark)\"/><circle cx=\"220\" cy=\"-260\" r=\"4\" fill=\"var(--body2)\"/>\n      <circle cx=\"-220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/><circle cx=\"-220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n      <circle cx=\"220\" cy=\"330\" r=\"8\" fill=\"var(--dark)\"/><circle cx=\"220\" cy=\"330\" r=\"4\" fill=\"var(--body2)\"/>\n    </g>\n  </g>\n\n  <!-- separate steam chamber, far to the upper right -->\n  <g id=\"chamber\" data-hero=\"1\">\n    <rect x=\"612\" y=\"164\" width=\"426\" height=\"392\" rx=\"40\" fill=\"var(--body2)\"/>\n    <rect x=\"612\" y=\"164\" width=\"426\" height=\"392\" rx=\"40\" fill=\"url(#shade)\"/>\n    <rect x=\"640\" y=\"190\" width=\"370\" height=\"340\" rx=\"26\" fill=\"var(--ink)\"/>\n    <rect x=\"640\" y=\"190\" width=\"370\" height=\"340\" rx=\"26\" fill=\"url(#chamberLight)\"/>\n    <rect x=\"640\" y=\"190\" width=\"370\" height=\"340\" rx=\"26\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"10\"/>\n    <!-- entry mouth from channel -->\n    <ellipse cx=\"1010\" cy=\"190\" rx=\"26\" ry=\"14\" fill=\"var(--ink)\"/>\n    <!-- bimetallic strip: pivot at 700,330 -->\n    <g clip-path=\"url(#chamberIn)\">\n      <g id=\"strip\">\n        <rect x=\"698\" y=\"312\" width=\"290\" height=\"22\" rx=\"9\" fill=\"#eef4f8\"/>\n        <rect x=\"698\" y=\"334\" width=\"290\" height=\"22\" rx=\"9\" fill=\"#d08a48\"/>\n        <rect x=\"698\" y=\"330\" width=\"290\" height=\"5\" fill=\"#8a5a20\"/>\n        <circle cx=\"700\" cy=\"334\" r=\"16\" fill=\"var(--dark)\"/>\n        <circle cx=\"700\" cy=\"334\" r=\"8\" fill=\"var(--body2)\"/>\n        <rect id=\"tipGlow\" x=\"960\" y=\"306\" width=\"36\" height=\"56\" rx=\"12\" fill=\"var(--a)\" opacity=\"0\" filter=\"url(#glow)\"/>\n      </g>\n    </g>\n  </g>\n\n  <!-- steam ribbon: one continuous mint-white curling ribbon with warm peach core -->\n  <g id=\"steam\">\n    <path id=\"steamPath\" d=\"\" fill=\"none\" stroke=\"#d8f5e8\" stroke-width=\"30\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.6\" filter=\"url(#blur)\"/>\n    <path id=\"steamCore\" d=\"\" fill=\"none\" stroke=\"#ffd8b0\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.55\" filter=\"url(#blur)\"/>\n  </g>\n</g>",
+   "js": "// route in WORLD coords: water surface -> up inside kettle -> lid vent -> channel -> chamber over strip\nconst route = [\n  [520, 990], [560, 860], [600, 700], [660, 540], [700, 470],\n  [700, 260], [760, 158], [940, 152], [1010, 176],\n  [1000, 250], [960, 330], [860, 322], [760, 336], [680, 326]\n];\nconst head = S.val(0.10);   // 0..1 along route, already moving at t=0\nconst amt = S.val(1.0);     // ribbon strength\nconst bend = S.val(0);      // strip bend degrees, 0 = straight\nconst arrive = S.at('steam');\n\nS.frame(t => {\n  // bubbles rise from the coil to the surface, always rolling\n  S.$$('.bub').forEach((b, i) => {\n    const ph = (t * 0.85 + i * 0.13) % 1;\n    const y = 280 - ph * 300;\n    b.setAttribute('cy', y.toFixed(1));\n    b.setAttribute('r', (5 + 6 * (1 - ph) + (i % 3)).toFixed(1));\n    b.setAttribute('opacity', (0.15 + 0.75 * (1 - ph)).toFixed(2));\n  });\n  // water surface wobble\n  const wob = Math.sin(t * 2.3) * 6;\n  S.$('#wavetop').setAttribute('transform', `translate(0 ${wob.toFixed(1)})`);\n\n  // strip bend (pivot 700,334); bends upward\n  S.$('#strip').setAttribute('transform', `rotate(${(-bend.v).toFixed(2)} 700 334)`);\n\n  // ribbon up to head\n  const h = S.clamp(head.v, 0, 1);\n  const n = route.length - 1;\n  const fpos = h * n;\n  const idx = Math.floor(fpos);\n  const frac = fpos - idx;\n  let d = `M ${route[0][0]} ${route[0][1]}`;\n  for (let i = 1; i <= idx; i++) d += ` L ${route[i][0]} ${route[i][1]}`;\n  if (idx < n) {\n    const a = route[idx], b = route[idx + 1];\n    d += ` L ${(a[0] + (b[0] - a[0]) * frac).toFixed(1)} ${(a[1] + (b[1] - a[1]) * frac).toFixed(1)}`;\n  }\n  const br = Math.sin(t * 3.2) * 5;\n  S.$('#steamPath').setAttribute('d', d);\n  S.$('#steamCore').setAttribute('d', d);\n  S.$('#steamPath').setAttribute('opacity', (0.35 + 0.4 * amt.v).toFixed(2));\n  S.$('#steamCore').setAttribute('opacity', (0.25 + 0.35 * amt.v).toFixed(2));\n  S.$('#steamPath').setAttribute('stroke-width', (20 + 12 * amt.v + br * 0.4).toFixed(1));\n  S.$('#steamCore').setAttribute('stroke-width', (8 + 6 * amt.v).toFixed(1));\n  S.$('#steam').setAttribute('transform', `translate(0 ${(br * 0.5).toFixed(1)})`);\n});\n\n// ribbon travels: rises from water (0-0.9), fills channel (0.9-1.9), pours into chamber (1.9-2.6)\nS.tl.to(head, { v: 0.45, duration: 0.9, ease: 'sine.inOut' }, 0.0)\n    .to(head, { v: 0.72, duration: 1.0, ease: 'sine.inOut' }, 0.9)\n    .to(head, { v: 1.0, duration: 0.7, ease: 'power2.out' }, 1.9);\n\n// fresh burst swells as it reaches the strip, then settles\nS.tl.to(amt, { v: 2.0, duration: 0.4, ease: 'power2.out' }, arrive - 0.2)\n    .to(amt, { v: 1.15, duration: 0.7, ease: 'sine.inOut' }, arrive + 0.2);\n\n// strip stays straight until steam arrives, then bends and holds\nS.tl.to(bend, { v: 36, duration: 0.5, ease: 'back.out(2)' }, arrive)\n    .to(bend, { v: 31, duration: 0.35, ease: 'sine.inOut' }, arrive + 0.5);\n\n// camera: push in on chamber during the travel, pull back for the hold\nS.cam({ x: 800, y: 380, z: 1.5 }, 2.35, 0.85);\nS.cam({ x: 540, y: 690, z: 1 }, 3.5, 0.6);\n\nS.to('#tipGlow', { opacity: 0.9, duration: 0.15 }, arrive + 0.1);\nS.fromTo('#chamber', { scale: 1 }, { scale: 1.04, duration: 0.16, yoyo: true, repeat: 1 }, arrive);\nS.idle('#strip', { y: 2, rot: 0.6, period: 1.6 });\nS.sfx('whoosh', 0.9);\nS.sfx('hum', 0.1);\nS.sfx('chime', arrive + 0.15);",
+   "enter": "cut"
+  },
+  {
+   "id": "s8",
+   "start": 25.2,
+   "dur": 5.1333,
+   "words": [
+    {
+     "text": "No",
+     "start": 0.14
+    },
+    {
+     "text": "chip.",
+     "start": 0.17
+    },
+    {
+     "text": "No",
+     "start": 0.85
+    },
+    {
+     "text": "thermometer.",
+     "start": 0.89
+    },
+    {
+     "text": "Just",
+     "start": 2.09
+    },
+    {
+     "text": "a",
+     "start": 2.37
+    },
+    {
+     "text": "simple",
+     "start": 2.46
+    },
+    {
+     "text": "mechanical",
+     "start": 2.97
+    },
+    {
+     "text": "strip",
+     "start": 4.05
+    },
+    {
+     "text": "bending",
+     "start": 4.23
+    },
+    {
+     "text": "in",
+     "start": 4.8
+    },
+    {
+     "text": "the",
+     "start": 4.844
+    },
+    {
+     "text": "steam.",
+     "start": 4.9
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"mintSteam\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#e8fff5\" stop-opacity=\"0.75\"/>\n    <stop offset=\"55%\" stop-color=\"#c8f0e0\" stop-opacity=\"0.45\"/>\n    <stop offset=\"100%\" stop-color=\"#a8e0d0\" stop-opacity=\"0.0\"/>\n  </linearGradient>\n  <linearGradient id=\"peachCore\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffd0a8\" stop-opacity=\"0.8\"/>\n    <stop offset=\"100%\" stop-color=\"#ffb080\" stop-opacity=\"0.0\"/>\n  </linearGradient>\n  <linearGradient id=\"steel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#e0e8f0\"/>\n    <stop offset=\"100%\" stop-color=\"#a0a8b0\"/>\n  </linearGradient>\n  <linearGradient id=\"copper\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#d08840\"/>\n    <stop offset=\"100%\" stop-color=\"#8a5020\"/>\n  </linearGradient>\n  <clipPath id=\"chamberClip\">\n    <rect x=\"180\" y=\"310\" width=\"780\" height=\"890\" rx=\"40\"/>\n  </clipPath>\n  <radialGradient id=\"reefGlow\" cx=\"0.5\" cy=\"0.45\" r=\"0.6\">\n    <stop offset=\"0%\" stop-color=\"#1a5a6a\" stop-opacity=\"0.25\"/>\n    <stop offset=\"100%\" stop-color=\"#0a2a35\" stop-opacity=\"0\"/>\n  </radialGradient>\n</defs>\n\n<g class=\"far\">\n  <rect x=\"-100\" y=\"200\" width=\"1280\" height=\"1720\" fill=\"#0a2a35\" opacity=\"0.55\"/>\n  <ellipse cx=\"540\" cy=\"900\" rx=\"700\" ry=\"800\" fill=\"url(#reefGlow)\"/>\n  <path d=\"M-40,1380 Q200,1320 420,1370 Q660,1430 900,1360 Q1060,1320 1140,1380 L1140,1920 L-40,1920 Z\" fill=\"#082430\" opacity=\"0.7\"/>\n  <path d=\"M-40,1560 Q300,1500 560,1550 Q820,1600 1140,1540 L1140,1920 L-40,1920 Z\" fill=\"#061c26\" opacity=\"0.8\"/>\n</g>\n\n<g class=\"world\">\n  <ellipse cx=\"570\" cy=\"1290\" rx=\"470\" ry=\"40\" fill=\"#000\" opacity=\"0.4\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\" id=\"chamber\">\n    <!-- outer housing -->\n    <rect x=\"130\" y=\"260\" width=\"880\" height=\"990\" rx=\"60\" fill=\"var(--body2)\"/>\n    <rect x=\"130\" y=\"260\" width=\"880\" height=\"990\" rx=\"60\" fill=\"url(#shade)\"/>\n    <rect x=\"130\" y=\"260\" width=\"880\" height=\"990\" rx=\"60\" fill=\"url(#shadeX)\"/>\n    <!-- cutaway interior -->\n    <rect x=\"180\" y=\"310\" width=\"780\" height=\"890\" rx=\"40\" fill=\"var(--ink)\"/>\n    <rect x=\"180\" y=\"310\" width=\"780\" height=\"890\" rx=\"40\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"20\"/>\n\n    <g clip-path=\"url(#chamberClip)\">\n      <!-- back wall detail -->\n      <rect x=\"200\" y=\"330\" width=\"740\" height=\"850\" rx=\"30\" fill=\"#0d3038\" opacity=\"0.6\"/>\n      <!-- mounting bracket for strip -->\n      <rect x=\"190\" y=\"900\" width=\"80\" height=\"120\" rx=\"14\" fill=\"var(--dark)\"/>\n      <circle cx=\"230\" cy=\"960\" r=\"14\" fill=\"var(--body2)\"/>\n      <circle cx=\"230\" cy=\"960\" r=\"6\" fill=\"var(--ink)\"/>\n\n      <!-- steam channel entering top-left -->\n      <path d=\"M240,300 Q300,420 360,520 Q440,640 500,760\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"46\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n      <path d=\"M244,300 Q304,420 364,520 Q444,640 504,760\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"30\" stroke-linecap=\"round\"/>\n\n      <!-- steam ribbon (animated) -->\n      <g id=\"steam\" opacity=\"0.85\">\n        <path id=\"steamPath\" d=\"M260,300 Q310,400 350,480 Q420,600 470,700 Q520,800 560,880\" fill=\"none\" stroke=\"url(#mintSteam)\" stroke-width=\"70\" stroke-linecap=\"round\" filter=\"url(#soft)\"/>\n        <path id=\"steamCore\" d=\"M260,300 Q310,400 350,480 Q420,600 470,700 Q520,800 560,880\" fill=\"none\" stroke=\"url(#peachCore)\" stroke-width=\"26\" stroke-linecap=\"round\" filter=\"url(#soft)\"/>\n      </g>\n\n      <!-- bimetallic strip: two layers, pivots at left -->\n      <g id=\"strip\">\n        <!-- steel top layer -->\n        <path id=\"stripSteel\" d=\"M220,930 Q400,930 560,860 Q700,800 760,600\" fill=\"none\" stroke=\"url(#steel)\" stroke-width=\"26\" stroke-linecap=\"round\"/>\n        <!-- copper bottom layer -->\n        <path id=\"stripCopper\" d=\"M220,952 Q400,952 560,882 Q700,822 760,622\" fill=\"none\" stroke=\"url(#copper)\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n        <!-- bond line -->\n        <path id=\"stripBond\" d=\"M220,941 Q400,941 560,871 Q700,811 760,611\" fill=\"none\" stroke=\"#6a4010\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n        <!-- pivot pin -->\n        <circle cx=\"220\" cy=\"940\" r=\"22\" fill=\"var(--dark)\"/>\n        <circle cx=\"220\" cy=\"940\" r=\"12\" fill=\"var(--body2)\"/>\n        <circle cx=\"220\" cy=\"940\" r=\"5\" fill=\"var(--ink)\"/>\n        <!-- tip contact nub -->\n        <circle id=\"stripTip\" cx=\"760\" cy=\"600\" r=\"16\" fill=\"var(--a)\"/>\n      </g>\n\n      <!-- lever: pivots top-right, arm reaches down-left to strip tip -->\n      <g id=\"lever\">\n        <rect id=\"leverArm\" x=\"760\" y=\"590\" width=\"150\" height=\"22\" rx=\"10\" fill=\"var(--body2)\" transform=\"rotate(-18 800 600)\"/>\n        <rect id=\"leverArm2\" x=\"760\" y=\"590\" width=\"150\" height=\"22\" rx=\"10\" fill=\"url(#sheen)\" transform=\"rotate(-18 800 600)\"/>\n        <circle cx=\"800\" cy=\"600\" r=\"26\" fill=\"var(--dark)\"/>\n        <circle cx=\"800\" cy=\"600\" r=\"14\" fill=\"var(--body2)\"/>\n        <circle cx=\"800\" cy=\"600\" r=\"6\" fill=\"var(--ink)\"/>\n        <!-- lever tip nub coincident with strip tip -->\n        <circle id=\"leverTip\" cx=\"770\" cy=\"572\" r=\"14\" fill=\"var(--good)\"/>\n      </g>\n\n      <!-- switch rocker top-right, flipped UP -->\n      <g id=\"switch\">\n        <rect x=\"830\" y=\"380\" width=\"170\" height=\"110\" rx=\"18\" fill=\"var(--dark)\"/>\n        <rect x=\"830\" y=\"380\" width=\"170\" height=\"110\" rx=\"18\" fill=\"url(#shade)\"/>\n        <!-- rocker tilted up -->\n        <rect id=\"rocker\" x=\"850\" y=\"392\" width=\"130\" height=\"60\" rx=\"12\" fill=\"var(--body)\" transform=\"rotate(-14 915 422)\"/>\n        <rect id=\"rocker2\" x=\"850\" y=\"392\" width=\"130\" height=\"60\" rx=\"12\" fill=\"url(#sheen)\" transform=\"rotate(-14 915 422)\"/>\n        <!-- contact pads (open gap) -->\n        <rect x=\"870\" y=\"462\" width=\"30\" height=\"14\" rx=\"4\" fill=\"var(--a)\"/>\n        <rect x=\"930\" y=\"462\" width=\"30\" height=\"14\" rx=\"4\" fill=\"var(--dark)\"/>\n        <!-- label plate -->\n        <rect x=\"880\" y=\"372\" width=\"70\" height=\"14\" rx=\"6\" fill=\"var(--body2)\" opacity=\"0.7\"/>\n      </g>\n\n      <!-- small latch hook holding lever in up position -->\n      <g id=\"latch\">\n        <path d=\"M900,560 Q940,560 950,600 Q956,640 920,652\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"18\" stroke-linecap=\"round\"/>\n        <path d=\"M900,560 Q940,560 950,600 Q956,640 920,652\" fill=\"none\" stroke=\"url(#sheen)\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n        <circle cx=\"900\" cy=\"560\" r=\"14\" fill=\"var(--dark)\"/>\n        <circle cx=\"900\" cy=\"560\" r=\"7\" fill=\"var(--body2)\"/>\n      </g>\n\n      <!-- NO electronics: empty dark recess where a chip would be -->\n      <rect x=\"600\" y=\"1040\" width=\"240\" height=\"90\" rx=\"14\" fill=\"#061a20\"/>\n      <rect x=\"600\" y=\"1040\" width=\"240\" height=\"90\" rx=\"14\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"8\" opacity=\"0.6\"/>\n      <!-- faint crossed-out ghost of a chip -->\n      <line x1=\"640\" y1=\"1070\" x2=\"800\" y2=\"1100\" stroke=\"var(--body2)\" stroke-width=\"6\" opacity=\"0.35\" stroke-linecap=\"round\"/>\n      <line x1=\"800\" y1=\"1070\" x2=\"640\" y2=\"1100\" stroke=\"var(--body2)\" stroke-width=\"6\" opacity=\"0.35\" stroke-linecap=\"round\"/>\n\n      <!-- water line far below, faint -->\n      <rect x=\"180\" y=\"1160\" width=\"780\" height=\"60\" fill=\"#1a6b7a\" opacity=\"0.35\"/>\n    </g>\n\n    <!-- rim highlight -->\n    <rect x=\"130\" y=\"260\" width=\"880\" height=\"30\" rx=\"15\" fill=\"var(--body)\" opacity=\"0.5\"/>\n  </g>\n\n  <!-- steam escaping above chamber, drifting up and thinning -->\n  <g id=\"steamUp\" opacity=\"0.6\">\n    <path d=\"M300,260 Q340,180 360,120 Q380,60 400,20\" fill=\"none\" stroke=\"url(#mintSteam)\" stroke-width=\"60\" stroke-linecap=\"round\" filter=\"url(#soft)\"/>\n  </g>\n</g>",
+   "js": "const k = S.val(0); // steam intensity 0..1\nconst bend = S.val(0); // strip tremble 0..1\nconst push = S.val(0); // camera push progress\n\nS.frame(() => {\n  // steam thins over the shot\n  const intensity = 1 - k.v * 0.85;\n  S.$('#steam').setAttribute('opacity', (0.85 * intensity).toFixed(3));\n  S.$('#steamUp').setAttribute('opacity', (0.6 * intensity).toFixed(3));\n\n  // strip trembles slightly against lever\n  const wob = Math.sin(S.tl.time() * 9) * bend.v * 4;\n  S.$('#strip').setAttribute('transform', `rotate(${wob.toFixed(2)} 220 940)`);\n  S.$('#lever').setAttribute('transform', `rotate(${(-wob * 0.6).toFixed(2)} 800 600)`);\n\n  // keep lever tip on strip tip: read strip tip position after rotation\n  const ang = wob * Math.PI / 180;\n  const dx = 760 - 220, dy = 600 - 940;\n  const tx = 220 + dx * Math.cos(ang) - dy * Math.sin(ang);\n  const ty = 940 + dx * Math.sin(ang) + dy * Math.cos(ang);\n  S.$('#stripTip').setAttribute('cx', tx.toFixed(1));\n  S.$('#stripTip').setAttribute('cy', ty.toFixed(1));\n  S.$('#leverTip').setAttribute('cx', (tx + 6).toFixed(1));\n  S.$('#leverTip').setAttribute('cy', (ty - 18).toFixed(1));\n\n  // camera push handled by S.cam; keep push value for subtle parallax\n  S.$('#chamber').setAttribute('transform', `translate(0 ${(push.v * -8).toFixed(2)})`);\n});\n\n// steam starts thick, thins steadily\nS.tl.to(k, { v: 1, duration: 4.6, ease: 'sine.inOut' }, 0.2);\n\n// gentle strip tremble begins with \"mechanical\" and holds\nS.tl.to(bend, { v: 1, duration: 0.4, ease: 'power2.out' }, S.at('mechanical'));\nS.tl.to(bend, { v: 0.35, duration: 2.0, ease: 'sine.inOut' }, S.at('mechanical') + 0.4);\n\n// subtle camera push toward strip and lever\nS.cam({ x: 540, y: 620, z: 1.35 }, S.at('mechanical') - 0.15, 0.9);\nS.tl.to(push, { v: 1, duration: 0.9, ease: 'power2.out' }, S.at('mechanical') - 0.15);\n\n// steam ribbon idle curl\nS.idle('#steam', { y: 6, period: 2.4 });\nS.idle('#steamUp', { y: 8, period: 1.8 });\n\n// sounds: soft steam hiss, faint metal tick as strip trembles\nS.sfx('hum', 0.3);\nS.sfx('tick', S.at('mechanical') + 0.1);\nS.sfx('tick', S.at('strip') + 0.05);",
+   "enter": "zoom"
+  },
+  {
+   "id": "s9",
+   "start": 30.3333,
+   "dur": 3.9667,
+   "words": [
+    {
+     "text": "Let",
+     "start": 0.14
+    },
+    {
+     "text": "it",
+     "start": 0.18
+    },
+    {
+     "text": "cool,",
+     "start": 0.3
+    },
+    {
+     "text": "and",
+     "start": 0.64
+    },
+    {
+     "text": "the",
+     "start": 0.93
+    },
+    {
+     "text": "strip",
+     "start": 1.01
+    },
+    {
+     "text": "straightens",
+     "start": 1.35
+    },
+    {
+     "text": "back.",
+     "start": 1.95
+    },
+    {
+     "text": "You",
+     "start": 2.54
+    },
+    {
+     "text": "may",
+     "start": 2.57
+    },
+    {
+     "text": "hear",
+     "start": 2.74
+    },
+    {
+     "text": "a",
+     "start": 2.97
+    },
+    {
+     "text": "click",
+     "start": 3.02
+    },
+    {
+     "text": "later.",
+     "start": 3.36
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"chamberClip\">\n    <rect x=\"130\" y=\"270\" width=\"850\" height=\"960\" rx=\"40\"/>\n  </clipPath>\n  <linearGradient id=\"mintSteam\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffd9b0\" stop-opacity=\"0.9\"/>\n    <stop offset=\"35%\" stop-color=\"#d8fff0\" stop-opacity=\"0.6\"/>\n    <stop offset=\"100%\" stop-color=\"#d8fff0\" stop-opacity=\"0\"/>\n  </linearGradient>\n</defs>\n<g class=\"far\">\n  <g opacity=\"0.45\" fill=\"var(--dark)\">\n    <path d=\"M-80 1920V900q40-120 90-40t70-60 80 90v1030z\"/>\n    <path d=\"M960 1920V980q50-140 100-30t60 80v890z\"/>\n    <path d=\"M380 1920V1240q60-90 110-20t90 40v660z\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <rect x=\"0\" y=\"1250\" width=\"1080\" height=\"670\" fill=\"var(--floor)\"/>\n  <rect x=\"0\" y=\"1250\" width=\"1080\" height=\"670\" fill=\"url(#shade)\"/>\n  <ellipse cx=\"540\" cy=\"1250\" rx=\"520\" ry=\"60\" fill=\"#000\" opacity=\"0.4\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <!-- chamber housing -->\n    <rect x=\"80\" y=\"220\" width=\"920\" height=\"1040\" rx=\"70\" fill=\"var(--body2)\"/>\n    <rect x=\"80\" y=\"220\" width=\"920\" height=\"1040\" rx=\"70\" fill=\"url(#shade)\"/>\n    <rect x=\"120\" y=\"258\" width=\"840\" height=\"964\" rx=\"50\" fill=\"var(--ink)\"/>\n    <rect x=\"120\" y=\"258\" width=\"840\" height=\"964\" rx=\"50\" fill=\"none\" stroke=\"var(--body2)\" stroke-width=\"26\"/>\n    <rect x=\"120\" y=\"258\" width=\"840\" height=\"964\" rx=\"50\" fill=\"url(#shade)\"/>\n\n    <g clip-path=\"url(#chamberClip)\">\n      <!-- faint steam ribbon curling upward, peach core -->\n      <g id=\"steam\" opacity=\"0.55\">\n        <path id=\"steamRibbon\" d=\"\" fill=\"none\" stroke=\"url(#mintSteam)\" stroke-width=\"46\" stroke-linecap=\"round\"/>\n        <path id=\"steamCore\" d=\"\" fill=\"none\" stroke=\"#ffd9b0\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n      </g>\n\n      <!-- mounting block for strip anchor -->\n      <rect x=\"180\" y=\"600\" width=\"90\" height=\"120\" rx=\"14\" fill=\"var(--dark)\"/>\n      <circle cx=\"225\" cy=\"660\" r=\"16\" fill=\"var(--body2)\"/>\n      <circle cx=\"225\" cy=\"660\" r=\"7\" fill=\"var(--ink)\"/>\n\n      <!-- bimetallic strip, pivoted at anchor (250,660) -->\n      <g id=\"stripPivot\" transform=\"rotate(0 250 660)\">\n        <rect x=\"250\" y=\"646\" width=\"440\" height=\"13\" rx=\"6\" fill=\"#c8d2da\"/>\n        <rect x=\"250\" y=\"659\" width=\"440\" height=\"15\" rx=\"6\" fill=\"#b87333\"/>\n        <rect x=\"250\" y=\"657\" width=\"440\" height=\"4\" fill=\"#8a5a20\"/>\n        <rect x=\"250\" y=\"646\" width=\"440\" height=\"28\" rx=\"8\" fill=\"url(#sheen)\"/>\n        <circle cx=\"690\" cy=\"662\" r=\"11\" fill=\"var(--body2)\"/>\n      </g>\n\n      <!-- lever, pivot at (770,660) -->\n      <g id=\"leverPivot\" transform=\"rotate(-16 770 660)\">\n        <rect x=\"700\" y=\"648\" width=\"180\" height=\"22\" rx=\"10\" fill=\"var(--body)\"/>\n        <rect x=\"700\" y=\"648\" width=\"180\" height=\"22\" rx=\"10\" fill=\"url(#shade)\"/>\n        <rect x=\"700\" y=\"648\" width=\"34\" height=\"22\" rx=\"10\" fill=\"var(--a)\"/>\n      </g>\n      <circle cx=\"770\" cy=\"660\" r=\"20\" fill=\"var(--dark)\"/>\n      <circle cx=\"770\" cy=\"660\" r=\"9\" fill=\"var(--body2)\"/>\n\n      <!-- lever push rod to switch button -->\n      <rect id=\"rod\" x=\"860\" y=\"652\" width=\"24\" height=\"16\" rx=\"6\" fill=\"var(--body2)\"/>\n\n      <!-- switch rocker housing -->\n      <rect x=\"880\" y=\"560\" width=\"120\" height=\"180\" rx=\"22\" fill=\"var(--dark)\"/>\n      <rect x=\"880\" y=\"560\" width=\"120\" height=\"180\" rx=\"22\" fill=\"url(#shade)\"/>\n      <rect x=\"896\" y=\"576\" width=\"88\" height=\"148\" rx=\"16\" fill=\"var(--ink)\"/>\n      <!-- switch button (pops up) -->\n      <g id=\"button\">\n        <rect x=\"910\" y=\"600\" width=\"60\" height=\"52\" rx=\"12\" fill=\"var(--body)\"/>\n        <rect x=\"910\" y=\"600\" width=\"60\" height=\"52\" rx=\"12\" fill=\"url(#sheen)\"/>\n        <rect x=\"910\" y=\"600\" width=\"60\" height=\"52\" rx=\"12\" fill=\"url(#shade)\"/>\n        <rect x=\"926\" y=\"616\" width=\"28\" height=\"16\" rx=\"8\" fill=\"var(--good)\"/>\n      </g>\n      <!-- contacts -->\n      <rect x=\"912\" y=\"700\" width=\"56\" height=\"12\" rx=\"5\" fill=\"var(--dark)\"/>\n      <rect id=\"contactA\" x=\"920\" y=\"700\" width=\"16\" height=\"12\" rx=\"4\" fill=\"var(--a)\"/>\n      <rect x=\"946\" y=\"700\" width=\"16\" height=\"12\" rx=\"4\" fill=\"var(--body2)\"/>\n    </g>\n\n    <!-- chamber outer rim highlight -->\n    <rect x=\"80\" y=\"220\" width=\"920\" height=\"1040\" rx=\"70\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\"0.12\"/>\n  </g>\n\n  <!-- click sparks -->\n  <g id=\"clickFx\" opacity=\"0\">\n    <circle cx=\"932\" cy=\"690\" r=\"10\" fill=\"var(--a)\" filter=\"url(#glow)\"/>\n  </g>\n</g>",
+   "js": "const snap = S.at('straightens'), cool = S.at('cool'), click = S.at('click');\n// strip angle: starts bent up (+12deg), cools slowly, then snaps to 0 with overshoot\nconst bend = S.val(12);\nconst lever = S.val(-16);   // lever rotation, held down at -16\nconst btnY = S.val(18);     // button pushed down\nS.frame(() => {\n  S.$('#stripPivot').setAttribute('transform', `rotate(${bend.v} 250 660)`);\n  S.$('#leverPivot').setAttribute('transform', `rotate(${lever.v} 770 660)`);\n  S.$('#button').setAttribute('transform', `translate(0 ${btnY.v})`);\n  // rod follows lever end (770,660) rotated by lever.v, length to button\n  const a = lever.v * Math.PI / 180;\n  const ex = 770 + 150 * Math.cos(a), ey = 660 + 150 * Math.sin(a);\n  S.$('#rod').setAttribute('x', ex);\n  S.$('#rod').setAttribute('y', ey - 8);\n  S.$('#rod').setAttribute('width', Math.max(10, 900 + 0 - ex));\n  // steam ribbon: one continuous curling line, rising and thinning\n  const t = S.tl.time();\n  let d = `M210 1240`;\n  for (let i = 1; i <= 22; i++) {\n    const y = 1240 - i * 40;\n    const x = 210 + Math.sin(i * 0.7 + t * 1.6) * (12 + i * 2.4) + i * 6;\n    d += ` L${x.toFixed(1)} ${y}`;\n  }\n  S.$('#steamRibbon').setAttribute('d', d);\n  S.$('#steamCore').setAttribute('d', d);\n});\n\n// cooling: slight gradual flattening before the snap\nS.tl.to(bend, { v: 9, duration: 1.0, ease: 'sine.inOut' }, cool - 0.2)\n    .to(bend, { v: 0, duration: 0.16, ease: 'power3.out' }, snap)\n    .to(bend, { v: -1.6, duration: 0.14, ease: 'sine.out' }, snap + 0.16)\n    .to(bend, { v: 0, duration: 0.22, ease: 'sine.inOut' }, snap + 0.30);\n// lever springs back when strip flicks off\nS.tl.to(lever, { v: -4, duration: 0.10, ease: 'power2.out' }, snap + 0.05)\n    .to(lever, { v: 3, duration: 0.20, ease: 'back.out(2.5)' }, snap + 0.15)\n    .to(lever, { v: 0, duration: 0.18, ease: 'sine.inOut' }, snap + 0.35);\n// button pops up\nS.tl.to(btnY, { v: -16, duration: 0.14, ease: 'back.out(3)' }, snap + 0.12)\n    .to(btnY, { v: 0, duration: 0.18, ease: 'sine.inOut' }, snap + 0.30);\n\n// steam fades away as it cools\nS.to('#steam', { opacity: 0.12, duration: 1.4, ease: 'sine.inOut' }, cool);\nS.idle('#steam', { y: -10, period: 2.2 });\n\n// camera: slow push in on strip and lever\nS.cam({ x: 560, y: 700, z: 1.22 }, cool + 0.1, 1.1);\n\n// late click: button seats, tiny spark\nS.to('#clickFx', { opacity: 1, duration: 0.08 }, click);\nS.to('#clickFx', { opacity: 0, duration: 0.3 }, click + 0.1);\nS.to('#button', { y: 2, duration: 0.08, yoyo: true, repeat: 1 }, click);\nS.sfx('tick', click);\nS.sfx('pop', snap + 0.15);",
+   "enter": "cut"
+  },
+  {
+   "id": "s10",
+   "start": 34.3,
+   "dur": 6.4333,
+   "words": [
+    {
+     "text": "Leave",
+     "start": 0.4
+    },
+    {
+     "text": "the",
+     "start": 0.43
+    },
+    {
+     "text": "lid",
+     "start": 0.57
+    },
+    {
+     "text": "off,",
+     "start": 0.78
+    },
+    {
+     "text": "and",
+     "start": 1.34
+    },
+    {
+     "text": "steam",
+     "start": 1.37
+    },
+    {
+     "text": "can",
+     "start": 1.7
+    },
+    {
+     "text": "escape.",
+     "start": 1.91
+    },
+    {
+     "text": "The",
+     "start": 2.78
+    },
+    {
+     "text": "strip",
+     "start": 2.83
+    },
+    {
+     "text": "may",
+     "start": 3.22
+    },
+    {
+     "text": "stay",
+     "start": 3.45
+    },
+    {
+     "text": "flat,",
+     "start": 3.76
+    },
+    {
+     "text": "and",
+     "start": 4.29
+    },
+    {
+     "text": "it",
+     "start": 4.45
+    },
+    {
+     "text": "may",
+     "start": 4.62
+    },
+    {
+     "text": "keep",
+     "start": 4.89
+    },
+    {
+     "text": "boiling.",
+     "start": 5.13
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"steamClip\">\n    <rect x=\"50\" y=\"-200\" width=\"980\" height=\"1600\"/>\n  </clipPath>\n  <linearGradient id=\"steamGrad\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffd9b8\" stop-opacity=\"0.9\"/>\n    <stop offset=\"35%\" stop-color=\"#e8fff4\" stop-opacity=\"0.75\"/>\n    <stop offset=\"100%\" stop-color=\"#d8fff0\" stop-opacity=\"0.0\"/>\n  </linearGradient>\n  <filter id=\"steamBlur\"><feGaussianBlur stdDeviation=\"9\"/></filter>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\".45\" fill=\"#0c2a30\">\n    <rect x=\"-80\" y=\"120\" width=\"260\" height=\"1500\" rx=\"40\"/>\n    <rect x=\"900\" y=\"120\" width=\"260\" height=\"1500\" rx=\"40\"/>\n    <ellipse cx=\"540\" cy=\"1500\" rx=\"620\" ry=\"300\"/>\n  </g>\n  <g opacity=\".35\" fill=\"#10343c\">\n    <rect x=\"60\" y=\"300\" width=\"120\" height=\"1200\" rx=\"30\"/>\n    <rect x=\"900\" y=\"300\" width=\"120\" height=\"1200\" rx=\"30\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <!-- counter / ground continues to bottom -->\n  <rect x=\"0\" y=\"1140\" width=\"1080\" height=\"780\" fill=\"var(--floor)\"/>\n  <rect x=\"0\" y=\"1140\" width=\"1080\" height=\"40\" fill=\"var(--body2)\" opacity=\".5\"/>\n  <ellipse cx=\"540\" cy=\"1180\" rx=\"430\" ry=\"60\" fill=\"#000\" opacity=\".4\" filter=\"url(#soft)\"/>\n\n  <!-- hero kettle -->\n  <g data-hero=\"1\">\n    <g id=\"k\" data-cast=\"kettle-open\" transform=\"translate(540 700) scale(1.18)\"></g>\n  </g>\n\n  <!-- hand gripping the knob -->\n  <g id=\"hand\" transform=\"translate(540 272) scale(1.15)\">\n    <g id=\"h\" data-cast=\"hand-grip\"></g>\n  </g>\n\n  <!-- steam ribbon, redrawn each frame -->\n  <g clip-path=\"url(#steamClip)\" filter=\"url(#steamBlur)\">\n    <path id=\"steam\" fill=\"none\" stroke=\"url(#steamGrad)\" stroke-width=\"46\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n    <path id=\"steamCore\" fill=\"none\" stroke=\"#ffd0a8\" stroke-width=\"18\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n\n  <!-- bubbles in water -->\n  <g id=\"bubbles\" fill=\"#bff4ff\" opacity=\".8\"></g>\n</g>",
+   "js": "const lift = S.at('lid');       // 0.57\nconst esc = S.at('escape');     // 1.91\nconst flat = S.at('flat');      // 3.76\nconst boil = S.at('boiling');   // 5.13\n\n// shared values\nconst lidY = S.val(0);      // vertical lift of lid (px, in world space)\nconst lidTilt = S.val(0);   // degrees\nconst steamOut = S.val(0);  // 0..1 how much steam escapes the open top\nconst squeeze = S.val(0);   // grip tightening 0..1\n\n// ---- lid motion + hand follow ----\nS.tl.to(squeeze, { v: 1, duration: 0.30, ease: 'power2.out' }, 0.40);\nS.tl.to(lidY, { v: -22, duration: 0.16, ease: 'sine.inOut' }, 0.50);         // small wind-up dip\nS.tl.to(lidY, { v: -168, duration: 0.62, ease: 'power2.out' }, lift);       // big lift\nS.tl.to(lidTilt, { v: 17, duration: 0.62, ease: 'power2.out' }, lift);\nS.tl.to(lidY, { v: -150, duration: 0.26, ease: 'back.out(2.5)' }, lift + 0.62);\nS.tl.to(lidTilt, { v: 14, duration: 0.26, ease: 'back.out(2.5)' }, lift + 0.62);\nS.tl.to(steamOut, { v: 1, duration: 0.55, ease: 'power2.out' }, lift + 0.42);\n\n// ---- camera ----\nS.cam({ x: 540, y: 330, z: 1.22 }, 0.30, 0.9);        // push in on lid/knob\nS.cam({ x: 540, y: 640, z: 0.96 }, 2.80, 1.0);        // pull back for full kettle + steam\nS.cam({ x: 540, y: 560, z: 1.0 }, 4.45, 1.2);         // settle on whole picture\n\n// ---- sfx ----\nS.sfx('tick', 0.40).sfx('whoosh', lift).sfx('hum', esc);\n\n// ---- per-frame: lid, hand, steam, bubbles ----\nS.frame((t) => {\n  // move lid parts inside the prop\n  const lid = S.$('#k .lid');\n  if (lid) {\n    lid.setAttribute('transform',\n      `translate(0 ${lidY.v}) rotate(${lidTilt.v} 240 -300)`);\n  }\n  // hand follows knob exactly: knob local (0,-365) -> world\n  const knobWorldY = 700 + (-365) * 1.18 + lidY.v;\n  const knobWorldX = 540;\n  S.$('#hand').setAttribute('transform',\n    `translate(${knobWorldX} ${knobWorldY}) scale(1.15) rotate(${lidTilt.v * 0.6})`);\n  // squeeze: nudge fingers inward slightly\n  const hg = S.$('#h');\n  if (hg) hg.setAttribute('transform', `translate(${6 * squeeze.v} 0) scale(${1 - 0.03 * squeeze.v})`);\n\n  // ---- steam ribbon ----\n  // origin: top opening of kettle once lid is up (world ~ 540, 430)\n  const ox = 540, oy = 430;\n  const rise = 980 * steamOut.v;\n  const wob = Math.sin(t * 2.1) * 26;\n  const wob2 = Math.sin(t * 1.4 + 1.1) * 34;\n  let d = `M ${ox} ${oy}`;\n  const steps = 16;\n  for (let i = 1; i <= steps; i++) {\n    const f = i / steps;\n    const y = oy - rise * f - 10;\n    const x = ox + Math.sin(f * 5.2 + t * 2.0) * (18 + 70 * f) + wob * f * 0.6 + (f > 0.5 ? wob2 * (f - 0.5) : 0);\n    d += ` C ${ox + Math.sin(f * 5.2 + t * 2.0 - 0.6) * (18 + 70 * f)} ${oy - rise * (f - 0.5 / steps)} ` +\n         `${x - 16} ${y + 22} ${x} ${y}`;\n  }\n  S.$('#steam').setAttribute('d', d);\n  S.$('#steamCore').setAttribute('d', d);\n  S.$('#steam').setAttribute('opacity', (0.25 + 0.6 * steamOut.v).toFixed(3));\n  S.$('#steamCore').setAttribute('opacity', (0.15 + 0.45 * steamOut.v).toFixed(3));\n\n  // ---- bubbles in water ----\n  const bub = S.$('#bubbles');\n  if (bub) {\n    let s = '';\n    for (let i = 0; i < 9; i++) {\n      const seed = S.rand(i + 3);\n      const speed = 0.35 + seed * 0.5;\n      const phase = (t * speed + seed) % 1;\n      const bx = 300 + seed * 460 + Math.sin(t * 3 + i) * 14;\n      const by = 1010 - phase * 320;\n      const r = 6 + seed * 10 + (1 - phase) * 4;\n      const op = (1 - phase) * 0.55 + 0.15;\n      s += `<circle cx=\"${bx.toFixed(1)}\" cy=\"${by.toFixed(1)}\" r=\"${r.toFixed(1)}\" opacity=\"${op.toFixed(2)}\"/>`;\n    }\n    bub.innerHTML = s;\n  }\n});",
+   "enter": "cut"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.05,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.06
+    },
+    {
+     "text": "kettle",
+     "start": 0.24
+    },
+    {
+     "text": "switches",
+     "start": 0.57
+    }
+   ]
+  },
+  {
+   "start": 1.05,
+   "end": 1.86,
+   "words": [
+    {
+     "text": "off",
+     "start": 1.05
+    },
+    {
+     "text": "without",
+     "start": 1.39
+    },
+    {
+     "text": "ever",
+     "start": 1.67
+    }
+   ]
+  },
+  {
+   "start": 1.86,
+   "end": 2.833,
+   "words": [
+    {
+     "text": "touching",
+     "start": 1.86
+    },
+    {
+     "text": "the",
+     "start": 2.33
+    },
+    {
+     "text": "water.",
+     "start": 2.5
+    }
+   ]
+  },
+  {
+   "start": 3.013,
+   "end": 4.483,
+   "words": [
+    {
+     "text": "Press",
+     "start": 3.013
+    },
+    {
+     "text": "it,",
+     "start": 3.163
+    },
+    {
+     "text": "and",
+     "start": 3.553
+    },
+    {
+     "text": "the",
+     "start": 3.623
+    },
+    {
+     "text": "metal",
+     "start": 3.823
+    },
+    {
+     "text": "under",
+     "start": 4.153
+    }
+   ]
+  },
+  {
+   "start": 4.483,
+   "end": 5.667,
+   "words": [
+    {
+     "text": "the",
+     "start": 4.483
+    },
+    {
+     "text": "water",
+     "start": 4.673
+    },
+    {
+     "text": "starts",
+     "start": 5.013
+    },
+    {
+     "text": "to",
+     "start": 5.443
+    },
+    {
+     "text": "heat.",
+     "start": 5.473
+    }
+   ]
+  },
+  {
+   "start": 5.807,
+   "end": 7.067,
+   "words": [
+    {
+     "text": "When",
+     "start": 5.807
+    },
+    {
+     "text": "the",
+     "start": 5.937
+    },
+    {
+     "text": "water",
+     "start": 6.147
+    },
+    {
+     "text": "boils,",
+     "start": 6.477
+    }
+   ]
+  },
+  {
+   "start": 7.067,
+   "end": 8.097,
+   "words": [
+    {
+     "text": "steam",
+     "start": 7.067
+    },
+    {
+     "text": "gathers",
+     "start": 7.287
+    },
+    {
+     "text": "at",
+     "start": 7.757
+    },
+    {
+     "text": "the",
+     "start": 7.897
+    }
+   ]
+  },
+  {
+   "start": 8.097,
+   "end": 9.127,
+   "words": [
+    {
+     "text": "top",
+     "start": 8.097
+    },
+    {
+     "text": "and",
+     "start": 8.477
+    },
+    {
+     "text": "is",
+     "start": 8.567
+    },
+    {
+     "text": "carried",
+     "start": 8.717
+    }
+   ]
+  },
+  {
+   "start": 9.127,
+   "end": 10.367,
+   "words": [
+    {
+     "text": "down",
+     "start": 9.127
+    },
+    {
+     "text": "a",
+     "start": 9.377
+    },
+    {
+     "text": "narrow",
+     "start": 9.437
+    },
+    {
+     "text": "channel.",
+     "start": 9.807
+    }
+   ]
+  },
+  {
+   "start": 10.497,
+   "end": 11.367,
+   "words": [
+    {
+     "text": "At",
+     "start": 10.497
+    },
+    {
+     "text": "the",
+     "start": 10.527
+    },
+    {
+     "text": "far",
+     "start": 10.747
+    },
+    {
+     "text": "end",
+     "start": 10.897
+    },
+    {
+     "text": "sits",
+     "start": 11.097
+    }
+   ]
+  },
+  {
+   "start": 11.367,
+   "end": 12.697,
+   "words": [
+    {
+     "text": "a",
+     "start": 11.367
+    },
+    {
+     "text": "strip",
+     "start": 11.427
+    },
+    {
+     "text": "of",
+     "start": 11.817
+    },
+    {
+     "text": "two",
+     "start": 11.897
+    },
+    {
+     "text": "metals,",
+     "start": 12.097
+    }
+   ]
+  },
+  {
+   "start": 12.697,
+   "end": 13.967,
+   "words": [
+    {
+     "text": "stuck",
+     "start": 12.697
+    },
+    {
+     "text": "face",
+     "start": 13.007
+    },
+    {
+     "text": "to",
+     "start": 13.277
+    },
+    {
+     "text": "face.",
+     "start": 13.437
+    }
+   ]
+  },
+  {
+   "start": 14.107,
+   "end": 15.507,
+   "words": [
+    {
+     "text": "Warm",
+     "start": 14.107
+    },
+    {
+     "text": "it,",
+     "start": 14.217
+    },
+    {
+     "text": "and",
+     "start": 14.447
+    },
+    {
+     "text": "one",
+     "start": 14.727
+    },
+    {
+     "text": "metal",
+     "start": 14.837
+    },
+    {
+     "text": "swells",
+     "start": 15.147
+    }
+   ]
+  },
+  {
+   "start": 15.507,
+   "end": 16.887,
+   "words": [
+    {
+     "text": "more",
+     "start": 15.507
+    },
+    {
+     "text": "than",
+     "start": 15.767
+    },
+    {
+     "text": "the",
+     "start": 16.017
+    },
+    {
+     "text": "other.",
+     "start": 16.207
+    }
+   ]
+  },
+  {
+   "start": 16.887,
+   "end": 17.967,
+   "words": [
+    {
+     "text": "The",
+     "start": 16.887
+    },
+    {
+     "text": "strip",
+     "start": 16.987
+    },
+    {
+     "text": "curls.",
+     "start": 17.357
+    }
+   ]
+  },
+  {
+   "start": 18.127,
+   "end": 19.937,
+   "words": [
+    {
+     "text": "That",
+     "start": 18.127
+    },
+    {
+     "text": "bend",
+     "start": 18.317
+    },
+    {
+     "text": "flips",
+     "start": 18.697
+    },
+    {
+     "text": "the",
+     "start": 19.037
+    },
+    {
+     "text": "switch,",
+     "start": 19.347
+    }
+   ]
+  },
+  {
+   "start": 19.937,
+   "end": 21.0,
+   "words": [
+    {
+     "text": "and",
+     "start": 19.937
+    },
+    {
+     "text": "the",
+     "start": 20.207
+    },
+    {
+     "text": "kettle",
+     "start": 20.437
+    },
+    {
+     "text": "clicks",
+     "start": 20.586
+    },
+    {
+     "text": "off.",
+     "start": 20.734
+    }
+   ]
+  },
+  {
+   "start": 21.4,
+   "end": 23.11,
+   "words": [
+    {
+     "text": "It",
+     "start": 21.4
+    },
+    {
+     "text": "never",
+     "start": 21.43
+    },
+    {
+     "text": "measured",
+     "start": 21.57
+    },
+    {
+     "text": "the",
+     "start": 22.24
+    },
+    {
+     "text": "water.",
+     "start": 22.46
+    }
+   ]
+  },
+  {
+   "start": 23.11,
+   "end": 24.34,
+   "words": [
+    {
+     "text": "It",
+     "start": 23.11
+    },
+    {
+     "text": "only",
+     "start": 23.27
+    },
+    {
+     "text": "waited",
+     "start": 23.59
+    },
+    {
+     "text": "for",
+     "start": 24.09
+    }
+   ]
+  },
+  {
+   "start": 24.34,
+   "end": 25.2,
+   "words": [
+    {
+     "text": "steam",
+     "start": 24.34
+    },
+    {
+     "text": "to",
+     "start": 24.73
+    },
+    {
+     "text": "arrive.",
+     "start": 24.87
+    }
+   ]
+  },
+  {
+   "start": 25.34,
+   "end": 26.05,
+   "words": [
+    {
+     "text": "No",
+     "start": 25.34
+    },
+    {
+     "text": "chip.",
+     "start": 25.37
+    }
+   ]
+  },
+  {
+   "start": 26.05,
+   "end": 27.29,
+   "words": [
+    {
+     "text": "No",
+     "start": 26.05
+    },
+    {
+     "text": "thermometer.",
+     "start": 26.09
+    }
+   ]
+  },
+  {
+   "start": 27.29,
+   "end": 29.25,
+   "words": [
+    {
+     "text": "Just",
+     "start": 27.29
+    },
+    {
+     "text": "a",
+     "start": 27.57
+    },
+    {
+     "text": "simple",
+     "start": 27.66
+    },
+    {
+     "text": "mechanical",
+     "start": 28.17
+    }
+   ]
+  },
+  {
+   "start": 29.25,
+   "end": 30.333,
+   "words": [
+    {
+     "text": "strip",
+     "start": 29.25
+    },
+    {
+     "text": "bending",
+     "start": 29.43
+    },
+    {
+     "text": "in",
+     "start": 30.0
+    },
+    {
+     "text": "the",
+     "start": 30.044
+    },
+    {
+     "text": "steam.",
+     "start": 30.1
+    }
+   ]
+  },
+  {
+   "start": 30.473,
+   "end": 31.343,
+   "words": [
+    {
+     "text": "Let",
+     "start": 30.473
+    },
+    {
+     "text": "it",
+     "start": 30.513
+    },
+    {
+     "text": "cool,",
+     "start": 30.633
+    },
+    {
+     "text": "and",
+     "start": 30.973
+    },
+    {
+     "text": "the",
+     "start": 31.263
+    }
+   ]
+  },
+  {
+   "start": 31.343,
+   "end": 32.873,
+   "words": [
+    {
+     "text": "strip",
+     "start": 31.343
+    },
+    {
+     "text": "straightens",
+     "start": 31.683
+    },
+    {
+     "text": "back.",
+     "start": 32.283
+    }
+   ]
+  },
+  {
+   "start": 32.873,
+   "end": 34.3,
+   "words": [
+    {
+     "text": "You",
+     "start": 32.873
+    },
+    {
+     "text": "may",
+     "start": 32.903
+    },
+    {
+     "text": "hear",
+     "start": 33.073
+    },
+    {
+     "text": "a",
+     "start": 33.303
+    },
+    {
+     "text": "click",
+     "start": 33.353
+    },
+    {
+     "text": "later.",
+     "start": 33.693
+    }
+   ]
+  },
+  {
+   "start": 34.7,
+   "end": 35.64,
+   "words": [
+    {
+     "text": "Leave",
+     "start": 34.7
+    },
+    {
+     "text": "the",
+     "start": 34.73
+    },
+    {
+     "text": "lid",
+     "start": 34.87
+    },
+    {
+     "text": "off,",
+     "start": 35.08
+    }
+   ]
+  },
+  {
+   "start": 35.64,
+   "end": 37.08,
+   "words": [
+    {
+     "text": "and",
+     "start": 35.64
+    },
+    {
+     "text": "steam",
+     "start": 35.67
+    },
+    {
+     "text": "can",
+     "start": 36.0
+    },
+    {
+     "text": "escape.",
+     "start": 36.21
+    }
+   ]
+  },
+  {
+   "start": 37.08,
+   "end": 38.59,
+   "words": [
+    {
+     "text": "The",
+     "start": 37.08
+    },
+    {
+     "text": "strip",
+     "start": 37.13
+    },
+    {
+     "text": "may",
+     "start": 37.52
+    },
+    {
+     "text": "stay",
+     "start": 37.75
+    },
+    {
+     "text": "flat,",
+     "start": 38.06
+    }
+   ]
+  },
+  {
+   "start": 38.59,
+   "end": 39.941,
+   "words": [
+    {
+     "text": "and",
+     "start": 38.59
+    },
+    {
+     "text": "it",
+     "start": 38.75
+    },
+    {
+     "text": "may",
+     "start": 38.92
+    },
+    {
+     "text": "keep",
+     "start": 39.19
+    },
+    {
+     "text": "boiling.",
+     "start": 39.43
+    }
+   ]
+  }
+ ]
+}

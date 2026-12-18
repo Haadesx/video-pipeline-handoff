@@ -1,0 +1,156 @@
+[
+ {
+  "fact": "A basic rice cooker has a mechanical switch that starts the cooking cycle when pressed down.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "To start the cooking process, press the switch down, and the rice will start to be cooked inside the pan."
+   },
+   {
+    "source": "S3",
+    "quote": "You press one lever, and about half an hour later it clicks off on its own, just as the rice is done."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The magnet holds the cooking contacts closed against a spring.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "That holds the heater contacts closed against the pull of a spring."
+   },
+   {
+    "source": "S4",
+    "quote": "a spring-loaded switch is held closed by a small permanent magnet clinging to a piece of special ferrite"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "While liquid water remains, the pot cannot get much hotter than the boiling point of water.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "While there is liquid water in the pot, the heater's energy goes into turning water into steam, not into raising the temperature."
+   },
+   {
+    "source": "S4",
+    "quote": "While there is water in the pot, the temperature cannot rise above 100°C."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The pot stays near the boiling temperature for as long as free water is present.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The water, the rice and the inside of the pot all sit near 100 °C for many minutes."
+   },
+   {
+    "source": "S5",
+    "quote": "As long as enough free water remains in contact with the cooking region, boiling keeps its temperature near the local boiling point."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The rice absorbs some of the water while the rest boils away.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "The rice grains soak up water as they cook, up to about 1.25 times their own weight, and the rest boils away."
+   },
+   {
+    "source": "S5",
+    "quote": "Water is absorbed into the rice and lost as vapor."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "Once the free water is gone, the temperature of the pot rises quickly.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "Now the same heater power goes into raising temperature, and the base heats up quickly."
+   },
+   {
+    "source": "S4",
+    "quote": "The moment the last free water is gone, nothing holds the temperature down, and within seconds the bottom of the pot passes 103°C."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The temperature-sensitive magnetic piece loses its magnetism above a certain temperature.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "However, above a certain temperature, this alloy will lose its magnetism."
+   },
+   {
+    "source": "S6",
+    "quote": "The Curie temperature , also called the Curie point , is the temperature at which a ferromagnetic or ferrimagnetic material loses its spontaneous magnetization."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "That switching temperature is chosen to sit just above the boiling point of water.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The Curie temperature of this alloy should be just above 100 degrees Celsius, which is the boiling point of water."
+   },
+   {
+    "source": "S3",
+    "quote": "What is special here is that the ferrite's composition is chosen so its Curie temperature sits just above 100 °C ."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "When the magnetic attraction weakens, the spring pulls the magnet away from the temperature-sensitive piece.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Since the attraction between the magnet and the ferrite alloy has weakened, the force of the inner spring pulls the magnet down."
+   },
+   {
+    "source": "S3",
+    "quote": "when the pot base heats up the ferrite loses its magnetism and a spring pulls the magnet away, switching the cooker off"
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "The released mechanism opens the cooking contacts and disconnects the main heater.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "Above a ferrite’s Curie point, its magnetic holding behavior is lost, the switch opens and the main cooking heater is disconnected."
+   },
+   {
+    "source": "S6",
+    "quote": "The spring releases the lever, the cooking contacts open, and the rice cooker switches to keep warm."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "The cooker can switch to a keep-warm mode after the main cooking heater stops.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "When the temperature of the rice reaches a certain predetermined temperature, the magnetic temperature sensor beneath the pan switches the electrical circuit to be on the “keep warm” mode"
+   },
+   {
+    "source": "S5",
+    "quote": "A separate warming heater or control can remain active after the stronger cooking heat ends."
+   }
+  ],
+  "id": "F11"
+ }
+]

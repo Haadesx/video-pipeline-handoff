@@ -1,0 +1,153 @@
+{
+ "world": "lab",
+ "look_of_the_invisible": "Stored spring tension: a warm amber, slightly translucent elastic glow that sits in the mainspring coil and presses along the gear train. It tautens into thin bands, trembles, bunches up where a wheel is blocked, and releases one short pulse when a tooth passes. It never sparks and never becomes text.",
+ "props": [
+  {
+   "name": "wall-clock",
+   "what": "The shelf wall-clock exactly: round brass wall clock seen straight from the front, polished brass rim, pale dial, bars instead of numerals, three hands showing about eight past ten. Use upright and whole.",
+   "known_by": "round brass rim, pale dial with bars, three hands, classic wall-clock face",
+   "parts": "second hand can jump one small notch and freeze; minute and hour hands stay still"
+  },
+  {
+   "name": "clock-open",
+   "what": "The shelf clock-open exactly: the same round brass wall clock with dial and hands removed, whole going train in view. Mainspring coiled in its toothed barrel, meshing brass wheels leading to the escape wheel, steel pallet fork and swinging balance wheel. Same outline and brass colours as wall-clock.",
+   "known_by": "same round brass clock outline, exposed mainspring barrel, meshing wheels, escape wheel, pallet fork, balance wheel",
+   "parts": "mainspring barrel and gear wheels can strain and stop; escape wheel can step; pallet fork can rock; balance wheel can swing; amber tension can bunch and pulse"
+  },
+  {
+   "name": "escapement",
+   "what": "The shelf escapement exactly: huge close-up of the heart of the mechanical clock. A brass escape wheel with fifteen pointed teeth below, and above it the steel pallet fork whose left ruby pallet is holding one tooth still. Same brass, steel and ruby colours as clock-open.",
+   "known_by": "brass escape wheel with pointed teeth, steel pallet fork, left ruby pallet stone holding a tooth",
+   "parts": "escape wheel can turn one short step; pallet fork can rock; left ruby pallet can lift off a tooth; amber tension can pulse behind the blocked tooth"
+  },
+  {
+   "name": "balance-jewel",
+   "what": "Huge close-up of the balance-wheel end of the same clock-open movement: an arc of the big brass balance wheel rim with a tiny ruby jewel pin fixed to it, beside the forked end of the steel pallet fork. The fork runs left to its ruby pallet stone resting on one brass escape-wheel tooth; a sliver of the brass escape wheel is visible at lower left. Same parts and colours as clock-open and escapement, seen from nearer the balance wheel.",
+   "known_by": "big brass balance-wheel rim, tiny ruby jewel pin, steel fork tip, ruby pallet stone, sliver of brass escape tooth",
+   "parts": "balance wheel rim and jewel pin swing back and forth; pallet fork can rotate; left ruby pallet can lift clear of the escape tooth; escape tooth can snap forward one notch"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole wall-clock from straight in front, huge, filling the frame width; brass rim runs near the side edges, full pale dial and hands visible.",
+   "start": "The wall-clock whole and still, hands at about eight past ten; the thin second hand is just behind the next bar.",
+   "action": "The second hand snaps forward one small notch and stops dead.",
+   "end": "The second hand is frozen on the next bar; minute and hour hands unchanged. The tick reads as a stop, not a smooth move.",
+   "props": [
+    "wall-clock"
+   ],
+   "kind": "opening",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Cutaway of the same round brass clock with dial and hands removed, whole going train filling the frame: mainspring barrel at left, meshing wheels across the middle, escape wheel, pallet fork and balance wheel at right.",
+   "start": "The mainspring coil is wound tight inside its toothed barrel. A warm amber tension band presses hard against the barrel gear; the gear train is aligned but still.",
+   "action": "The barrel gives a tiny forward nudge. Amber tension bunches and runs along the meshing brass wheels; every wheel strains a hair forward and stops against the pallet fork.",
+   "end": "All gears are held dead still, one escape tooth pressed against the ruby pallet; the amber tension is taut and piled up at the escape wheel.",
+   "props": [
+    "clock-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Huge close-up escapement: brass escape wheel with fifteen pointed teeth below, steel pallet fork above, left ruby pallet stone in the middle holding one tooth.",
+   "start": "One brass tooth just touches the left ruby pallet; amber tension glows taut behind the escape wheel.",
+   "action": "The escape wheel tries to turn; the single tooth presses hard into the ruby stone and stops dead. The pallet fork does not move.",
+   "end": "The tooth remains pressed against the ruby, immobile; amber tension is taut behind it. The stone is visibly the only catch.",
+   "props": [
+    "escapement"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Huge close-up of the balance-wheel rim with ruby jewel pin near the steel fork tip; a sliver of brass escape wheel and ruby pallet visible at lower left.",
+   "start": "The balance wheel is mid-swing; its tiny ruby jewel pin approaches the forked end of the pallet fork.",
+   "action": "The balance wheel swings left and carries the jewel pin in; the jewel brushes the fork tip.",
+   "end": "The jewel pin sits against the fork tip in contact; the fork has barely begun to rotate.",
+   "props": [
+    "balance-jewel"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same huge balance-jewel close-up, enough of the fork arm and left ruby pallet visible to read cause and effect in one frame.",
+   "start": "The jewel taps the lever's arm; the lever's other end lifts off the trapped tooth and the tooth snaps forward.",
+   "action": "The jewel taps the lever's arm; the lever's other end lifts off the trapped tooth and the tooth snaps forward.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "balance-jewel"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Huge escapement close-up: escape wheel below, steel pallet fork above, ruby pallet lifted clear.",
+   "start": "Close-up: the freed tooth slides forward into the lever's tip, driving the lever sideways as the escape wheel turns one short step.",
+   "action": "Close-up: the freed tooth slides forward into the lever's tip, driving the lever sideways as the escape wheel turns one short step.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "escapement"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Huge balance-jewel close-up: ruby jewel pin on the balance-wheel rim beside the steel fork tip.",
+   "start": "The fork tip is just touching the jewel pin after the step.",
+   "action": "The fork tip nudges the jewel pin; the balance wheel swings wider away from the fork.",
+   "end": "The jewel and balance wheel are moving wider to the right, clear of the fork; the wheel keeps going under its own swing.",
+   "props": [
+    "balance-jewel"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Huge escapement close-up: escape wheel teeth below, pallet fork above, left ruby pallet ready.",
+   "start": "Close-up: the next tooth drops against the stone and stops dead; the escape wheel has moved one short step and the gears behind it lock still.",
+   "action": "Close-up: the next tooth drops against the stone and stops dead; the escape wheel has moved one short step and the gears behind it lock still.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "escapement"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Balance-jewel close-up: brass balance-wheel rim and ruby jewel pin on the right, steel fork tip clear on the left.",
+   "start": "The lever sits clear while the balance wheel swings alone; jewel pin is far from the fork tip.",
+   "action": "The balance wheel swings through a long arc and returns; the jewel pin comes back toward the fork tip but stays clear.",
+   "end": "The jewel pin is near the fork tip but not touching; the balance wheel continues swinging freely.",
+   "props": [
+    "balance-jewel"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Start on the huge escapement catch, tooth on ruby, then fast pull-back to the whole wall-clock front filling the frame.",
+   "start": "One escape tooth is held dead against the ruby pallet; amber tension is taut behind it.",
+   "action": "The catch releases one tooth and the next tooth catches; as the camera pulls back, the same beat lands on the wall-clock second hand: it jumps one notch and freezes.",
+   "end": "Whole wall-clock from the front, second hand frozen one notch on, minute and hour hands unchanged. The tick is visibly a stop.",
+   "props": [
+    "escapement",
+    "wall-clock"
+   ],
+   "kind": "closing",
+   "label": "",
+   "enter": "zoom"
+  }
+ ]
+}

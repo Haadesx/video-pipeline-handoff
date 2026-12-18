@@ -1,0 +1,26 @@
+00:03:48 ideas, best first: The stripes on a screen photo are a grid fight (50) / Wireless charging is two coils talking through plastic (48) / A chip switch never moves and never touches (46) / A bicycle wheel hangs from its top spokes (46) / The hard drive head rides on a cushion of air (45) / The internet is light bouncing inside a glass hair (45)
+00:04:49 dropped: The stripes on a screen photo are a grid fight: only 5 facts have two independent publishers
+00:05:13 dropped: Wireless charging is two coils talking through plastic: only 5 facts have two independent publishers
+00:05:40 dropped: A chip switch never moves and never touches: only 5 facts have two independent publishers
+00:06:12 trouble: Traceback (most recent call last):
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 263, in make
+    result = produce(topic, EPISODES / slug)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 142, in produce
+    facts = step(folder / "facts.json", lambda: research.facts(subject, pages, log))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 62, in step
+    value = save(path, make())
+                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 142, in <lambda>
+    facts = step(folder / "facts.json", lambda: research.facts(subject, pages, log))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/research.py", line 182, in facts
+    verdicts = ask_json("facts-check", f"""You check claims against quotations. Judge each quotation alone, by its meaning, not its wording.
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 197, in ask_json
+    raise ModelError(f"{stage}: unusable JSON after 3 replies ({note[-200:]})")
+factory.llm.ModelError: facts-check: unusable JSON after 3 replies (
+
+Your previous reply could not be used: AttributeError: 'str' object has no attribute 'update'. Return the corrected JSON, complete.)
+

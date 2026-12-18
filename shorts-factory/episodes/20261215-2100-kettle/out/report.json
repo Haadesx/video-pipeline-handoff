@@ -1,0 +1,87 @@
+{
+ "film": "kettle.mp4",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 40.73,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.69,
+  "peak": -1.48,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "score": 7,
+  "would_leave": "I would stay; the cutaway kettle and the curling strip keep the cause and effect clear enough to follow to the end.",
+  "ending": "The last shot leaves the lid-off kettle still boiling with the strip flat, so the film ends on the idea that steam has to reach the strip for the switch to work.",
+  "redo": [
+   {
+    "shot": 4,
+    "why": "The strip is shown as a single orange bar, so the two metals stuck face to face are not visible and the picture does not match the words.",
+    "do": "Draw the strip as two distinct layers, one orange and one pale metal, bonded face to face and clearly labeled or color-separated."
+   },
+   {
+    "shot": 10,
+    "why": "The hand and lid are drawn over the kettle in a way that makes the lid-off state hard to read, and the strip is not clearly shown staying flat.",
+    "do": "Show the kettle with the lid removed and steam escaping upward, plus a small inset of the strip remaining straight and the switch untouched."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 7.0,
+   "seen": "A hand grips a kettle's handle, the kettle lifts off its base and tilts, the switch rocker flips up and the yellow element glow goes out while bubbles keep rolling in the water and steam sits in the lid tube."
+  },
+  {
+   "shot": 2,
+   "score": 7.0,
+   "seen": "A fingertip presses the kettle's switch down, the coiled element under the water turns orange, and bubbles start rising from it."
+  },
+  {
+   "shot": 3,
+   "score": 6.0,
+   "seen": "A glass kettle boils over a glowing element while pale steam rises from the water, gathers under the lid and drifts down the vertical tube in the handle toward a small chamber at the base."
+  },
+  {
+   "shot": 4,
+   "score": 7.0,
+   "seen": "A flat two-layer metal strip sits in a dark chamber while pale steam rises and fills the chamber around it, leaving the strip flat with its tip at a small lever."
+  },
+  {
+   "shot": 5,
+   "score": 7.0,
+   "seen": "A flat metal strip on a plate is hit by steam and bends upward into an arc, pushing a small lever aside."
+  },
+  {
+   "shot": 6,
+   "score": 5.0,
+   "seen": "A cutaway kettle with a glowing orange element and a small lever beside it; the lever shifts slightly and the element dims to dull red, though the switch never visibly snaps up."
+  },
+  {
+   "shot": 7,
+   "score": 6.0,
+   "seen": "A kettle boils with a bent strip in a small chamber beside it, and a burst of steam rises from the water and bends the strip."
+  },
+  {
+   "shot": 8,
+   "score": 7.0,
+   "seen": "A curved metal strip inside a chamber stays pressed against a small lever at the upper right while the steam fades, and the lever stays flipped up."
+  },
+  {
+   "shot": 9,
+   "score": 6.0,
+   "seen": "A bent strip inside a chamber straightens flat and pushes a lever away from a switch, which turns from green to dark."
+  },
+  {
+   "shot": 10,
+   "score": 6.0,
+   "seen": "A hand lifts the lid off a boiling kettle and a thin wisp of steam rises from the open top while the water keeps bubbling."
+  }
+ ],
+ "minutes": 0.0,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 92,
+ "usd_at_list_price": 0.449
+}

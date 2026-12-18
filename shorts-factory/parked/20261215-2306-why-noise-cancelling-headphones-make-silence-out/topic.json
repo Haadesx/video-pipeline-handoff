@@ -1,0 +1,13 @@
+{
+ "title": "Why noise-cancelling headphones make silence out of sound",
+ "belief": "The headphones block sound with thick padding and tiny speakers.",
+ "mechanism": "A microphone hears the outside hum and the headphone speaker plays the same hum upside down, so peaks meet troughs and cancel.",
+ "last_line": "They cannot cancel a baby cry because the wave changes too fast for the microphone and speaker to copy in time.",
+ "object": "Over-ear headphones",
+ "searches": [
+  "active noise cancellation destructive interference",
+  "noise cancelling headphones inverted wave",
+  "why ANC only cancels low frequency"
+ ],
+ "slug": "20261215-2306-why-noise-cancelling-headphones-make-silence-out"
+}

@@ -1,0 +1,49 @@
+{
+ "svg": "<g class=\"world\">\n  <ellipse id=\"gasglow\" cx=\"641\" cy=\"1090\" rx=\"52\" ry=\"30\" fill=\"#FF5A1E\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <ellipse id=\"gascore\" cx=\"641\" cy=\"1090\" rx=\"26\" ry=\"14\" fill=\"#FFD66B\" opacity=\"0\" filter=\"url(#soft)\"/>\n</g>",
+ "js": "const sq = S.at('squeezes'), hot = S.at('hotter');\nS.cam({ z: 1.1 }, 0, 0.9, 'sine.out');                                  // lean in from the whole fridge\nS.look('#fridge-open', 0.78, 0.5, 1.0);                                 // keep the body and pipe loop in frame\nS.cam({ x: 632, y: 1092, z: 1.28 }, 1.55, 1.1, 'sine.inOut');           // centre on the pump, housing with margin\nS.pose({ squeeze: 0.55 }, sq, 1.5, 'power2.inOut');                     // the piston pushes in, chamber shrinks\nS.pose({ squeeze: 0.6 }, sq + 1.5, 0.18, 'power1.out');                 // lands at full stroke with a small settle\n// gas heats only over the last part of the stroke\nS.to('#gasglow', { opacity: 0.85, duration: 0.9 }, sq + 0.9);\nS.to('#gascore', { opacity: 0.8, duration: 0.8 }, sq + 1.05);\nS.cam({ z: 1.32 }, 2.65, 1.35, 'sine.inOut');                           // slow alive drift while it holds\nS.shake('.compressor', hot, 0.35, 6);                                   // the pump shivers with the heat\nS.sfx('hum', 0.3).sfx('whoosh', sq + 0.9, 0.7).sfx('thud', sq + 1.55, 0.6);\nconst hotK = S.val(0);\nS.tl.to(hotK, { v: 1, duration: 0.7, ease: 'sine.out' }, hot);\nS.frame(t => {\n  const h = S.clamp(hotK.v);\n  const p = 1 + 0.035 * Math.sin(t * 9) + 0.06 * h * Math.exp(-2.2 * (t - hot)) * Math.sin((t - hot) * 16);   // settle pulse\n  S.$('#gasglow').setAttribute('rx', 52 * p);\n  S.$('#gasglow').setAttribute('ry', 30 * p);\n  S.$('#gascore').setAttribute('rx', 26 * p);\n  S.$('#gascore').setAttribute('ry', 14 * p);\n});",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/take12/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [],
+ "lost": 0,
+ "broken": false,
+ "n": 12,
+ "score": 7.0,
+ "seen": "A fridge is shown, then the camera pushes in on a small cylinder at its base whose piston slides in and whose contents go from blue to glowing red-orange.",
+ "keep": "The colour progression of the gas (blue to violet to red-orange) is clearly readable and correctly timed after the piston stroke.",
+ "fixes": [
+  {
+   "kind": "WEAK",
+   "when": "0.0s",
+   "what": "The compressor is tiny in the bottom-right corner of the fridge, so the blue gas and the piston position are hard to read at the start of the shot.",
+   "do": "Start the shot already closer on the compressor housing, or push in faster so the chamber fills a third of the frame by 0.5s."
+  },
+  {
+   "kind": "WEAK",
+   "when": "1.4s",
+   "what": "The piston stroke is only a few pixels of travel; the squeeze reads as a colour change rather than a mechanical push.",
+   "do": "Make the piston bar travel about a third of the cylinder length and shorten the cylinder wall behind it so the chamber visibly shrinks."
+  },
+  {
+   "kind": "WEAK",
+   "when": "2.8s",
+   "what": "The red-orange glow is a flat fill with a soft halo; it does not read as hotter than the surrounding kitchen.",
+   "do": "Add a brighter core, a rim light on the cylinder walls and a faint warm spill onto the fridge body around the housing."
+  },
+  {
+   "kind": "LATE",
+   "when": "4.2s",
+   "what": "The last frame holds the same pose and glow as 2.8s, so the shot sits still for the final 1.4 seconds.",
+   "do": "Add a small settle: the piston eases back a hair and the glow pulses once, or drift the camera slightly, so the end frame is not a freeze."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot04/review15.jpg",
+ "look": "Yes. In take C the chamber starts wide with the piston pulled back and the gas blue (0.0s), the piston moves in and the gas turns violet (1.4s), and by 2.8s the chamber is visibly shorter with the gas glowing red-orange, holding that state at 4.2s. The colour change follows the squeeze rather than preceding it. The piston bar sits inside the cylinder and touches the gas fill directly; the chamber walls enclose the gas with no gap. The piston's travel is about 0.03 of the frame width, from the left end of the cylinder to the right end."
+}

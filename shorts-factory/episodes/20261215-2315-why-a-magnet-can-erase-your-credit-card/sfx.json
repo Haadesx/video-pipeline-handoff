@@ -1,0 +1,122 @@
+[
+ {
+  "name": "whoosh",
+  "at": 0.3,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 2.54,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 2.97,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 4.26,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 6.25,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 8.52,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 10.9833,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 11.7533,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 13.9133,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 14.600000000000001,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 15.82,
+  "gain": 1
+ },
+ {
+  "name": "click",
+  "at": 16.959,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 17.5667,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 19.936700000000002,
+  "gain": 1
+ },
+ {
+  "name": "zap",
+  "at": 20.2767,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 23.6167,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 24.7667,
+  "gain": 1
+ },
+ {
+  "name": "thud",
+  "at": 25.5667,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 26.3833,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 27.1333,
+  "gain": 1
+ },
+ {
+  "name": "zap",
+  "at": 28.3333,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 32.8267,
+  "gain": 1
+ },
+ {
+  "name": "click",
+  "at": 33.5767,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 34.8487,
+  "gain": 1
+ }
+]

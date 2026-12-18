@@ -1,0 +1,52 @@
+05:06:16 === A hard drive head floats on a cushion of air
+05:06:22 read 6 independent pages: acsdata.com, wikipedia.org, tamu.edu, howtogeek.com, smarthdd.com, extremetech.com
+05:06:37 15 facts proposed, 14 quoted correctly by two publishers, 7 confirmed
+05:08:53 picked script 1: Script 1 has the strongest first second: it creates a misconception and corrects it immediately ('touches... It floats'). The cause-and-effect chain is easy to 
+05:09:47 line 9 unsupported: A speck of dust is a mountain above that gap. (The facts give a flying height of less than five nanometres but say nothing about the size of a dust speck or )
+05:09:47 line 2 clumsy: An actuator arm swings the head across the platter, with a clear gap u (“actuator arm” and “platter” are unfamiliar, and “under it” is ambiguous.)
+05:09:47 line 1 clumsy: Pop the cover off and the platter is already spinning. (“platter” is an unexplained technical word; the listener already knows “disk.”)
+05:09:47 line 3 clumsy: The spinning platter drags air around with it. (“platter” is still unexplained; “disk” keeps the picture clear.)
+05:10:16 every line checked against the facts after 1 repairs
+05:10:28 spoken: 37.2 s
+05:13:07 world reef; props hard-drive, hard-drive-open, head-slider; the invisible: Air: bright aqua-cyan light, white-cyan core (#9CFFF4) with a softer teal glow edge (#2FD6
+05:13:33 prop hard-drive: 8/10, a stranger called it "A silver box with gold teeth"
+05:13:33 prop hard-drive-open: from the shelf
+05:16:12 prop head-slider: 5/10, a stranger called it "A boat with a long pole"
+05:16:54 shot 5: 5/10, A dark head hovers over a glowing platter, then the whole assembly jumps closer and cyan streaks curl off the 
+05:16:56 shot 2: 7/10, A hard drive's silver lid lifts off the top of the frame, revealing a platter already spinning with cyan strea
+05:16:59 shot 4: 7/10, A hard-drive platter spins up while cyan streaks appear on its surface and grow into bright curved ribbons cir
+05:17:02 shot 1: 4/10, A silver hard drive sits still, then a thin cyan line appears along its right edge and a wisp of cyan air rise
+05:17:05 shot 6: 4/10, A dark slab on a flexure arm sits over a cyan platter, a bright cyan film thickens under it, and then the whol
+05:17:10 shot 7: 6/10, A dark slab with an arm lowers onto a glowing platter, and a bright pale layer spreads under its whole undersi
+05:17:12 shot 3: 6/10, A hard drive platter spins while a read arm pivots from the lower right and swings its head inward across the 
+05:17:16 shot 8: 5/10, A dark metal head with an arm lowers onto a glowing cyan layer, and the gap between them narrows to a thin bri
+05:17:18 shot 9: 4/10, A dark drive head hovers over a platter with a glowing cyan band between them that stays roughly the same thic
+05:17:31 shot 10: 4/10, A hard drive platter spins with faint cyan rings while an arm's head sits over it, then the whole drive shrink
+05:17:49 shot 5: 5 to 7/10, A dark read head sits low over a glowing cyan platter band, and cyan streaks slide in from the left, curl over
+05:18:06 shot 1: 4 to 5/10, A silver hard drive sits still, then a thin cyan wisp appears at its right edge and rises off the top corner w
+05:18:08 shot 6: 4 to 4/10, A dark slab on a thin flexure sits over a cyan platter while a cyan film builds under it, then the slab tilts 
+05:18:09 shot 8: 5 to 7/10, A dark read/write head on an arm tilts down toward a glowing cyan layer, then levels out as a bright ripple tr
+05:18:16 shot 1: 5 to 7/10, A hard drive case sits still, then a cyan glow spreads around its lid seam and a wisp of cyan air curls out of
+05:18:17 shot 9: 4 to 6/10, A dark drive head hovers over a platter with a glowing cyan band between them that thins to a bright hairline 
+05:18:27 shot 10: 4 to 6/10, A hard drive platter spins with cyan air rings sweeping clockwise under the arm's head, which gathers into a b
+05:19:05 shot 7: 6 to 7/10, A dark metal head with an arm lowers onto a glowing platter, a bright air wedge at its left edge flattens into
+05:19:24 shot 3: 6 to 6/10, A hard-drive arm pivots from the lower right and sweeps its read head inward across a spinning platter, with a
+05:19:44 shot 4: 7 to 7/10, A hard-drive platter spins up and cyan air streaks appear on its surface, growing into bright rings that race 
+05:19:52 shot 3: 6 to 6/10, A hard-drive arm pivots from the lower right and swings its read head inward across a spinning platter, with a
+05:20:21 shot 6: 4 to 7/10, A dark slab on a flexure sits over a glowing cyan platter while a bright cyan wedge of air builds under its le
+05:20:26 shot 7: 7 to 7/10, A dark read/write head on an arm lowers onto a glowing cyan film, the bright wedge at its left edge flattens i
+05:20:31 shot 3: 6 to 6/10, A hard drive's read arm swings its head from the outer edge of the spinning platter inward to the middle, with
+05:20:46 shot 9: 6 to 4/10, A dark drive head hovers over a platter with a glowing cyan gap between them that stays roughly the same thick
+05:20:56 shot 5: 7 to 7/10, A dark read/write head sits low over a glowing cyan platter band, and cyan streaks slide in from the left, cur
+05:21:00 shot 1: 7 to 6/10, A silver hard drive sits upright on a dark teal surface while a cyan glow along its lid seam brightens and a s
+05:21:04 shot 3: 6 to 7/10, A hard-drive arm pivots from the lower right and sweeps its read head inward across a spinning platter, with a
+05:21:14 shot 2: 7 to 7/10, A silver lid lifts off a hard drive tray to reveal a blurred spinning platter with cyan streaks, while the act
+05:21:26 shot 9: 4 to 6/10, A dark read/write head with an arm lowers toward a platter, and the glowing cyan band between them thins into 
+05:22:06 shot 1: 6 to 6/10, A silver hard drive sits still, then its lid seam glows cyan and a wisp of cyan air curls out of the top-right
+05:22:10 shot 9: 6 to 7/10, A hard-drive read head lowers toward a glowing platter, squeezing the bright air gap into a thin white-cyan th
+05:22:52 shot 8: 7 to 6/10, A dark read/write head on an arm tilts above a glowing cyan strip, then levels out as a small ripple passes un
+05:22:53 shot 2: 7 to 7/10, A silver lid lifts off an open hard drive tray, revealing a platter already spinning in blurred rings with cya
+05:23:06 shot 10: 6 to 6/10, A hard drive platter spins with cyan air rings sweeping under the arm's head, which glows and lifts slightly o
+05:23:13 a stranger watched it: 8/10. I would stay; the first frame is a recognisable hard drive and the film keeps showing the mechanism move, though the repeated captions and the jump to a side view in shot 5 briefly test patience
+05:23:13 filming every frame
+05:24:13 READY in 18 min, $0.46 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-0506-a-hard-drive-head-floats-on-a-cushion-of-air/out/a-hard-drive-head-floats-on-a-cushion-of-air.mp4

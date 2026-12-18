@@ -1,0 +1,92 @@
+{
+ "title": "Your bike wheel hangs from the top",
+ "shots": [
+  {
+   "say": "Sit on your bike and the bottom spokes of your wheel relax.",
+   "tone": "hook",
+   "show": "A rider drops onto the saddle; close on the bottom spokes as they visibly ease off, still straight and taut.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "They're pulled tight when built. Most rims want a hundred kilos of pull or more.",
+   "tone": "normal",
+   "show": "A wrench turns the nut where a spoke meets the rim; the spoke stretches taut, then the next spoke, then the next.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "say": "Your weight shoves the hub toward the road.",
+   "tone": "normal",
+   "show": "The rider settles onto the saddle; the hub presses down toward the road, pushing straight onto the bottom spokes.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "The wheel should squash flat. It doesn't.",
+   "tone": "normal",
+   "show": "Close on the wheel at the road: the hub dips a hair while the rim stays perfectly round.",
+   "facts": []
+  },
+  {
+   "say": "Your weight spreads over three or four bottom spokes.",
+   "tone": "normal",
+   "show": "Close on the hub pressing down toward three bottom spokes; each stays straight and taut as it eases a little.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "Each eases off a little, but stays taut.",
+   "tone": "normal",
+   "show": "A finger flicks one of the bottom spokes; it wobbles and hums low, then steadies, still straight and tight.",
+   "facts": [
+    "F3",
+    "F6"
+   ]
+  },
+  {
+   "say": "Up top, the spokes barely change. They stay tight.",
+   "tone": "normal",
+   "show": "Close on the top spokes; a finger flicks one and it rings high and steady while the hub presses down below.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "So the hub doesn't stand on the bottom. The bottom spokes relax and carry it.",
+   "tone": "reveal",
+   "show": "Cutaway of the wheel: the hub presses down; the bottom spokes ease slightly but stay taut, while the top spokes stay unchanged.",
+   "facts": [
+    "F3",
+    "F4",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "say": "The bottom spokes change the most, and all they do is let go.",
+   "tone": "reveal",
+   "show": "The bottom spokes quiver and give under the hub's press but stay straight and taut, while the top spokes hang straight and tight above.",
+   "facts": [
+    "F3",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "say": "Pluck a loaded bottom spoke. It's less tight, but still taut.",
+   "tone": "normal",
+   "show": "A seated rider plucks a bottom spoke; it gives a hair, stays straight and taut, then steadies.",
+   "facts": [
+    "F3",
+    "F6"
+   ]
+  }
+ ]
+}

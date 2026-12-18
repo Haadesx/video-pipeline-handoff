@@ -1,0 +1,87 @@
+{
+ "title": "That groove is the song",
+ "shots": [
+  {
+   "say": "Your record stores sound as a shape.",
+   "tone": "hook",
+   "show": "A hand lifts a black vinyl record and tilts it against the light. The surface looks flat and empty.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "A machine drags a needle across a spinning record.",
+   "tone": "normal",
+   "show": "A sharp needle carves into the disc, shaving off a thin curl of material with each pass.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "Sound is air shoving and yanking, over and over.",
+   "tone": "normal",
+   "show": "Air pushes a thin membrane forward, then pulls it back. The membrane shoves a tiny needle.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "That same shove pushes the needle left, right, left, right.",
+   "tone": "normal",
+   "show": "The needle dances left and right as air pressure swings, carving a wiggling line into the disc below it.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "So the groove is literally the shape of the song.",
+   "tone": "reveal",
+   "show": "Extreme close-up zooming into the groove. Its wiggles match the exact shape of the sound wave that made them.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "It's a tiny V, cut deep into the plastic.",
+   "tone": "normal",
+   "show": "The view slices sideways through the groove, revealing a narrow V-shaped trench in the black plastic.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "One wall carries the left sound. The other carries the right.",
+   "tone": "normal",
+   "show": "The two walls of the V bend independently, one flexing outward while the other stays still, then swapping.",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "say": "Drop a needle in. It rides both walls at once.",
+   "tone": "normal",
+   "show": "A diamond stylus drops into the spinning groove and vibrates violently, riding both walls simultaneously.",
+   "facts": [
+    "F9"
+   ]
+  },
+  {
+   "say": "The walls shake the needle. What comes out is tiny, so it gets pumped into speakers.",
+   "tone": "normal",
+   "show": "A diamond stylus trembles in the groove. A faint flicker crawls down a wire, then swells and shoves a speaker cone forward.",
+   "facts": [
+    "F9",
+    "F10",
+    "F12"
+   ]
+  },
+  {
+   "say": "Your whole album is one line. One groove, edge to center.",
+   "tone": "normal",
+   "show": "The camera pulls back. The groove is one unbroken line spiraling from the outer edge all the way to the center hole.",
+   "facts": [
+    "F6"
+   ]
+  }
+ ]
+}

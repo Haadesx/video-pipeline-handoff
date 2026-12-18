@@ -1,0 +1,83 @@
+02:06:52 === How touch displays work
+02:07:02 read 6 independent pages: mit.edu, things-embedded.com, hp.com, ieee.org, thehindu.com, whitescreen.work
+02:07:06 15 facts proposed, 15 quoted correctly by two publishers, 11 confirmed
+02:07:44 picked script 2: It opens inside the glass with a mystery, keeps one new visual per beat, and has the most repeatable lines ('One paints, one hunts', 'your skin sips charge', 'T
+02:07:53 line 5 unsupported: Press there, and your skin sips charge from that crossing. (F6 only says the stored charge at nearby crossing points "changes" and that the controller reads the magnitude)
+02:07:53 line 7 clumsy: A chip rescans the grid many times a second, then works out where you  ("Grid" arrives with nothing to attach to, and "where you are" makes the listener look for themselves in the ro)
+02:07:53 line 4 clumsy: Zoom into one crossing. A tiny charge sits there, waiting for skin. ("Crossing" is cold jargon; the listener has never been told there are wires, so they hear a word, not a pictur)
+02:07:53 line 2 clumsy: Under that glass sit two sheets. One paints, one hunts. ("Under that glass sit two sheets" is an inversion nobody says across a table; it makes the listener wait for t)
+02:07:53 line 9 clumsy: Ever sworn at your phone in ski gloves? The glove holds your charge aw ("Holds your charge away from" is a phrase nobody uses; it slows the punchline of the last line.)
+02:07:59 every line checked against the facts after 1 repairs
+02:09:17 spoken: 61.2 s
+02:09:23 line 1 unsupported: Two clear wire sheets sit under that glass. (F5 and F3 describe a grid of tiny transparent electrodes under the glass and a transparent conductive layer on)
+02:09:23 line 5 clumsy: Here's the strange part. The glass watches charge vanish, not pressure (Opens with the aside marker "Here's the strange part," and "charge vanish" is a phrase nobody would say across)
+02:09:23 line 3 clumsy: Zoom into one crossing. A tiny charge sits there, waiting for skin. ("One crossing" assumes a grid the listener has not been given yet, and the camera move plus the new charge ide)
+02:09:27 every line checked against the facts after 1 repairs
+02:10:40 spoken: 58.5 s
+02:10:48 line 5 clumsy: Notice what it feels. Charge, not how hard you press. ("Notice what it feels" is vague and nobody says that across a table; the listener has to work out what "it" is)
+02:11:08 line 5 unsupported: That chip reads where you touched, not how hard you push. (F8 says the chip works out the position of each touch, but nothing above says it ignores pressure; F1 says mor)
+02:11:12 every line checked against the facts after 2 repairs
+02:12:17 spoken: 52.2 s
+02:12:59 the plan has 3 holes; the end of shot 9: The thick matte glove insulates the finger, yet two crossings are held bright cyan, the pixel layer is split and zoomed around two ; shot 9: The shot ends on the moment in which the thick glove is still on the glass while two crossings are held bright, the image is split around them; shot 5 shows something false: The picture shows only the touched crossing changing while neighbouring crossings stay dim and unchanged, but F6 says th
+02:14:00 the plan has 0 holes
+02:14:00 world midnight; props touch-glass, fingertip, hand-point, smartphone; handles cover, press, touch, scan, mark, split, glove, read
+02:14:00 prop touch-glass: from the shelf
+02:14:00 prop fingertip: from the shelf
+02:14:00 prop hand-point: from the shelf
+02:14:00 prop smartphone: from the shelf
+02:15:34 handles of touch-glass: 6 of 7 moments are as planned; moment G: The controller chip is dark and unlit, but the specification requires it to glow cyan at its pins. M
+02:16:38 handles of fingertip: 3 of 3 moments are as planned
+02:16:43 the place: The object (a stylized electronic device) stands firmly on the dark surface with a clear, lit contact edge. The background is a calm, dark b
+02:16:50 shot 1: 6/10, A finger moves in from the right, touches a glass screen, and causes a bright cyan glow to appear at the touch
+02:16:56 shot 2: 7/10, A cross-section diagram of a touchscreen display where the top glass layer lifts off to reveal the internal wi
+02:17:03 shot 3: 8/10, A cross-section of a touchscreen display showing colored light beams projecting vertically upward through the 
+02:17:08 shot 4: 5/10, A camera zooms into a screen layer showing wires and a glowing dot, but the image suddenly switches to a flat 
+02:17:14 shot 5: 7/10, A finger touches a screen, causing a glowing blue effect at the contact point that travels down wires to light
+02:17:21 shot 6: 7/10, A cross-section of a touchscreen shows a finger touching the surface, causing a glowing cyan signal to travel 
+02:17:27 shot 7: 7/10, A diagram of a touchscreen shows a finger touching the screen, sending a signal through a grid to a controller
+02:17:33 shot 8: 4/10, A finger touches a screen diagram, two cyan spots glow on the surface, and a chip at the corner lights up, but
+02:17:40 shot 9: 7/10, A glove hovers over a screen, then a bare finger touches it, causing a bright glow and the controller to light
+02:17:56 shot 5: 7 to 7/10, A finger presses a touchscreen, causing a grid of dots to light up and send a signal to a chip at the bottom, 
+02:17:56 shot 6: 7 to 6/10, A finger touches a screen, and a cyan light travels through the internal grid layers to a chip at the bottom.
+02:17:59 shot 7: 7 to 7/10, A finger touches a screen, sending glowing signals along a grid to a chip in the corner, which then highlights
+02:18:00 shot 9: 7 to 6/10, A gloved finger touches a screen with no effect, then a bare finger touches the screen, causing a grid to ligh
+02:18:01 shot 4: 5 to 6/10, A diagram of a touchscreen sensor zooms in on a wire crossing while a finger hovers above the screen.
+02:18:01 shot 1: 6 to 5/10, A finger touches a screen, a blue glow appears on the surface, and then blue lines light up in the layers belo
+02:18:02 shot 2: 7 to 6/10, A cross-section of a touchscreen display where the top glass layer slides off, revealing a grid of wires and c
+02:18:02 shot 8: 4 to 6/10, A finger touches a screen, causing the internal pixel layer to separate into distinct blocks, demonstrating th
+02:18:18 shot 1: 5 to 7/10, A finger touches a glass screen, causing a grid of lights underneath to glow cyan and spread energy along line
+02:18:19 shot 4: 6 to 6/10, A zoomed-in view of a wire grid with a glowing cyan dot, while a finger hovers above the screen without touchi
+02:18:22 shot 7: 7 to 6/10, A cross-section of a touchscreen shows glowing dots moving along internal wires towards a chip, which then lig
+02:18:22 shot 2: 6 to 6/10, A finger rests on a screen while the top glass layer slides upward, exposing a grid of wires underneath.
+02:18:23 shot 6: 6 to 6/10, A finger touches a screen, causing a cyan light to travel through the internal grid to a chip, and the finger 
+02:18:23 shot 8: 6 to 6/10, A finger touches a screen, causing two glowing points to appear on the internal sensor grid, which then sends 
+02:18:23 shot 5: 7 to 5/10, A finger presses a screen, and then a separate view shows a glowing circuit connecting to a chip.
+02:18:40 shot 2: 6 to 7/10, A cross-section of a touchscreen display where the top glass layer slides upward to reveal a grid of thin cros
+02:18:42 shot 5: 5 to 5/10, A finger presses a screen, causing a glow, and then the finger vanishes while a blue box lights up in the midd
+02:18:44 shot 6: 6 to 6/10, A finger touches a screen diagram, causing a grid to light up and send a signal to a chip.
+02:18:45 shot 9: 6 to 5/10, A grey blob presses a screen, then a skin-colored blob presses the same screen, causing a network of blue ligh
+02:18:45 shot 4: 6 to 5/10, A diagram of a screen's internal layers zooms in while a finger hovers above the surface without touching it.
+02:18:46 shot 1: 7 to 6/10, A finger touches a glass screen, causing a glowing cyan grid pattern to light up beneath the surface.
+02:18:47 shot 8: 6 to 6/10, A finger touches a screen diagram, causing cyan lights to travel along wires and a colored bar graph below to 
+02:18:47 shot 7: 6 to 8/10, A cross-section of a touchscreen shows cyan signal pulses traveling from a touch point along the electrode gri
+02:19:02 shot 4: 5 to 5/10, A diagram of a touchscreen cross-section zooms in slightly while a finger hovers above it, showing a glowing d
+02:19:05 shot 6: 6 to 6/10, A finger touches a screen, causing a grid to light up and send a signal to a chip.
+02:19:05 shot 9: 5 to 6/10, A grey object approaches a screen, then a finger touches the screen causing cyan lights to appear in a grid pa
+02:19:06 shot 2: 7 to 6/10, A cross-section of a touchscreen display where the top glass layer and a finger lift away, revealing a grid of
+02:19:08 shot 5: 5 to 5/10, A finger presses a screen, causing a grid of dots to light up, and a signal travels to a blue box at the botto
+02:19:09 shot 1: 6 to 5/10, A cartoon finger sits on a glass screen; a blue glow appears and connects to a grid of wires underneath, light
+02:19:09 shot 8: 6 to 6/10, A cross-section of a touchscreen shows a finger pressing down, causing two cyan glowing points to appear and s
+02:19:24 shot 1: 5 to 6/10, A finger touches a glass screen, causing a blue light to appear and spread through the internal grid.
+02:19:26 shot 4: 5 to 6/10, A diagram of a touchscreen's internal layers zooms in while a finger hovers above the surface, highlighting a 
+02:19:27 shot 8: 6 to 6/10, A finger touches a diagram of a touchscreen, causing cyan lights to appear on the internal grid and travel alo
+02:19:28 shot 9: 6 to 4/10, A grey blob presses a screen, then a skin-colored blob presses the same screen, which glows cyan.
+02:19:28 shot 5: 5 to 6/10, A finger presses a touchscreen, causing a glowing blue signal to travel along wires to a chip at the bottom, w
+02:19:29 shot 2: 6 to 7/10, A cross-section of a touchscreen where the top glass layer lifts off to reveal a wire grid and colored pixel l
+02:19:29 shot 6: 6 to 6/10, A finger touches a screen, causing a grid of lights to illuminate and send a signal to a chip.
+02:19:32 a stranger watched it: 8/10. I would stay
+02:19:42 redo shot 4: The internal structure of the screen suddenly changes from a flat grid to tall loops, breaking visual continuity.
+02:19:47 shot 4: 6 to 6/10, A camera zooms into a grid of wires with glowing nodes, and a finger hovers above the surface.
+02:19:50 a stranger watched it: 8/10. I would stay
+02:19:58 filming every frame
+02:21:28 READY in 15 min, $0.00 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/out/how-touch-displays-work.mp4
+02:21:28 ready: 1 of 1; weak: 0

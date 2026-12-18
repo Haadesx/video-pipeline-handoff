@@ -1,0 +1,43 @@
+{
+ "svg": "<g class=\"world\">\n  <g id=\"plume\" opacity=\"0\" filter=\"url(#soft)\">\n    <path id=\"plume-body\" fill=\"#FF5A1E\" opacity=\".55\"/>\n    <path id=\"plume-core\" fill=\"#FFE08A\" opacity=\".5\"/>\n  </g>\n</g>",
+ "js": "const warm = S.at('runs'), coils = S.at('coils'), rel = S.at('releases');\nS.cam({ z: 1.04 }, 0, 1.2, 'sine.inOut');                             // alive from the first frame\nS.cam({ x: 690, y: 520, z: 1.12 }, coils, 1.3, 'sine.inOut');         // drift to the coil and the air above it\nS.pose({ glow: 0.6 }, rel, 0.9);                                      // coils turn red-orange as the plume starts\nS.to('#plume', { opacity: 0.25, duration: 0.8 }, coils);              // only a faint wisp before the glow\nS.to('#plume', { opacity: 1, duration: 0.9 }, rel);\nconst rise = S.val(0);\nS.tl.to(rise, { v: 1, duration: 1.35, ease: 'sine.out' }, rel);\nS.frame(t => {\n  const k = rise.v, w = 16 + 34 * k;\n  let d = '', c = '';\n  for (let i = 0; i <= 12; i++) {\n    const u = i / 12, y = 310 - u * (150 + 110 * k);\n    const sway = Math.sin(u * 5.2 - t * 2.6) * (8 + 22 * u) + Math.sin(u * 2.1 - t * 1.3) * 10;\n    const x = 772 + sway + u * 50 * k;\n    const ww = w * (0.35 + 0.9 * Math.sin(Math.PI * Math.min(1, u * 1.15)));\n    d += `${i ? 'L' : 'M'}${x - ww} ${y} `;\n    c += `${i ? 'L' : 'M'}${x - ww * 0.4} ${y} `;\n  }\n  for (let i = 12; i >= 0; i--) {\n    const u = i / 12, y = 310 - u * (150 + 110 * k);\n    const sway = Math.sin(u * 5.2 - t * 2.6) * (8 + 22 * u) + Math.sin(u * 2.1 - t * 1.3) * 10;\n    const x = 772 + sway + u * 50 * k;\n    const ww = w * (0.35 + 0.9 * Math.sin(Math.PI * Math.min(1, u * 1.15)));\n    d += `L${x + ww} ${y} `;\n    c += `L${x + ww * 0.4} ${y} `;\n  }\n  S.$('#plume-body').setAttribute('d', d + 'Z');\n  S.$('#plume-core').setAttribute('d', c + 'Z');\n});\nS.sfx('hum', 0.3, 0.6).sfx('whoosh', rel, 0.5);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/take7/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [],
+ "lost": 0,
+ "broken": false,
+ "n": 7,
+ "score": 7.0,
+ "seen": "A fridge with orange coils on its back glows warmer and gives off a rising orange plume of heat.",
+ "keep": "The coil-to-plume connection is clear and the plume visibly grows from faint to medium over the shot.",
+ "fixes": [
+  {
+   "kind": "LATE",
+   "when": "1.5s",
+   "what": "The plume is still barely visible at 1.5s, so the heat release reads as starting late.",
+   "do": "Start the plume earlier and make it clearly visible by 1.5s, then grow it to medium by 4.4s."
+  },
+  {
+   "kind": "WEAK",
+   "when": "3.0s",
+   "what": "The plume is a soft, low-contrast orange haze that blends into the pale wall and is easy to miss.",
+   "do": "Give the plume a stronger red-orange core and a clearer edge so it reads against the background."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "0.0s",
+   "what": "The coil is already bright orange at the start, so the change from warm amber to glowing red-orange is hard to read.",
+   "do": "Make the 0.0s coil a duller amber and increase the glow more noticeably by 3.0s."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot05/review10.jpg",
+ "look": "Yes. The coil is already warm amber at 0.0s, and by 3.0s and 4.4s it is brighter red-orange with a visible red-orange plume rising upward into the air. The gas is inside the coil and the plume rises directly from the coil's top; the coil and plume touch, with no gap."
+}

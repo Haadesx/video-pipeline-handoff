@@ -1,0 +1,85 @@
+{
+ "title": "That record isn't storing your music",
+ "shots": [
+  {
+   "say": "That record doesn't store your music.",
+   "tone": "hook",
+   "show": "A vinyl record sits on a turntable. Camera slams forward into the surface until the groove fills the entire screen, its jagged zigzag walls towering like canyon cliffs.",
+   "facts": []
+  },
+  {
+   "say": "Sound is air shoving and pulling, wave after wave.",
+   "tone": "normal",
+   "show": "A speaker cone punches outward. Air molecules shove each other in a chain, rippling forward. The wave slams into a candle flame and bends it sideways.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "A cutter carves that shove straight into a spinning disc.",
+   "tone": "normal",
+   "show": "Close-up: a diamond-tipped cutter digs into a spinning black disc, carving a winding groove. The tip wobbles left and right in rhythm with the wobble of a nearby speaker cone.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "say": "One groove. No breaks. All the way to the center.",
+   "tone": "normal",
+   "show": "Camera pulls back. A single groove spirals inward from the edge of the disc to the label. The line never lifts, never splits. It just keeps wiggling.",
+   "facts": []
+  },
+  {
+   "say": "A metal plate is laid onto that disc. It pulls away wearing the groove.",
+   "tone": "normal",
+   "show": "A metal plate is pressed flat against the spinning disc. It lifts away, and the groove now stands as raised ridges on the metal's face, catching the light.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "It stamps the same wiggle into a puck of vinyl.",
+   "tone": "normal",
+   "show": "The stamper slams down onto a soft puck of vinyl. It presses, lifts. The groove underneath is identical to the one in the original.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "A needle drops in and gets shoved left, right, up, down.",
+   "tone": "normal",
+   "show": "A stylus drops into the groove. The groove walls slam it left, snap it right, jerk it up. It shakes violently as it slides forward.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "That shake is the music, trapped in the groove.",
+   "tone": "reveal",
+   "show": "The needle shakes in the groove. Cut to the candle flame from the opening, bending in the same rhythm. Same wobble, same speed.",
+   "facts": [
+    "F5",
+    "F1"
+   ]
+  },
+  {
+   "say": "That shaking gets pushed through an amp and out a speaker cone.",
+   "tone": "normal",
+   "show": "The needle's tiny shake grows larger through an amplifier. A speaker cone pumps outward in the same pattern. A candle flame bends sideways again.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "Run your fingernail through that groove and feel a voice that was once air.",
+   "tone": "reveal",
+   "show": "A fingernail catches the edge of a record, dragging through the groove. The nail bumps and buzzes against the tiny ridges. The hand lifts the record up to the light, showing the zigzag running all the way around.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  }
+ ]
+}

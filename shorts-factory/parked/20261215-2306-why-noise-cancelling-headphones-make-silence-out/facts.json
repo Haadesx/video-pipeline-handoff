@@ -1,0 +1,212 @@
+[
+ {
+  "fact": "Noise-cancelling headphones reduce unwanted sound by making a second sound wave that is the opposite of the noise.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Noise-cancelling headphones cancel out unwanted sound by creating an opposing sound wave that mimics the noise you want to get rid of, but just 180° out of phase."
+   },
+   {
+    "source": "S3",
+    "quote": "Active noise reduction (ANR), also called active noise control (ANC), is an electroacoustic technique that attenuates unwanted sound by generating a secondary acoustic wave of equal amplitude and opposite phase to the primary noise"
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The cancellation happens because the peak of one wave lines up with the trough of the other.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "This means that when one sound wave is at its highest peak, the other is at its lowest, effectively cancelling each other out."
+   },
+   {
+    "source": "S5",
+    "quote": "The mirror-image anti-noise sound wave has a trough where the noise wave has a peak, and vice versa."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "This meeting of opposite waves is called destructive interference.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "This is known as ‘destructive interference’."
+   },
+   {
+    "source": "S5",
+    "quote": "The technology revolves around what physicists call destructive interference: a sound wave created by a noise can be canceled by a sound wave that is the exact mirror opposite."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "A microphone on the headphone picks up the outside noise.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "First, there is a microphone on the earcup to listen out for annoying external sound."
+   },
+   {
+    "source": "S6",
+    "quote": "The microphone is located outside the ear cup or earbud, and sometimes inside the earbud as well."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The microphone passes information about the incoming noise to the headphone's electronics.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "When any such noise is registered, the microphone reports back to the noise-cancelling circuitry with the frequency and amplitude of the incoming sound wave."
+   },
+   {
+    "source": "S6",
+    "quote": "The mics pick up the ambient noise surrounding you often calculating the difference and passing the information to the processor."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "A processor in the headphones analyses the noise and works out the opposite signal.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The processor or chip located inside the earbud or headphones analyzes the noise and generates an anti-noise signal opposite to the noise."
+   },
+   {
+    "source": "S3",
+    "quote": "A signal processing unit computes the anti-noise waveform by inverting and filtering this reference signal to account for the acoustic path from the secondary loudspeaker to the error microphone."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The headphones' speaker then plays that opposite signal into the ear.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "With this information, the ‘out-of-phase’ sound is created and then fed into the headphone speakers, along with the music you’re playing."
+   },
+   {
+    "source": "S6",
+    "quote": "The speakers inside the ear cup or the earbud then simultaneously play an anti-noise signal to your ear, which eventually cancels out the external noise, making you hear very less of it."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "When the two waves meet, they cancel each other out.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "When the two waves meet, they cancel each other out, leaving no sound or a very low sound."
+   },
+   {
+    "source": "S3",
+    "quote": "The physical principle underlying the technology is the superposition of waves: when two sounds of equal magnitude arrive at the same point with a phase difference of 180 degrees, they cancel."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The result is that the listener hears much less of the outside noise.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The result is a quieter and more enjoyable listening experience."
+   },
+   {
+    "source": "S1",
+    "quote": "This masks the external noise without being audible itself or affecting the music you’re listening to."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "The process runs continuously and adjusts as the surrounding noise changes.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The process happens in real-time and continuously adapts to the changing noise environment."
+   },
+   {
+    "source": "S3",
+    "quote": "Adaptive algorithms continuously update the filter coefficients to minimize the residual error measured at the error microphone."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "The method works best on low, steady sounds such as an engine hum.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "It works best for low-frequency and steady noises, such as an engine’s hum, a plane’s roar, or a train’s rumble."
+   },
+   {
+    "source": "S1",
+    "quote": "It works best with lower frequencies, like transport noise"
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "The method is less effective on high or sudden sounds such as a dog's bark.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "It is less effective for high-frequency and intermittent noises, such as the chatter of people, the honk of a horn, or the bark of a dog."
+   },
+   {
+    "source": "S5",
+    "quote": "But such a device has virtually no effect on sudden high-frequency sounds, like a dog's bark or baby's cry."
+   }
+  ],
+  "id": "F12"
+ },
+ {
+  "fact": "The headphones do not produce true silence.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "However, active noise cancellation should not be confused with silence, but some do the job so well that it hardly makes a difference."
+   },
+   {
+    "source": "S1",
+    "quote": "while it can’t erase unwanted sound entirely, around 70 per cent of ambient noise can be blocked using this method."
+   }
+  ],
+  "id": "F13"
+ },
+ {
+  "fact": "The headphones also block some sound physically through their fit and materials.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "Noise-canceling headphones also use passive noise isolation, the physical barrier that blocks some noise from entering the ear."
+   },
+   {
+    "source": "S2",
+    "quote": "Passive noise control is sound reduction by noise-isolating materials such as insulation, sound-absorbing tiles, or a muffler rather than a power source."
+   }
+  ],
+  "id": "F14"
+ },
+ {
+  "fact": "The active cancellation needs battery power to work.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Just remember to keep the headphones’ battery charged – active noise cancellation requires power to work."
+   },
+   {
+    "source": "S2",
+    "quote": "Active noise control is sound reduction using a power source."
+   }
+  ],
+  "id": "F15"
+ }
+]

@@ -1,0 +1,85 @@
+{
+ "film": "why-a-magnet-can-erase-your-credit-card.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 36.7,
+  "sound_minus_picture": 0.0,
+  "lufs": -14.32,
+  "peak": -0.97,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "objects": [
+   "credit card with magnetic stripe",
+   "card reader / swipe scanner",
+   "bar magnet",
+   "tiny magnets in the stripe"
+  ],
+  "score": 7.0,
+  "would_leave": "I would stay through the magnet flip, but I would swipe away at shot 7 when the stripe suddenly becomes a grid of white triangles and the magnet is shown twice in one frame; the film stops looking like one world there.",
+  "ending": "The last shot leaves me with the card's stripe as a row of tiny magnets with their poles reversed, so the card is intact but the pattern is scrambled.",
+  "redo": [
+   {
+    "shot": 7,
+    "why": "The stripe changes from brown specks to a white-triangle grid, and the magnet appears twice in the same frame, breaking the object continuity.",
+    "do": "Keep the same brown stripe and speck magnets from shots 3-6, show one magnet at a time, and make the rusty stripe visibly resist flipping while the other flips."
+   },
+   {
+    "shot": 8,
+    "why": "The final frame is an extreme close-up of a few magnets that does not clearly show the reversed pattern or the card as a whole, so the payoff is weaker than the setup.",
+    "do": "End on the card and stripe together, with the tiny magnets visibly pointing the opposite way from shot 4, so the change is readable at a glance."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 7.0,
+   "seen": "A card's back is shown with a dark stripe, then the view zooms in and the stripe opens into a cutaway packed with tiny grey and rusty specks."
+  },
+  {
+   "shot": 2,
+   "score": 5.0,
+   "seen": "A dark card-reader box with a small lamp sits above a brown card that slides left past a glowing read head, and the lamp turns green as the card passes."
+  },
+  {
+   "shot": 3,
+   "score": 6.0,
+   "seen": "A row of small grey specks on a dark strip grows into red-and-blue bar magnets with glowing field lines arcing above them."
+  },
+  {
+   "shot": 4,
+   "score": 5.0,
+   "seen": "A dark scanner slides up a grey panel past two rows of small capsules, and the lower row of capsules tilts and flips in groups as it passes."
+  },
+  {
+   "shot": 5,
+   "score": 7.0,
+   "seen": "A red-and-blue bar magnet drops down toward a row of small specks in a tray, mint field ribbons arc from it, and the specks tilt and flip."
+  },
+  {
+   "shot": 6,
+   "score": 6.0,
+   "seen": "A magnet lifts away from a row of specks that scatter into a jumble, then a dark read head slides across the row with its lamp staying off."
+  },
+  {
+   "shot": 7,
+   "score": 7.0,
+   "seen": "A bar magnet slides down a panel past a dark top row of arrows that stay neat and a rusty bottom row whose arrows tumble into a jumble, then drops off the bottom."
+  },
+  {
+   "shot": 8,
+   "score": 6.0,
+   "seen": "A card lies flat on a table, the view pushes into its stripe, and a cutaway shows a row of small magnets with blue and red ends that then stand upright with dashed field lines rising from them."
+  }
+ ],
+ "minutes": 10.0,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 208,
+ "usd_at_list_price": 0.446
+}

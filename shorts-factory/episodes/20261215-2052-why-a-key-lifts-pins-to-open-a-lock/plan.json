@@ -1,0 +1,135 @@
+{
+ "world": "reef",
+ "look_of_the_invisible": "The shear line: one thin aqua-white luminous thread lying exactly on the seam between the rotating plug and the fixed body. It behaves like a taut thread: any pin crossing it pinches it to a dim point; any gap sitting on it lets it run bright and continuous. Same colour and thickness in every shot; no other glow.",
+ "props": [
+  {
+   "name": "lock-cutaway",
+   "what": "Horizontal pin-tumbler lock cutaway, front face removed, filling the width: dark teal fixed outer body; brass plug inside running left to right; keyway slot along the plug; five pin stacks in a row above the keyway, each with a lower key pin in the plug, an upper driver pin in the body, and a coil spring above in the body; the shear seam runs horizontally between plug and body; at the right a tailpiece/cam links to a sliding latch/bolt. Key enters from the left.",
+   "parts": "The plug rotates; the key slides in/out and turns with the plug; five lower key pins and five driver pins move up/down; five springs compress; the tailpiece swings; the latch retracts."
+  },
+  {
+   "name": "pin-stack",
+   "what": "Large cutaway of one pin-tumbler stack, vertical: fixed body wall above with a coil spring at the top; a cylindrical driver pin below the spring; a lower key pin below the driver; plug wall around the key pin; keyway and key blade cut at the bottom; the horizontal shear seam between plug wall and body wall crosses the chamber. The standard driver pin is a straight cylinder. A spool-shaped driver-pin variant has a narrow waist at its middle for shot 8.",
+   "parts": "The key pin and driver pin move up/down; the spring compresses; the key blade cut lifts the key pin; the driver pin can be swapped for the spool-shaped variant."
+  },
+  {
+   "name": "key",
+   "what": "Correct key: brass bow at the left, steel blade entering from the left, five cuts along the top edge. For shot 5, a wrong-key variant has the same bow and blade but one cut filed one step lower.",
+   "parts": "The whole key slides left/right and rotates with the plug when twisted."
+  },
+  {
+   "name": "pick",
+   "what": "Thin dark steel L-shaped pick: long slender shaft entering from the left, small hooked tip, no bow. The tip hooks under a key pin.",
+   "parts": "The tip lifts; the shaft slides left/right."
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole lock cutaway, horizontal, fills the width; key enters from the left; all five springs and pin stacks visible above the keyway; tailpiece and latch at the right.",
+   "start": "Empty keyway; pin stacks low; driver pins cross the shear seam; the aqua shear-line glow is pinched dim at each stack.",
+   "action": "The correct key slides in from the left; its cuts meet the five key pins one after another and lift each key pin, driver pin and spring to a different height.",
+   "end": "Key halfway seated; five stacks stand at uneven heights; springs compressed unevenly; the shear-line glow is still pinched where pins cross.",
+   "props": [
+    "lock-cutaway",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on one pin-stack chamber, spring at top, key blade at bottom; the key blade exits to the left; the seam glow crosses mid-chamber.",
+   "start": "Key blade still under the raised key pin; driver pin up; spring compressed; seam glow blocked by the pin stack.",
+   "action": "The key blade slides left out of the chamber; the spring shoves the driver pin and key pin down together until the driver pin straddles the shear seam.",
+   "end": "Key blade gone from the chamber; driver pin bridges plug and body across the seam; glow pinched dark at the pin.",
+   "props": [
+    "pin-stack",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Medium close on the row of five pin stacks inside the lock cutaway; key entering from the left; shear seam runs horizontally; springs cropped at the top.",
+   "start": "Key tip at the left edge of the keyway; all stacks low; driver pins crossing the seam; glow broken at each stack.",
+   "action": "The key slides right; each cut pushes its key pin up; driver pins compress springs; the five stacks stop at uneven heights; the key stops just short of full seat.",
+   "end": "Key almost seated; five gaps between key pins and driver pins are visible at different heights, not yet on the glowing seam.",
+   "props": [
+    "lock-cutaway",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close on one pin stack: key blade cut at the bottom, key pin, driver pin and lower spring edge; the shear seam crosses behind; the gap area fills the centre.",
+   "start": "Key pin rests on the key cut; driver pin touches key pin; seam glow pinched at the contact; no gap visible.",
+   "action": "The key blade lifts its cut a fraction; the key pin rises and pushes the driver pin and spring; a narrow dark gap opens between the key pin and the driver pin.",
+   "end": "A narrow gap is visible between the two pins, still just below the glowing shear seam.",
+   "props": [
+    "pin-stack",
+    "key"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Tight horizontal band on the shear seam across all five stacks; springs cropped out; glowing line runs left-right; gaps are small dark breaks between pin pairs.",
+   "start": "Five gaps sit just below the glowing seam; each pin pair still pinches the glow dim.",
+   "action": "The key advances the last bit; the five gaps slide up in quick succession, one after another, and stop exactly on the glowing seam.",
+   "end": "All five gaps sit on the seam; aqua glow runs bright and continuous through every gap; no pin crosses the line.",
+   "props": [
+    "lock-cutaway",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on one pin-stack chamber with the wrong-key blade below; driver pin crosses the seam; glow pinched at the pin.",
+   "start": "Wrong key inserted; key pin sits one step too low; driver pin still bridges plug and body across the glowing seam.",
+   "action": "The wrong key twists hard; the key and plug wall strain a hair, but the driver pin stays across the seam and the plug does not turn.",
+   "end": "Key twisted against a stop; plug unmoved; driver pin still bridges the seam; glow remains broken at that stack.",
+   "props": [
+    "pin-stack",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Whole lock cutaway again, horizontal, fills the width; key in the plug; five stacks and seam visible; tailpiece and latch at the right.",
+   "start": "Correct key seated; all five gaps sit on the glowing seam; latch extended.",
+   "action": "The plug rotates a quarter turn with the key; the upper driver pins stay behind in the fixed body; the tailpiece swings and pulls the latch back.",
+   "end": "Plug turned; driver pins left above the seam in the body; latch retracted; key turned with the plug.",
+   "props": [
+    "lock-cutaway",
+    "key"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on one pin-stack chamber; thin pick enters from the left under the key pin; plug wall shifted a hair under light twist; seam glow across the chamber.",
+   "start": "Pick tip in the keyway under the low key pin; driver pin crosses the seam; glow pinched.",
+   "action": "The pick tip lifts the key pin; the gap between key pin and driver pin rises and slides onto the glowing seam; the glow snaps bright through the gap.",
+   "end": "Gap sits on the seam, glowing bright; pick holds it; plug eases a hair but does not turn.",
+   "props": [
+    "pin-stack",
+    "pick"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close on the same lock from shot 0, cropped to one pin stack: spool-shaped driver pin with its narrow waist at the seam, plug wall below, fixed body above; glow line at the seam.",
+   "start": "Spool driver pin sits with its narrow waist near the shear seam; plug begins to twist partway; glow line still dim at the waist.",
+   "action": "The plug twists partway; the edge of the plug wall catches in the spool pin's narrow waist; the plug stops dead.",
+   "end": "Plug stuck partway turned; spool pin catches the seam edge and still bridges plug and body; glow pinched off at the waist.",
+   "props": [
+    "pin-stack"
+   ],
+   "label": "",
+   "enter": "zoom"
+  }
+ ]
+}

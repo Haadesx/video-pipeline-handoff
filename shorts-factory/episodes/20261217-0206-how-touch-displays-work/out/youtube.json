@@ -1,0 +1,28 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "Your Finger Is Leaking Electricity Into Your Phone",
+ "other_titles": [
+  "How a Phone Screen Senses Your Finger Through Glass",
+  "Why Thick Gloves Can't Work a Touchscreen",
+  "Why Thick Gloves Stop Your Phone From Responding",
+  "How a Screen Felt Under Your Bare Finger",
+  "What Your Finger Does to the Grid Under Glass"
+ ],
+ "description": "A grid of tiny transparent electrodes sits under the glass, waiting for your skin to change its charge. One layer of thick fabric keeps that change from ever reaching it.\n\nSources:\n- How do touch-sensitive screens work? | MIT School of Engineering (mit.edu): https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work\n- How Do Touch Screens Work? Types, Controllers and Uses | Things Embedded (things-embedded.com): https://things-embedded.com/us/faq/how-do-touch-screens-work\n- How Do Touchscreens Work? A Comprehensive Guide to Interactive Display Technology | HP® Official Site (hp.com): https://www.hp.com/us-en/tech-takes/monitors/explainer/how-do-touch-screens-work.html\n- Touch sensitive screens | IEEE Technology Navigator (ieee.org): https://technav.ieee.org/topic/touch-sensitive-screens/\n- How Touchscreens Work | Screen Guide Hub (whitescreen.work): https://whitescreen.work/touch-interactive/how-touchscreens-work/\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "capacitive touchscreen",
+  "how touchscreens work",
+  "why gloves block touchscreen",
+  "touchscreen explained",
+  "how does a touchscreen detect touch",
+  "transparent electrodes",
+  "human body conducts electricity",
+  "touch controller chip",
+  "touchscreen layers",
+  "gloves not working on phone",
+  "how capacitive screens work"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

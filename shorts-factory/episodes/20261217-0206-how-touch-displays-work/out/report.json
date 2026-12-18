@@ -1,0 +1,130 @@
+{
+ "film": "how-touch-displays-work.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 52.17,
+  "sound_minus_picture": 0.033,
+  "lufs": -14.39,
+  "peak": -1.54,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 4,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 8,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The bottom layer of the screen changes from a grid of colorful vertical bars to a grid of large, solid blue circles in shot 7."
+  ],
+  "score": 8.0,
+  "would_leave": "I would stay",
+  "ending": "A clear explanation of why thick gloves break the touch screen, showing the insulating effect.",
+  "redo": [
+   {
+    "shot": 7,
+    "why": "The bottom layer of the screen diagram suddenly changes from colorful vertical bars to large blue circles, breaking visual continuity.",
+    "do": "Keep the colorful vertical bars in the bottom layer consistent with the previous shots, or animate them to show the scanning process without changing their fundamental shape."
+   }
+  ],
+  "false": []
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 6.0,
+   "seen": "A finger touches a glass screen, causing a blue light to appear and spread through the internal grid."
+  },
+  {
+   "shot": 2,
+   "score": 7.0,
+   "seen": "A cross-section of a touchscreen where the top glass layer lifts off to reveal a wire grid and colored pixel layer underneath, with glowing cyan lines connecting the components."
+  },
+  {
+   "shot": 3,
+   "score": 8.0,
+   "seen": "A cross-section of a touchscreen display showing colored light beams projecting vertically upward through the internal electrode layers and the clear top glass."
+  },
+  {
+   "shot": 4,
+   "score": 6.0,
+   "seen": "A camera zooms into a grid of wires with glowing nodes, and a finger hovers above the surface."
+  },
+  {
+   "shot": 5,
+   "score": 6.0,
+   "seen": "A finger presses a touchscreen, causing a glowing blue signal to travel along wires to a chip at the bottom, which lights up."
+  },
+  {
+   "shot": 6,
+   "score": 6.0,
+   "seen": "A finger touches a screen, causing a grid of lights to illuminate and send a signal to a chip."
+  },
+  {
+   "shot": 7,
+   "score": 8.0,
+   "seen": "A cross-section of a touchscreen shows cyan signal pulses traveling from a touch point along the electrode grid to a controller chip, which lights up two pins to register the touch."
+  },
+  {
+   "shot": 8,
+   "score": 6.0,
+   "seen": "A finger touches a diagram of a touchscreen, causing cyan lights to appear on the internal grid and travel along wires to a chip."
+  },
+  {
+   "shot": 9,
+   "score": 4.0,
+   "seen": "A grey blob presses a screen, then a skin-colored blob presses the same screen, which glows cyan."
+  }
+ ],
+ "minutes": 14.4,
+ "model": "qwen4-35b-uncensored-basalt",
+ "model_calls": 241,
+ "usd_at_list_price": 0.0
+}

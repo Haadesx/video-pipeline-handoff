@@ -1,0 +1,68 @@
+23:15:02 === Why a magnet can erase your credit card
+23:15:24 read 6 independent pages: compsee.com, vassar.edu, cardsource.com, google.com, scienceabc.com, capitalmds.com
+23:15:44 16 facts proposed, 12 quoted correctly by two publishers, 6 confirmed
+23:17:37 picked script 1: Script 1 opens immediately on a concrete, familiar object, keeps one clean throughline from iron dust to scrambled magnets, and ends on a repeatable reframe rat
+23:19:41 line 6 unsupported: Flip enough of them, and the reader gets noise. (F4 says a strong field can rearrange or erase particles and F3 says transitions are read, but nothing says the)
+23:20:50 line 5 unsupported: Now bring a magnet close. It shoves those tiny magnets and flips some  (F4 says a strong enough external magnetic field can flip the particles' polarity. The film omits the required )
+23:22:42 line 0 unsupported: Your credit card stripe isn't ink. It's iron dust. (F1 supports a thin layer of tiny iron-based particles, but nothing says the stripe is a peelable tape-like lay)
+23:22:42 line 1 unsupported: Swipe it, and a tiny head scans that band. (F3 says the moving stripe induces a voltage in the reader head, but it does not say the head physically presse)
+23:25:17 line 1 clumsy: Swipe it, and a tiny head reads the pattern as the stripe slides past. (“Head” is technical jargon for the reading component; a novice may picture a literal head.)
+23:25:17 line 3 clumsy: Your account number is written in the flips. (“Flips” has not been introduced; line 2 only describes magnets with north and south ends, so this does not fol)
+23:26:47 every line checked against the facts after 4 repairs
+23:26:58 spoken: 36.7 s
+23:31:40 staging of shot 4 went beyond the facts (F3 says the existing magnetic transitions are read as the stripe moves past, inducing a voltage in t); back to the checked picture
+23:31:40 world lab; props bank-card, stripe-pair, read-head, bar-magnet; the invisible: Pale mint-cyan glowing ribbons with fine bright dashes flowing along them. They bend from 
+23:33:22 prop bank-card: 8/10, a stranger called it "A credit card"
+23:34:44 prop bar-magnet: 8/10, a stranger called it "red and blue stick"
+23:38:21 prop stripe-pair: 7/10, a stranger called it "box with red and blue buttons"
+23:41:08 === Why a magnet can erase your credit card
+23:41:35 prop bank-card: 8/10, a stranger called it "A gray card with a chip"
+23:42:12 prop bar-magnet: 8/10, a stranger called it "red and blue eraser"
+23:42:54 === Why a magnet can erase your credit card
+23:42:54 prop bank-card: from the shelf
+23:42:54 prop bar-magnet: from the shelf
+23:47:13 prop read-head: 7/10, a stranger called it "A black box with a green light"
+23:48:07 prop stripe-pair: 4/10, a stranger called it "a fuse box with switches"
+23:48:41 shot 4: 4/10, A dark scanner slides across a grey panel with two rows of small pins, and in the lower brown row a few pins t
+23:48:44 shot 3: 5/10, A grey device with rows of small red-and-blue tipped bars zooms in on the lower row until the bars fill the bo
+23:48:45 shot 6: 4/10, A dark read head slides from left to right across a white panel while small brown specks scatter and tumble ar
+23:48:46 shot 5: 4/10, A blue bar magnet drops down over a tray of small brown specks, and at the end a few specks tilt and scatter w
+23:48:47 shot 1: 3/10, A grey card with a brown stripe and a signature panel zooms in until the stripe is cut off at the left edge an
+23:49:03 shot 8: 5/10, A card lies flat on a table, the view pushes into its stripe, and a cutaway shows a row of small magnets with 
+23:49:06 === Why a magnet can erase your credit card
+23:49:37 shot 2: 4/10, A dark scanner box sits on a shelf with a green lamp that lights up, while a grey card with a small coloured s
+23:49:56 shot 7: 6/10, A bar magnet slides down a grey panel past a dark top row of specks and a rusty bottom row, and the rusty spec
+23:50:02 shot 6: 4 to 6/10, A magnet lifts and scatters the row of specks, then a dark read head slides across the scrambled row with its 
+23:50:05 shot 3: 5 to 5/10, A grey plastic device with a row of small brown bars tipped red and blue is shown, then the camera pushes in o
+23:50:11 shot 5: 4 to 6/10, A bar magnet drops down over a row of copper specks, mint field rings appear, and the specks tilt and flip out
+23:50:14 shot 2: 4 to 5/10, A dark card reader with a green lamp sits above a grey card with a chip, and the card slides left under it whi
+23:50:17 shot 4: 4 to 4/10, A dark scanner slides across a card with a row of copper contacts, and a few contacts tilt as it passes, while
+23:50:19 shot 8: 5 to 6/10, A card lies flat on a table, the view pushes into its stripe, and a cutaway shows a row of small magnets that 
+23:50:22 shot 1: 3 to 3/10, A card's dark stripe is zoomed into and opens to reveal a row of orange-tipped pins, not a bed of iron dust sp
+23:50:36 shot 6: 6 to 6/10, A magnet lifts away from a row of small orange specks, which tumble into a scrambled pile, then a dark read he
+23:50:44 shot 5: 6 to 6/10, A red-and-blue bar magnet slides down toward a row of small specks in a tray, mint field lines appear and the 
+23:50:56 shot 8: 6 to 6/10, A card lies flat on a table, the view pushes into its stripe, and a cutaway shows a row of tiny magnets with t
+23:50:58 shot 3: 5 to 5/10, A row of small brown pegs in a dark tray turns into red-and-blue bar magnets under faint glowing arcs, with th
+23:50:59 shot 7: 6 to 7/10, A bar magnet slides down past two rows of specks; the upper dark row stays neatly aligned while the lower rust
+23:51:03 shot 4: 4 to 5/10, A dark scanner slides down a grey panel past two rows of small specks, and the lower row of specks tilts one b
+23:51:14 shot 6: 6 to 6/10, A magnet lifts away from a row of specks that scatter into a jumble, then a dark read head slides across the r
+23:51:36 shot 1: 3 to 7/10, A card's dark stripe is zoomed into and opens into a cutaway packed with tiny grey-rusty specks, ending on a c
+23:51:36 shot 5: 6 to 7/10, A red-and-blue bar magnet drops down toward a row of small specks in a tray, mint field ribbons arc from it, a
+23:51:45 shot 8: 6 to 5/10, A card lies on a table, the view pushes into its stripe, and a cutaway shows a row of small magnets that are t
+23:51:51 shot 4: 5 to 5/10, A dark scanner slides up a grey panel past two rows of small capsules, and the lower row of capsules tilts and
+23:52:00 shot 3: 5 to 6/10, A row of small grey specks on a dark strip grows into red-and-blue bar magnets with glowing field lines arcing
+23:52:17 shot 1: 7 to 7/10, A card's back is shown with a dark stripe, then the view zooms in and the stripe opens into a cutaway packed w
+23:55:04 shot 2: 5 to 7/10, A card with a brown stripe slides left under a dark scanner head, and a green lamp on top of the head lights u
+23:55:14 shot 7: 7 to 7/10, A bar magnet slides down past two rows of specks, the top dark row stays aligned while the lower rusty row tum
+23:56:04 shot 7: 7 to 6/10, A bar magnet slides down past two rows of specks, and the lower rusty row's specks tumble into a jumble while 
+23:56:11 shot 2: 7 to 6/10, A card with a brown stripe slides left under a dark scanner head, and the head's lamp turns green as the strip
+23:56:59 shot 7: 6 to 6/10, A bar magnet slides down past two rows of small arrows, leaving the top dark row's arrows pointing the same wa
+23:57:21 shot 2: 6 to 5/10, A dark card-reader box with a small lamp sits above a brown card that slides left past a glowing read head, an
+23:57:30 a stranger watched it: 7/10. I would stay through the magnet flip, but I would swipe away around shot 7 when the 'rusty stripes' idea turns into a generic meter and the card's identity is lost.
+23:57:30 redo shot 7: The card becomes a tall meter-like device with a screen, which does not match the card and reader established earlier; t
+23:57:30 redo shot 8: The final frame returns to the same tiny-magnet close-up as shot 3, so the ending repeats an earlier picture instead of 
+23:58:28 shot 8: 5 to 6/10, A card lies flat on a table, the view pushes into its stripe, and a cutaway shows a row of small magnets with 
+23:58:29 shot 7: 6 to 7/10, A bar magnet slides down a panel past a dark top row of arrows that stay neat and a rusty bottom row whose arr
+23:58:37 a stranger watched it: 7/10. I would stay through the magnet flip, but I would swipe away at shot 7 when the stripe suddenly becomes a grid of white triangles and the magnet is shown twice in one frame; the film stops looking like one world there.
+23:58:37 filming every frame
+00:01:11 READY in 12 min, $0.45 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261215-2315-why-a-magnet-can-erase-your-credit-card/out/why-a-magnet-can-erase-your-credit-card.mp4

@@ -1,0 +1,72 @@
+[
+ {
+  "fact": "A MOSFET is a switch whose current between drain and source is turned on or off by the voltage on its gate.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "A MOSFET is a voltage-controlled switch in which the flow of current between its drain and source terminals is turned on or off depending on the voltage applied to the gate terminal."
+   },
+   {
+    "source": "S5",
+    "quote": "A MOSFET is a type of transistor that uses voltage to switch current on and off."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The gate sits above the gap between source and drain on a thin insulating film.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The rest of the substrate surface is covered with a thin oxide film, typically about 0.05 μm thick. The gate electrode is laid on top of the insulating oxide layer"
+   },
+   {
+    "source": "S5",
+    "quote": "Above the gap between them is a gate, on a thin insulating film."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "With no voltage on the gate, there is no conducting path between source and drain.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The p -type doped substrate is only very lightly doped, and so it has a very high electrical resistance, and current cannot pass between the source and drain if there is zero voltage on the gate."
+   },
+   {
+    "source": "S5",
+    "quote": "With no voltage on the gate, there is no path between them, so no current flows. This is off."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The positive gate repels the holes in the p-type region.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Since the gate electrode is positively charged, it will therefore repel the holes in the p -type region."
+   },
+   {
+    "source": "S3",
+    "quote": "Use the 2D MOSFET illustration applet to visualize how the holes (majority carriers) are repelled by the field to create a depletion and then an electron channel."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The gate voltage creates and removes the channel, switching the current on and off.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "The gate voltage creates and removes the channel, switching the current on and off."
+   },
+   {
+    "source": "S4",
+    "quote": "The magnitude and polarity of this gate voltage directly determine whether the channel becomes conductive (turns the transistor “on”) or non-conductive (turns it “off”), or modifies its conductivity for amplification purposes."
+   }
+  ],
+  "id": "F5"
+ }
+]

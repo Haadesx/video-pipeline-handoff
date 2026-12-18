@@ -1,0 +1,150 @@
+{
+ "film": "a-vinyl-record-s-groove-is-the-sound-itself.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 38.43,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.7,
+  "peak": -1.47,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "partly",
+    "wrong": "The audio describes 'air shoving and yanking', but the visual is a static close-up of the needle head. There is no visual representation of air, waves, or the shoving motion."
+   },
+   {
+    "shot": 4,
+    "shows": "partly",
+    "wrong": "The audio describes the needle being pushed 'left, right', but the visual is a static top-down view of the record. The needle does not move or vibrate in the frame."
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 8,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 10,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The record changes color from black (Shot 1) to silver/grey (Shot 2) and back to black (Shot 5)."
+  ],
+  "score": 7.0,
+  "would_leave": "I would stay, although the record changing color in the second shot is jarring and feels like a mistake.",
+  "ending": "A satisfying realization that the entire album is just one continuous physical line, visualized by the glowing spiral.",
+  "redo": [
+   {
+    "shot": 2,
+    "why": "The record suddenly turns silver/grey, breaking continuity with the black record established in Shot 1.",
+    "do": "Keep the record black to match the first shot."
+   },
+   {
+    "shot": 3,
+    "why": "The audio describes air shoving, but the image is static and shows no air or movement.",
+    "do": "Add visual ripples or waves hitting the needle to represent the air shoving."
+   },
+   {
+    "shot": 4,
+    "why": "The audio describes the needle moving left and right, but the image is a static top-down view.",
+    "do": "Animate the needle vibrating side-to-side or show a motion trail."
+   }
+  ],
+  "false": []
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 5.0,
+   "seen": "A hand reaches out and touches a spinning vinyl record, causing the gold highlights on the grooves to disappear."
+  },
+  {
+   "shot": 2,
+   "score": 5.0,
+   "seen": "A machine head hovers over a silver disc, then zooms in to show a needle touching the surface and dragging a thin line behind it."
+  },
+  {
+   "shot": 3,
+   "score": 4.0,
+   "seen": "A close-up of a machine part where the internal component curves slightly, but the needle below it stays completely still."
+  },
+  {
+   "shot": 4,
+   "score": 5.0,
+   "seen": "A silver disc sits under a cutting head, and the lines on the disc suddenly turn into squiggles."
+  },
+  {
+   "shot": 5,
+   "score": 5.0,
+   "seen": "A record spins, the needle touches it, a light appears at the needle, and then the camera zooms in until the record fills the screen."
+  },
+  {
+   "shot": 6,
+   "score": 8.0,
+   "seen": "a diamond-shaped stylus hovers over a deep, V-shaped groove cut into a dark surface."
+  },
+  {
+   "shot": 7,
+   "score": 8.0,
+   "seen": "A blue stylus hovers over a V-shaped groove; the walls of the groove bulge outward one at a time, alternating sides."
+  },
+  {
+   "shot": 8,
+   "score": 5.0,
+   "seen": "A needle drops into a V-shaped hole, and the walls of the hole start to wiggle, but the needle stays perfectly still in the middle."
+  },
+  {
+   "shot": 9,
+   "score": 8.0,
+   "seen": "A speaker assembly lights up with amber energy and the cone pushes outward."
+  },
+  {
+   "shot": 10,
+   "score": 8.0,
+   "seen": "A camera zooms out from a record player to show the entire record spinning with a continuous spiral groove."
+  }
+ ],
+ "minutes": 20.6,
+ "model": "qwen3.8-flash-next-abliterated-basalt",
+ "model_calls": 239,
+ "usd_at_list_price": 0.0
+}

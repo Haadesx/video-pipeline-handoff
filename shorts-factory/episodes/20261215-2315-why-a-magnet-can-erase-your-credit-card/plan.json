@@ -1,0 +1,136 @@
+{
+ "world": "lab",
+ "look_of_the_invisible": "Pale mint-cyan glowing ribbons with fine bright dashes flowing along them. They bend from the magnet's red end around to its blue end, press down on the stripe, shove the specks and swirl them. No outline, soft translucent glow, thicker near the magnet and thinning as it reaches the stripe.",
+ "props": [
+  {
+   "name": "bank-card",
+   "what": "The back of a bank card, whole, horizontal, seen straight from the back and filling the width: pale blue-grey plastic with rounded corners, a dark rusty-brown magnetic stripe running across the upper third, a silver signature panel below it, and a small hologram square at the lower right.",
+   "known_by": "plastic bank card, dark magnetic stripe, silver signature panel",
+   "parts": "none; the card and stripe are fixed"
+  },
+  {
+   "name": "stripe-pair",
+   "what": "A tall cutaway slab of card plastic, seen straight on, showing two horizontal magnetic stripe layers stacked with a gap. Upper layer: dark charcoal grey, high-coercivity, with a row of 8 small grey iron bar specks. Lower layer: rusty orange-brown, low-coercivity, with a row of 8 rusty-grey iron bar specks. Each speck is a tiny bar with a red north end and a blue south end, embedded in a thin dark bed on pale plastic. In close shots only the lower row fills the frame; in shot 6 both rows are visible.",
+   "known_by": "cutaway stripe layer packed with tiny bar magnets",
+   "parts": "the 8 specks in each row can rotate individually in place"
+  },
+  {
+   "name": "read-head",
+   "what": "A small scanner head: a dark rounded rectangular block seen from the side and slightly front, with a tiny glass lens window on its underside and a small round lamp on top. It sits just above the stripe.",
+   "known_by": "small scanner head with a lamp",
+   "parts": "the top lamp can glow green or stay dark"
+  },
+  {
+   "name": "bar-magnet",
+   "what": "A strong bar magnet standing upright, front view: a tall rectangular bar, red on the top half and blue on the bottom half, with slightly bevelled ends. It is wider than a speck but much smaller than the stripe slab.",
+   "known_by": "red-and-blue bar magnet",
+   "parts": "none; the magnet moves as one solid piece"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Vertical frame. Medium shot: the back of the bank card fills the width, centred, stripe across the upper third. The view is already pushing toward the left end of the stripe.",
+   "start": "The whole card, clean and level, seen from the back: dark rusty-brown stripe across the upper third, signature panel below, hologram square at lower right.",
+   "action": "The view zooms into the left corner of the stripe; the dark band opens into a cutaway layer packed with tiny grey-rusty specks.",
+   "end": "Frame filled with the thin stripe layer: a dense bed of tiny grey-rusty specks on pale plastic.",
+   "props": [
+    "bank-card",
+    "stripe-pair"
+   ],
+   "kind": "opening",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Medium close: the card lies horizontal across the middle, read head at centre above the stripe.",
+   "start": "The card's right half enters from the right, stripe under the small read head; lamp dark.",
+   "action": "The card slides left through the frame; the read head stays at the stripe and its lamp lights green as the stripe passes under it.",
+   "end": "Card's left edge leaves left; read head at centre, lamp glowing green.",
+   "props": [
+    "bank-card",
+    "read-head"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Huge close-up: the lower rusty stripe layer fills the width, specks in a row across the middle.",
+   "start": "The packed layer from the opening corner: tiny grey-rusty specks side by side on pale plastic.",
+   "action": "The view pushes in; the specks resolve into tiny bars, each with a red north end and a blue south end, packed close together.",
+   "end": "Row of tiny bar magnets, red and blue ends visible, packed side by side.",
+   "props": [
+    "stripe-pair"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Vertical frame. Huge close-up: the row of bar specks across the middle; read head above the stripe at left.",
+   "start": "The specks sit in a row, arrows along the stripe, then groups snapping to point the other way, over and over, as the scanner passes.",
+   "action": "The specks sit in a row, arrows along the stripe, then groups snapping to point the other way, over and over, as the scanner passes.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "stripe-pair",
+    "read-head"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Huge close-up: the rusty stripe row across the middle; the bar magnet enters from the top edge, upright.",
+   "start": "The row with alternating blocks; bar magnet just above the top edge, red top, blue bottom.",
+   "action": "The magnet slides down and stops just above the stripe; mint-cyan field ribbons flow from the magnet, press down on the row, and shove the specks; several twist and flip backwards.",
+   "end": "Magnet hovers just above; row is partly scrambled, several specks flipped.",
+   "props": [
+    "stripe-pair",
+    "bar-magnet"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Huge close-up: same rusty row, scrambled; read head above at left; magnet tail leaving the top edge.",
+   "start": "Row scrambled, specks pointing every which way; magnet's lower tip just leaving the top edge; read head at left, lamp dark.",
+   "action": "The read head sweeps right across the scrambled row; its lamp stays dark the whole way.",
+   "end": "Read head at right end, lamp dark; row still scrambled.",
+   "props": [
+    "stripe-pair",
+    "read-head",
+    "bar-magnet"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Medium close: both rows of the cutaway stripe slab are visible, stacked; upper dark grey row, lower rusty row; bar magnet above.",
+   "start": "Upper dark grey row with specks pointing in a neat pattern; lower rusty row also neat; bar magnet above the top row.",
+   "action": "The magnet drags down across both rows; mint-cyan field ribbons sweep over them; the upper dark row's specks hold their arrows, while the lower rusty row's specks tumble and point every which way.",
+   "end": "Upper row intact; lower row scrambled; magnet below the bottom edge.",
+   "props": [
+    "stripe-pair",
+    "bar-magnet"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical frame. Medium shot of the whole bank card on a pale table, then push in on the stripe.",
+   "start": "The card lies clean and level on the table, back up, stripe intact, no scratch.",
+   "action": "The view zooms into the stripe; the cutaway layer appears, showing the specks still in place but twisted backwards, with the plastic surface unmarked.",
+   "end": "Close on the stripe layer: scrambled specks, clean unmarked card surface.",
+   "props": [
+    "bank-card",
+    "stripe-pair"
+   ],
+   "kind": "closing",
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

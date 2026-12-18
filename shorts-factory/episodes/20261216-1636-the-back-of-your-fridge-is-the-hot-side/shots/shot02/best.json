@@ -1,0 +1,45 @@
+{
+ "svg": "<g class=\"world\">\n  <ellipse id=\"coil-glow\" cx=\"790\" cy=\"560\" rx=\"95\" ry=\"330\" fill=\"#FF9A3C\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <g id=\"shimmer\" opacity=\"0\" fill=\"none\" stroke-linecap=\"round\" filter=\"url(#soft)\">\n    <path stroke=\"#FF8A3C\" stroke-width=\"14\"/>\n    <path stroke=\"#FFE08A\" stroke-width=\"5\"/>\n    <path stroke=\"#FF8A3C\" stroke-width=\"12\"/>\n  </g>\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"translate(930 560) scale(0.42)\"></g>\n</g>",
+ "js": "S.look('.hot-coil', 0.52, 0.15, 0.8);\nS.touch('#hand-point', '.hot-coil', 1.20, 2.5);\nS.pose({ shimmer: 1 }, S.at('warm'), 0.4);\nS.to('#shimmer', { opacity: 0.9, duration: 0.5 }, S.at('warm'));\nS.to('#coil-glow', { opacity: 0.6, duration: 0.6 }, S.at('back'));\nconst rise = S.val(0);\nS.tl.to(rise, { v: 1, duration: 2.2, ease: 'sine.out' }, S.at('warm'));\nS.cam({ z: 1.2 }, 1.5, 1.1, 'sine.inOut');\nS.frame(t => {\n  S.$$('#shimmer path').forEach((p, i) => {\n    let d = '';\n    const h = 40 + 420 * rise.v;\n    const x0 = 790 + (i - 1) * 34;\n    for (let k = 0; k <= 14; k++) {\n      const f = k / 14;\n      const y = 820 - h * f;\n      const x = x0 + 22 * Math.sin(k * 0.8 - t * 3.0 + i * 1.7) * (0.3 + 0.7 * f);\n      d += `${k ? 'L' : 'M'}${x} ${y}`;\n    }\n    p.setAttribute('d', d);\n    p.setAttribute('opacity', i === 1 ? 0.95 : 0.6);\n  });\n});\nS.sfx('whoosh', S.at('warm'), 0.7);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/take12/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [
+  "the picture stands still during 3.05 to 3.66 s"
+ ],
+ "lost": 0,
+ "broken": false,
+ "n": 12,
+ "score": 5.0,
+ "seen": "A hand reaches down and touches the orange coil on the back of a fridge, and the coil glows a little warmer.",
+ "keep": "The fridge cutaway with the orange coil and the hand arriving from the top right is clear and readable.",
+ "fixes": [
+  {
+   "kind": "LATE",
+   "when": "2.4s",
+   "what": "No heat shimmer rises from the coils after the finger presses them; the key event of the shot is missing.",
+   "do": "Draw thin, wavy, semi-transparent pale-orange lines rising upward from the coil into the air above the fridge, starting at 2.4s and continuing through 3.7s."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "2.4s",
+   "what": "The orange haze behind the fridge is a flat blur that does not read as heat coming off the coils.",
+   "do": "Remove or reduce the background haze and put the heat effect directly on and above the coil so its source is obvious."
+  },
+  {
+   "kind": "WEAK",
+   "when": "1.2s",
+   "what": "The hand is cropped at the top edge and the fingertip hovers without a clear approach motion.",
+   "do": "Show the whole pointing hand entering from the right and moving down toward the coil, with the fingertip clearly aimed at the top coil."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot02/review15.jpg",
+ "look": "The finger does come down and press the coils, but the heat shimmer that should rise from them never appears; the coils only get a slightly brighter orange and a diffuse haze behind the fridge. The fingertip meets the top of the coil at 2.4s and 3.7s, touching (0 of the picture width apart); at 1.2s the finger is still above the coil, roughly 0.03 of the width away."
+}

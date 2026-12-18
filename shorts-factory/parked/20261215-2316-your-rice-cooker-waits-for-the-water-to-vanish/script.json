@@ -1,0 +1,86 @@
+{
+ "title": "Your rice cooker has no timer. What stops it?",
+ "shots": [
+  {
+   "say": "Your rice cooker has no timer. It's waiting for the water to run out.",
+   "tone": "hook",
+   "show": "Cutaway of a rice cooker on a kitchen counter. A phantom clock face floating over the lid dissolves into nothing, leaving only the inner pot with its water.",
+   "facts": []
+  },
+  {
+   "say": "Press the switch. A magnet holds it shut against a spring.",
+   "tone": "normal",
+   "show": "A hand shoves the lever down. Inside, the magnet snaps flat against a metal disc, the cooking contacts clamp shut, and a spring underneath compresses and stays squashed.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "say": "The heater blasts the pot. The water keeps the pot near boiling.",
+   "tone": "normal",
+   "show": "Close-up of the inner pot. Heater coils glow red underneath; bubbles churn in the water, and the pot's metal stays dull orange while the bubbles keep rolling.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "Steam leaks out. The rice absorbs water, and the rest boils off.",
+   "tone": "normal",
+   "show": "Split view: grains of rice swell as they soak up water, while steam hisses from under the lid and the water line drops.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "It stays stuck at boiling until the last puddle is gone.",
+   "tone": "normal",
+   "show": "The rolling boil keeps going, steam pouring off, the water level creeping down. The pot trembles but its glow stays the same.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "Then the bottom goes dry. The temperature shoots up.",
+   "tone": "normal",
+   "show": "The final puddle shrinks to nothing at the bottom. The bare metal floor flashes bright and reddens fast.",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "say": "A small disc sits under the pot. Hot enough, it stops being magnetic.",
+   "tone": "reveal",
+   "show": "Close-up under the pot: a small disc pressed to the metal floor. The magnet below clings to the disc; as the floor reddens, the magnet sags loose and starts to slip.",
+   "facts": [
+    "F7",
+    "F8"
+   ]
+  },
+  {
+   "say": "The magnet loses its grip. A spring snaps the switch free.",
+   "tone": "normal",
+   "show": "The squashed spring shoots the magnet down and away from the disc, and the lever kicks up out of its slot.",
+   "facts": [
+    "F9"
+   ]
+  },
+  {
+   "say": "The switch snaps open. The heater cuts out. That's the click you hear.",
+   "tone": "reveal",
+   "show": "The contacts spring apart with a visible gap. The heater coils fade to dull grey, and the lever pops up with a snap.",
+   "facts": [
+    "F10"
+   ]
+  },
+  {
+   "say": "That click isn't a timer. The water ran out, and the warmer kicks in.",
+   "tone": "normal",
+   "show": "A small warm light glows on the cooker. Inside, the pot sits gently steaming, rice settled at the bottom, lid still on.",
+   "facts": [
+    "F10",
+    "F11"
+   ]
+  }
+ ]
+}

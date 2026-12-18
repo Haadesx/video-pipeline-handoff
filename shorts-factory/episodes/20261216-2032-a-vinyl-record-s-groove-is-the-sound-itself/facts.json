@@ -1,0 +1,170 @@
+[
+ {
+  "fact": "Sound is made of vibrations in the air.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "if sounds are just made up by vibrations in the air, then all we have to do is recreate those exact vibrations and we can recreate the sound"
+   },
+   {
+    "source": "S3",
+    "quote": "Listening starts with sound waves , which are simply vibrations in the air. A vinyl record provides an analog representation of those waves."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "A cutting lathe cuts a groove into a disc.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "a completed song, or album, is played into a record cutting lathe . The sound waves produced by the music move a needle on the machine, which in turn cuts grooves into a thin disc."
+   },
+   {
+    "source": "S3",
+    "quote": "it is played back and the signal routed into a device called a cutting lathe ; this usually occurs at a specialized facility called a mastering studio . Using a diamond needle, the lathe cuts a continuous spiral groove into an aluminum disc"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The groove mimics the shape of the sound waves.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Up close, these grooves look like a canyon or valley, and mimic the shape of the music’s sound waves."
+   },
+   {
+    "source": "S2",
+    "quote": "That is the sound itself: the wavy line from above sits in the vinyl as a wiggling line, and the cartridge turns the vibrations of the stylus in the groove back into an electrical signal."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "A stamper is a metal negative with ridges.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "This is used to create a stamper, which is a metal negative of the original disc that swaps out grooves for ridges. This is then pressed into soft vinyl to create the record itself."
+   },
+   {
+    "source": "S3",
+    "quote": "Once a lacquer master has been created on the lathe, it is used to make a metal stamper , which has ridges instead of grooves — almost like a perfect “negative” copy of the lacquer."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The stamper presses the record into soft vinyl.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "This is then pressed into soft vinyl to create the record itself. But how is that turned back into music?"
+   },
+   {
+    "source": "S3",
+    "quote": "The stamper is then loaded into a hydraulic press and pushed into soft vinyl to create the final record, which typically comes in 7-, 10- and 12-inch diameters."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "The record has one continuous spiral groove.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "What looks like many rings on a record is one single groove per side. It starts at the outside and runs inwards as a spiral — you lower the needle once, and it stays in the same groove until the end of the side."
+   },
+   {
+    "source": "S5",
+    "quote": "Each side of a record has one groove. It starts at the outer edge and spirals in toward the label, and on a twenty-minute LP side it runs for more than 400 metres."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The groove is shaped like a V.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Music has two channels, left and right — but the record has only one groove. The answer is in its shape: the groove is a 90-degree V . During cutting, two drive coils work at right angles to each other"
+   },
+   {
+    "source": "S5",
+    "quote": "Seen end on, the groove is a V. Each wall leans at 45 degrees and carries one channel: the inner wall, nearer the label, holds the left, and the outer wall holds the right."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "Each groove wall carries one stereo channel.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The groove is actually V-shaped, and each side of the groove “wall” carries one of the stereo signals. The right channel is carried by the side closest to the outside of the record, and the left is carried by the inside wall."
+   },
+   {
+    "source": "S4",
+    "quote": "The two sides of the groove sit at right-angles to one another, with the point of that angle facing down. Each side of the groove carries what can only be described as wiggles that represent the right- and left-channel audio information."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The groove wiggles cause the stylus to vibrate.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "As it spins, the stylus moves along the grooves, which are cut in the exact shape of the original music’s sound waves. This causes the stylus to vibrate at the same frequency as the original sound"
+   },
+   {
+    "source": "S2",
+    "quote": "A tiny diamond that sits in the groove and rests on it with only a few grams. Every curve of the groove pushes it sideways — the tip repeats the movement that once was the sound."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "The electrical signal is very small.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The signal is tiny: a few thousandths of a volt — Audio-Technica gives up to 5 millivolts for very efficient MM cartridges. The phono preamp raises it and reverses the equalisation described further down."
+   },
+   {
+    "source": "S5",
+    "quote": "The signal this makes is only a few millivolts , hundreds of times weaker than what a phone or a CD player sends out. That's one of two reasons a turntable can't be plugged straight into most speakers."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "Bass frequencies are reduced during cutting.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "So a record is not cut the way the music sounds: the low frequencies are turned down during cutting, the high ones turned up . On playback the opposite happens. Audio-Technica gives the purpose as longer recording times"
+   },
+   {
+    "source": "S3",
+    "quote": "When records are cut to vinyl, high frequencies are boosted and low frequencies reduced (attenuated). This is known as the RIAA (Recording Industry Association of America) equalization curve, which became the de facto industry standard"
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "The signal is amplified and sent to speakers.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "These vibrations are then converted into an electrical signal, which is sent through to a speaker, where they are amplified and converted back into sonic vibrations . These then travel through the air and to our brains"
+   },
+   {
+    "source": "S6",
+    "quote": "As the playback stylus traverses the groove, the minute vibrations induce an electrical current. The resulting current is then amplified and sent to loudspeakers where it is reproduced as sound."
+   }
+  ],
+  "id": "F12"
+ }
+]

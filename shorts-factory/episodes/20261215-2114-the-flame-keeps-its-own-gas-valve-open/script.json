@@ -1,0 +1,90 @@
+{
+ "title": "What keeps your gas valve open?",
+ "shots": [
+  {
+   "say": "A tiny flame is holding your gas valve open through a thermocouple.",
+   "tone": "hook",
+   "show": "Close on a pilot flame licking a small metal tip; below it the gas valve sits wide open, gas flowing.",
+   "facts": [
+    "F2",
+    "F5"
+   ]
+  },
+  {
+   "say": "The sensor is just two different metals, joined at one tip.",
+   "tone": "normal",
+   "show": "Close-up: two different metal strips twisted together at one tip, that joint sitting in the pilot flame.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "The pilot flame licks that tip and heats it.",
+   "tone": "normal",
+   "show": "The flame wraps the joined tip and the metal brightens as it warms.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "Heat that two-metal joint and it makes a tiny voltage. Less than a tenth of a volt.",
+   "tone": "normal",
+   "show": "A faint pulse crawls out of the glowing joint and down the two wires toward the gas valve.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "That voltage pushes a current through a coil inside the gas valve.",
+   "tone": "normal",
+   "show": "Cutaway of the gas valve: the wires feed a coil, and current lights up its turns.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "The current turns the coil into a magnet. The magnet holds the valve open.",
+   "tone": "normal",
+   "show": "The coil becomes a magnet and pulls a metal flap open; gas rushes through the valve.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "The thermocouple has no brain watching the fire. It feels the heat.",
+   "tone": "reveal",
+   "show": "Pull back: flame on the tip, pulse down the wire, flap held open by the magnet, gas flowing.",
+   "facts": [
+    "F2",
+    "F5"
+   ]
+  },
+  {
+   "say": "Blow out the pilot. The tip cools, the voltage falls, the magnet lets go.",
+   "tone": "normal",
+   "show": "A puff of breath blows out the pilot. The tip darkens, the pulse fades, the flap strains open.",
+   "facts": [
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "say": "The valve clicks shut, but not right away. The metal has to cool first.",
+   "tone": "normal",
+   "show": "The valve snaps shut with a click a beat after the flame dies; the tip is still glowing faintly.",
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "say": "If the pilot lights and still clicks off, the flame may be missing the tip.",
+   "tone": "reveal",
+   "show": "A weak, lazy pilot flame curls beside the tip without touching it; the tip stays dull and the valve clicks shut.",
+   "facts": [
+    "F11",
+    "F12"
+   ]
+  }
+ ]
+}

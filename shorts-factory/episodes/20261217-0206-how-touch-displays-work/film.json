@@ -1,0 +1,1542 @@
+{
+ "world": "midnight",
+ "cast": {
+  "touch-glass": "<defs><linearGradient id=\"touch-glass-cover\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d8f3fd\"/><stop offset=\"0.15\" stop-color=\"#9ad0e8\"/><stop offset=\"1\" stop-color=\"#3f86b4\"/></linearGradient>\n<linearGradient id=\"touch-glass-ins\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fa9c9\"/><stop offset=\"1\" stop-color=\"#6580a6\"/></linearGradient>\n<clipPath id=\"touch-glass-clip\"><rect x=\"-400\" y=\"-210\" width=\"800\" height=\"420\" rx=\"30\"/></clipPath></defs>\n<g clip-path=\"url(#touch-glass-clip)\">\n<g class=\"backplate\">\n<rect x=\"-400\" y=\"50\" width=\"800\" height=\"160\" rx=\"0\" fill=\"#10131d\" />\n<rect x=\"-400\" y=\"50\" width=\"800\" height=\"160\" rx=\"0\" fill=\"var(--ink)\" />\n<rect x=\"-400\" y=\"166\" width=\"800\" height=\"44\" rx=\"0\" fill=\"#79849a\" />\n<rect x=\"-400\" y=\"166\" width=\"800\" height=\"44\" rx=\"0\" fill=\"url(#sheen)\" opacity=\".5\" />\n<rect x=\"-400\" y=\"166\" width=\"800\" height=\"44\" rx=\"0\" fill=\"url(#shade)\" />\n</g>\n<g class=\"pixel pixel-1\">\n<rect x=\"-395\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"-390\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"-390\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-390\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"-362\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"-362\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-362\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"-334\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"-334\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-334\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-2\">\n<rect x=\"-295\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"-290\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"-290\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-290\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"-262\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"-262\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-262\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"-234\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"-234\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-234\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-3\">\n<rect x=\"-195\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"-190\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"-190\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-190\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"-162\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"-162\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-162\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"-134\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"-134\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-134\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-4\">\n<rect x=\"-95\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"-90\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"-90\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-90\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"-62\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"-62\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-62\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"-34\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"-34\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-34\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-5\">\n<rect x=\"5\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"10\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"10\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"10\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"38\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"38\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"38\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"66\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"66\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"66\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-6\">\n<rect x=\"105\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"110\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"110\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"110\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"138\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"138\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"138\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"166\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"166\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"166\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-7\">\n<rect x=\"205\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"210\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"210\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"210\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"238\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"238\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"238\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"266\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"266\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"266\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"pixel pixel-8\">\n<rect x=\"305\" y=\"58\" width=\"90\" height=\"100\" rx=\"10\" fill=\"#10131d\" />\n<g class=\"sub-red\">\n<rect x=\"310\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#ff4d4f\" />\n<rect x=\"310\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"310\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-green\">\n<rect x=\"338\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3ddc74\" />\n<rect x=\"338\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"338\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sub-blue\">\n<rect x=\"366\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"#3f7dff\" />\n<rect x=\"366\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"366\" y=\"64\" width=\"24\" height=\"88\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n<g class=\"sensor-layer\">\n<rect x=\"-400\" y=\"-78\" width=\"800\" height=\"130\" rx=\"0\" fill=\"url(#touch-glass-ins)\" />\n<rect x=\"-400\" y=\"44\" width=\"800\" height=\"10\" rx=\"0\" fill=\"#3c4a66\" />\n</g>\n<g class=\"drive-electrode\">\n<rect x=\"-400\" y=\"8\" width=\"800\" height=\"24\" rx=\"0\" fill=\"#d98a4e\" />\n<rect x=\"-400\" y=\"8\" width=\"800\" height=\"24\" rx=\"0\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-400\" y=\"8\" width=\"800\" height=\"24\" rx=\"0\" fill=\"url(#shade)\" />\n</g>\n<g class=\"cover-glass\">\n<rect x=\"-400\" y=\"-210\" width=\"800\" height=\"134\" rx=\"0\" fill=\"url(#touch-glass-cover)\" />\n<rect x=\"-400\" y=\"-210\" width=\"800\" height=\"12\" rx=\"0\" fill=\"#ffffff\" opacity=\".85\"/>\n<path d=\"M-330 -198 H-220 L-290 -76 H-400Z\" fill=\"#ffffff\" opacity=\".28\"/>\n<path d=\"M-190 -198 H-160 L-230 -76 H-260Z\" fill=\"#ffffff\" opacity=\".28\"/>\n<path d=\"M190 -198 H270 L200 -76 H120Z\" fill=\"#ffffff\" opacity=\".2\"/>\n<rect x=\"-400\" y=\"-82\" width=\"800\" height=\"6\" rx=\"0\" fill=\"#3f7ea0\" opacity=\".7\"/>\n</g>\n<g class=\"field\">\n<path d=\"M-368 -50 C-372 -118 -400 -118 -400 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-368 -50 C-380 -180 -400 -180 -400 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-332 -50 C-328 -118 -300 -118 -300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-332 -50 C-320 -180 -300 -180 -300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-268 -50 C-272 -118 -300 -118 -300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-268 -50 C-280 -180 -300 -180 -300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-232 -50 C-228 -118 -200 -118 -200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-232 -50 C-220 -180 -200 -180 -200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-168 -50 C-172 -118 -200 -118 -200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-168 -50 C-180 -180 -200 -180 -200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-132 -50 C-128 -118 -100 -118 -100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-132 -50 C-120 -180 -100 -180 -100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-68 -50 C-72 -118 -100 -118 -100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-68 -50 C-80 -180 -100 -180 -100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-32 -50 C-28 -118 0 -118 0 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M-32 -50 C-20 -180 0 -180 0 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M32 -50 C28 -118 0 -118 0 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M32 -50 C20 -180 0 -180 0 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M68 -50 C72 -118 100 -118 100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M68 -50 C80 -180 100 -180 100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M132 -50 C128 -118 100 -118 100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M132 -50 C120 -180 100 -180 100 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M168 -50 C172 -118 200 -118 200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M168 -50 C180 -180 200 -180 200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M232 -50 C228 -118 200 -118 200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M232 -50 C220 -180 200 -180 200 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M268 -50 C272 -118 300 -118 300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M268 -50 C280 -180 300 -180 300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M332 -50 C328 -118 300 -118 300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M332 -50 C320 -180 300 -180 300 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M368 -50 C372 -118 400 -118 400 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.33\"/>\n<path d=\"M368 -50 C380 -180 400 -180 400 6\" fill=\"none\" stroke=\"#1d4f78\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n<path d=\"M-368 -50 C-372 -118 -400 -118 -400 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-368 -50 C-380 -180 -400 -180 -400 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-332 -50 C-328 -118 -300 -118 -300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-332 -50 C-320 -180 -300 -180 -300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-268 -50 C-272 -118 -300 -118 -300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-268 -50 C-280 -180 -300 -180 -300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-232 -50 C-228 -118 -200 -118 -200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-232 -50 C-220 -180 -200 -180 -200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-168 -50 C-172 -118 -200 -118 -200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-168 -50 C-180 -180 -200 -180 -200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-132 -50 C-128 -118 -100 -118 -100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-132 -50 C-120 -180 -100 -180 -100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-68 -50 C-72 -118 -100 -118 -100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-68 -50 C-80 -180 -100 -180 -100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M-32 -50 C-28 -118 0 -118 0 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M-32 -50 C-20 -180 0 -180 0 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M32 -50 C28 -118 0 -118 0 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M32 -50 C20 -180 0 -180 0 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M68 -50 C72 -118 100 -118 100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M68 -50 C80 -180 100 -180 100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M132 -50 C128 -118 100 -118 100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M132 -50 C120 -180 100 -180 100 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M168 -50 C172 -118 200 -118 200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M168 -50 C180 -180 200 -180 200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M232 -50 C228 -118 200 -118 200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M232 -50 C220 -180 200 -180 200 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M268 -50 C272 -118 300 -118 300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M268 -50 C280 -180 300 -180 300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M332 -50 C328 -118 300 -118 300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M332 -50 C320 -180 300 -180 300 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n<path d=\"M368 -50 C372 -118 400 -118 400 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.95\"/>\n<path d=\"M368 -50 C380 -180 400 -180 400 6\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.70\"/>\n</g>\n<g class=\"sense-electrodes\">\n<g class=\"sense-1\">\n<rect x=\"-382\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"-382\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-382\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-2\">\n<rect x=\"-282\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"-282\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-282\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-3\">\n<rect x=\"-182\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"-182\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-182\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-4\">\n<rect x=\"-82\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"-82\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"-82\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-5\">\n<rect x=\"18\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"18\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"18\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-6\">\n<rect x=\"118\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"118\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"118\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-7\">\n<rect x=\"218\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"218\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"218\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n<g class=\"sense-8\">\n<rect x=\"318\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"#f0c25a\" />\n<rect x=\"318\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".7\" />\n<rect x=\"318\" y=\"-62\" width=\"64\" height=\"28\" rx=\"7\" fill=\"url(#shade)\" />\n</g>\n</g>\n</g>\n<rect x=\"-400\" y=\"-210\" width=\"800\" height=\"420\" rx=\"30\" fill=\"url(#shadeX)\" opacity=\".5\" />\n<defs>\n<radialGradient id=\"touch-cyan-glow\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".35\" stop-color=\"#9ff0ff\" stop-opacity=\".9\"/><stop offset=\".7\" stop-color=\"#35d6ff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#35d6ff\" stop-opacity=\"0\"/></radialGradient>\n<linearGradient id=\"touch-photo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".12\"/><stop offset=\".5\" stop-color=\"#eafaff\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".12\"/></linearGradient>\n</defs>\n\n<rect class=\"photo\" x=\"-395\" y=\"58\" width=\"790\" height=\"100\" rx=\"10\" fill=\"url(#touch-photo)\" opacity=\"0.85\"/>\n\n<g class=\"rest-glow\" opacity=\"0.32\">\n<circle cx=\"-350\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"-250\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"-150\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"-50\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"50\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"150\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"250\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/><circle cx=\"350\" cy=\"-48\" r=\"7\" fill=\"#35d6ff\"/>\n</g>\n\n<g class=\"field-hot\" opacity=\"0\">\n<path d=\"M-50 -186 C-64 -140 -50 -104 -50 -58\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"7\" stroke-linecap=\"round\" filter=\"url(#glow)\"/>\n<path d=\"M50 -186 C64 -140 50 -104 50 -58\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"7\" stroke-linecap=\"round\" filter=\"url(#glow)\"/>\n</g>\n\n<g class=\"contact\" opacity=\"0.55\">\n<ellipse cx=\"0\" cy=\"-204\" rx=\"176\" ry=\"38\" fill=\"url(#touch-cyan-glow)\"/>\n<ellipse cx=\"0\" cy=\"-208\" rx=\"152\" ry=\"26\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"5\" filter=\"url(#glow)\"/>\n<ellipse cx=\"0\" cy=\"-212\" rx=\"96\" ry=\"30\" fill=\"#f3c6a4\"/>\n<ellipse cx=\"-10\" cy=\"-222\" rx=\"58\" ry=\"14\" fill=\"#ffe2c8\" opacity=\".65\"/>\n</g>\n\n<g class=\"bead bead-1\"><circle cx=\"-50\" cy=\"-48\" r=\"13\" fill=\"#bdf7ff\" filter=\"url(#glow)\"/></g>\n<g class=\"bead bead-2\"><circle cx=\"50\" cy=\"-48\" r=\"13\" fill=\"#bdf7ff\" filter=\"url(#glow)\"/></g>\n\n<g class=\"hold-glow\" opacity=\"0\">\n<circle cx=\"-50\" cy=\"-48\" r=\"46\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"7\" filter=\"url(#glow)\"/>\n<circle cx=\"50\" cy=\"-48\" r=\"46\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"7\" filter=\"url(#glow)\"/>\n</g>\n<g class=\"hold-flare\" opacity=\"0\">\n<circle cx=\"-50\" cy=\"-48\" r=\"40\" fill=\"url(#touch-cyan-glow)\"/>\n<circle cx=\"50\" cy=\"-48\" r=\"40\" fill=\"url(#touch-cyan-glow)\"/>\n<circle cx=\"-50\" cy=\"-48\" r=\"16\" fill=\"#ffffff\"/>\n<circle cx=\"50\" cy=\"-48\" r=\"16\" fill=\"#ffffff\"/>\n</g>\n\n<g class=\"trace-row\" opacity=\"0.45\"><path d=\"M-382 -48 H382 V136 H346 V156\" fill=\"none\" stroke=\"#35d6ff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g>\n<g class=\"trace-col\" opacity=\"0.45\"><path d=\"M-50 -48 V116 H270 V156\" fill=\"none\" stroke=\"#35d6ff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M50 -48 V92 H308 V156\" fill=\"none\" stroke=\"#35d6ff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g>\n<g class=\"trace-pulse\" opacity=\"0\"><path d=\"M-382 -48 H382 V136 H346 V156\" fill=\"none\" stroke=\"#d6fbff\" stroke-width=\"5\" stroke-linecap=\"round\" filter=\"url(#glow)\"/><path d=\"M-50 -48 V116 H270 V156\" fill=\"none\" stroke=\"#d6fbff\" stroke-width=\"5\" stroke-linecap=\"round\" filter=\"url(#glow)\"/><path d=\"M50 -48 V92 H308 V156\" fill=\"none\" stroke=\"#d6fbff\" stroke-width=\"5\" stroke-linecap=\"round\" filter=\"url(#glow)\"/></g>\n\n<path class=\"flow-row\" d=\"M-382 -48 H382 V136 H346 V156\" fill=\"none\" stroke=\"none\"/>\n<path class=\"flow-col-1\" d=\"M-50 -48 V116 H270 V156\" fill=\"none\" stroke=\"none\"/>\n<path class=\"flow-col-2\" d=\"M50 -48 V92 H308 V156\" fill=\"none\" stroke=\"none\"/>\n<path class=\"out-row\" d=\"M50 -48 H382 V136 H346 V156\" fill=\"none\" stroke=\"none\"/>\n<path class=\"out-col-1\" d=\"M-50 -48 V116 H270 V156\" fill=\"none\" stroke=\"none\"/>\n<path class=\"out-col-2\" d=\"M50 -48 V92 H308 V156\" fill=\"none\" stroke=\"none\"/>\n\n<g class=\"controller\">\n<rect x=\"238\" y=\"166\" width=\"152\" height=\"42\" rx=\"7\" fill=\"#141b2b\" stroke=\"#5b6d92\" stroke-width=\"2\"/>\n<rect class=\"chip-die\" x=\"256\" y=\"178\" width=\"116\" height=\"20\" rx=\"3\" fill=\"#0b1018\"/>\n<rect class=\"chip-lit\" x=\"256\" y=\"178\" width=\"116\" height=\"20\" rx=\"3\" fill=\"#35d6ff\" opacity=\"0\"/>\n<g class=\"chip-pin\"><rect x=\"262\" y=\"156\" width=\"16\" height=\"14\" rx=\"2\" fill=\"#f0c25a\"/><rect x=\"300\" y=\"156\" width=\"16\" height=\"14\" rx=\"2\" fill=\"#f0c25a\"/><rect x=\"338\" y=\"156\" width=\"16\" height=\"14\" rx=\"2\" fill=\"#f0c25a\"/></g>\n<g class=\"pin-glow\" opacity=\"0\"><ellipse cx=\"270\" cy=\"162\" rx=\"28\" ry=\"20\" fill=\"url(#touch-cyan-glow)\"/><ellipse cx=\"308\" cy=\"162\" rx=\"28\" ry=\"20\" fill=\"url(#touch-cyan-glow)\"/><ellipse cx=\"346\" cy=\"162\" rx=\"28\" ry=\"20\" fill=\"url(#touch-cyan-glow)\"/></g>\n<rect class=\"chip-glow\" x=\"230\" y=\"158\" width=\"168\" height=\"56\" rx=\"12\" fill=\"none\" stroke=\"#35d6ff\" stroke-width=\"4\" filter=\"url(#glow)\" opacity=\"0\"/>\n</g>\n\n<g class=\"lens lens-1\" opacity=\"0\"><circle cx=\"-50\" cy=\"-48\" r=\"48\" fill=\"url(#touch-cyan-glow)\" opacity=\".4\"/><circle cx=\"-50\" cy=\"-48\" r=\"48\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"6\" filter=\"url(#glow)\"/></g>\n<g class=\"lens lens-2\" opacity=\"0\"><circle cx=\"50\" cy=\"-48\" r=\"48\" fill=\"url(#touch-cyan-glow)\" opacity=\".4\"/><circle cx=\"50\" cy=\"-48\" r=\"48\" fill=\"none\" stroke=\"#9ff0ff\" stroke-width=\"6\" filter=\"url(#glow)\"/></g>",
+  "fingertip": "<path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"#EBAE85\"/><path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"url(#shadeX)\" opacity=\".7\"/>\n<path d=\"M-96 -390V120C-96 170 -90 210 -76 246\" fill=\"none\" stroke=\"#F8CDAB\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".55\"/>\n<path class=\"nail\" d=\"M-152 10C-176 60 -182 190 -128 296C-112 312 -98 300 -104 280C-124 210 -128 100 -116 30C-118 8 -142 -4 -152 10Z\" fill=\"#FCE6D8\"/><path d=\"M-150 40C-162 110 -158 190 -130 258\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".9\"/>\n<path d=\"M158 -96C120 -84 92 -90 70 -108M158 -60C128 -50 104 -54 86 -66\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/>\n<g class=\"prints\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".45\"><path d=\"M-40 356C20 382 96 350 118 268\"/><path d=\"M-24 326C22 346 76 322 92 262\"/><path d=\"M-6 298C22 308 54 294 64 254\"/></g><g class=\"fx\">\n  <rect class=\"stack\" x=\"-1800\" y=\"432\" width=\"3600\" height=\"180\" fill=\"#15242D\"/>\n  <rect class=\"stackline\" x=\"-1800\" y=\"432\" width=\"3600\" height=\"6\" fill=\"#0A1319\"/>\n  <g class=\"rows\" fill=\"none\" stroke=\"#4E8298\" stroke-width=\"12\" stroke-linecap=\"round\">\n    <path class=\"rowpath\" d=\"M-1800 456H1800M-1800 504H1800M-1800 552H1800\"/>\n  </g>\n  <g class=\"cols\" fill=\"none\" stroke=\"#3A6577\" stroke-width=\"12\" stroke-linecap=\"round\">\n    <path class=\"colpath\" d=\"M-190 436V600M-89 436V600M12 436V600M113 436V600M214 436V600\"/>\n  </g>\n  <g class=\"cross\" fill=\"#8AC2D6\">\n    <circle cx=\"-190\" cy=\"456\" r=\"12\"/><circle cx=\"-89\" cy=\"456\" r=\"12\"/><circle cx=\"12\" cy=\"456\" r=\"12\"/><circle cx=\"113\" cy=\"456\" r=\"12\"/><circle cx=\"214\" cy=\"456\" r=\"12\"/>\n    <circle cx=\"-190\" cy=\"504\" r=\"12\"/><circle cx=\"-89\" cy=\"504\" r=\"12\"/><circle cx=\"12\" cy=\"504\" r=\"12\"/><circle cx=\"113\" cy=\"504\" r=\"12\"/><circle cx=\"214\" cy=\"504\" r=\"12\"/>\n    <circle cx=\"-190\" cy=\"552\" r=\"12\"/><circle cx=\"-89\" cy=\"552\" r=\"12\"/><circle cx=\"12\" cy=\"552\" r=\"12\"/><circle cx=\"113\" cy=\"552\" r=\"12\"/><circle cx=\"214\" cy=\"552\" r=\"12\"/>\n  </g>\n  <g class=\"crosslit\" fill=\"#8FF6FF\" filter=\"url(#glow)\" opacity=\"0\">\n    <circle cx=\"-89\" cy=\"456\" r=\"16\"/><circle cx=\"12\" cy=\"456\" r=\"16\"/><circle cx=\"113\" cy=\"456\" r=\"16\"/>\n  </g>\n  <g class=\"crosslit2\" fill=\"#8FF6FF\" filter=\"url(#glow)\" opacity=\"0\">\n    <circle cx=\"-89\" cy=\"504\" r=\"16\"/><circle cx=\"12\" cy=\"504\" r=\"16\"/><circle cx=\"113\" cy=\"504\" r=\"16\"/>\n  </g>\n  <rect class=\"glass\" x=\"-1800\" y=\"400\" width=\"3600\" height=\"28\" fill=\"#CDEEF9\" opacity=\".24\"/>\n  <rect class=\"glasslip\" x=\"-1800\" y=\"400\" width=\"3600\" height=\"6\" fill=\"#F4FEFF\" opacity=\".9\"/>\n  <rect class=\"glasslip2\" x=\"-1800\" y=\"422\" width=\"3600\" height=\"6\" fill=\"#6FA6BC\" opacity=\".5\"/>\n  <path class=\"glint\" d=\"M-820 400h170l-92 28h-170z\" fill=\"#fff\" opacity=\".15\"/>\n  <path class=\"glint2\" d=\"M360 400h96l-92 28h-96z\" fill=\"#fff\" opacity=\".12\"/>\n  <ellipse class=\"contactshadow\" cx=\"12\" cy=\"410\" rx=\"150\" ry=\"20\" fill=\"#07131A\" opacity=\".3\" filter=\"url(#blur)\"/>\n  <ellipse class=\"touch\" cx=\"12\" cy=\"424\" rx=\"210\" ry=\"46\" fill=\"#3FE0FF\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <ellipse class=\"touchcore\" cx=\"12\" cy=\"406\" rx=\"96\" ry=\"18\" fill=\"#EAFEFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <ellipse class=\"ring\" cx=\"12\" cy=\"412\" rx=\"64\" ry=\"18\" fill=\"none\" stroke=\"#8AF4FF\" stroke-width=\"8\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <path class=\"flowRowL\" d=\"M12 456H-700\" fill=\"none\" stroke=\"none\"/>\n  <path class=\"flowRowR\" d=\"M12 456H700\" fill=\"none\" stroke=\"none\"/>\n  <path class=\"flowCol\" d=\"M12 456V600\" fill=\"none\" stroke=\"none\"/>\n  <g class=\"glove\" opacity=\"0\">\n    <path class=\"glovebody\" d=\"M-250 -1600V200C-250 380 -120 440 12 440C150 440 230 350 230 210V-1600Z\" fill=\"#8E939A\"/>\n    <path class=\"glovesshade\" d=\"M150 -1600V230C150 350 90 424 12 440C150 440 230 350 230 210V-1600Z\" fill=\"#6C727A\"/>\n    <path class=\"glovelight\" d=\"M-206 -1600V196C-206 330 -140 404 -50 428\" fill=\"none\" stroke=\"#B4BAC1\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".35\"/>\n    <path class=\"glovethick\" d=\"M-232 262C-232 372 -112 426 12 426C136 426 214 344 214 232\" fill=\"none\" stroke=\"#5A6067\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".55\"/>\n    <rect class=\"glovecuff\" x=\"-272\" y=\"-620\" width=\"544\" height=\"108\" rx=\"34\" fill=\"#787E86\"/>\n    <rect class=\"cufflight\" x=\"-272\" y=\"-620\" width=\"544\" height=\"28\" rx=\"14\" fill=\"#A2A8AF\" opacity=\".65\"/>\n    <path class=\"cuffstitch\" d=\"M-258 -528H260\" fill=\"none\" stroke=\"#5A6067\" stroke-width=\"9\" stroke-dasharray=\"28 20\" stroke-linecap=\"round\"/>\n  </g>\n</g>",
+  "hand-point": "<g class=\"thumb\"><path d=\"M-120 -170C-190 -130 -246 -40 -262 50C-270 96 -236 124 -202 108C-176 96 -168 60 -150 20L-110 -60Z\" fill=\"#EBAE85\"/><path d=\"M-120 -170C-190 -130 -246 -40 -262 50C-270 96 -236 124 -202 108C-176 96 -168 60 -150 20L-110 -60Z\" fill=\"url(#shadeX)\" opacity=\".5\"/><path d=\"M-250 48q4 -34 26 -42q18 10 10 44q-16 22 -36 -2z\" fill=\"#FCE6D8\"/></g>\n<path d=\"M-118 -280C-140 -200 -172 -110 -172 0C-172 60 -150 92 -110 92H140C170 92 180 50 178 0C174 -100 146 -200 122 -280Z\" fill=\"#EBAE85\"/><path d=\"M-118 -280C-140 -200 -172 -110 -172 0C-172 60 -150 92 -110 92H140C170 92 180 50 178 0C174 -100 146 -200 122 -280Z\" fill=\"url(#shadeX)\" opacity=\".5\"/>\n<path d=\"M112 -10V93.0A35.0 35.0 0 0 0 182 93.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M112 -10V93.0A35.0 35.0 0 0 0 182 93.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M126 0V93.0\" stroke=\"#F8CDAB\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M26 -10V126.0A42.0 42.0 0 0 0 110 126.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M26 -10V126.0A42.0 42.0 0 0 0 110 126.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M43 0V126.0\" stroke=\"#F8CDAB\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-62 -10V138.0A44.0 44.0 0 0 0 26 138.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M-62 -10V138.0A44.0 44.0 0 0 0 26 138.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M-44 0V138.0\" stroke=\"#F8CDAB\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".6\"/>\n<path d=\"M-62 60v70M26 60v66M111 50v44\" stroke=\"#CF8560\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".75\"/>\n<g class=\"finger\"><path d=\"M-164 -10V351.0A49.0 49.0 0 0 0 -66 351.0V-10Z\" fill=\"#EBAE85\"/><path d=\"M-164 -10V351.0A49.0 49.0 0 0 0 -66 351.0V-10Z\" fill=\"url(#shadeX)\" opacity=\".55\"/><path d=\"M-144 0V351.0\" stroke=\"#F8CDAB\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-144 96q29 12 59 0M-139 112q24 9 47 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M-144 226q29 12 59 0M-139 242q24 9 47 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M-144 304q29 -14 59 0v41a29 31 0 0 1 -59 0z\" fill=\"#FCE6D8\"/><path d=\"M-135 312q10 -6 20 -4v33\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".8\"/></g>\n<path d=\"M-118 -30q18 -16 38 0M-24 -34q16 -14 34 0M62 -32q14 -14 32 0\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".5\"/>\n<g class=\"cuff\"><path d=\"M-152 -400H152L140 -262Q0 -232 -140 -262Z\" fill=\"var(--b)\"/><path d=\"M-152 -400H152L140 -262Q0 -232 -140 -262Z\" fill=\"url(#shade)\"/><path d=\"M-143 -300Q0 -270 143 -300L140 -262Q0 -232 -140 -262Z\" fill=\"#fff\" opacity=\".28\"/></g>",
+  "smartphone": "<defs><linearGradient id=\"smartphone-frame\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f6fa\"/><stop offset=\"0.3\" stop-color=\"#b9c0cc\"/><stop offset=\"0.6\" stop-color=\"#dde1e8\"/><stop offset=\"1\" stop-color=\"#858d9c\"/></linearGradient>\n</defs>\n<g class=\"button-volume\">\n<rect x=\"-199\" y=\"-215\" width=\"16\" height=\"74\" rx=\"6\" fill=\"#9aa2b0\" />\n<rect x=\"-199\" y=\"-215\" width=\"16\" height=\"74\" rx=\"6\" fill=\"url(#shade)\" />\n<rect x=\"-199\" y=\"-125\" width=\"16\" height=\"74\" rx=\"6\" fill=\"#9aa2b0\" />\n<rect x=\"-199\" y=\"-125\" width=\"16\" height=\"74\" rx=\"6\" fill=\"url(#shade)\" />\n</g>\n<g class=\"button-power\">\n<rect x=\"183\" y=\"-180\" width=\"16\" height=\"110\" rx=\"6\" fill=\"#858d9c\" />\n<rect x=\"183\" y=\"-180\" width=\"16\" height=\"110\" rx=\"6\" fill=\"url(#shade)\" />\n</g>\n<g class=\"frame\">\n<rect x=\"-192\" y=\"-400\" width=\"384\" height=\"800\" rx=\"66\" fill=\"url(#smartphone-frame)\" />\n<rect x=\"-192\" y=\"-400\" width=\"384\" height=\"800\" rx=\"66\" fill=\"url(#shade)\" opacity=\".7\" />\n<rect x=\"-192\" y=\"-324\" width=\"384\" height=\"7\" rx=\"0\" fill=\"#8a92a0\" opacity=\".6\"/>\n<rect x=\"-192\" y=\"318\" width=\"384\" height=\"7\" rx=\"0\" fill=\"#7b8392\" opacity=\".6\"/>\n</g>\n<defs><linearGradient id=\"smartphone-sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3b2f8f\"/><stop offset=\"0.35\" stop-color=\"#a04fb0\"/><stop offset=\"0.6\" stop-color=\"#ff8a6a\"/><stop offset=\"0.8\" stop-color=\"#ffd08a\"/></linearGradient>\n<clipPath id=\"smartphone-clip\"><rect x=\"-172\" y=\"-380\" width=\"344\" height=\"760\" rx=\"48\"/></clipPath></defs>\n<rect x=\"-182\" y=\"-390\" width=\"364\" height=\"780\" rx=\"57\" fill=\"#0b0d14\" />\n<g class=\"screen\">\n<g clip-path=\"url(#smartphone-clip)\">\n<g class=\"wallpaper\">\n<rect x=\"-172\" y=\"-380\" width=\"344\" height=\"760\" rx=\"48\" fill=\"url(#smartphone-sky)\" />\n<g class=\"sun\">\n<circle cx=\"62\" cy=\"150\" r=\"82\" fill=\"#ffe9b0\" opacity=\".35\"/>\n<circle cx=\"62\" cy=\"150\" r=\"58\" fill=\"#fff0c4\" />\n</g>\n<path d=\"M-180 190 Q-110 110 -40 170 T100 165 T190 130 V390 H-180Z\" fill=\"#d8577f\" />\n<path d=\"M-180 250 Q-80 165 20 235 T190 205 V390 H-180Z\" fill=\"#8a3b8f\" />\n<path d=\"M-180 300 Q-60 225 60 290 T190 270 V390 H-180Z\" fill=\"#43246f\" />\n</g>\n</g>\n</g>\n<g class=\"status-bar\">\n<rect x=\"96\" y=\"-346\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#ffffff\" />\n<rect x=\"104\" y=\"-350\" width=\"5\" height=\"11\" rx=\"2\" fill=\"#ffffff\" />\n<rect x=\"112\" y=\"-354\" width=\"5\" height=\"15\" rx=\"2\" fill=\"#ffffff\" />\n<rect x=\"120\" y=\"-358\" width=\"5\" height=\"19\" rx=\"2\" fill=\"#ffffff\" />\n<rect x=\"134\" y=\"-356\" width=\"24\" height=\"14\" rx=\"4\" fill=\"#ffffff\" opacity=\".5\"/>\n<rect x=\"136\" y=\"-354\" width=\"15\" height=\"10\" rx=\"3\" fill=\"#ffffff\" />\n<circle cx=\"-140\" cy=\"-349\" r=\"7\" fill=\"#ffffff\" />\n<circle cx=\"-120\" cy=\"-349\" r=\"4\" fill=\"#ffffff\" opacity=\".6\"/>\n</g>\n<g class=\"camera-hole\">\n<circle cx=\"0\" cy=\"-349\" r=\"12\" fill=\"#05060a\" />\n<circle cx=\"0\" cy=\"-349\" r=\"6\" fill=\"#1d2b52\" />\n<circle cx=\"-2\" cy=\"-352\" r=\"2.5\" fill=\"#8fb3ff\" />\n</g>\n<g class=\"widget-clock\">\n<rect x=\"-155\" y=\"-312\" width=\"146\" height=\"146\" rx=\"30\" fill=\"#ffffff\" />\n<rect x=\"-155\" y=\"-312\" width=\"146\" height=\"146\" rx=\"30\" fill=\"url(#shade)\" opacity=\".25\" />\n<circle cx=\"-82\" cy=\"-239\" r=\"58\" fill=\"#eef1f7\" />\n<rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"12\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(0 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(30 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(60 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"12\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(90 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(120 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(150 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"12\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(180 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(210 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(240 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"12\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(270 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(300 -82 -239)\"/><rect x=\"-84.5\" y=\"-294\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#8c95a8\" transform=\"rotate(330 -82 -239)\"/><g class=\"hour-hand\">\n<path d=\"M-82 -239 L-106 -253\" fill=\"none\" stroke=\"#23283a\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n</g>\n<g class=\"minute-hand\">\n<path d=\"M-82 -239 L-47 -260\" fill=\"none\" stroke=\"#23283a\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n</g>\n<circle cx=\"-82\" cy=\"-239\" r=\"7\" fill=\"#ff5c4d\" />\n</g>\n<g class=\"widget-weather\">\n<rect x=\"9\" y=\"-312\" width=\"146\" height=\"146\" rx=\"30\" fill=\"#4aa8f5\" />\n<rect x=\"9\" y=\"-312\" width=\"146\" height=\"146\" rx=\"30\" fill=\"url(#sheen)\" opacity=\".5\" />\n<rect x=\"9\" y=\"-312\" width=\"146\" height=\"146\" rx=\"30\" fill=\"url(#shade)\" opacity=\".6\" />\n<circle cx=\"106\" cy=\"-264\" r=\"27\" fill=\"#ffd45c\" />\n<circle cx=\"106\" cy=\"-264\" r=\"27\" fill=\"url(#ball)\" opacity=\".6\" />\n<path d=\"M48 -204 A25 25 0 0 1 48 -254 A35 35 0 0 1 112 -246 A22 22 0 0 1 116 -204Z\" fill=\"#ffffff\" />\n<path d=\"M48 -204 A25 25 0 0 1 48 -254 A35 35 0 0 1 112 -246 A22 22 0 0 1 116 -204Z\" fill=\"url(#shade)\" opacity=\".35\" />\n</g>\n<g class=\"icons\">\n<g class=\"icon icon-5\" transform=\"translate(-123 -116)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#ff7d4d\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M0 19 C-34 -2 -18 -24 0 -9 C18 -24 34 -2 0 19Z\" fill=\"#ffffff\" />\n</g>\n<g class=\"icon icon-6\" transform=\"translate(-41 -116)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#4aa8f5\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<circle cx=\"7\" cy=\"-7\" r=\"11\" fill=\"#ffd45c\" />\n<path d=\"M-15 16 A10 10 0 0 1 -14 -3 A13 13 0 0 1 10 -1 A9 9 0 0 1 12 16Z\" fill=\"#ffffff\" />\n</g>\n<g class=\"icon icon-7\" transform=\"translate(41 -116)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#49c5a0\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M0 22 C-20 -2 -16 -21 0 -21 C16 -21 20 -2 0 22Z\" fill=\"#ffffff\" />\n<circle cx=\"0\" cy=\"-6\" r=\"6\" fill=\"#e5484d\" />\n</g>\n<g class=\"icon icon-8\" transform=\"translate(123 -116)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#5a9cf8\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<rect x=\"-22\" y=\"-15\" width=\"44\" height=\"31\" rx=\"6\" fill=\"#ffffff\" />\n<path d=\"M-18 -10 L0 4 L18 -10\" fill=\"none\" stroke=\"#3b82e0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n</g>\n<g class=\"icon icon-9\" transform=\"translate(-123 -20)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#9a6bf2\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M-12 -17 Q-12 -22 -7 -19 L17 -3 Q21 0 17 3 L-7 19 Q-12 22 -12 17Z\" fill=\"#ffffff\" />\n</g>\n<g class=\"icon icon-10\" transform=\"translate(-41 -20)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#fff1e0\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<rect x=\"-19\" y=\"-16\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#ffffff\" />\n<rect x=\"-19\" y=\"-16\" width=\"38\" height=\"11\" rx=\"5\" fill=\"#ff6b5e\" />\n<circle cx=\"-10\" cy=\"3\" r=\"3\" fill=\"#7a8294\" />\n<circle cx=\"0\" cy=\"3\" r=\"3\" fill=\"#7a8294\" />\n<circle cx=\"10\" cy=\"3\" r=\"3\" fill=\"#7a8294\" />\n<circle cx=\"-10\" cy=\"12\" r=\"3\" fill=\"#7a8294\" />\n<circle cx=\"0\" cy=\"12\" r=\"3\" fill=\"#7a8294\" />\n<circle cx=\"10\" cy=\"12\" r=\"3\" fill=\"#7a8294\" />\n</g>\n<g class=\"icon icon-11\" transform=\"translate(41 -20)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#8792a8\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<rect x=\"-5\" y=\"-22\" width=\"10\" height=\"44\" rx=\"3\" fill=\"#fff\" transform=\"rotate(0)\"/><rect x=\"-5\" y=\"-22\" width=\"10\" height=\"44\" rx=\"3\" fill=\"#fff\" transform=\"rotate(45)\"/><rect x=\"-5\" y=\"-22\" width=\"10\" height=\"44\" rx=\"3\" fill=\"#fff\" transform=\"rotate(90)\"/><rect x=\"-5\" y=\"-22\" width=\"10\" height=\"44\" rx=\"3\" fill=\"#fff\" transform=\"rotate(135)\"/><circle cx=\"0\" cy=\"0\" r=\"15\" fill=\"#ffffff\" />\n<circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#69748a\" />\n</g>\n<g class=\"icon icon-12\" transform=\"translate(123 -20)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#ffffff\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#ff6b5e\" transform=\"rotate(0)\" opacity=\".92\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#ffb13b\" transform=\"rotate(60)\" opacity=\".92\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#8fd14f\" transform=\"rotate(120)\" opacity=\".92\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#2fb6c4\" transform=\"rotate(180)\" opacity=\".92\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#5b7bf0\" transform=\"rotate(240)\" opacity=\".92\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"7\" ry=\"11\" fill=\"#c05be0\" transform=\"rotate(300)\" opacity=\".92\"/></g>\n</g>\n<g class=\"dock\">\n<rect x=\"-162\" y=\"266\" width=\"324\" height=\"92\" rx=\"32\" fill=\"#ffffff\" opacity=\".3\"/>\n<g class=\"icon icon-1\" transform=\"translate(-119.31 312)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#34c46a\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M-18 -15 Q-18 -20 -12 -20 L-6 -20 L-2 -8 L-9 -3 Q-5 7 4 10 L9 3 L20 8 L20 14 Q19 20 12 20 Q-17 16 -18 -15Z\" fill=\"#ffffff\" />\n</g>\n<g class=\"icon icon-2\" transform=\"translate(-39.769999999999996 312)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#4fd07a\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M-21 -3 A21 17 0 1 1 -5 13 L-17 20 L-14 9 Q-21 5 -21 -3Z\" fill=\"#ffffff\" />\n<circle cx=\"-9\" cy=\"-3\" r=\"3\" fill=\"#2fae5b\" />\n<circle cx=\"0\" cy=\"-3\" r=\"3\" fill=\"#2fae5b\" />\n<circle cx=\"9\" cy=\"-3\" r=\"3\" fill=\"#2fae5b\" />\n</g>\n<g class=\"icon icon-3\" transform=\"translate(39.769999999999996 312)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#8b93a5\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<rect x=\"-22\" y=\"-13\" width=\"44\" height=\"31\" rx=\"8\" fill=\"#ffffff\" />\n<rect x=\"-9\" y=\"-19\" width=\"18\" height=\"10\" rx=\"4\" fill=\"#ffffff\" />\n<circle cx=\"0\" cy=\"3\" r=\"10\" fill=\"#5a6272\" />\n<circle cx=\"0\" cy=\"3\" r=\"5\" fill=\"#ffffff\" />\n</g>\n<g class=\"icon icon-4\" transform=\"translate(119.31 312)\">\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"#ff5c7a\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#sheen)\" opacity=\".55\" />\n<rect x=\"-32\" y=\"-32\" width=\"64\" height=\"64\" rx=\"18\" fill=\"url(#shade)\" opacity=\".6\" />\n<path d=\"M-8 -18 L16 -22 L16 10 A8 7 0 1 1 10 4 L10 -10 L-2 -8 L-2 15 A8 7 0 1 1 -8 9Z\" fill=\"#ffffff\" />\n</g>\n</g>\n<rect x=\"-48\" y=\"366\" width=\"96\" height=\"5\" rx=\"2.5\" fill=\"#ffffff\" />\n<g class=\"glare\">\n<g clip-path=\"url(#smartphone-clip)\">\n<path d=\"M-172 -380 L40 -380 L-172 120Z\" fill=\"#ffffff\" opacity=\".1\"/>\n</g>\n</g>\n"
+ },
+ "rigs": {
+  "touch-glass": "cover: (v) => {\n  P.move('.cover-glass', 0, -560 * v);\n  P.move('.contact', 0, 132 * v);\n},\ntouch: (v, t, run) => {\n  P.fade('.contact', (0.55 + 0.45 * v) * (0.93 + 0.07 * Math.sin(t * 7)));\n  P.fade('.bead', (0.8 + 0.2 * v) * (0.9 + 0.1 * Math.sin(t * 9)));\n  P.grow('.bead-1', 1 + 0.95 * v, 1 - 0.42 * v, -50, -48);\n  P.grow('.bead-2', 1 + 0.95 * v, 1 - 0.42 * v, 50, -48);\n  P.move('.bead-1', 34 * v, 0);\n  P.move('.bead-2', -34 * v, 0);\n  P.fade('.trace-row', 0.45 + 0.5 * v);\n  P.fade('.trace-col', 0.45 + 0.5 * v);\n  P.fade('.field-hot', v * (0.75 + 0.25 * Math.sin(t * 6)));\n  P.flow('.out-row', v, run, {n: 12, r: 12, color: '#9ff0ff', speed: 0.55});\n  P.flow('.out-col-1', v, run, {n: 8, r: 12, color: '#9ff0ff', speed: 0.5});\n  P.flow('.out-col-2', v, run, {n: 8, r: 12, color: '#9ff0ff', speed: 0.5});\n},\nscan: (v, t, run) => {\n  P.fade('.trace-pulse', v * (0.8 + 0.2 * Math.sin(t * 8)));\n  P.flow('.flow-row', v, run, {n: 18, r: 14, color: '#9ff0ff', speed: 0.5});\n  P.flow('.flow-col-1', v, run, {n: 10, r: 14, color: '#9ff0ff', speed: 0.42});\n  P.flow('.flow-col-2', v, run, {n: 10, r: 14, color: '#9ff0ff', speed: 0.42});\n},\nmark: (v, t) => {\n  P.fade('.rest-glow', 0.32 - 0.12 * v);\n  P.fade('.hold-glow', v * (0.9 + 0.1 * Math.sin(t * 9)));\n  P.fade('.hold-flare', v * (0.85 + 0.15 * Math.sin(t * 11)));\n  P.grow('.hold-flare', 1 + 0.25 * v, 1 + 0.25 * v, 0, -48);\n},\nsplit: (v, t) => {\n  const k = 1 + 0.25 * v, ky = 1 + 0.25 * v, d = 120 * v;\n  P.move('.pixel-1', -d, 0); P.grow('.pixel-1', k, ky, -50, 108);\n  P.move('.pixel-2', -d, 0); P.grow('.pixel-2', k, ky, -50, 108);\n  P.move('.pixel-3', -d, 0); P.grow('.pixel-3', k, ky, -50, 108);\n  P.move('.pixel-4', -d, 0); P.grow('.pixel-4', k, ky, -50, 108);\n  P.move('.pixel-5', d, 0); P.grow('.pixel-5', k, ky, 50, 108);\n  P.move('.pixel-6', d, 0); P.grow('.pixel-6', k, ky, 50, 108);\n  P.move('.pixel-7', d, 0); P.grow('.pixel-7', k, ky, 50, 108);\n  P.move('.pixel-8', d, 0); P.grow('.pixel-8', k, ky, 50, 108);\n  P.fade('.photo', 0.85 * (1 - v));\n  P.fade('.lens', v * (0.8 + 0.2 * Math.sin(t * 5)));\n  P.grow('.lens-1', 1 + 0.6 * v, 1 + 0.6 * v, -50, -48);\n  P.grow('.lens-2', 1 + 0.6 * v, 1 + 0.6 * v, 50, -48);\n},\nread: (v, t) => {\n  P.fade('.pin-glow', v * (0.85 + 0.15 * Math.sin(t * 7)));\n  P.fade('.chip-lit', v * (0.8 + 0.2 * Math.sin(t * 5)));\n  P.fade('.chip-glow', v * 0.6 * (0.85 + 0.15 * Math.sin(t * 6)));\n},",
+  "fingertip": "press: (v, t, run, all) => {\n  const k = 1 - 0.05 * v, w = 1 + 0.12 * v;\n  const dy = 800 - 800 * k;\n  const skin = 'path:not([class])';\n  P.grow(skin, w, k, 12, -400);\n  P.grow('.nail', w, k, 12, -400);\n  P.move(skin, 0, dy);\n  P.move('.nail', 0, dy);\n  P.turn(skin, 90, 12, 400);\n  P.turn('.nail', 90, 12, 400);\n  P.turn('.prints', 90, 12, 400);\n  P.turn('.nail', -90, -140, 150);\n  const bare = v * (1 - (all.glove || 0));\n  const flick = 0.84 + 0.12 * Math.sin(t * 9.7) + 0.06 * Math.sin(t * 27.1);\n  P.fade('.touch', bare * 0.8 * flick);\n  P.fade('.touchcore', bare * 0.95 * flick);\n  P.move('.touchcore', 4 * Math.sin(t * 15.3), 0);\n  P.fade('.contactshadow', 0.12 + 0.34 * v);\n  P.grow('.contactshadow', 1.45 - 0.45 * v, 1.35 - 0.35 * v, 12, 410);\n  const ph = (run * 0.8) % 1;\n  P.grow('.ring', 0.35 + ph * 1.8, 0.35 + ph * 1.8, 12, 412);\n  P.fade('.ring', bare * (1 - ph) * 0.85);\n  P.fade('.crosslit', bare * (0.72 + 0.28 * Math.sin(t * 8.3)));\n  P.fade('.crosslit2', bare * (0.6 + 0.4 * Math.sin(t * 8.3 - 1.1)));\n  P.flow('.flowRowL', bare, run, { n: 8, r: 8, color: '#9FE8FF', speed: 0.5 });\n  P.flow('.flowRowR', bare, run, { n: 8, r: 8, color: '#9FE8FF', speed: 0.5 });\n  P.flow('.flowCol', bare, run, { n: 6, r: 8, color: '#9FE8FF', speed: 0.6 });\n},\nglove: (v, t, run, all) => {\n  const p = all.press || 0;\n  const k = 1 - 0.05 * p, w = 1 + 0.12 * p;\n  P.grow('.glove', w, k, 12, -400);\n  const dy = (800 - 840 * k) - 1400 * (1 - v);\n  P.move('.glove', 0, dy);\n  P.turn('.glove', 90, 12, 400);\n  P.fade('.glove', Math.min(1, v * 2));\n},"
+ },
+ "at": {
+  "touch-glass": "translate(540 988) scale(1.2)",
+  "fingertip": "translate(540 1077) scale(0.267)",
+  "hand-point": "translate(594 710) scale(1.325)",
+  "smartphone": "translate(540 710) scale(1.325)"
+ },
+ "tips": {
+  "fingertip": [
+   12,
+   400,
+   0,
+   -1
+  ],
+  "hand-point": [
+   -115,
+   400,
+   0,
+   -1
+  ]
+ },
+ "box": {
+  "touch-glass": [
+   60.0,
+   697.6,
+   1020.0,
+   1240.0
+  ],
+  "fingertip": [
+   59.39999999999998,
+   1107.705,
+   1020.6,
+   1240.404
+  ],
+  "hand-point": [
+   245.52500000000003,
+   180.0,
+   835.15,
+   1240.0
+  ],
+  "smartphone": [
+   276.325,
+   180.0,
+   803.675,
+   1240.0
+  ]
+ },
+ "set": {
+  "far": "<!-- Wall / back panel of repair room -->\n<rect x=\"-200\" y=\"60\" width=\"1480\" height=\"2140\" rx=\"0\" fill=\"#0d1225\" opacity=\"0.45\"/>\n<rect x=\"-200\" y=\"60\" width=\"1480\" height=\"2140\" rx=\"0\" fill=\"url(#shade)\" opacity=\"0.55\"/>\n\n<!-- Left cupboard silhouette -->\n<rect x=\"-100\" y=\"200\" width=\"340\" height=\"2000\" rx=\"8\" fill=\"#141e3a\" opacity=\"0.42\"/>\n<rect x=\"-100\" y=\"200\" width=\"340\" height=\"2000\" rx=\"8\" fill=\"url(#shade)\" opacity=\"0.50\"/>\n<rect x=\"-80\" y=\"240\" width=\"300\" height=\"400\" rx=\"4\" fill=\"#182440\" opacity=\"0.38\"/>\n\n<!-- Right cupboard silhouette -->\n<rect x=\"820\" y=\"280\" width=\"320\" height=\"1920\" rx=\"8\" fill=\"#131c36\" opacity=\"0.40\"/>\n<rect x=\"820\" y=\"280\" width=\"320\" height=\"1920\" rx=\"8\" fill=\"url(#shade)\" opacity=\"0.48\"/>\n<rect x=\"840\" y=\"320\" width=\"280\" height=\"360\" rx=\"4\" fill=\"#172038\" opacity=\"0.36\"/>\n\n<!-- Shelf bracket hint behind object -->\n<rect x=\"200\" y=\"680\" width=\"680\" height=\"18\" rx=\"4\" fill=\"#1a2545\" opacity=\"0.35\"/>\n\n<!-- Dark tray of tiny screws (left of center, behind object) -->\n<rect x=\"160\" y=\"900\" width=\"220\" height=\"160\" rx=\"6\" fill=\"#1c2840\" opacity=\"0.48\"/>\n<rect x=\"160\" y=\"900\" width=\"220\" height=\"160\" rx=\"6\" fill=\"url(#shade)\" opacity=\"0.44\"/>\n<!-- Tray rim highlight -->\n<rect x=\"160\" y=\"900\" width=\"220\" height=\"8\" rx=\"3\" fill=\"#2a3858\" opacity=\"0.40\"/>\n<!-- Tiny screw dots inside tray -->\n<circle cx=\"200\" cy=\"960\" r=\"5\" fill=\"#2e3e5e\" opacity=\"0.35\"/>\n<circle cx=\"220\" cy=\"975\" r=\"4\" fill=\"#2a3654\" opacity=\"0.32\"/>\n<circle cx=\"245\" cy=\"955\" r=\"5\" fill=\"#2c3a5a\" opacity=\"0.34\"/>\n<circle cx=\"270\" cy=\"968\" r=\"4\" fill=\"#283450\" opacity=\"0.30\"/>\n<circle cx=\"295\" cy=\"950\" r=\"5\" fill=\"#2e3c5c\" opacity=\"0.33\"/>\n<circle cx=\"320\" cy=\"965\" r=\"4\" fill=\"#2a3654\" opacity=\"0.31\"/>\n<circle cx=\"340\" cy=\"958\" r=\"5\" fill=\"#2c3858\" opacity=\"0.32\"/>\n<circle cx=\"250\" cy=\"980\" r=\"4\" fill=\"#283250\" opacity=\"0.28\"/>\n<circle cx=\"300\" cy=\"985\" r=\"5\" fill=\"#2a3856\" opacity=\"0.30\"/>\n\n<!-- Soft grey cleaning cloth (right of center, behind object) -->\n<ellipse cx=\"680\" cy=\"1000\" rx=\"140\" ry=\"90\" fill=\"#2a3450\" opacity=\"0.44\"/>\n<ellipse cx=\"680\" cy=\"990\" rx=\"130\" ry=\"75\" fill=\"#303c58\" opacity=\"0.38\"/>\n<ellipse cx=\"670\" cy=\"980\" rx=\"100\" ry=\"55\" fill=\"#364262\" opacity=\"0.32\"/>\n<!-- Cloth fold lines -->\n<path d=\"M600 990 Q640 970 680 985 Q720 1000 760 988\" fill=\"none\" stroke=\"#3a4868\" stroke-width=\"4\" opacity=\"0.25\"/>\n<path d=\"M620 1010 Q660 995 700 1008\" fill=\"none\" stroke=\"#344060\" stroke-width=\"3\" opacity=\"0.20\"/>\n\n<!-- Faint upper shelf with two jar silhouettes -->\n<rect x=\"300\" y=\"380\" width=\"480\" height=\"14\" rx=\"4\" fill=\"#1e2a48\" opacity=\"0.33\"/>\n<!-- Jar 1 -->\n<rect x=\"360\" y=\"260\" width=\"60\" height=\"120\" rx=\"8\" fill=\"#1a2640\" opacity=\"0.35\"/>\n<rect x=\"360\" y=\"260\" width=\"60\" height=\"120\" rx=\"8\" fill=\"url(#shade)\" opacity=\"0.38\"/>\n<rect x=\"365\" y=\"260\" width=\"50\" height=\"20\" rx=\"6\" fill=\"#222e4a\" opacity=\"0.30\"/>\n<!-- Jar 2 -->\n<rect x=\"560\" y=\"280\" width=\"55\" height=\"100\" rx=\"8\" fill=\"#182440\" opacity=\"0.33\"/>\n<rect x=\"560\" y=\"280\" width=\"55\" height=\"100\" rx=\"8\" fill=\"url(#shade)\" opacity=\"0.36\"/>\n<rect x=\"564\" y=\"280\" width=\"47\" height=\"18\" rx=\"6\" fill=\"#202c48\" opacity=\"0.28\"/>\n\n<!-- Subtle glow reflection on wall behind object area -->\n<ellipse cx=\"540\" cy=\"1100\" rx=\"400\" ry=\"200\" fill=\"#1e2e55\" opacity=\"0.12\"/>",
+  "ground": "<!-- Anti-static mat / workbench surface - full width, y 1240 to 2000 -->\n<rect x=\"0\" y=\"1240\" width=\"1080\" height=\"760\" fill=\"#1a1e28\"/>\n<!-- Matte charcoal surface texture layer -->\n<rect x=\"0\" y=\"1240\" width=\"1080\" height=\"760\" fill=\"url(#shade)\"/>\n\n<!-- Subtle mat edge highlight at top -->\n<rect x=\"0\" y=\"1240\" width=\"1080\" height=\"6\" fill=\"#2a3040\" opacity=\"0.6\"/>\n\n<!-- Faint anti-static mat surface texture -->\n<rect x=\"40\" y=\"1246\" width=\"1000\" height=\"754\" rx=\"2\" fill=\"#1c2028\" opacity=\"0.3\"/>\n\n<!-- Object shadow cast on mat - dark ellipse beneath screen slab -->\n<ellipse cx=\"540\" cy=\"1248\" rx=\"480\" ry=\"18\" fill=\"#0e1018\" opacity=\"0.55\"/>\n\n<!-- Workbench front edge below mat -->\n<rect x=\"0\" y=\"1900\" width=\"1080\" height=\"100\" fill=\"#10141e\"/>\n<rect x=\"0\" y=\"1900\" width=\"1080\" height=\"100\" fill=\"url(#shade)\"/>\n<!-- Bench edge highlight -->\n<rect x=\"0\" y=\"1900\" width=\"1080\" height=\"4\" fill=\"#242c3a\" opacity=\"0.4\"/>\n\n<!-- Very subtle blue reflection on mat from screen glow -->\n<ellipse cx=\"540\" cy=\"1280\" rx=\"420\" ry=\"30\" fill=\"#1a2a4a\" opacity=\"0.12\"/>"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 4.3,
+   "words": [
+    {
+     "text": "Inside",
+     "start": 0.06
+    },
+    {
+     "text": "this",
+     "start": 0.48
+    },
+    {
+     "text": "glass,",
+     "start": 0.8
+    },
+    {
+     "text": "your",
+     "start": 1.35
+    },
+    {
+     "text": "finger",
+     "start": 1.92
+    },
+    {
+     "text": "is",
+     "start": 2.16
+    },
+    {
+     "text": "leaking",
+     "start": 2.31
+    },
+    {
+     "text": "electricity.",
+     "start": 2.86
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n  <ellipse id=\"rim\" cx=\"540\" cy=\"790\" rx=\"120\" ry=\"28\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"flicker\" cx=\"540\" cy=\"930\" rx=\"150\" ry=\"50\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#soft)\"/>\n</g>",
+   "js": "const glass = S.at('glass'), finger = S.at('finger'), elec = S.at('electricity');\n\n// Start close on the glass edge and the descending fingertip; slow push throughout\nS.look('.cover-glass, .sense-electrodes', 0.6, 0, 0);\nS.cam({ z: 1.4 }, 0.8, 3.0, 'sine.inOut');\n\n// Fingertip presses down onto the glass\nS.touch('#fingertip', '.cover-glass', 0.2, 3.6);\n\n// Cyan glow drains from crossings into the skin — a faint rim inside the fingertip\nS.to('#rim', { opacity: 0.55, duration: 0.5 }, finger);\n\n// Crossings under the pad flicker as charge moves into the finger\nS.to('#flicker', { opacity: 0.45, duration: 0.3 }, finger + 0.05);\nS.to('#flicker', { opacity: 0.12, duration: 0.7 }, finger + 0.45);\n\n// Gentle living pulse on the rim glow during the hold\nS.frame(t => {\n  if (t > finger + 0.3) {\n    S.$('#rim').setAttribute('opacity', 0.45 + 0.1 * Math.sin(t * 5));\n    S.$('#flicker').setAttribute('opacity', 0.1 + 0.04 * Math.sin(t * 7 + 1));\n  }\n});\n\nS.sfx('tick', 0.5).sfx('chime', finger);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "start": 4.3,
+   "dur": 6.3667,
+   "words": [
+    {
+     "text": "Under",
+     "start": 0.18
+    },
+    {
+     "text": "that",
+     "start": 0.46
+    },
+    {
+     "text": "glass",
+     "start": 0.88
+    },
+    {
+     "text": "sits",
+     "start": 1.46
+    },
+    {
+     "text": "a",
+     "start": 1.7
+    },
+    {
+     "text": "grid",
+     "start": 1.75
+    },
+    {
+     "text": "of",
+     "start": 2.12
+    },
+    {
+     "text": "hair-thin",
+     "start": 2.37
+    },
+    {
+     "text": "clear",
+     "start": 3.13
+    },
+    {
+     "text": "wires,",
+     "start": 3.58
+    },
+    {
+     "text": "crossing",
+     "start": 4.36
+    },
+    {
+     "text": "again",
+     "start": 4.99
+    },
+    {
+     "text": "and",
+     "start": 5.42
+    },
+    {
+     "text": "again.",
+     "start": 5.68
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <ellipse id=\"grid-glow\" cx=\"540\" cy=\"930\" rx=\"480\" ry=\"60\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(0.45)\"></g>\n</g>",
+   "js": "const under = S.at('Under'), glass = S.at('glass'), grid = S.at('grid'), wires = S.at('wires'), crossing = S.at('crossing');\n\n// Start with full layer stack visible, cover glass transparent showing faint wires beneath\nS.look('#touch-glass', 0.92, 0, 0);\n\n// Fingertip descends from above and lands on cover glass surface at \"glass\"\nS.touch('#fingertip', '.cover-glass', glass, 5.0);\n\n// Cover glass lifts upward out of frame, revealing the grid beneath\nS.pose({ cover: 1 }, glass + 0.15, 0.8, 'power2.out');\n\n// Camera stays wide or gently widens to maintain full layer stack context\nS.look('#touch-glass', 0.96, glass + 0.5, 1.2, 'sine.inOut');\n\n// Grid glow fades in on \"clear\" to reveal the hair-thin crossing wires\nS.to('#grid-glow', { opacity: 0.28, duration: 0.6 }, S.at('clear'));\n\n// Subtle emphasis pulse on \"crossing\" to highlight the pattern\nS.to('#grid-glow', { opacity: 0.35, duration: 0.3, ease: 'sine.inOut' }, crossing).to('#grid-glow', { opacity: 0.28, duration: 0.4 }, crossing + 0.3);\n\n// Gentle alive pulse during the hold\nS.frame(t => {\n  if (t > S.at('clear') + 0.8) {\n    const base = 0.28 + 0.03 * Math.sin(t * 2.8);\n    S.$('#grid-glow').setAttribute('opacity', base);\n  }\n});\n\nS.sfx('whoosh', glass + 0.1, 0.5);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     0.0,
+     1.0
+    ],
+    "press": [
+     1.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "start": 10.6667,
+   "dur": 3.9333,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.19
+    },
+    {
+     "text": "top",
+     "start": 0.24
+    },
+    {
+     "text": "sheet's",
+     "start": 0.53
+    },
+    {
+     "text": "clear,",
+     "start": 1.03
+    },
+    {
+     "text": "so",
+     "start": 1.74
+    },
+    {
+     "text": "the",
+     "start": 1.77
+    },
+    {
+     "text": "picture",
+     "start": 2.09
+    },
+    {
+     "text": "still",
+     "start": 2.53
+    },
+    {
+     "text": "reaches",
+     "start": 2.93
+    },
+    {
+     "text": "you.",
+     "start": 3.48
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"shafts\" opacity=\"0\">\n    <rect x=\"100\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"234\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#51CF66\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"368\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#5C7CFA\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"502\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"636\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#51CF66\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"770\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#5C7CFA\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"904\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n  </g>\n</g>",
+   "js": "const clear = S.at('clear'), picture = S.at('picture');\n\n// Camera frames the cover glass and pixel layer together — the \"top sheet\" and \"picture\"\nS.look('.cover-glass, .pixel', 0.9, 0.1, 0.9);\n\n// Cover glass descends back into place (handle cover: 1 → 0)\nS.pose({ cover: 0 }, 0.2, 0.7, 'power2.inOut');\n\n// At \"clear\": shafts of colour rise upward through the transparent electrode wires\nS.to('#shafts', { opacity: 1, duration: 0.5, ease: 'power2.out' }, clear);\n\n// Slow push toward the centre while shafts rise — the picture \"reaches\"\nS.cam({ z: 1.3 }, clear + 0.2, 2.0, 'sine.inOut');\n\n// Shaft height animates upward through the frame\nconst rise = S.val(0);\nS.tl.to(rise, { v: 1, duration: 2.2, ease: 'power1.out' }, clear);\nS.frame(t => {\n  const h = rise.v;\n  S.$$('#shafts rect').forEach((r, i) => {\n    const baseY = 850, maxH = 280 + 120 * h;\n    const wobble = 4 * Math.sin(t * 3.5 + i * 1.2) * h;\n    r.setAttribute('y', baseY - maxH + wobble);\n    r.setAttribute('height', maxH);\n  });\n});\n\nS.sfx('chime', clear);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     0.0
+    ],
+    "press": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "start": 14.6,
+   "dur": 6.6667,
+   "words": [
+    {
+     "text": "Zoom",
+     "start": 0.16
+    },
+    {
+     "text": "in",
+     "start": 0.54
+    },
+    {
+     "text": "where",
+     "start": 0.89
+    },
+    {
+     "text": "wires",
+     "start": 1.61
+    },
+    {
+     "text": "cross.",
+     "start": 2.262
+    },
+    {
+     "text": "A",
+     "start": 3.635
+    },
+    {
+     "text": "tiny",
+     "start": 3.665
+    },
+    {
+     "text": "charge",
+     "start": 3.886
+    },
+    {
+     "text": "waits",
+     "start": 4.331
+    },
+    {
+     "text": "there",
+     "start": 4.721
+    },
+    {
+     "text": "for",
+     "start": 5.111
+    },
+    {
+     "text": "your",
+     "start": 5.389
+    },
+    {
+     "text": "skin.",
+     "start": 5.74
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <ellipse id=\"bead-glow\" cx=\"600\" cy=\"930\" rx=\"60\" ry=\"30\" fill=\"#7DFEFC\" opacity=\"0.3\" filter=\"url(#blur)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(0.35)\"></g>\n</g>",
+   "js": "const zoom = S.at('in'), cross = S.at('cross'), tiny = S.at('tiny'), charge = S.at('charge'), skin = S.at('skin');\nconst tk = S.val(0), tremble = S.val(0);\n\n// Start already framed tight on one crossing — bead is immediately visible\nS.look('.sense-5, .drive-electrode, .bead', 0.55, 0, 0);\n\n// Hard zoom: crossing scales up 200%+ over the shot, \"tiny charge\" becomes dominant\nS.cam({ z: 5.8 }, 0.08, 1.6, 'power2.in');\n\n// Drift upward toward cover glass surface during the pause\nS.cam({ y: 820 }, 2.0, 1.2, 'sine.inOut');\n\n// Fingertip descends, timed to \"tiny charge\"\nS.touch('#fingertip', '.cover-glass', tiny + 0.15, 2.8);\n\n// Bead anticipation ramps up from \"charge\" onward\nS.tl.to(tk, { v: 1, duration: 2.4, ease: 'power1.in' }, charge);\n\n// Tremble intensity ramps with finger proximity — rapid jitter from \"waits\" onward\nS.tl.to(tremble, { v: 1, duration: 1.8, ease: 'power2.in' }, S.at('waits') - 0.3);\n\n// Continuous frame loop: bead trembles, glow pulses, field breathes\nS.frame(t => {\n  const k = tk.v, tr = tremble.v;\n  if (k > 0.01) {\n    // Rapid oscillation grows as finger approaches — clearly visible jitter\n    const speed = 10 + 18 * tr;\n    const amp = 3 + 7 * tr;\n    const dx = amp * Math.sin(t * speed);\n    const dy = amp * 0.5 * Math.cos(t * speed * 1.4);\n    S.$('.bead').setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');\n    \n    // Brightness pulses — bead visibly throbs\n    const bright = 0.65 + 0.35 * Math.sin(t * speed * 0.7);\n    S.$('.bead').setAttribute('opacity', bright);\n    \n    // Glow ellipse follows bead with matching tremor\n    const glow = S.$('#bead-glow');\n    glow.setAttribute('transform', 'translate(' + (dx * 0.8) + ' ' + (dy * 0.6) + ')');\n    glow.setAttribute('opacity', 0.2 + 0.25 * k + 0.1 * Math.sin(t * 5));\n  }\n  \n  // Field lines breathe continuously — never dead picture\n  const fieldOp = 0.7 + 0.2 * Math.sin(t * 4) + 0.1 * k;\n  S.$('.field').setAttribute('opacity', fieldOp);\n  \n  // After skin word: field lines thicken and pulse faster in anticipation\n  if (t > skin - 0.5) {\n    const ramp = S.clamp((t - (skin - 0.5)) / 0.8, 0, 1);\n    const hotOp = 0.4 + 0.5 * ramp + 0.1 * Math.sin(t * 8);\n    S.$('.field-hot').setAttribute('opacity', hotOp);\n  }\n});\n\nS.sfx('tick', tiny).sfx('hum', charge + 0.3).sfx('riser', skin);",
+   "enter": "zoom",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "press": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     0.0,
+     0.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "start": 21.2667,
+   "dur": 6.6,
+   "words": [
+    {
+     "text": "Press",
+     "start": 0.2
+    },
+    {
+     "text": "there,",
+     "start": 0.47
+    },
+    {
+     "text": "and",
+     "start": 1.12
+    },
+    {
+     "text": "the",
+     "start": 1.52
+    },
+    {
+     "text": "stored",
+     "start": 1.68
+    },
+    {
+     "text": "charge",
+     "start": 2.24
+    },
+    {
+     "text": "shifts.",
+     "start": 2.81
+    },
+    {
+     "text": "A",
+     "start": 3.959
+    },
+    {
+     "text": "chip",
+     "start": 3.989
+    },
+    {
+     "text": "reads",
+     "start": 4.41
+    },
+    {
+     "text": "that",
+     "start": 5.02
+    },
+    {
+     "text": "shift.",
+     "start": 5.424
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+   "js": "const press = S.at('Press'), shift = S.at('shifts'), chip = S.at('chip');\n\n// Establish the contact area — three crossings under the incoming pad, controller trace visible below\nS.look('.contact, .drive-electrode', 0.85, 0, 0.35);\n\n// Fingertip presses down on the cover glass\nS.touch('#fingertip', '.cover-glass', press, 5.5);\n\n// Charge shifts: crossings under the pad flatten and brighten, cyan leaves along traces\nS.pose({ touch: 1 }, press + 0.3, 1.0);\n\n// Camera follows the signal path downward from the contact patch to the controller chip\nS.look('.drive-electrode, .controller', 0.6, shift - 0.5, 0.85);\n\n// Controller chip reads the shift and glows cyan at its pins\nS.pose({ read: 1 }, chip, 0.45, 'power2.out');\n\n// Gentle alive pulse on the controller glow during the hold\nS.frame(t => {\n  if (t > chip + 0.5) {\n    S.$('.chip-glow').setAttribute('opacity', 0.85 + 0.15 * Math.sin(t * 6));\n  }\n});\n\nS.sfx('tick', press).sfx('chime', chip);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     0.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "start": 27.8667,
+   "dur": 6.2,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.46
+    },
+    {
+     "text": "skin",
+     "start": 0.643
+    },
+    {
+     "text": "carries",
+     "start": 1.075
+    },
+    {
+     "text": "electricity",
+     "start": 1.725
+    },
+    {
+     "text": "too.",
+     "start": 2.72
+    },
+    {
+     "text": "That's",
+     "start": 3.685
+    },
+    {
+     "text": "what",
+     "start": 3.819
+    },
+    {
+     "text": "makes",
+     "start": 4.107
+    },
+    {
+     "text": "the",
+     "start": 4.442
+    },
+    {
+     "text": "grid",
+     "start": 4.682
+    },
+    {
+     "text": "notice",
+     "start": 4.98
+    },
+    {
+     "text": "you.",
+     "start": 5.354
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"bezel\" opacity=\"0\">\n    <rect x=\"30\" y=\"700\" width=\"1020\" height=\"580\" rx=\"28\" fill=\"none\" stroke=\"#1a2540\" stroke-width=\"18\"/>\n    <rect x=\"38\" y=\"708\" width=\"1004\" height=\"564\" rx=\"22\" fill=\"none\" stroke=\"#0d1525\" stroke-width=\"4\"/>\n  </g>\n  <path id=\"rim\" d=\"M468 748 Q468 700 540 688 Q612 700 612 748 Q612 768 604 778 Q576 792 540 795 Q504 792 476 778 Q468 768 468 748Z\" fill=\"none\" stroke=\"#7DFEFC\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"skin-glow\" cx=\"540\" cy=\"738\" rx=\"80\" ry=\"42\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#soft)\"/>\n  <g id=\"particles\" fill=\"#7DFEFC\" opacity=\"0\">\n    <circle r=\"4\"/><circle r=\"3\"/><circle r=\"5\"/><circle r=\"3.5\"/><circle r=\"4.5\"/><circle r=\"3\"/><circle r=\"4\"/><circle r=\"3.5\"/>\n  </g>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+   "js": "const skin = S.at('skin'), elec = S.at('electricity'), too = S.at('too');\nconst gridW = S.at('grid'), notice = S.at('notice'), you = S.at('you');\n\n// Open tight on the contact: cover glass, bright crossings, fingertip pad pressing\nS.look('.cover-glass, .contact', 0.85, 0, 0);\n\n// Ground the screen layers with a subtle device bezel\nS.to('#bezel', { opacity: 0.6, duration: 0.5 }, 0.15);\n\n// Cyan particles crawl from the crossings up through the glass into the skin\nconst crawl = S.val(0);\nS.tl.to(crawl, { v: 1, duration: 2.8, ease: 'power1.in' }, skin - 0.1);\n\nS.frame(t => {\n  const p = crawl.v;\n  if (p <= 0) return;\n  // Particle positions: they rise from the glass surface (y ~780) into the finger (y ~700)\n  const dots = S.$$('#particles circle');\n  dots.forEach((c, i) => {\n    const phase = (t * 2.2 + i * 0.9) % 1;\n    const x = 490 + i * 14 + 8 * Math.sin(t * 3 + i * 1.7);\n    const y = 785 - phase * 95 * p;\n    const op = p * (1 - phase * 0.6) * (0.6 + 0.4 * Math.sin(t * 5 + i));\n    c.setAttribute('cx', x);\n    c.setAttribute('cy', y);\n    c.setAttribute('opacity', op);\n    c.setAttribute('r', 3 + 2 * (1 - phase));\n  });\n  S.$('#particles').setAttribute('opacity', 1);\n});\n\n// Faint cyan rim crawls inside the fingertip edge on \"skin\"\nS.to('#rim', { opacity: 0.7, duration: 0.8, ease: 'power1.in' }, skin + 0.1);\nS.to('#skin-glow', { opacity: 0.25, duration: 0.9 }, skin + 0.3);\n\n// Electricity: glow climbs higher into the finger, outline brightens\nS.to('#rim', { opacity: 1, strokeWidth: 18, duration: 0.7, ease: 'power2.out' }, elec);\nS.to('#skin-glow', { opacity: 0.45, ry: 55, duration: 0.6 }, elec + 0.2);\n\n// Hold through \"too\"\n// Widen slightly to show both finger rim and electrode grid together\nS.look('.cover-glass, .contact, .sense-electrodes', 0.82, gridW - 0.5, 0.75);\n\n// \"Grid\": crossings pulse in rhythm with the finger rim, making the link visible\nS.frame(t => {\n  if (t > gridW - 0.3) {\n    const p = 0.85 + 0.15 * Math.sin(t * 6);\n    S.$('#rim').setAttribute('opacity', p);\n    S.$('#skin-glow').setAttribute('opacity', 0.4 + 0.12 * Math.sin(t * 6 + 0.5));\n  }\n});\n\n// \"Notice you\": final bright hold, cause and effect together\nS.to('#rim', { opacity: 1, strokeWidth: 20, duration: 0.3 }, you - 0.15);\nS.to('#skin-glow', { opacity: 0.55, duration: 0.25 }, you - 0.1);\n\nS.sfx('hum', skin).sfx('chime', you);",
+   "enter": "zoom",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "press": [
+     1.0,
+     1.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "start": 34.0667,
+   "dur": 4.9333,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.16
+    },
+    {
+     "text": "chip",
+     "start": 0.19
+    },
+    {
+     "text": "scans",
+     "start": 0.43
+    },
+    {
+     "text": "the",
+     "start": 0.87
+    },
+    {
+     "text": "grid",
+     "start": 1.13
+    },
+    {
+     "text": "many",
+     "start": 1.48
+    },
+    {
+     "text": "times",
+     "start": 1.83
+    },
+    {
+     "text": "a",
+     "start": 2.26
+    },
+    {
+     "text": "second,",
+     "start": 2.35
+    },
+    {
+     "text": "then",
+     "start": 3.28
+    },
+    {
+     "text": "finds",
+     "start": 3.4
+    },
+    {
+     "text": "your",
+     "start": 3.83
+    },
+    {
+     "text": "touch.",
+     "start": 4.19
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"mesh-overlay\" fill=\"#5EF4F0\" opacity=\"0.6\">\n    <rect x=\"60\" y=\"910\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"930\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"950\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"970\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"180\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"280\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"380\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"480\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"580\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"680\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"780\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"880\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n  </g>\n  <g id=\"race-streaks\">\n    <rect id=\"streak-r1\" x=\"60\" y=\"910\" width=\"140\" height=\"4\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-r2\" x=\"60\" y=\"950\" width=\"140\" height=\"4\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-c1\" x=\"280\" y=\"900\" width=\"4\" height=\"140\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-c2\" x=\"580\" y=\"900\" width=\"4\" height=\"140\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n  </g>\n  <ellipse id=\"chip-glow\" cx=\"917\" cy=\"1201\" rx=\"120\" ry=\"60\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <circle id=\"pin-lit-1\" cx=\"880\" cy=\"1190\" r=\"8\" fill=\"#FFFFFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <circle id=\"pin-lit-2\" cx=\"950\" cy=\"1190\" r=\"8\" fill=\"#FFFFFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n</g>",
+   "js": "const chip = S.at('chip'), scans = S.at('scans'), grid = S.at('grid');\nconst many = S.at('many'), finds = S.at('finds'), touch = S.at('touch');\n\nS.look('.sense-electrodes, .controller', 0.88, 0, 0);\n\n// \"chip\" — camera focuses on controller\nS.to('#chip-glow', { opacity: 0.5, duration: 0.25 }, chip);\nS.cam({ z: 1.05 }, chip - 0.1, 0.4, 'sine.in');\n\n// \"grid\" — wide shot of the dense mesh\nS.look('.sense-electrodes, .pixel, .controller', 0.9, chip + 0.3, 0.6, 'sine.inOut');\nS.to('#chip-glow', { opacity: 0.25, duration: 0.4 }, grid);\n\n// Dense mesh and scan pulses activate\nS.to('#mesh-overlay', { opacity: 0.6, duration: 0.2 }, scans);\nS.pose({ scan: 1 }, scans - 0.05, 0.12);\n\n// \"many times a second\" — horizontal streaks race quickly\nS.cam({ z: 1.02 }, many, 1.0, 'sine.inOut');\nS.fromTo('#streak-r1', { x: 0, opacity: 1 }, { x: 820, opacity: 0, duration: 0.3, repeat: 4 }, scans + 0.1);\nS.fromTo('#streak-r2', { x: 0, opacity: 1 }, { x: 820, opacity: 0, duration: 0.4, repeat: 3 }, scans + 0.3);\n\n// Vertical streaks race downwards\nS.fromTo('#streak-c1', { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.35, repeat: 3 }, many);\nS.fromTo('#streak-c2', { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.45, repeat: 2 }, many + 0.2);\n\n// \"finds your touch\" — mark handle locks two intersections bright\nS.pose({ mark: 1 }, finds, 0.3);\nS.to('#chip-glow', { opacity: 0.45, duration: 0.3 }, finds + 0.1);\n\n// \"touch\" — camera zooms into the chip, two distinct pins light up\nS.look('.controller', 0.6, touch - 0.2, 0.5);\nS.to('#pin-lit-1', { opacity: 1, duration: 0.15 }, touch);\nS.to('#pin-lit-2', { opacity: 1, duration: 0.15 }, touch + 0.1);\n\nS.frame(t => {\n  if (t > finds) {\n    S.$('#chip-glow').setAttribute('opacity', 0.4 + 0.07 * Math.sin(t * 6));\n    S.$('#pin-lit-1').setAttribute('r', 8 + 1.5 * Math.sin(t * 8));\n    S.$('#pin-lit-2').setAttribute('r', 8 + 1.5 * Math.sin(t * 8 + 1));\n  }\n});\n\nS.sfx('tick', scans).sfx('chime', finds);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "scan": [
+     0.0,
+     1.0
+    ],
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "press": [
+     1.0,
+     1.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "start": 39.0,
+   "dur": 5.2,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.18
+    },
+    {
+     "text": "fingertips",
+     "start": 0.27
+    },
+    {
+     "text": "land,",
+     "start": 1.19
+    },
+    {
+     "text": "two",
+     "start": 1.923
+    },
+    {
+     "text": "points",
+     "start": 2.11
+    },
+    {
+     "text": "glow,",
+     "start": 2.56
+    },
+    {
+     "text": "and",
+     "start": 3.1
+    },
+    {
+     "text": "the",
+     "start": 3.5
+    },
+    {
+     "text": "phone",
+     "start": 3.65
+    },
+    {
+     "text": "knows",
+     "start": 4.11
+    },
+    {
+     "text": "both.",
+     "start": 4.63
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"scale(1.2)\"></g>\n  <g id=\"hand-point2\" data-cast=\"hand-point\" transform=\"scale(1.2)\"></g>\n  <ellipse id=\"flare-l\" cx=\"380\" cy=\"770\" rx=\"72\" ry=\"72\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"flare-r\" cx=\"700\" cy=\"770\" rx=\"72\" ry=\"72\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <g id=\"pixel-zoom\" opacity=\"0\">\n    <rect x=\"60\" y=\"1058\" width=\"960\" height=\"120\" rx=\"6\" fill=\"#4AE\" opacity=\"0.7\"/>\n    <rect x=\"80\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"120\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"160\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"200\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"240\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"280\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"320\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"360\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"400\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"440\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"480\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"520\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"560\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"600\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"640\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"680\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"720\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"760\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"800\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"840\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"880\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"920\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"960\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n  </g>\n</g>",
+   "js": "const land = S.at('land'), pts = S.at('points'), knows = S.at('knows'), both = S.at('both');\nconst splitV = S.val(0);\n\n// Start wide: scanning grid, continuous pixel image visible\nS.look('.cover-glass, .pixel, .sense-electrodes', 0.88, 0, 0);\n\n// Camera pushes in to the contact zone before \"Two fingertips\"\nS.cam({ z: 1.5 }, 0.18, 0.85, 'sine.in');\n\n// First finger already on glass from previous shot; second finger joins\nS.touch('#hand-point', '.cover-glass', 0.34, 3.2);\nS.touch('#hand-point2', '.cover-glass', 0.44, 3.1);\n\n// Both land simultaneously at \"land\" — two distinct cyan flares\nS.to('#flare-l', { opacity: 0.9, duration: 0.12, ease: 'power2.out' }, land);\nS.to('#flare-r', { opacity: 0.9, duration: 0.12, ease: 'power2.out' }, land + 0.02);\n\n// \"two points\" — split handle fires, pixel layer zooms in place\nS.pose({ split: 1 }, pts - 0.1, 0.4);\n\n// Zoom the pixel layer in place around the touch zone — no blocks floating away\nS.to('#pixel-zoom', { opacity: 1, duration: 0.2 }, pts);\nconst zoomK = S.val(1);\nS.tl.to(zoomK, { v: 1.35, duration: 0.8, ease: 'power2.out' }, pts + 0.1);\nS.frame(t => {\n  const z = zoomK.v;\n  S.$('#pixel-zoom').setAttribute('transform',\n    `translate(${540 * (1 - z)} ${1118 * (1 - z)}) scale(${z})`);\n});\n\n// Camera drifts toward the controller chip on \"knows\"\nS.look('.controller, .pixel', 0.7, knows - 0.5, 0.8);\n\n// Pull back to show the full resolved state on \"both\"\nS.look('#touch-glass', 0.92, both + 0.1, 0.8, 'sine.inOut');\n\n// Gentle breathing on flares after landing\nS.frame(t => {\n  if (t > land + 0.15) {\n    const b = 0.9 + 0.08 * Math.sin(t * 4.5);\n    S.$('#flare-l').setAttribute('opacity', b);\n    S.$('#flare-r').setAttribute('opacity', b);\n  }\n});\n\nS.sfx('pop', land).sfx('chime', pts).sfx('tick', knows);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "mark": [
+     1.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     1.0
+    ],
+    "press": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     1.0,
+     1.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "start": 44.2,
+   "dur": 7.9667,
+   "words": [
+    {
+     "text": "Ever",
+     "start": 0.46
+    },
+    {
+     "text": "sworn",
+     "start": 0.635
+    },
+    {
+     "text": "at",
+     "start": 1.131
+    },
+    {
+     "text": "your",
+     "start": 1.414
+    },
+    {
+     "text": "phone",
+     "start": 1.839
+    },
+    {
+     "text": "in",
+     "start": 2.335
+    },
+    {
+     "text": "thick",
+     "start": 2.618
+    },
+    {
+     "text": "gloves?",
+     "start": 3.114
+    },
+    {
+     "text": "The",
+     "start": 4.341
+    },
+    {
+     "text": "glove",
+     "start": 4.38
+    },
+    {
+     "text": "keeps",
+     "start": 4.657
+    },
+    {
+     "text": "your",
+     "start": 5.09
+    },
+    {
+     "text": "charge",
+     "start": 5.43
+    },
+    {
+     "text": "off",
+     "start": 5.84
+    },
+    {
+     "text": "that",
+     "start": 6.11
+    },
+    {
+     "text": "grid.",
+     "start": 6.4
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <ellipse id=\"bare-rim\" cx=\"540\" cy=\"738\" rx=\"60\" ry=\"18\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+   "js": "const phone = S.at('phone'), glove = S.at('glove'), charge = S.at('charge'), grid = S.at('grid');\n\n// Start tight on the glass surface and electrode cluster — fills ~85% of width\nS.look('.cover-glass, .sense-electrodes', 0.85, 0, 0);\nS.cam({ z: 1.15 }, 0.5, 3.5, 'sine.in');\n\n// Gloved finger descends and presses flat on the glass — clear contact by 2.0s\nS.pose({ press: 1 }, 1.3, 0.7);\nS.touch('#fingertip', '.cover-glass', 1.5, 5.8);\n\n// Hold 2.0–4.3: glove pressed, nothing happens — insulation is visible, grid stays dark\n\n// Glove peels off; bare skin remains flattened on the glass\nS.pose({ glove: 0 }, glove - 0.1, 0.45);\n\n// Camera widens to include controller trace area\nS.look('.cover-glass, .controller', 0.75, glove + 0.2, 0.55);\n\n// Charge floods the contact patch; one crossing held bright\nS.pose({ touch: 1 }, charge - 0.15, 0.6);\nS.to('#bare-rim', { opacity: 0.75, duration: 0.35 }, charge);\nS.pose({ mark: 1 }, charge + 0.25, 0.35);\n\n// Pixel layer splits and zooms hard around the touch point\nS.pose({ split: 1 }, grid - 0.15, 0.5);\n\n// Controller chip lights cyan at its pins\nS.pose({ read: 1 }, grid + 0.15, 0.4);\n\n// Pull back to the whole object for the final hold\nS.look('#touch-glass', 0.92, grid + 0.5, 1.3, 'sine.inOut');\n\n// Keep the picture alive during hold\nS.frame(t => {\n  if (t > grid + 0.4) {\n    S.$('#bare-rim').setAttribute('opacity', 0.55 + 0.2 * Math.sin(t * 6));\n  }\n});\n\nS.sfx('thud', 2.0).sfx('chime', charge).sfx('pop', grid + 0.15);",
+   "enter": "cut",
+   "main": "touch-glass",
+   "full": false,
+   "set": true,
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "glove": [
+     1.0,
+     0.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     0.0,
+     1.0
+    ],
+    "scan": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.35,
+   "words": [
+    {
+     "text": "Inside",
+     "start": 0.06
+    },
+    {
+     "text": "this",
+     "start": 0.48
+    },
+    {
+     "text": "glass,",
+     "start": 0.8
+    }
+   ]
+  },
+  {
+   "start": 1.35,
+   "end": 2.16,
+   "words": [
+    {
+     "text": "your",
+     "start": 1.35
+    },
+    {
+     "text": "finger",
+     "start": 1.92
+    }
+   ]
+  },
+  {
+   "start": 2.16,
+   "end": 4.237,
+   "words": [
+    {
+     "text": "is",
+     "start": 2.16
+    },
+    {
+     "text": "leaking",
+     "start": 2.31
+    },
+    {
+     "text": "electricity.",
+     "start": 2.86
+    }
+   ]
+  },
+  {
+   "start": 4.48,
+   "end": 5.76,
+   "words": [
+    {
+     "text": "Under",
+     "start": 4.48
+    },
+    {
+     "text": "that",
+     "start": 4.76
+    },
+    {
+     "text": "glass",
+     "start": 5.18
+    }
+   ]
+  },
+  {
+   "start": 5.76,
+   "end": 6.67,
+   "words": [
+    {
+     "text": "sits",
+     "start": 5.76
+    },
+    {
+     "text": "a",
+     "start": 6.0
+    },
+    {
+     "text": "grid",
+     "start": 6.05
+    },
+    {
+     "text": "of",
+     "start": 6.42
+    }
+   ]
+  },
+  {
+   "start": 6.67,
+   "end": 8.66,
+   "words": [
+    {
+     "text": "hair-thin",
+     "start": 6.67
+    },
+    {
+     "text": "clear",
+     "start": 7.43
+    },
+    {
+     "text": "wires,",
+     "start": 7.88
+    }
+   ]
+  },
+  {
+   "start": 8.66,
+   "end": 10.611,
+   "words": [
+    {
+     "text": "crossing",
+     "start": 8.66
+    },
+    {
+     "text": "again",
+     "start": 9.29
+    },
+    {
+     "text": "and",
+     "start": 9.72
+    },
+    {
+     "text": "again.",
+     "start": 9.98
+    }
+   ]
+  },
+  {
+   "start": 10.857,
+   "end": 12.407,
+   "words": [
+    {
+     "text": "The",
+     "start": 10.857
+    },
+    {
+     "text": "top",
+     "start": 10.907
+    },
+    {
+     "text": "sheet's",
+     "start": 11.197
+    },
+    {
+     "text": "clear,",
+     "start": 11.697
+    }
+   ]
+  },
+  {
+   "start": 12.407,
+   "end": 13.197,
+   "words": [
+    {
+     "text": "so",
+     "start": 12.407
+    },
+    {
+     "text": "the",
+     "start": 12.437
+    },
+    {
+     "text": "picture",
+     "start": 12.757
+    }
+   ]
+  },
+  {
+   "start": 13.197,
+   "end": 14.534,
+   "words": [
+    {
+     "text": "still",
+     "start": 13.197
+    },
+    {
+     "text": "reaches",
+     "start": 13.597
+    },
+    {
+     "text": "you.",
+     "start": 14.147
+    }
+   ]
+  },
+  {
+   "start": 14.76,
+   "end": 18.235,
+   "words": [
+    {
+     "text": "Zoom",
+     "start": 14.76
+    },
+    {
+     "text": "in",
+     "start": 15.14
+    },
+    {
+     "text": "where",
+     "start": 15.49
+    },
+    {
+     "text": "wires",
+     "start": 16.21
+    },
+    {
+     "text": "cross.",
+     "start": 16.862
+    }
+   ]
+  },
+  {
+   "start": 18.235,
+   "end": 19.321,
+   "words": [
+    {
+     "text": "A",
+     "start": 18.235
+    },
+    {
+     "text": "tiny",
+     "start": 18.265
+    },
+    {
+     "text": "charge",
+     "start": 18.486
+    },
+    {
+     "text": "waits",
+     "start": 18.931
+    }
+   ]
+  },
+  {
+   "start": 19.321,
+   "end": 21.212,
+   "words": [
+    {
+     "text": "there",
+     "start": 19.321
+    },
+    {
+     "text": "for",
+     "start": 19.711
+    },
+    {
+     "text": "your",
+     "start": 19.989
+    },
+    {
+     "text": "skin.",
+     "start": 20.34
+    }
+   ]
+  },
+  {
+   "start": 21.467,
+   "end": 22.387,
+   "words": [
+    {
+     "text": "Press",
+     "start": 21.467
+    },
+    {
+     "text": "there,",
+     "start": 21.737
+    }
+   ]
+  },
+  {
+   "start": 22.387,
+   "end": 25.226,
+   "words": [
+    {
+     "text": "and",
+     "start": 22.387
+    },
+    {
+     "text": "the",
+     "start": 22.787
+    },
+    {
+     "text": "stored",
+     "start": 22.947
+    },
+    {
+     "text": "charge",
+     "start": 23.507
+    },
+    {
+     "text": "shifts.",
+     "start": 24.077
+    }
+   ]
+  },
+  {
+   "start": 25.226,
+   "end": 27.814,
+   "words": [
+    {
+     "text": "A",
+     "start": 25.226
+    },
+    {
+     "text": "chip",
+     "start": 25.256
+    },
+    {
+     "text": "reads",
+     "start": 25.677
+    },
+    {
+     "text": "that",
+     "start": 26.287
+    },
+    {
+     "text": "shift.",
+     "start": 26.691
+    }
+   ]
+  },
+  {
+   "start": 28.327,
+   "end": 28.942,
+   "words": [
+    {
+     "text": "Your",
+     "start": 28.327
+    },
+    {
+     "text": "skin",
+     "start": 28.51
+    }
+   ]
+  },
+  {
+   "start": 28.942,
+   "end": 31.552,
+   "words": [
+    {
+     "text": "carries",
+     "start": 28.942
+    },
+    {
+     "text": "electricity",
+     "start": 29.592
+    },
+    {
+     "text": "too.",
+     "start": 30.587
+    }
+   ]
+  },
+  {
+   "start": 31.552,
+   "end": 32.549,
+   "words": [
+    {
+     "text": "That's",
+     "start": 31.552
+    },
+    {
+     "text": "what",
+     "start": 31.686
+    },
+    {
+     "text": "makes",
+     "start": 31.974
+    },
+    {
+     "text": "the",
+     "start": 32.309
+    }
+   ]
+  },
+  {
+   "start": 32.549,
+   "end": 34.009,
+   "words": [
+    {
+     "text": "grid",
+     "start": 32.549
+    },
+    {
+     "text": "notice",
+     "start": 32.847
+    },
+    {
+     "text": "you.",
+     "start": 33.221
+    }
+   ]
+  },
+  {
+   "start": 34.227,
+   "end": 35.197,
+   "words": [
+    {
+     "text": "A",
+     "start": 34.227
+    },
+    {
+     "text": "chip",
+     "start": 34.257
+    },
+    {
+     "text": "scans",
+     "start": 34.497
+    },
+    {
+     "text": "the",
+     "start": 34.937
+    }
+   ]
+  },
+  {
+   "start": 35.197,
+   "end": 37.347,
+   "words": [
+    {
+     "text": "grid",
+     "start": 35.197
+    },
+    {
+     "text": "many",
+     "start": 35.547
+    },
+    {
+     "text": "times",
+     "start": 35.897
+    },
+    {
+     "text": "a",
+     "start": 36.327
+    },
+    {
+     "text": "second,",
+     "start": 36.417
+    }
+   ]
+  },
+  {
+   "start": 37.347,
+   "end": 38.939,
+   "words": [
+    {
+     "text": "then",
+     "start": 37.347
+    },
+    {
+     "text": "finds",
+     "start": 37.467
+    },
+    {
+     "text": "your",
+     "start": 37.897
+    },
+    {
+     "text": "touch.",
+     "start": 38.257
+    }
+   ]
+  },
+  {
+   "start": 39.18,
+   "end": 40.923,
+   "words": [
+    {
+     "text": "Two",
+     "start": 39.18
+    },
+    {
+     "text": "fingertips",
+     "start": 39.27
+    },
+    {
+     "text": "land,",
+     "start": 40.19
+    }
+   ]
+  },
+  {
+   "start": 40.923,
+   "end": 42.1,
+   "words": [
+    {
+     "text": "two",
+     "start": 40.923
+    },
+    {
+     "text": "points",
+     "start": 41.11
+    },
+    {
+     "text": "glow,",
+     "start": 41.56
+    }
+   ]
+  },
+  {
+   "start": 42.1,
+   "end": 44.139,
+   "words": [
+    {
+     "text": "and",
+     "start": 42.1
+    },
+    {
+     "text": "the",
+     "start": 42.5
+    },
+    {
+     "text": "phone",
+     "start": 42.65
+    },
+    {
+     "text": "knows",
+     "start": 43.11
+    },
+    {
+     "text": "both.",
+     "start": 43.63
+    }
+   ]
+  },
+  {
+   "start": 44.66,
+   "end": 46.039,
+   "words": [
+    {
+     "text": "Ever",
+     "start": 44.66
+    },
+    {
+     "text": "sworn",
+     "start": 44.835
+    },
+    {
+     "text": "at",
+     "start": 45.331
+    },
+    {
+     "text": "your",
+     "start": 45.614
+    }
+   ]
+  },
+  {
+   "start": 46.039,
+   "end": 48.541,
+   "words": [
+    {
+     "text": "phone",
+     "start": 46.039
+    },
+    {
+     "text": "in",
+     "start": 46.535
+    },
+    {
+     "text": "thick",
+     "start": 46.818
+    },
+    {
+     "text": "gloves?",
+     "start": 47.314
+    }
+   ]
+  },
+  {
+   "start": 48.541,
+   "end": 49.63,
+   "words": [
+    {
+     "text": "The",
+     "start": 48.541
+    },
+    {
+     "text": "glove",
+     "start": 48.58
+    },
+    {
+     "text": "keeps",
+     "start": 48.857
+    },
+    {
+     "text": "your",
+     "start": 49.29
+    }
+   ]
+  },
+  {
+   "start": 49.63,
+   "end": 51.196,
+   "words": [
+    {
+     "text": "charge",
+     "start": 49.63
+    },
+    {
+     "text": "off",
+     "start": 50.04
+    },
+    {
+     "text": "that",
+     "start": 50.31
+    },
+    {
+     "text": "grid.",
+     "start": 50.6
+    }
+   ]
+  }
+ ]
+}

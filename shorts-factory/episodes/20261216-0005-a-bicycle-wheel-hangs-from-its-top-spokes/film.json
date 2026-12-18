@@ -1,0 +1,1136 @@
+{
+ "world": "paper",
+ "cast": {
+  "bicycle-wheel": "<defs>\n  <!-- Gradients for metallic and rubber shading -->\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"50%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.15\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n  <radialGradient id=\"ball\" cx=\"35%\" cy=\"35%\" r=\"65%\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.6\"/>\n    <stop offset=\"60%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </radialGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.3\"/>\n    <stop offset=\"30%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"70%\" stop-color=\"#000000\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n\n  <!-- Clip path for the tyre tread pattern -->\n  <clipPath id=\"tyreClip\">\n    <circle cx=\"0\" cy=\"0\" r=\"390\"/>\n  </clipPath>\n</defs>\n\n<!-- ===== TYRE ===== -->\n<g class=\"tyre\">\n  <!-- Main tyre body -->\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"#1a1a1a\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#shade)\"/>\n\n  <!-- Tyre tread pattern (fine radial lines along outer edge) -->\n  <g clip-path=\"url(#tyreClip)\" opacity=\"0.35\">\n    <circle cx=\"0\" cy=\"0\" r=\"388\" fill=\"none\" stroke=\"#333333\" stroke-width=\"6\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"382\" fill=\"none\" stroke=\"#0d0d0d\" stroke-width=\"3\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"376\" fill=\"none\" stroke=\"#2a2a2a\" stroke-width=\"4\"/>\n  </g>\n\n  <!-- Tyre sidewall highlight -->\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"none\" stroke=\"#000000\" stroke-width=\"8\" opacity=\"0.4\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"370\" fill=\"none\" stroke=\"#222222\" stroke-width=\"2\" opacity=\"0.5\"/>\n</g>\n\n<!-- ===== RIM ===== -->\n<g class=\"rim\">\n  <!-- Outer rim (polished silver) -->\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"#c0c0c0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#shade)\"/>\n\n  <!-- Flat braking surface (slightly darker inner band) -->\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"#a8a8a8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#shadeX)\"/>\n\n  <!-- Inner rim edge (darker) -->\n  <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"#909090\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"url(#shade)\"/>\n\n  <!-- Rim highlight ring -->\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"3\" opacity=\"0.6\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"none\" stroke=\"#888888\" stroke-width=\"2\" opacity=\"0.5\"/>\n</g>\n\n<!-- ===== SPOKES ===== -->\n<g class=\"spokes\">\n  <!-- 24 spokes radiating from hub to rim -->\n  <!-- Spoke group with individual quiver-ready elements -->\n  <g class=\"spoke\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(15)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(30)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(45)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(60)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(75)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(90)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(105)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(120)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(135)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(150)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(165)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(180)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(195)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(210)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(225)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(240)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(255)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(270)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(285)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(300)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(315)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(330)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(345)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n</g>\n\n<!-- ===== BRASS NIPPLES (at rim end of each spoke) ===== -->\n<g class=\"nipples\">\n  <g class=\"nipple\" transform=\"rotate(0)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(15)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(30)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(45)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(60)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(75)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(90)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(105)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(120)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(135)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(150)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(165)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(180)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(195)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(210)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(225)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(240)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(255)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(270)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(285)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(300)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(315)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(330)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(345)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n</g>\n\n<!-- ===== HUB AND AXLE ===== -->\n<g class=\"hub\">\n  <!-- Outer hub flange -->\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"#b8b8b8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#shade)\"/>\n\n  <!-- Hub body -->\n  <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"#d0d0d0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"url(#ball)\"/>\n\n  <!-- Hub flange holes (spoke attachment points) -->\n  <g opacity=\"0.7\">\n    <circle cx=\"0\" cy=\"-30\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"0\" cy=\"30\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"-26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"-26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n  </g>\n\n  <!-- Axle -->\n  <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#a0a0a0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"url(#tube)\"/>\n\n  <!-- Axle nut / cap -->\n  <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#c8c8c8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"url(#ball)\"/>\n\n  <!-- Axle center hole -->\n  <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#666666\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"url(#shade)\"/>\n\n  <!-- Hub highlight -->\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"2\" opacity=\"0.5\"/>\n</g>",
+  "wheel-open": "<defs>\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"50%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.15\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n  <radialGradient id=\"ball\" cx=\"35%\" cy=\"35%\" r=\"65%\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.6\"/>\n    <stop offset=\"60%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </radialGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.3\"/>\n    <stop offset=\"30%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"70%\" stop-color=\"#000000\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n\n  <clipPath id=\"tyreClip\">\n    <circle cx=\"0\" cy=\"0\" r=\"390\"/>\n  </clipPath>\n\n  <!-- Cutaway wedge at the top of the rim: a slice removed from about -14deg to +14deg -->\n  <clipPath id=\"rimCut\">\n    <circle cx=\"0\" cy=\"0\" r=\"400\"/>\n  </clipPath>\n</defs>\n\n<!-- ===== TYRE (unchanged round outline) ===== -->\n<g class=\"tyre\">\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"#1a1a1a\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#shade)\"/>\n  <g clip-path=\"url(#tyreClip)\" opacity=\"0.35\">\n    <circle cx=\"0\" cy=\"0\" r=\"388\" fill=\"none\" stroke=\"#333333\" stroke-width=\"6\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"382\" fill=\"none\" stroke=\"#0d0d0d\" stroke-width=\"3\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"376\" fill=\"none\" stroke=\"#2a2a2a\" stroke-width=\"4\"/>\n  </g>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"none\" stroke=\"#000000\" stroke-width=\"8\" opacity=\"0.4\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"370\" fill=\"none\" stroke=\"#222222\" stroke-width=\"2\" opacity=\"0.5\"/>\n</g>\n\n<!-- ===== RIM (round outline kept, with a slice cut from the top) ===== -->\n<g class=\"rim\">\n  <!-- Full round rim body -->\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"#c0c0c0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#shade)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"#a8a8a8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#shadeX)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"#909090\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"url(#shade)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"3\" opacity=\"0.6\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"none\" stroke=\"#888888\" stroke-width=\"2\" opacity=\"0.5\"/>\n\n  <!-- Cutaway slice at top of rim: thick body2 rim around an ink hollow box section -->\n  <g class=\"rimCutaway\">\n    <!-- Cut face (thick rim in darker silver) -->\n    <path d=\"M -96 -334 L 96 -334 L 90 -300 L -90 -300 Z\"\n          fill=\"#8f8f8f\" stroke=\"#6f6f6f\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n    <path d=\"M -96 -334 L 96 -334 L 90 -300 L -90 -300 Z\" fill=\"url(#shade)\"/>\n\n    <!-- Hollow box section interior -->\n    <path d=\"M -78 -325 L 78 -325 L 74 -309 L -74 -309 Z\" fill=\"#1c1c1c\"/>\n    <path d=\"M -78 -325 L 78 -325 L 74 -309 L -74 -309 Z\" fill=\"url(#shade)\"/>\n\n    <!-- Inner box rim highlight (top lip) -->\n    <rect x=\"-78\" y=\"-327\" width=\"156\" height=\"4\" rx=\"2\" fill=\"#d9d9d9\" opacity=\"0.7\"/>\n\n    <!-- Threaded brass spoke nipples seated in the box section -->\n    <g class=\"cutNipples\">\n      <!-- Left nipple -->\n      <rect x=\"-58\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n      <rect x=\"-58\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n      <rect x=\"-56\" y=\"-320\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"-56\" y=\"-317\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"-56\" y=\"-314\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <!-- Centre nipple -->\n      <rect x=\"-7\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n      <rect x=\"-7\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n      <rect x=\"-5\" y=\"-320\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"-5\" y=\"-317\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"-5\" y=\"-314\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <!-- Right nipple -->\n      <rect x=\"44\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n      <rect x=\"44\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n      <rect x=\"46\" y=\"-320\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"46\" y=\"-317\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n      <rect x=\"46\" y=\"-314\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#8a6f2a\" opacity=\"0.8\"/>\n    </g>\n\n    <!-- Spoke ends entering the cut section -->\n    <rect x=\"-52\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n    <rect x=\"-1\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n    <rect x=\"50\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n  </g>\n</g>\n\n<!-- ===== SPOKES (radiating, each with a quiver-ready class) ===== -->\n<g class=\"spokes\">\n  <g class=\"spoke\" transform=\"rotate(0)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-300\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-300\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(15)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(30)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(45)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(60)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(75)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(90)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(105)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(120)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(135)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(150)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(165)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(180)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(195)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(210)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(225)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(240)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(255)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(270)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(285)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(300)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(315)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(330)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"spoke\" transform=\"rotate(345)\">\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n  </g>\n</g>\n\n<!-- ===== BRASS NIPPLES (fixed, at rim end of each spoke) ===== -->\n<g class=\"nipples\">\n  <g class=\"nipple\" transform=\"rotate(0)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(15)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(30)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(45)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(60)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(75)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(90)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(105)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(120)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(135)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(150)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(165)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(180)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(195)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(210)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(225)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(240)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(255)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(270)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(285)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(300)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(315)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(330)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n  <g class=\"nipple\" transform=\"rotate(345)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n</g>\n\n<!-- ===== HUB AND AXLE (slides down a hair under load) ===== -->\n<g class=\"hub\">\n  <!-- Outer hub flange -->\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"#b8b8b8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#shade)\"/>\n\n  <!-- Hub body -->\n  <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"#d0d0d0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"url(#ball)\"/>\n\n  <!-- Hub flange holes (spoke attachment points) -->\n  <g opacity=\"0.7\">\n    <circle cx=\"0\" cy=\"-30\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"0\" cy=\"30\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"-26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n    <circle cx=\"-26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n  </g>\n\n  <!-- Axle -->\n  <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#a0a0a0\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"url(#tube)\"/>\n\n  <!-- Axle nut / cap -->\n  <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#c8c8c8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"url(#ball)\"/>\n\n  <!-- Axle center hole -->\n  <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#666666\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"url(#shade)\"/>\n\n  <!-- Hub highlight -->\n  <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"2\" opacity=\"0.5\"/>\n\n  <!-- CUTAWAY WINDOW IN HUB: shows axle and hub shell inside -->\n  <g class=\"hubWindow\">\n    <!-- Thick rim around the cut window -->\n    <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\"\n          fill=\"#7a7a7a\" stroke=\"#5a5a5a\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\" fill=\"url(#shade)\"/>\n\n    <!-- Window interior (ink) -->\n    <path d=\"M -20 -1 L 20 -1 L 17 17 L -17 17 Z\" fill=\"#1c1c1c\"/>\n    <path d=\"M -20 -1 L 20 -1 L 17 17 L -17 17 Z\" fill=\"url(#shade)\"/>\n\n    <!-- Visible axle inside window -->\n    <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"#a8a8a8\"/>\n    <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#tube)\"/>\n    <rect x=\"-5\" y=\"-1\" width=\"4\" height=\"18\" rx=\"2\" fill=\"#e6e6e6\" opacity=\"0.6\"/>\n\n    <!-- Visible hub shell edges inside window -->\n    <rect x=\"-18\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"#d0d0d0\"/>\n    <rect x=\"-18\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"url(#shade)\"/>\n    <rect x=\"12\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"#d0d0d0\"/>\n    <rect x=\"12\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"url(#shade)\"/>\n\n    <!-- Bearing balls visible in the shell -->\n    <circle cx=\"-12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n    <circle cx=\"-12\" cy=\"8\" r=\"3\" fill=\"url(#ball)\"/>\n    <circle cx=\"12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n    <circle cx=\"12\" cy=\"8\" r=\"3\" fill=\"url(#ball)\"/>\n\n    <!-- Window highlight -->\n    <rect x=\"-20\" y=\"-1\" width=\"40\" height=\"3\" rx=\"1.5\" fill=\"#e8e8e8\" opacity=\"0.5\"/>\n  </g>\n</g>",
+  "spoke-nipple": "<defs>\n  <!-- Gradients matching the hero wheel -->\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"50%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.15\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n  <radialGradient id=\"ball\" cx=\"35%\" cy=\"35%\" r=\"65%\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.6\"/>\n    <stop offset=\"60%\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.35\"/>\n  </radialGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.3\"/>\n    <stop offset=\"30%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"70%\" stop-color=\"#000000\" stop-opacity=\"0.1\"/>\n    <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n  </linearGradient>\n\n  <!-- Rim section clip: curved band across bottom -->\n  <clipPath id=\"rimClip\">\n    <path d=\"M -400 300 Q 0 190 400 300 L 400 400 Q 0 290 -400 400 Z\"/>\n  </clipPath>\n</defs>\n\n<!-- ===== RIM SECTION (curved silver band, bottom) ===== -->\n<g class=\"rimsection\">\n  <!-- Main silver rim body -->\n  <path d=\"M -400 300 Q 0 190 400 300 L 400 400 Q 0 290 -400 400 Z\" fill=\"#c0c0c0\"/>\n  <path d=\"M -400 300 Q 0 190 400 300 L 400 400 Q 0 290 -400 400 Z\" fill=\"url(#sheen)\"/>\n  <path d=\"M -400 300 Q 0 190 400 300 L 400 400 Q 0 290 -400 400 Z\" fill=\"url(#shade)\"/>\n\n  <!-- Upper polished edge (lighter band) -->\n  <path d=\"M -400 300 Q 0 190 400 300 L 400 322 Q 0 212 -400 322 Z\" fill=\"#e0e0e0\"/>\n  <path d=\"M -400 300 Q 0 190 400 300 L 400 322 Q 0 212 -400 322 Z\" fill=\"url(#sheen)\"/>\n\n  <!-- Inner dark rim lip -->\n  <path d=\"M -400 322 Q 0 212 400 322 L 400 340 Q 0 230 -400 340 Z\" fill=\"#909090\"/>\n  <path d=\"M -400 322 Q 0 212 400 322 L 400 340 Q 0 230 -400 340 Z\" fill=\"url(#shadeX)\"/>\n\n  <!-- Lower rim body (darker) -->\n  <path d=\"M -400 340 Q 0 230 400 340 L 400 400 Q 0 290 -400 400 Z\" fill=\"#a8a8a8\"/>\n  <path d=\"M -400 340 Q 0 230 400 340 L 400 400 Q 0 290 -400 400 Z\" fill=\"url(#shade)\"/>\n\n  <!-- Nipple seat hole in rim -->\n  <ellipse cx=\"0\" cy=\"272\" rx=\"30\" ry=\"14\" fill=\"#6a6a6a\"/>\n  <ellipse cx=\"0\" cy=\"272\" rx=\"30\" ry=\"14\" fill=\"url(#shade)\"/>\n  <ellipse cx=\"0\" cy=\"270\" rx=\"22\" ry=\"9\" fill=\"#4a4a4a\"/>\n\n  <!-- Rim highlight line -->\n  <path d=\"M -390 302 Q 0 194 390 302\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"4\" opacity=\"0.6\" stroke-linecap=\"round\"/>\n</g>\n\n<!-- ===== SPOKE (thin steel, vertical) ===== -->\n<g class=\"spoke\">\n  <!-- Spoke shaft -->\n  <rect x=\"-9\" y=\"-400\" width=\"18\" height=\"650\" rx=\"8\" fill=\"#b0b0b0\"/>\n  <rect x=\"-9\" y=\"-400\" width=\"18\" height=\"650\" rx=\"8\" fill=\"url(#tube)\"/>\n\n  <!-- Spoke highlight -->\n  <rect x=\"-6\" y=\"-400\" width=\"6\" height=\"650\" rx=\"3\" fill=\"#e8e8e8\" opacity=\"0.7\"/>\n\n  <!-- Threaded section at nipple -->\n  <g opacity=\"0.85\">\n    <rect x=\"-7\" y=\"230\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#8a8a8a\"/>\n    <rect x=\"-7\" y=\"238\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#8a8a8a\"/>\n    <rect x=\"-7\" y=\"246\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#8a8a8a\"/>\n    <rect x=\"-7\" y=\"254\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#8a8a8a\"/>\n  </g>\n</g>\n\n<!-- ===== TENSION SLEEVE (amber, on spoke) ===== -->\n<g class=\"tensionsleeve\">\n  <!-- Sleeve body -->\n  <rect x=\"-16\" y=\"-340\" width=\"32\" height=\"230\" rx=\"14\" fill=\"#e8a23a\"/>\n  <rect x=\"-16\" y=\"-340\" width=\"32\" height=\"230\" rx=\"14\" fill=\"url(#tube)\"/>\n\n  <!-- Sleeve top cap -->\n  <rect x=\"-18\" y=\"-348\" width=\"36\" height=\"16\" rx=\"8\" fill=\"#c8821a\"/>\n  <rect x=\"-18\" y=\"-348\" width=\"36\" height=\"16\" rx=\"8\" fill=\"url(#shade)\"/>\n\n  <!-- Sleeve bottom cap -->\n  <rect x=\"-18\" y=\"-118\" width=\"36\" height=\"16\" rx=\"8\" fill=\"#c8821a\"/>\n  <rect x=\"-18\" y=\"-118\" width=\"36\" height=\"16\" rx=\"8\" fill=\"url(#shade)\"/>\n\n  <!-- Sleeve highlight stripe -->\n  <rect x=\"-10\" y=\"-330\" width=\"8\" height=\"210\" rx=\"4\" fill=\"#ffd88a\" opacity=\"0.6\"/>\n\n  <!-- Tension shimmer (brightens/tightens) -->\n  <g class=\"tensionshimmer\">\n    <rect x=\"-18\" y=\"-340\" width=\"36\" height=\"230\" rx=\"14\" fill=\"#fff4c2\" opacity=\"0.18\"/>\n    <rect x=\"-4\" y=\"-330\" width=\"8\" height=\"210\" rx=\"4\" fill=\"#fffbe0\" opacity=\"0.35\"/>\n  </g>\n\n  <!-- Sleeve grip ribs -->\n  <g opacity=\"0.5\">\n    <rect x=\"-14\" y=\"-300\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-280\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-260\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-240\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-220\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-200\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-180\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n    <rect x=\"-14\" y=\"-160\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#b06a10\"/>\n  </g>\n</g>\n\n<!-- ===== BRASS NIPPLE (hexagonal nut in rim) ===== -->\n<g class=\"nipple\">\n  <!-- Nipple body (hexagonal) -->\n  <path d=\"M -28 250 L -14 236 L 14 236 L 28 250 L 28 288 L 14 302 L -14 302 L -28 288 Z\" fill=\"#c8a84e\"/>\n  <path d=\"M -28 250 L -14 236 L 14 236 L 28 250 L 28 288 L 14 302 L -14 302 L -28 288 Z\" fill=\"url(#sheen)\"/>\n  <path d=\"M -28 250 L -14 236 L 14 236 L 28 250 L 28 288 L 14 302 L -14 302 L -28 288 Z\" fill=\"url(#shadeX)\"/>\n\n  <!-- Nipple top face -->\n  <path d=\"M -28 250 L -14 236 L 14 236 L 28 250 L 14 264 L -14 264 Z\" fill=\"#e0c060\"/>\n  <path d=\"M -28 250 L -14 236 L 14 236 L 28 250 L 14 264 L -14 264 Z\" fill=\"url(#sheen)\"/>\n\n  <!-- Nipple side faces -->\n  <path d=\"M -28 250 L -14 264 L -14 302 L -28 288 Z\" fill=\"#a88838\"/>\n  <path d=\"M 28 250 L 14 264 L 14 302 L 28 288 Z\" fill=\"#8a6e28\"/>\n\n  <!-- Nipple center hole (spoke threads in) -->\n  <ellipse cx=\"0\" cy=\"252\" rx=\"10\" ry=\"6\" fill=\"#5a4a20\"/>\n  <ellipse cx=\"0\" cy=\"252\" rx=\"10\" ry=\"6\" fill=\"url(#shade)\"/>\n\n  <!-- Nipple highlight -->\n  <path d=\"M -14 238 L 14 238 L 10 244 L -10 244 Z\" fill=\"#fff0b0\" opacity=\"0.5\"/>\n</g>\n\n<!-- ===== WRENCH (open-ended, grips nipple from right) ===== -->\n<g class=\"wrench\">\n  <!-- Wrench handle (angled slightly down-right) -->\n  <path d=\"M 60 268 L 370 330 L 380 350 L 370 370 L 60 300 Z\" fill=\"#9a9a9a\"/>\n  <path d=\"M 60 268 L 370 330 L 380 350 L 370 370 L 60 300 Z\" fill=\"url(#shadeX)\"/>\n  <path d=\"M 60 268 L 370 330 L 372 338 L 62 278 Z\" fill=\"#c8c8c8\" opacity=\"0.7\"/>\n\n  <!-- Wrench handle highlight -->\n  <path d=\"M 80 276 L 360 332 L 360 340 L 82 286 Z\" fill=\"#e8e8e8\" opacity=\"0.5\"/>\n\n  <!-- Wrench head (open jaw around nipple) -->\n  <path d=\"M 20 230 L 70 230 L 70 250 L 50 250 L 50 240 L 40 240 L 40 290 L 50 290 L 50 280 L 70 280 L 70 310 L 20 310 Z\" fill=\"#a8a8a8\"/>\n  <path d=\"M 20 230 L 70 230 L 70 250 L 50 250 L 50 240 L 40 240 L 40 290 L 50 290 L 50 280 L 70 280 L 70 310 L 20 310 Z\" fill=\"url(#sheen)\"/>\n  <path d=\"M 20 230 L 70 230 L 70 250 L 50 250 L 50 240 L 40 240 L 40 290 L 50 290 L 50 280 L 70 280 L 70 310 L 20 310 Z\" fill=\"url(#shade)\"/>\n\n  <!-- Wrench jaw inner shadow -->\n  <path d=\"M 40 240 L 50 240 L 50 250 L 40 250 Z\" fill=\"#6a6a6a\"/>\n  <path d=\"M 40 280 L 50 280 L 50 290 L 40 290 Z\" fill=\"#6a6a6a\"/>\n\n  <!-- Wrench head highlight -->\n  <path d=\"M 22 232 L 68 232 L 68 240 L 22 240 Z\" fill=\"#e0e0e0\" opacity=\"0.5\"/>\n\n  <!-- Wrench handle end cap -->\n  <rect x=\"350\" y=\"325\" width=\"32\" height=\"44\" rx=\"10\" fill=\"#8a8a8a\"/>\n  <rect x=\"350\" y=\"325\" width=\"32\" height=\"44\" rx=\"10\" fill=\"url(#shadeX)\"/>\n  <rect x=\"354\" y=\"330\" width=\"24\" height=\"10\" rx=\"5\" fill=\"#c8c8c8\" opacity=\"0.5\"/>\n\n  <!-- Wrench grip texture -->\n  <g opacity=\"0.4\">\n    <rect x=\"140\" y=\"300\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 140 300)\"/>\n    <rect x=\"160\" y=\"304\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 160 304)\"/>\n    <rect x=\"180\" y=\"308\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 180 308)\"/>\n    <rect x=\"200\" y=\"312\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 200 312)\"/>\n    <rect x=\"220\" y=\"316\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 220 316)\"/>\n    <rect x=\"240\" y=\"320\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 240 320)\"/>\n    <rect x=\"260\" y=\"324\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 260 324)\"/>\n    <rect x=\"280\" y=\"328\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 280 328)\"/>\n    <rect x=\"300\" y=\"332\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 300 332)\"/>\n    <rect x=\"320\" y=\"336\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#6a6a6a\" transform=\"rotate(12 320 336)\"/>\n  </g>\n</g>"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 3.5333,
+   "words": [
+    {
+     "text": "Sit",
+     "start": 0.15
+    },
+    {
+     "text": "on",
+     "start": 0.21
+    },
+    {
+     "text": "your",
+     "start": 0.35
+    },
+    {
+     "text": "bike",
+     "start": 0.63
+    },
+    {
+     "text": "and",
+     "start": 1.12
+    },
+    {
+     "text": "the",
+     "start": 1.15
+    },
+    {
+     "text": "bottom",
+     "start": 1.37
+    },
+    {
+     "text": "spokes",
+     "start": 1.75
+    },
+    {
+     "text": "of",
+     "start": 2.19
+    },
+    {
+     "text": "your",
+     "start": 2.33
+    },
+    {
+     "text": "wheel",
+     "start": 2.61
+    },
+    {
+     "text": "relax.",
+     "start": 2.93
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"floorG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#F6E6CE\"/>\n    <stop offset=\"100%\" stop-color=\"#E2C6A2\"/>\n  </linearGradient>\n</defs>\n<g class=\"far\">\n  <rect x=\"-140\" y=\"120\" width=\"1360\" height=\"30\" rx=\"14\" fill=\"var(--body2)\" opacity=\".28\"/>\n  <rect x=\"-140\" y=\"260\" width=\"500\" height=\"24\" rx=\"12\" fill=\"var(--body2)\" opacity=\".22\"/>\n  <rect x=\"700\" y=\"200\" width=\"560\" height=\"24\" rx=\"12\" fill=\"var(--body2)\" opacity=\".22\"/>\n  <circle cx=\"120\" cy=\"300\" r=\"150\" fill=\"var(--glow)\" opacity=\".28\" filter=\"url(#soft)\"/>\n  <circle cx=\"980\" cy=\"880\" r=\"170\" fill=\"var(--glow)\" opacity=\".22\" filter=\"url(#soft)\"/>\n</g>\n<g class=\"world\">\n  <!-- studio floor -->\n  <rect x=\"-200\" y=\"1140\" width=\"1480\" height=\"800\" fill=\"url(#floorG)\"/>\n  <rect x=\"-200\" y=\"1138\" width=\"1480\" height=\"10\" fill=\"#FBF0DC\"/>\n  <g stroke=\"#D9BB93\" stroke-width=\"3\" opacity=\".65\">\n    <line x1=\"-200\" y1=\"1330\" x2=\"1280\" y2=\"1330\"/>\n    <line x1=\"-200\" y1=\"1540\" x2=\"1280\" y2=\"1540\"/>\n    <line x1=\"-200\" y1=\"1770\" x2=\"1280\" y2=\"1770\"/>\n  </g>\n  <!-- firm contact shadow under the tyre -->\n  <ellipse cx=\"540\" cy=\"1188\" rx=\"430\" ry=\"24\" fill=\"#5A3F28\" opacity=\".45\" filter=\"url(#soft)\"/>\n  <ellipse cx=\"540\" cy=\"1182\" rx=\"300\" ry=\"12\" fill=\"#3A2716\" opacity=\".35\" filter=\"url(#soft)\"/>\n\n  <!-- fork: the wheel is mounted on a bike -->\n  <g id=\"fork\">\n    <path d=\"M452 60 L470 60 L512 660 L486 664 Z\" fill=\"var(--body2)\"/>\n    <path d=\"M628 60 L610 60 L568 660 L594 664 Z\" fill=\"var(--body2)\"/>\n    <rect x=\"440\" y=\"60\" width=\"200\" height=\"70\" rx=\"26\" fill=\"var(--body)\"/>\n    <rect x=\"440\" y=\"60\" width=\"200\" height=\"70\" rx=\"26\" fill=\"url(#sheen)\"/>\n    <rect x=\"440\" y=\"60\" width=\"200\" height=\"70\" rx=\"26\" fill=\"url(#shade)\" opacity=\".5\"/>\n    <circle cx=\"540\" cy=\"96\" r=\"16\" fill=\"var(--dark)\"/>\n  </g>\n\n  <g id=\"hop\" data-hero=\"1\">\n    <g id=\"wh\" data-cast=\"bicycle-wheel\" transform=\"translate(540 700) scale(1.23)\"></g>\n    <g id=\"tension\" transform=\"translate(540 700)\"></g>\n  </g>\n\n  <!-- finger: knuckle, creases, nail, pad -->\n  <g id=\"finger\" transform=\"translate(540 120)\">\n    <g id=\"fingerBody\">\n      <rect x=\"-78\" y=\"-40\" width=\"156\" height=\"290\" rx=\"74\" fill=\"#F0C9A8\"/>\n      <rect x=\"-78\" y=\"-40\" width=\"156\" height=\"290\" rx=\"74\" fill=\"url(#sheen)\"/>\n      <rect x=\"-78\" y=\"-40\" width=\"156\" height=\"290\" rx=\"74\" fill=\"url(#shadeX)\" opacity=\".45\"/>\n      <!-- knuckle -->\n      <ellipse cx=\"0\" cy=\"60\" rx=\"60\" ry=\"30\" fill=\"#E8B78F\"/>\n      <path d=\"M-46 58 q46 -18 92 0\" fill=\"none\" stroke=\"#C99A72\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n      <path d=\"M-40 86 q40 -14 80 0\" fill=\"none\" stroke=\"#D9AA82\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/>\n      <!-- nail -->\n      <path d=\"M-40 190 q40 -22 80 0 q6 26 -8 44 q-32 14 -64 0 q-14 -18 -8 -44z\" fill=\"#FBE4D2\"/>\n      <path d=\"M-40 190 q40 -22 80 0 q6 26 -8 44 q-32 14 -64 0 q-14 -18 -8 -44z\" fill=\"url(#sheen)\" opacity=\".6\"/>\n      <!-- pad tip -->\n      <ellipse cx=\"0\" cy=\"232\" rx=\"52\" ry=\"26\" fill=\"#EBBE99\"/>\n    </g>\n  </g>\n</g>",
+   "js": "// spokes: 24 every 15deg, local hub coords (r 28..320)\nconst N = 24, R0 = 28, R1 = 320, s = 1.23;\nlet html = '';\nfor (let i = 0; i < N; i++) {\n  const ang = i * 15, a = ang * Math.PI / 180;\n  const bottom = ang >= 120 && ang <= 240;\n  const x0 = Math.sin(a) * R0, y0 = -Math.cos(a) * R0;\n  const x1 = Math.sin(a) * R1, y1 = -Math.cos(a) * R1;\n  html += `<g class=\"spk\" data-i=\"${i}\" data-b=\"${bottom ? 1 : 0}\">`;\n  html += `<line class=\"sl\" x1=\"${x0}\" y1=\"${y0}\" x2=\"${x1}\" y2=\"${y1}\" stroke=\"#ffb347\" stroke-width=\"3.2\" stroke-linecap=\"round\" opacity=\"0.95\"/>`;\n  html += `</g>`;\n}\nS.$('#tension').innerHTML = html;\nS.$$('#wh .spoke').forEach(e => e.setAttribute('opacity', '0'));\n\nconst reach = S.val(0);   // finger descent 0..1\nconst press = S.val(0);   // load on bottom spokes 0..1\nconst dip   = S.val(0);   // hub dip px (0..6)\n\n// fixed framing: no zoom, wheel and finger never scale\nS.cam({ x: 540, y: 700, z: 1.0 }, 0, 0);\n\nconst CONTACT_Y = 700 - 49;          // hub top radius 40*1.23 = 49\nconst FINGER_TIP_LOCAL = 250;        // pad bottom in finger local coords\nconst START_TIP = 320;               // fingertip y at frame zero\n\nS.frame(t => {\n  const dy = dip.v;\n  // hub and spoke overlay dip together\n  S.$('#tension').setAttribute('transform', `translate(540 ${700 + dy})`);\n  S.$('#wh .hub').setAttribute('transform', `translate(0 ${dy / s})`);\n  // finger tip travels from START_TIP to CONTACT_Y then rides the hub dip\n  const tipY = START_TIP + (CONTACT_Y - START_TIP) * reach.v + dy;\n  S.$('#finger').setAttribute('transform', `translate(540 ${tipY - FINGER_TIP_LOCAL})`);\n  // spokes: only bottom dims, only via press (which starts after contact)\n  S.$$('#tension .spk').forEach(g => {\n    const bottom = g.getAttribute('data-b') === '1';\n    const line = g.querySelector('.sl');\n    if (bottom) {\n      line.setAttribute('opacity', (0.95 - 0.53 * press.v).toFixed(3));\n      line.setAttribute('stroke-width', (3.2 + 1.2 * press.v).toFixed(2));\n      line.setAttribute('stroke', press.v > 0.05 ? '#ffd9a0' : '#ffb347');\n    } else {\n      line.setAttribute('opacity', '0.95');\n      line.setAttribute('stroke-width', '3.2');\n      line.setAttribute('stroke', '#ffb347');\n    }\n    const i = +g.getAttribute('data-i');\n    const q = 0.3 * Math.sin(t * 5 + i) * (bottom ? press.v : 0.2);\n    g.setAttribute('transform', `rotate(${q.toFixed(2)})`);\n  });\n});\n\n// finger descends, contact on \"and\" (1.12)\nS.tl.to(reach, { v: 1, duration: 1.12, ease: 'power2.in' }, 0);\n// contact: hub dips a hair and holds; finger follows via shared dip\nS.tl.to(dip, { v: 7, duration: 0.14, ease: 'power3.out' }, 1.12)\n    .to(dip, { v: 6, duration: 0.28, ease: 'sine.out' }, 1.26);\n// bottom spokes ease off, in step with the dip\nS.tl.to(press, { v: 1, duration: 1.6, ease: 'sine.inOut' }, 1.18);\nS.sfx('tick', 1.12).sfx('hum', 1.3, 0.4);",
+   "enter": "cut"
+  },
+  {
+   "id": "s2",
+   "start": 3.5333,
+   "dur": 5.2667,
+   "words": [
+    {
+     "text": "They're",
+     "start": 0.18
+    },
+    {
+     "text": "pulled",
+     "start": 0.59
+    },
+    {
+     "text": "tight",
+     "start": 1.092
+    },
+    {
+     "text": "when",
+     "start": 1.373
+    },
+    {
+     "text": "built.",
+     "start": 1.507
+    },
+    {
+     "text": "Most",
+     "start": 2.275
+    },
+    {
+     "text": "rims",
+     "start": 2.577
+    },
+    {
+     "text": "want",
+     "start": 2.879
+    },
+    {
+     "text": "a",
+     "start": 3.182
+    },
+    {
+     "text": "hundred",
+     "start": 3.333
+    },
+    {
+     "text": "kilos",
+     "start": 3.786
+    },
+    {
+     "text": "of",
+     "start": 4.139
+    },
+    {
+     "text": "pull",
+     "start": 4.341
+    },
+    {
+     "text": "or",
+     "start": 4.643
+    },
+    {
+     "text": "more.",
+     "start": 4.754
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"win\"><rect x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"/></clipPath>\n</defs>\n<g class=\"far\">\n  <g opacity=\".4\" fill=\"var(--dark)\">\n    <rect x=\"-120\" y=\"120\" width=\"260\" height=\"900\" rx=\"40\"/>\n    <rect x=\"200\" y=\"300\" width=\"200\" height=\"720\" rx=\"40\"/>\n    <rect x=\"880\" y=\"200\" width=\"240\" height=\"820\" rx=\"40\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <!-- the bench the wheel sits on: steel top edge and front, fills the bottom -->\n  <rect x=\"-200\" y=\"1230\" width=\"1500\" height=\"800\" fill=\"#8E9AA6\"/>\n  <rect x=\"-200\" y=\"1230\" width=\"1500\" height=\"800\" fill=\"url(#shade)\"/>\n  <rect x=\"-200\" y=\"1230\" width=\"1500\" height=\"30\" fill=\"#D6DEE6\"/>\n  <rect x=\"-200\" y=\"1230\" width=\"1500\" height=\"8\" fill=\"#FFFFFF\" opacity=\".7\"/>\n  <path d=\"M-200 1300H1300M-200 1840H1300\" stroke=\"#D6DEE6\" stroke-width=\"6\" opacity=\".4\"/>\n  <ellipse cx=\"540\" cy=\"1236\" rx=\"420\" ry=\"26\" fill=\"#000\" opacity=\".22\" filter=\"url(#soft)\"/>\n  <g data-hero=\"1\">\n    <g id=\"k\" data-cast=\"spoke-nipple\" transform=\"translate(540 700) scale(1.24)\"></g>\n  </g>\n</g>",
+   "js": "// ONE number drives the whole close-up: 0 = nipple loose, 1 = seated tight\nconst turn = S.val(0);\nconst glow = S.val(0);\nS.frame(t => {\n  const k = S.$('#k');\n  // wrench swings a quarter turn about the nipple axis (screen 540,1034)\n  const w = S.$('#k .wrench');\n  if (w) w.setAttribute('transform', `rotate(${turn.v * 90} 0 269)`);\n  // nipple screws down into the rim seat as it turns\n  const n = S.$('#k .nipple');\n  if (n) n.setAttribute('transform', `translate(0 ${turn.v * 14}) rotate(${turn.v * 90} 0 269)`);\n  // sleeve narrows and brightens with tension\n  const sl = S.$('#k .tensionsleeve');\n  if (sl) sl.setAttribute('transform', `translate(0 0) scale(${1 - turn.v * 0.16} 1)`);\n  const sh = S.$('#k .tensionshimmer');\n  if (sh) sh.setAttribute('opacity', 0.18 + glow.v * 0.82);\n  // tiny idle wobble so the frame is alive from t=0\n  const wob = Math.sin(t * 2.2) * 0.6;\n  if (w) w.setAttribute('transform', `rotate(${turn.v * 90 + wob} 0 269)`);\n});\n// the wrench winds up, then turns a quarter turn on \"pulled\", landing on \"tight\"\nS.tl.to(turn, { v: -0.06, duration: 0.22, ease: 'power2.out' }, 0.18)\n  .to(turn, { v: 0.55, duration: 0.55, ease: 'power2.inOut' }, S.at('pulled'))\n  .to(turn, { v: 1, duration: 0.34, ease: 'back.out(1.6)' }, S.at('tight'))\n  .to(turn, { v: 0.94, duration: 0.3, ease: 'sine.inOut' }, S.at('built.') + 0.05)\n  .to(turn, { v: 1, duration: 0.4, ease: 'power2.out' }, S.at('Most'));\n// the amber sleeve brightens as tension comes on\nS.tl.to(glow, { v: 0.35, duration: 0.5, ease: 'sine.out' }, S.at('pulled'))\n  .to(glow, { v: 0.7, duration: 0.5, ease: 'sine.out' }, S.at('want'))\n  .to(glow, { v: 1, duration: 0.5, ease: 'power2.out' }, S.at('hundred'))\n  .to(glow, { v: 0.92, duration: 0.6, ease: 'sine.inOut' }, S.at('more.'));\n// slow push in on the nipple and sleeve junction\nS.cam({ x: 540, y: 860, z: 1.12 }, 0.3, 1.0);\nS.cam({ x: 540, y: 780, z: 1.22 }, S.at('Most') - 0.2, 1.1);\nS.sfx('tick', S.at('pulled')).sfx('click', S.at('tight')).sfx('chime', S.at('hundred'));",
+   "enter": "zoom"
+  },
+  {
+   "id": "s3",
+   "start": 8.8,
+   "dur": 2.5667,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.18
+    },
+    {
+     "text": "weight",
+     "start": 0.31
+    },
+    {
+     "text": "shoves",
+     "start": 0.78
+    },
+    {
+     "text": "the",
+     "start": 1.23
+    },
+    {
+     "text": "hub",
+     "start": 1.46
+    },
+    {
+     "text": "toward",
+     "start": 1.7
+    },
+    {
+     "text": "the",
+     "start": 2.025
+    },
+    {
+     "text": "road.",
+     "start": 2.227
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"hubClip\">\n    <circle cx=\"540\" cy=\"560\" r=\"56\"/>\n  </clipPath>\n  <linearGradient id=\"roadG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#FFF4D8\"/>\n    <stop offset=\"9%\" stop-color=\"#F1DFB6\"/>\n    <stop offset=\"52%\" stop-color=\"#E5CD9E\"/>\n    <stop offset=\"100%\" stop-color=\"#D3B785\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"far\">\n  <path d=\"M-140 1560V900Q40 640 360 920L470 1560Z\" fill=\"var(--body2)\" opacity=\".30\"/>\n  <path d=\"M1220 1560V880Q1010 660 740 940L660 1560Z\" fill=\"var(--body2)\" opacity=\".30\"/>\n  <rect x=\"-140\" y=\"1120\" width=\"1360\" height=\"440\" fill=\"var(--body2)\" opacity=\".18\"/>\n</g>\n\n<g class=\"world\">\n  <!-- the road: cream slab with a lit top edge, tyre bottom rests at y 1067 -->\n  <rect x=\"-160\" y=\"1067\" width=\"1400\" height=\"900\" fill=\"url(#roadG)\"/>\n  <rect x=\"-160\" y=\"1067\" width=\"1400\" height=\"14\" fill=\"var(--glow)\" opacity=\".85\"/>\n  <path d=\"M-160 1081H1240\" stroke=\"#8A6A3C\" stroke-width=\"4\" opacity=\".22\"/>\n  <g stroke=\"#FFF8E6\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".55\">\n    <path d=\"M-40 1150H160M280 1150H480M600 1150H800M920 1150H1120\"/>\n  </g>\n  <g stroke=\"#7A5A30\" stroke-width=\"4\" fill=\"none\" opacity=\".16\" stroke-linecap=\"round\">\n    <path d=\"M-60 1290Q180 1272 440 1294M660 1390Q900 1370 1160 1394M120 1510Q400 1488 700 1512\"/>\n  </g>\n  <ellipse id=\"shadowWide\" cx=\"540\" cy=\"1075\" rx=\"330\" ry=\"24\" fill=\"#4A3216\" opacity=\".24\" filter=\"url(#soft)\"/>\n  <ellipse id=\"shadowCore\" cx=\"540\" cy=\"1071\" rx=\"160\" ry=\"11\" fill=\"#2E1E0C\" opacity=\".32\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <!-- the open wheel: hub at (540,560), tyre bottom on the road at 1067 -->\n    <g id=\"k\" data-cast=\"wheel-open\" transform=\"translate(540 560) scale(1.3)\"></g>\n\n    <!-- amber tension sleeves hugging the seven visible bottom spokes -->\n    <g id=\"sleeves\" transform=\"translate(540 560) scale(1.3)\">\n      <g transform=\"rotate(135)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(150)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(165)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(180)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(195)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(210)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n      <g transform=\"rotate(225)\">\n        <line class=\"sleeveGlow\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".6\" filter=\"url(#blur)\"/>\n        <line class=\"sleeve\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"var(--a)\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".95\"/>\n        <line class=\"sleeveHi\" x1=\"0\" y1=\"-82\" x2=\"0\" y2=\"-300\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".78\"/>\n        <line class=\"glint\" x1=\"0\" y1=\"-68\" x2=\"0\" y2=\"-310\" stroke=\"#FFFDF0\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"36 150\" opacity=\".9\"/>\n      </g>\n    </g>\n  </g>\n\n  <!-- the fingertip resting on the axle; its tip is pinned to the hub top -->\n  <g id=\"fingerPose\">\n    <g clip-path=\"url(#hubClip)\">\n      <ellipse cx=\"540\" cy=\"488\" rx=\"94\" ry=\"34\" fill=\"#3A1E0A\" opacity=\".45\" filter=\"url(#soft)\"/>\n    </g>\n    <g id=\"finger\">\n      <path d=\"M480 -160H600V392C600 440 578 466 540 466C502 466 480 440 480 392Z\" fill=\"#F4B78F\"/>\n      <path d=\"M480 -160H600V392C600 440 578 466 540 466C502 466 480 440 480 392Z\" fill=\"url(#shadeX)\"/>\n      <rect x=\"490\" y=\"-160\" width=\"24\" height=\"540\" rx=\"12\" fill=\"#FFFFFF\" opacity=\".22\" filter=\"url(#blur)\"/>\n      <path d=\"M494 340Q540 358 586 340\" fill=\"none\" stroke=\"#D18A62\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".8\"/>\n      <path d=\"M498 364Q540 380 582 364\" fill=\"none\" stroke=\"#D18A62\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\"/>\n      <rect x=\"504\" y=\"388\" width=\"72\" height=\"56\" rx=\"28\" fill=\"#FFE9D8\"/>\n      <rect x=\"504\" y=\"388\" width=\"72\" height=\"56\" rx=\"28\" fill=\"url(#sheen)\"/>\n      <path d=\"M512 400Q540 382 568 400\" fill=\"none\" stroke=\"#D18A62\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".7\"/>\n      <path d=\"M518 422Q532 410 552 410\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".75\"/>\n      <path d=\"M500 448Q540 474 580 448\" fill=\"none\" stroke=\"#FFE0C8\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".5\"/>\n    </g>\n  </g>\n</g>",
+   "js": "// ONE number drives the machine: press 0..1 -> hub slides 34 prop units (44 px on screen)\nconst TRAVEL = 34;\nconst press = S.val(0), dim = S.val(0);\n\nS.tl\n  // rest beat: nothing moves the hub for the first ~0.4 s\n  .to(press, { v: 0.14, duration: 0.36, ease: 'power2.out' }, 0.42)   // weight settles on the axle\n  .to(press, { v: 0.11, duration: 0.14, ease: 'sine.inOut' }, 0.86)   // wind-up\n  .to(press, { v: 0.90, duration: 0.46, ease: 'power2.in' }, 1.00)    // the shove\n  .to(press, { v: 1.00, duration: 0.28, ease: 'back.out(2.4)' }, 1.46)\n  .to(press, { v: 0.97, duration: 0.26, ease: 'sine.inOut' }, 1.74)\n  .to(press, { v: 1.00, duration: 0.24, ease: 'sine.inOut' }, 2.00)\n  .to(dim, { v: 0.18, duration: 0.38, ease: 'power2.out' }, 0.46)\n  .to(dim, { v: 0.14, duration: 0.14, ease: 'sine.inOut' }, 0.86)\n  .to(dim, { v: 0.88, duration: 0.46, ease: 'power2.in' }, 1.00)\n  .to(dim, { v: 1.00, duration: 0.30, ease: 'power2.out' }, 1.50)\n  .to(dim, { v: 0.97, duration: 0.28, ease: 'sine.inOut' }, 1.86);\n\n// the pad squashes a touch while it leans on the hub, then eases back\nS.to('#finger', { scaleY: 0.958, svgOrigin: '540 466', duration: 0.58, ease: 'power2.in' }, 0.90)\n .to('#finger', { scaleY: 0.972, svgOrigin: '540 466', duration: 0.40, ease: 'sine.inOut' }, 1.74);\n\nlet hubEl, poseEl, sleeves, glows, his, glints, shWide, shCore;\nS.frame(t => {\n  if (!sleeves) {\n    hubEl = S.$('#k .hub');\n    poseEl = S.$('#fingerPose');\n    sleeves = S.$$('.sleeve');\n    glows = S.$$('.sleeveGlow');\n    his = S.$$('.sleeveHi');\n    glints = S.$$('.glint');\n    shWide = S.$('#shadowWide');\n    shCore = S.$('#shadowCore');\n    if (!sleeves || !sleeves.length) return;\n  }\n  const p = press.v, d = dim.v;\n  const drop = TRAVEL * p;                                    // prop units, inside the cast\n  // 1. hub and axle slide down inside the rim\n  hubEl.setAttribute('transform', `translate(0 ${drop.toFixed(2)})`);\n  // 2. the fingertip rides on the hub top (466) and sways gently around it\n  const sway = Math.sin(t * 2.4) * 0.9;\n  poseEl.setAttribute('transform', `translate(0 ${(drop * 1.3).toFixed(2)}) rotate(${sway.toFixed(2)} 540 466)`);\n  // 3. tension shimmer: crisp bright sleeves go paler, wider, softer on the loaded bottom spokes\n  for (let i = 0; i < sleeves.length; i++) {\n    const rank = Math.abs(i - 3);                             // 0 = straight-down spoke\n    const di = S.clamp(d * (1 + 0.05 * rank) - 0.05 * rank, 0, 1);\n    const tremor = 0.015 * Math.sin(t * 7.5 - i * 0.9);\n    const y1 = -68 + drop * 0.6;                              // hub end of the sleeve follows the hub\n    sleeves[i].setAttribute('y1', y1.toFixed(2));\n    glows[i].setAttribute('y1', y1.toFixed(2));\n    glints[i].setAttribute('y1', y1.toFixed(2));\n    sleeves[i].setAttribute('stroke-width', (5.0 + 4.4 * di).toFixed(2));\n    sleeves[i].setAttribute('opacity', Math.max(0.1, 0.95 - 0.69 * di + tremor).toFixed(3));\n    glows[i].setAttribute('stroke-width', (16 + 10 * di).toFixed(2));\n    glows[i].setAttribute('opacity', (0.6 - 0.46 * di).toFixed(3));\n    his[i].setAttribute('opacity', (0.78 - 0.58 * di).toFixed(3));\n    glints[i].setAttribute('opacity', (0.9 - 0.78 * di).toFixed(3));\n    glints[i].setAttribute('stroke-dashoffset', (-(t * 140 + i * 43)).toFixed(1));\n  }\n  // 4. contact shadow under the tyre spreads and darkens as the weight comes down\n  shWide.setAttribute('rx', (330 + 56 * p).toFixed(1));\n  shWide.setAttribute('opacity', (0.24 + 0.18 * p).toFixed(3));\n  shCore.setAttribute('rx', (160 + 36 * p).toFixed(1));\n  shCore.setAttribute('opacity', (0.32 + 0.22 * p).toFixed(3));\n});\n\n// camera: pull back so the whole wheel and its road contact are in frame, then a slow push toward the hub\nS.cam({ x: 540, y: 700, z: 1.02 }, 0.10, 1.0);\nS.cam({ x: 540, y: 640, z: 1.07 }, 1.05, 1.15);\nS.sfx('tick', 0.44).sfx('thud', 1.30).sfx('tick', 1.62);",
+   "enter": "zoom"
+  },
+  {
+   "id": "s4",
+   "start": 11.3667,
+   "dur": 2.7667,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.18
+    },
+    {
+     "text": "wheel",
+     "start": 0.23
+    },
+    {
+     "text": "should",
+     "start": 0.61
+    },
+    {
+     "text": "squash",
+     "start": 1.07
+    },
+    {
+     "text": "flat.",
+     "start": 1.57
+    },
+    {
+     "text": "It",
+     "start": 2.045
+    },
+    {
+     "text": "doesn't.",
+     "start": 2.21
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"wheelClip\"><circle cx=\"0\" cy=\"0\" r=\"390\"/></clipPath>\n  <linearGradient id=\"spokeSteel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#6f7378\" stop-opacity=\"0.95\"/>\n    <stop offset=\"0.35\" stop-color=\"#b9bcc0\"/>\n    <stop offset=\"1\" stop-color=\"#e6e8ea\"/>\n  </linearGradient>\n  <linearGradient id=\"fingerGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#e59a6e\"/>\n    <stop offset=\"0.35\" stop-color=\"#f6c39c\"/>\n    <stop offset=\"0.7\" stop-color=\"#fbd6b8\"/>\n    <stop offset=\"1\" stop-color=\"#c97b52\"/>\n  </linearGradient>\n  <radialGradient id=\"hubGrad\" cx=\"35%\" cy=\"32%\" r=\"70%\">\n    <stop offset=\"0\" stop-color=\"#f2f4f6\"/>\n    <stop offset=\"0.55\" stop-color=\"#c2c5c9\"/>\n    <stop offset=\"1\" stop-color=\"#7b7f84\"/>\n  </radialGradient>\n</defs>\n\n<g class=\"far\">\n  <g opacity=\".32\" fill=\"var(--dark)\">\n    <rect x=\"-140\" y=\"180\" width=\"240\" height=\"820\" rx=\"40\"/>\n    <rect x=\"900\" y=\"260\" width=\"260\" height=\"740\" rx=\"40\"/>\n  </g>\n  <ellipse cx=\"540\" cy=\"470\" rx=\"460\" ry=\"330\" fill=\"var(--glow)\" opacity=\".14\" filter=\"url(#blur)\"/>\n</g>\n\n<g class=\"world\">\n  <!-- cream studio floor: top edge 1150 down to bottom -->\n  <rect x=\"-200\" y=\"1150\" width=\"1500\" height=\"800\" fill=\"#F4E4C1\"/>\n  <rect x=\"-200\" y=\"1150\" width=\"1500\" height=\"800\" fill=\"url(#shade)\"/>\n  <rect x=\"-200\" y=\"1150\" width=\"1500\" height=\"16\" fill=\"#FFF6DE\"/>\n  <rect x=\"-200\" y=\"1162\" width=\"1500\" height=\"6\" fill=\"#D9C49A\" opacity=\".7\"/>\n  <path d=\"M-200 1300H1300M-200 1480H1300M-200 1690H1300M-200 1860H1300\" stroke=\"#D9C49A\" stroke-width=\"4\" opacity=\".45\"/>\n  <path d=\"M180 1150V1920M620 1150V1920M960 1150V1920\" stroke=\"#D9C49A\" stroke-width=\"4\" opacity=\".35\"/>\n\n  <!-- contact shadow under tyre -->\n  <ellipse cx=\"540\" cy=\"1164\" rx=\"360\" ry=\"30\" fill=\"#000\" opacity=\".28\" filter=\"url(#soft)\"/>\n  <ellipse cx=\"540\" cy=\"1166\" rx=\"220\" ry=\"16\" fill=\"#000\" opacity=\".22\" filter=\"url(#soft)\"/>\n\n  <g data-hero=\"1\">\n    <g id=\"wheel\" transform=\"translate(540 680) scale(1.23)\">\n      <!-- TYRE -->\n      <g class=\"tyre\">\n        <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"#1a1a1a\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#sheen)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#shade)\"/>\n        <g clip-path=\"url(#wheelClip)\" opacity=\"0.35\">\n          <circle cx=\"0\" cy=\"0\" r=\"388\" fill=\"none\" stroke=\"#333\" stroke-width=\"6\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"382\" fill=\"none\" stroke=\"#0d0d0d\" stroke-width=\"3\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"376\" fill=\"none\" stroke=\"#2a2a2a\" stroke-width=\"4\"/>\n        </g>\n        <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"none\" stroke=\"#000\" stroke-width=\"8\" opacity=\"0.4\"/>\n      </g>\n      <!-- RIM -->\n      <g class=\"rim\">\n        <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"#c0c0c0\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#sheen)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#shade)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"#a8a8a8\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#shadeX)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"#909090\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"url(#shade)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"3\" opacity=\"0.6\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\" opacity=\"0.45\"/>\n      </g>\n      <!-- SPOKES with steel shading and amber tension sleeve -->\n      <g class=\"spokes\">\n        <g class=\"spoke\" transform=\"rotate(0)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-300\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-300\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(15)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(30)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(45)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(60)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".65\"/></g>\n        <g class=\"spoke\" transform=\"rotate(75)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".55\"/></g>\n        <g class=\"spoke\" transform=\"rotate(90)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".5\"/></g>\n        <g class=\"spoke\" transform=\"rotate(105)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".55\"/></g>\n        <g class=\"spoke\" transform=\"rotate(120)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".65\"/></g>\n        <g class=\"spoke\" transform=\"rotate(135)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".75\"/></g>\n        <g class=\"spoke\" transform=\"rotate(150)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(165)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(180)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(195)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(210)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(225)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".75\"/></g>\n        <g class=\"spoke\" transform=\"rotate(240)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".65\"/></g>\n        <g class=\"spoke\" transform=\"rotate(255)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".55\"/></g>\n        <g class=\"spoke\" transform=\"rotate(270)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".5\"/></g>\n        <g class=\"spoke\" transform=\"rotate(285)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".55\"/></g>\n        <g class=\"spoke\" transform=\"rotate(300)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".65\"/></g>\n        <g class=\"spoke\" transform=\"rotate(315)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".75\"/></g>\n        <g class=\"spoke\" transform=\"rotate(330)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n        <g class=\"spoke\" transform=\"rotate(345)\"><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"url(#spokeSteel)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"-320\" stroke=\"#ffb347\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/></g>\n      </g>\n      <!-- NIPPLES -->\n      <g class=\"nipples\">\n        <g class=\"nipple\" transform=\"rotate(0)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(15)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(30)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(45)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(60)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(75)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(90)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(105)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(120)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(135)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(150)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(165)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(180)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(195)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(210)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(225)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(240)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(255)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(270)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(285)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(300)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(315)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(330)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        <g class=\"nipple\" transform=\"rotate(345)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n      </g>\n      <!-- HUB slides down -->\n      <g id=\"hub\">\n        <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#hubGrad)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#sheen)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#shade)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"#d0d0d0\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"url(#ball)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#a0a0a0\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"url(#tube)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#c8c8c8\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"url(#ball)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#666\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"none\" stroke=\"#e8eaec\" stroke-width=\"2\" opacity=\"0.6\"/>\n        <g class=\"hubWindow\">\n          <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\" fill=\"#7a7a7a\" stroke=\"#5a5a5a\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n          <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\" fill=\"url(#shade)\"/>\n          <path d=\"M -20 -1 L 20 -1 L 17 17 L -17 17 Z\" fill=\"#1c1c1c\"/>\n          <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"#a8a8a8\"/>\n          <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#tube)\"/>\n          <rect x=\"-5\" y=\"-1\" width=\"4\" height=\"18\" rx=\"2\" fill=\"#e6e6e6\" opacity=\"0.6\"/>\n          <circle cx=\"-12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n          <circle cx=\"12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n        </g>\n      </g>\n    </g>\n  </g>\n\n  <!-- FINGER: hovers above hub, presses it down -->\n  <g id=\"finger\">\n    <path d=\"M470 -240H610V330H470z\" fill=\"var(--b)\"/>\n    <path d=\"M470 -240H610V330H470z\" fill=\"url(#tube)\"/>\n    <rect x=\"452\" y=\"290\" width=\"176\" height=\"76\" rx=\"28\" fill=\"var(--body)\"/>\n    <rect x=\"452\" y=\"290\" width=\"176\" height=\"76\" rx=\"28\" fill=\"url(#sheen)\"/>\n    <rect x=\"452\" y=\"340\" width=\"176\" height=\"26\" rx=\"13\" fill=\"#e8edf2\" opacity=\"0.7\"/>\n    <path d=\"M478 366H602Q616 430 620 490Q628 552 610 578H470Q452 552 460 490Q464 430 478 366z\" fill=\"url(#fingerGrad)\"/>\n    <path d=\"M478 366H602Q616 430 620 490Q628 552 610 578H470Q452 552 460 490Q464 430 478 366z\" fill=\"url(#shadeX)\"/>\n    <!-- knuckle crease highlight -->\n    <path d=\"M498 430Q540 418 582 430\" fill=\"none\" stroke=\"#c97b52\" stroke-width=\"3\" opacity=\"0.55\" stroke-linecap=\"round\"/>\n    <path d=\"M504 442Q540 432 576 442\" fill=\"none\" stroke=\"#fbe0cb\" stroke-width=\"2\" opacity=\"0.6\" stroke-linecap=\"round\"/>\n    <!-- nail -->\n    <path d=\"M512 548q28-16 56 0v22a28 38 0 0 1-56 0z\" fill=\"#FFE3D0\"/>\n    <path d=\"M512 548q28-16 56 0v22a28 38 0 0 1-56 0z\" fill=\"url(#sheen)\"/>\n    <path d=\"M544 552v34\" stroke=\"#e0b79a\" stroke-width=\"2\" opacity=\"0.6\"/>\n    <!-- fingertip shading -->\n    <ellipse cx=\"500\" cy=\"500\" rx=\"18\" ry=\"60\" fill=\"#fff\" opacity=\"0.18\" filter=\"url(#blur)\"/>\n  </g>\n</g>",
+   "js": "// ONE value drives everything: dip (screen pixels the hub moves down)\nconst dip = S.val(0);\nconst HUB_TOP_REST = 680 - 42 * 1.23;       // 628.34\nconst HOVER = 14;                            // fingertip sits 14 px above hub top at rest\nconst FINGER_REST_Y = HUB_TOP_REST - HOVER;  // 614.34 (finger group's own y at rest)\nlet hover = S.val(HOVER);                    // extra gap for wind-up\n\nS.frame(t => {\n  // hub dips inside the wheel\n  S.$('#hub').setAttribute('transform', `translate(0 ${dip.v / 1.23})`);\n  // finger follows hub top minus hover gap (all in screen px)\n  const fy = HUB_TOP_REST + dip.v - hover.v - FINGER_REST_Y;\n  S.$('#finger').setAttribute('transform', `translate(0 ${fy})`);\n  // gentle idle sway on the whole wheel (rotates ±0.4°)\n  const sway = Math.sin(t * 1.6) * 0.35;\n  S.$('#wheel').setAttribute('transform', `translate(540 680) rotate(${sway}) scale(1.23)`);\n});\n\n// finger already hovering at t=0; small wind-up lift, then press\nS.tl.to(hover, { v: HOVER + 18, duration: 0.28, ease: 'power2.out' }, 0.0)\n  .to(hover, { v: 2, duration: 0.35, ease: 'power2.in' }, S.at('should') - 0.1)\n  // squash: hub drops 22 px, overshoot then settle\n  .to(dip, { v: 22, duration: 0.5, ease: 'back.out(1.6)' }, S.at('squash'))\n  .to(dip, { v: 20, duration: 0.22, ease: 'sine.inOut' }, S.at('flat'))\n  // doesn't: tiny extra settle\n  .to(dip, { v: 22, duration: 0.2, ease: 'power2.out' }, S.at('doesn') - 0.05);\n\n// bottom spokes dim as hub dips\nconst dim = S.val(1);\nS.tl.to(dim, { v: 0.45, duration: 0.55, ease: 'power2.out' }, S.at('squash'))\n  .to(dim, { v: 0.55, duration: 0.4, ease: 'sine.inOut' }, S.at('doesn'));\n\nS.frame(t => {\n  const spokes = S.$$('.spoke');\n  spokes.forEach((g, i) => {\n    const ang = (i * 15) * Math.PI / 180;\n    const bottomness = Math.sin(ang);           // +1 at bottom (90°)\n    const sleeve = g.querySelector('line:last-child');\n    if (!sleeve) return;\n    const base = 0.85 - Math.max(0, bottomness) * 0.35;  // base dim toward bottom\n    const target = bottomness > 0.3 ? base * dim.v : base;\n    sleeve.setAttribute('opacity', target.toFixed(3));\n  });\n});\n\n// slow push-in across the shot\nS.cam({ x: 540, y: 760, z: 1.12 }, 0.15, 1.6);\n\nS.sfx('thud', S.at('squash'));\nS.sfx('tick', S.at('doesn'));",
+   "enter": "cut"
+  },
+  {
+   "id": "s5",
+   "start": 14.1333,
+   "dur": 3.1333,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.18
+    },
+    {
+     "text": "weight",
+     "start": 0.26
+    },
+    {
+     "text": "spreads",
+     "start": 0.64
+    },
+    {
+     "text": "over",
+     "start": 1.11
+    },
+    {
+     "text": "three",
+     "start": 1.37
+    },
+    {
+     "text": "or",
+     "start": 1.72
+    },
+    {
+     "text": "four",
+     "start": 1.82
+    },
+    {
+     "text": "bottom",
+     "start": 2.08
+    },
+    {
+     "text": "spokes.",
+     "start": 2.47
+    }
+   ],
+   "svg": "<defs>\n  <filter id=\"svglow\" x=\"-120%\" y=\"-120%\" width=\"340%\" height=\"340%\">\n    <feGaussianBlur stdDeviation=\"10\" result=\"b\"/>\n    <feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\n  </filter>\n  <filter id=\"softblur\" x=\"-60%\" y=\"-60%\" width=\"220%\" height=\"220%\">\n    <feGaussianBlur stdDeviation=\"8\"/>\n  </filter>\n  <linearGradient id=\"floorSheen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#FFE9C0\" stop-opacity=\"0.55\"/>\n    <stop offset=\"100%\" stop-color=\"#FFE9C0\" stop-opacity=\"0\"/>\n  </linearGradient>\n  <radialGradient id=\"sleeveBloom\" cx=\"50%\" cy=\"18%\" r=\"80%\">\n    <stop offset=\"0%\" stop-color=\"#FFE3A0\" stop-opacity=\"0.95\"/>\n    <stop offset=\"55%\" stop-color=\"#FFB020\" stop-opacity=\"0.45\"/>\n    <stop offset=\"100%\" stop-color=\"#FFB020\" stop-opacity=\"0\"/>\n  </radialGradient>\n</defs>\n\n<g class=\"far\">\n  <rect x=\"-60\" y=\"40\" width=\"260\" height=\"1120\" rx=\"46\" fill=\"#EAD9B8\" opacity=\"0.5\"/>\n  <rect x=\"860\" y=\"120\" width=\"270\" height=\"1020\" rx=\"46\" fill=\"#EAD9B8\" opacity=\"0.42\"/>\n  <ellipse cx=\"540\" cy=\"640\" rx=\"580\" ry=\"580\" fill=\"#FFF3D6\" opacity=\"0.3\"/>\n</g>\n\n<g class=\"world\">\n  <!-- plywood floor: lit top edge at y 1330, boards running down to the bottom of the frame -->\n  <rect x=\"-200\" y=\"1330\" width=\"1500\" height=\"700\" fill=\"#C99A62\"/>\n  <rect x=\"-200\" y=\"1330\" width=\"1500\" height=\"700\" fill=\"url(#shade)\"/>\n  <rect x=\"-200\" y=\"1330\" width=\"1500\" height=\"60\" fill=\"url(#floorSheen)\"/>\n  <rect x=\"-200\" y=\"1330\" width=\"1500\" height=\"10\" fill=\"#FFF0CE\" opacity=\"0.9\"/>\n  <path d=\"M-200 1452H1300M-200 1612H1300M-200 1802H1300\" stroke=\"#A9784A\" stroke-width=\"6\" opacity=\"0.35\"/>\n  <path d=\"M120 1530Q330 1506 480 1536M610 1690Q780 1718 990 1686M60 1830Q300 1802 560 1840\"\n        fill=\"none\" stroke=\"#000\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.13\"/>\n  <!-- soft contact shadow and a faint warm reflection of the loaded sleeves on the boards -->\n  <ellipse cx=\"540\" cy=\"1392\" rx=\"330\" ry=\"26\" fill=\"#000\" opacity=\"0.3\" filter=\"url(#softblur)\"/>\n  <ellipse id=\"floorWarm\" cx=\"540\" cy=\"1436\" rx=\"150\" ry=\"20\" fill=\"#FFB020\" opacity=\"0.22\" filter=\"url(#softblur)\"/>\n\n  <!-- the wheel, upright, cut open -->\n  <g data-hero=\"1\" id=\"k\" data-cast=\"wheel-open\" transform=\"translate(540 760) scale(1.62)\"></g>\n\n  <!-- three thick amber sleeves, in prop coords, on the spokes directly under the hub (5, 6, 7 o'clock) -->\n  <g id=\"sleeves\" transform=\"translate(540 760) scale(1.62)\">\n    <g class=\"sleeve\" transform=\"rotate(60)\">\n      <rect class=\"bloom\" x=\"-26\" y=\"26\" width=\"52\" height=\"290\" rx=\"26\" fill=\"url(#sleeveBloom)\" opacity=\"0.8\"/>\n      <rect class=\"core\" x=\"-9\" y=\"40\" width=\"18\" height=\"260\" rx=\"9\" fill=\"#FFB020\" opacity=\"0.95\" filter=\"url(#svglow)\"/>\n      <rect class=\"cap\" x=\"-7\" y=\"40\" width=\"14\" height=\"56\" rx=\"7\" fill=\"#FFF1C2\" opacity=\"0.8\"/>\n    </g>\n    <g class=\"sleeve\" transform=\"rotate(90)\">\n      <rect class=\"bloom\" x=\"-26\" y=\"26\" width=\"52\" height=\"290\" rx=\"26\" fill=\"url(#sleeveBloom)\" opacity=\"0.8\"/>\n      <rect class=\"core\" x=\"-9\" y=\"40\" width=\"18\" height=\"260\" rx=\"9\" fill=\"#FFB020\" opacity=\"0.95\" filter=\"url(#svglow)\"/>\n      <rect class=\"cap\" x=\"-7\" y=\"40\" width=\"14\" height=\"56\" rx=\"7\" fill=\"#FFF1C2\" opacity=\"0.8\"/>\n    </g>\n    <g class=\"sleeve\" transform=\"rotate(120)\">\n      <rect class=\"bloom\" x=\"-26\" y=\"26\" width=\"52\" height=\"290\" rx=\"26\" fill=\"url(#sleeveBloom)\" opacity=\"0.8\"/>\n      <rect class=\"core\" x=\"-9\" y=\"40\" width=\"18\" height=\"260\" rx=\"9\" fill=\"#FFB020\" opacity=\"0.95\" filter=\"url(#svglow)\"/>\n      <rect class=\"cap\" x=\"-7\" y=\"40\" width=\"14\" height=\"56\" rx=\"7\" fill=\"#FFF1C2\" opacity=\"0.8\"/>\n    </g>\n  </g>\n\n  <!-- the load: chunky amber weight pressing down on the hub -->\n  <g id=\"loadArrow\">\n    <rect x=\"512\" y=\"250\" width=\"56\" height=\"150\" rx=\"26\" fill=\"var(--a)\"/>\n    <rect x=\"512\" y=\"250\" width=\"56\" height=\"150\" rx=\"26\" fill=\"url(#tube)\"/>\n    <path d=\"M540 470 L470 380 Q458 362 478 362 H602 Q622 362 610 380 Z\" fill=\"var(--a)\"/>\n    <path d=\"M540 470 L470 380 Q458 362 478 362 H602 Q622 362 610 380 Z\" fill=\"url(#shade)\"/>\n    <path d=\"M540 470 L470 380 Q458 362 478 362 H602 Q622 362 610 380 Z\" fill=\"none\" stroke=\"#FFF1C2\" stroke-width=\"6\" opacity=\"0.6\"/>\n  </g>\n</g>",
+   "js": "// ONE shared pair of numbers drives every connected part:\n// hubY  = how far the hub has slid down (prop px),  dim = how much the three sleeves have eased (0 bright .. 1 pale)\nconst hubY = S.val(2);\nconst dim  = S.val(0.15);\nconst bob  = S.val(0);\n\nS.frame(t => {\n  // the hub slides down inside the wheel; the spoke ends stay where the rim holds them\n  const hub = S.$('#k .hub');\n  if (hub) hub.setAttribute('transform', `translate(0 ${hubY.v})`);\n\n  // sleeves stay straight capsules on their spokes — never bent, never sagging —\n  // only their fill dims, softens and thickens a little as the load eases\n  const w = 18 + dim.v * 10;\n  const fill = dim.v < 0.5 ? '#FFB020' : '#EFC36E';\n  const capFill = dim.v < 0.5 ? '#FFF1C2' : '#FFE7B8';\n  S.$$('.core').forEach((el, i) => {\n    el.setAttribute('width', w);\n    el.setAttribute('x', -w / 2);\n    el.setAttribute('fill', fill);\n    el.setAttribute('opacity', 0.95 - dim.v * 0.42 + 0.03 * Math.sin(t * 2.2 + i));\n  });\n  S.$$('.cap').forEach((el, i) => {\n    const cw = w * 0.78;\n    el.setAttribute('width', cw);\n    el.setAttribute('x', -cw / 2);\n    el.setAttribute('fill', capFill);\n    el.setAttribute('opacity', 0.85 - dim.v * 0.45 + 0.04 * Math.sin(t * 3 + i * 1.4));\n  });\n  S.$$('.bloom').forEach((el, i) => {\n    const bw = 52 + dim.v * 18;\n    el.setAttribute('width', bw);\n    el.setAttribute('x', -bw / 2);\n    el.setAttribute('opacity', 0.85 - dim.v * 0.5 + 0.04 * Math.sin(t * 1.7 + i));\n  });\n\n  // the weight arrow rides just above the hub, bobbing gently; it presses the hub down\n  const ay = 760 + hubY.v * 1.62 - 250 + bob.v;\n  S.$('#loadArrow').setAttribute('transform', `translate(0 ${ay})`);\n  // warm spill on the boards fades with the sleeves\n  S.$('#floorWarm').setAttribute('opacity', 0.28 - dim.v * 0.2);\n});\n\n// hub starts a hair high and eases down onto the three bottom spokes, then keeps sinking as the load spreads\nS.tl.to(hubY, { v: 6, duration: 0.7, ease: 'power2.inOut' }, S.at('weight') - 0.06)\n  .to(hubY, { v: 9, duration: 0.55, ease: 'sine.inOut' }, S.at('over'))\n  .to(hubY, { v: 11, duration: 0.7, ease: 'power2.out' }, S.at('bottom') - 0.1);\n// the three sleeves dim evenly and steadily over the whole line\nS.tl.to(dim, { v: 0.42, duration: 0.9, ease: 'sine.inOut' }, S.at('spreads'))\n  .to(dim, { v: 0.66, duration: 0.55, ease: 'sine.inOut' }, S.at('three'))\n  .to(dim, { v: 0.86, duration: 0.55, ease: 'sine.inOut' }, S.at('four'))\n  .to(dim, { v: 0.94, duration: 0.6, ease: 'sine.inOut' }, S.at('bottom'));\n\n// the arrow bobs slowly the entire shot\nS.tl.to(bob, { v: 9, duration: 0.6, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0);\n\n// one slow push in toward the hub\nS.cam({ x: 540, y: 740, z: 1.06 }, 0.05, 1.15);\n\nS.sfx('thud', S.at('weight') - 0.06).sfx('hum', S.at('spreads')).sfx('tick', S.at('bottom'));",
+   "enter": "cut"
+  },
+  {
+   "id": "s6",
+   "start": 17.2667,
+   "dur": 2.7667,
+   "words": [
+    {
+     "text": "Each",
+     "start": 0.18
+    },
+    {
+     "text": "eases",
+     "start": 0.54
+    },
+    {
+     "text": "off",
+     "start": 0.96
+    },
+    {
+     "text": "a",
+     "start": 1.17
+    },
+    {
+     "text": "little,",
+     "start": 1.26
+    },
+    {
+     "text": "but",
+     "start": 1.809
+    },
+    {
+     "text": "stays",
+     "start": 2.043
+    },
+    {
+     "text": "taut.",
+     "start": 2.244
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"sleeveClip\"><rect id=\"sleeveClipRect\" x=\"455\" y=\"580\" width=\"140\" height=\"330\" rx=\"28\"/></clipPath>\n</defs>\n<g class=\"far\">\n  <rect x=\"-100\" y=\"1180\" width=\"1280\" height=\"220\" fill=\"#E8D6A8\" opacity=\".5\"/>\n  <path d=\"M-120 1200q140-90 300-40q140 50 300 0q160-50 320 0q160 50 300 0v120H-120z\" fill=\"#D9C08A\" opacity=\".6\"/>\n  <circle cx=\"880\" cy=\"200\" r=\"140\" fill=\"#FFF3D0\" opacity=\".7\"/>\n</g>\n<g class=\"world\">\n  <g data-hero=\"1\" id=\"wheelWrap\" transform=\"translate(505 560) scale(1.08)\">\n    <g id=\"k\" data-cast=\"wheel-open\"></g>\n  </g>\n  <g id=\"sleeve\" opacity=\"0.95\">\n    <rect id=\"sleeveBody\" x=\"471\" y=\"590\" width=\"68\" height=\"310\" rx=\"28\" fill=\"#E8A33C\"/>\n    <rect id=\"sleeveBody2\" x=\"471\" y=\"590\" width=\"68\" height=\"310\" rx=\"28\" fill=\"url(#tube)\"/>\n    <g clip-path=\"url(#sleeveClip)\">\n      <rect class=\"rip\" x=\"471\" y=\"590\" width=\"68\" height=\"34\" rx=\"17\" fill=\"#FFD98A\" opacity=\"0\"/>\n      <rect class=\"rip\" x=\"471\" y=\"590\" width=\"68\" height=\"34\" rx=\"17\" fill=\"#FFD98A\" opacity=\"0\"/>\n      <rect class=\"rip\" x=\"471\" y=\"590\" width=\"68\" height=\"34\" rx=\"17\" fill=\"#FFD98A\" opacity=\"0\"/>\n      <rect class=\"rip\" x=\"471\" y=\"590\" width=\"68\" height=\"34\" rx=\"17\" fill=\"#FFD98A\" opacity=\"0\"/>\n    </g>\n  </g>\n  <g id=\"finger\">\n    <path id=\"fingerBody\" d=\"M1030 660q-90-22-150 0q-60 20-64 62q-4 40 40 52q70 16 174 6z\" fill=\"#E8B98F\"/>\n    <path d=\"M1030 660q-90-22-150 0q-60 20-64 62q-4 40 40 52q70 16 174 6z\" fill=\"url(#shade)\"/>\n    <path d=\"M880 668q-40 6-56 34\" fill=\"none\" stroke=\"#C99268\" stroke-width=\"7\" opacity=\".7\" stroke-linecap=\"round\"/>\n    <ellipse cx=\"822\" cy=\"720\" rx=\"22\" ry=\"30\" fill=\"#F0C9A4\"/>\n  </g>\n</g>",
+   "js": "// one shared phase drives the spoke, its sleeve and the ripple\nconst ph = S.val(0), amp = S.val(0), ease = S.val(0), bend = S.val(0);\nconst flick = S.at('off');\nS.tl.to(amp, { v: 1, duration: 0.08 }, flick + 0.08);\nS.tl.to(amp, { v: 0, duration: 0.9, ease: 'power2.out' }, flick + 0.16);\nS.tl.to(ease, { v: 1, duration: 0.64, ease: 'sine.inOut' }, 1.86);\nS.tl.to(ph, { v: 1, duration: 2.77 }, 0);\n\nconst lerp = (a, b, k) => a + (b - a) * k;\nconst mix = (c1, c2, k) => {\n  const p = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];\n  const A = p(c1), B = p(c2);\n  return '#' + [0, 1, 2].map(i => Math.round(lerp(A[i], B[i], k)).toString(16).padStart(2, '0')).join('');\n};\n\nS.frame(t => {\n  // spoke stays straight until the contact frame, then bends side to side\n  const a = amp.v * 30 * Math.sin(ph.v * 2 * Math.PI * 7);\n  const sp = S.$('#k .spokes .spoke:nth-child(18)');\n  if (sp) sp.setAttribute('transform', `rotate(270) translate(${a} 0)`);\n  const e = ease.v;\n  const w = 68 + 8 * e, o = 0.95 - 0.09 * e;\n  const body = S.$('#sleeveBody'), body2 = S.$('#sleeveBody2');\n  if (body) {\n    body.setAttribute('x', 505 - w / 2);\n    body.setAttribute('width', w);\n    body.setAttribute('fill', mix('#E8A33C', '#C88C32', e));\n  }\n  if (body2) { body2.setAttribute('x', 505 - w / 2); body2.setAttribute('width', w); }\n  const clip = S.$('#sleeveClipRect');\n  if (clip) { clip.setAttribute('x', 505 - w / 2 - 16); clip.setAttribute('width', w + 32); }\n  S.$('#sleeve').setAttribute('opacity', o);\n  // low wide ripple bands travel down the sleeve while it wobbles\n  const rip = S.$$('#sleeve .rip');\n  rip.forEach((r, i) => {\n    const k = ((ph.v * 3 + i / 4) % 1);\n    r.setAttribute('y', 590 + k * 270);\n    r.setAttribute('opacity', (0.55 * amp.v * (1 - k)).toFixed(3));\n    r.setAttribute('x', 505 - w / 2);\n    r.setAttribute('width', w);\n    r.setAttribute('height', 34 + 10 * amp.v);\n  });\n});\n\n// finger comes in from the right, winds up, and flicks right onto the amber spoke\nS.fromTo('#finger', { x: 150 }, { x: 30, duration: 0.56, ease: 'power2.out' }, 0.05);\nS.to('#finger', { x: 20, duration: 0.26, ease: 'power2.in' }, 0.6);\nS.to('#finger', { x: -270, duration: 0.14, ease: 'power3.out' }, flick - 0.06);\nS.to('#finger', { x: 40, duration: 0.8, ease: 'power2.out' }, flick + 0.16);\nS.cam({ x: 505, y: 700, z: 1.16 }, 0.9, 0.6);\nS.cam({ x: 505, y: 700, z: 1.08 }, 2.2, 0.5);\nS.sfx('tick', flick).sfx('hum', flick + 0.05);",
+   "enter": "cut"
+  },
+  {
+   "id": "s7",
+   "start": 20.0333,
+   "dur": 3.8667,
+   "words": [
+    {
+     "text": "Up",
+     "start": 0.16
+    },
+    {
+     "text": "top,",
+     "start": 0.19
+    },
+    {
+     "text": "the",
+     "start": 0.5
+    },
+    {
+     "text": "spokes",
+     "start": 0.74
+    },
+    {
+     "text": "barely",
+     "start": 1.17
+    },
+    {
+     "text": "change.",
+     "start": 1.6
+    },
+    {
+     "text": "They",
+     "start": 2.47
+    },
+    {
+     "text": "stay",
+     "start": 2.78
+    },
+    {
+     "text": "tight.",
+     "start": 3.22
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"fingerShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.4\"/>\n    <stop offset=\"100%\" stop-color=\"#8a5a3a\" stop-opacity=\"0.45\"/>\n  </linearGradient>\n  <radialGradient id=\"nailGrad\" cx=\"35%\" cy=\"30%\" r=\"70%\">\n    <stop offset=\"0%\" stop-color=\"#fff6ec\"/>\n    <stop offset=\"100%\" stop-color=\"#e6c2a0\"/>\n  </radialGradient>\n  <filter id=\"amberGlow\" x=\"-120%\" y=\"-120%\" width=\"340%\" height=\"340%\">\n    <feGaussianBlur stdDeviation=\"8\" result=\"b\"/>\n    <feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\n  </filter>\n  <filter id=\"softShadow\" x=\"-40%\" y=\"-40%\" width=\"180%\" height=\"180%\">\n    <feGaussianBlur stdDeviation=\"10\"/>\n  </filter>\n  <linearGradient id=\"amberSleeve\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0%\" stop-color=\"#ffe9a8\"/>\n    <stop offset=\"45%\" stop-color=\"var(--a)\"/>\n    <stop offset=\"100%\" stop-color=\"#c96a0a\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"far\">\n  <circle cx=\"200\" cy=\"300\" r=\"340\" fill=\"#ffe9b8\" opacity=\"0.4\"/>\n  <path d=\"M-60 1160q240-70 560-40t620-30v840H-60z\" fill=\"#e6d4b4\" opacity=\"0.7\"/>\n  <path d=\"M-60 1160q240-70 560-40t620-30\" fill=\"none\" stroke=\"#d8c4a0\" stroke-width=\"7\" opacity=\"0.8\"/>\n</g>\n\n<g class=\"world\">\n  <g data-hero=\"1\" id=\"hero\">\n    <!-- soft ground shadow under the wheel -->\n    <ellipse cx=\"480\" cy=\"1046\" rx=\"400\" ry=\"34\" fill=\"#6a5230\" opacity=\"0.22\" filter=\"url(#softShadow)\"/>\n\n    <!-- the bicycle wheel, fixed size and position -->\n    <g id=\"k\" data-cast=\"wheel-open\" transform=\"translate(480 590) scale(1.06)\"></g>\n\n    <!-- amber tension sleeves on the top spokes (drawn in wheel space: rotate each) -->\n    <g id=\"sleeves\" transform=\"translate(480 590) scale(1.06)\">\n      <g transform=\"rotate(-60)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n      <g transform=\"rotate(-45)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n      <g transform=\"rotate(-30)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n      <g transform=\"rotate(30)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n      <g transform=\"rotate(45)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n      <g transform=\"rotate(60)\"><line x1=\"0\" y1=\"-118\" x2=\"0\" y2=\"-300\" stroke=\"url(#amberSleeve)\" stroke-width=\"4.4\" stroke-linecap=\"round\" opacity=\"0.85\"/></g>\n    </g>\n\n    <!-- the flicked spoke's bright amber sleeve + ripple, rotate(-15) -->\n    <g id=\"sleeveGrp\" transform=\"translate(480 590) scale(1.06) rotate(-15)\" filter=\"url(#amberGlow)\">\n      <path id=\"sleeveHalo\" d=\"M0 -36 Q0 -177 0 -318\" fill=\"none\" stroke=\"#ffd27a\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\"0.34\"/>\n      <path id=\"sleeveCore\" d=\"M0 -36 Q0 -177 0 -318\" fill=\"none\" stroke=\"url(#amberSleeve)\" stroke-width=\"5.4\" stroke-linecap=\"round\" opacity=\"0.95\"/>\n    </g>\n\n    <!-- hub press: dark compression shadow + visible gap under the hub, always down -->\n    <g id=\"pressGap\" transform=\"translate(480 590) scale(1.06)\">\n      <rect x=\"-40\" y=\"40\" width=\"80\" height=\"22\" rx=\"9\" fill=\"#3a2a14\" opacity=\"0.35\"/>\n      <rect x=\"-30\" y=\"46\" width=\"60\" height=\"10\" rx=\"5\" fill=\"#2a1c0c\" opacity=\"0.45\"/>\n      <path d=\"M-34 40v18M34 40v18\" stroke=\"#8a6a3a\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n    </g>\n\n    <!-- fingertip: enters from the right, flicks the -15 spoke, snaps away -->\n    <g id=\"finger\">\n      <path d=\"M1090 236 C905 240 760 258 640 276 C592 284 574 300 580 318 C588 340 626 346 690 336 C820 316 970 306 1090 302 Z\" fill=\"#f0c9a4\"/>\n      <path d=\"M1090 236 C905 240 760 258 640 276 C592 284 574 300 580 318 C588 340 626 346 690 336 C820 316 970 306 1090 302 Z\" fill=\"url(#fingerShade)\"/>\n      <ellipse cx=\"606\" cy=\"304\" rx=\"26\" ry=\"30\" fill=\"url(#nailGrad)\" transform=\"rotate(-10 606 304)\"/>\n      <path d=\"M622 282 q14 24 4 50\" fill=\"none\" stroke=\"#c99a72\" stroke-width=\"4\" opacity=\"0.7\"/>\n      <path d=\"M640 300 q40-6 80-10\" fill=\"none\" stroke=\"#c99a72\" stroke-width=\"4\" opacity=\"0.45\"/>\n    </g>\n  </g>\n</g>",
+   "js": "// 3.87 s. Fingertip enters, flicks the -15° top spoke at 0.60 ('top'), it rings tight and stays bright; hub pressed down throughout.\nconst flick = S.at('top');        // 0.60 contact + flick\nconst settle = S.at('tight');     // 3.22 sleeve steadies\n\n// ---- HUB PRESS: displaced downward from the very start and held the whole shot.\nS.set('#k .hub', { y: 16 });\nS.set('#k .hubWindow', { y: 16 });\nS.to('#k .hub', { y: 17.5, duration: 1.9, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 0);   // tiny breathing, stays pressed\nS.to('#k .hubWindow', { y: 17.5, duration: 1.9, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 0);\n\n// ---- FINGER: clear of the rim at 0.0, travels in, contacts at flick, snaps away, hovers clear.\nS.set('#finger', { x: 330, y: -22, rotation: -6, svgOrigin: '600 300' });\nS.to('#finger', { x: 0, y: 0, rotation: 0, duration: 0.46, ease: 'power3.out' }, S.at('Up'));          // 0.16 -> 0.62 approach\nS.to('#finger', { x: 14, y: 4, duration: 0.10, ease: 'power2.in' }, flick - 0.10);                    // wind-up\nS.to('#finger', { x: -8, y: -2, duration: 0.10, ease: 'back.out(3)' }, flick);                        // flick contact\nS.to('#finger', { x: 60, y: -16, rotation: -9, duration: 0.20, ease: 'power3.out' }, flick + 0.10);   // snap away\nS.to('#finger', { x: 26, y: -6, rotation: -5, duration: 0.55, ease: 'sine.out' }, flick + 0.32);      // drift clear and hover\n\n// ---- RIPPLE: fast, tight lateral vibration of the flicked spoke, decaying to zero by ~2.6.\nconst rip = S.val(0);\nS.tl.to(rip, { v: 1, duration: 0.05 }, flick);\nS.tl.to(rip, { v: 0, duration: 1.95, ease: 'power2.out' }, flick + 0.05);\n\n// ---- SLEEVE FLASH: bright at flick, hold glow, settle to steady bright.\nS.fromTo('#sleeveCore', { attr: { 'stroke-width': 5.4 } }, { attr: { 'stroke-width': 8.5 }, duration: 0.10, yoyo: true, repeat: 2, ease: 'sine.out' }, flick);\nS.to('#sleeveHalo', { opacity: 0.75, duration: 0.10, yoyo: true, repeat: 2, ease: 'sine.out' }, flick);\nS.to('#sleeveHalo', { opacity: 0.42, duration: 0.9, ease: 'sine.out' }, settle - 0.7);\nS.to('#sleeveCore', { opacity: 1, duration: 0.4, ease: 'sine.out' }, settle - 0.4);\n\nS.frame(t => {\n  const r = rip.v;\n  const amp = r > 0.002 ? 15 * r * Math.sin(t * 140) : 0;      // tight, fast, small\n  const d = `M0 -36 Q${amp.toFixed(2)} -177 0 -318`;\n  const c = S.$('#sleeveCore'); if (c) c.setAttribute('d', d);\n  const h = S.$('#sleeveHalo'); if (h) h.setAttribute('d', d);\n});\n\n// ---- gentle studio sway of the wheel (no zoom, fixed size)\nS.idle('#k', { y: 3, period: 3.6 });\nS.idle('#sleeves', { y: 3, period: 3.6 });\nS.idle('#sleeveGrp', { y: 3, period: 3.6 });\nS.idle('#pressGap', { y: 3, period: 3.6 });\n\nS.sfx('tick', flick).sfx('hum', flick + 0.04).sfx('thud', 0.05);",
+   "enter": "cut"
+  },
+  {
+   "id": "s8",
+   "start": 23.9,
+   "dur": 5.3333,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.46
+    },
+    {
+     "text": "the",
+     "start": 0.49
+    },
+    {
+     "text": "hub",
+     "start": 0.602
+    },
+    {
+     "text": "doesn't",
+     "start": 0.82
+    },
+    {
+     "text": "stand",
+     "start": 1.29
+    },
+    {
+     "text": "on",
+     "start": 1.72
+    },
+    {
+     "text": "the",
+     "start": 1.89
+    },
+    {
+     "text": "bottom.",
+     "start": 2.15
+    },
+    {
+     "text": "The",
+     "start": 2.93
+    },
+    {
+     "text": "bottom",
+     "start": 3.19
+    },
+    {
+     "text": "spokes",
+     "start": 3.7
+    },
+    {
+     "text": "relax",
+     "start": 4.136
+    },
+    {
+     "text": "and",
+     "start": 4.468
+    },
+    {
+     "text": "carry",
+     "start": 4.706
+    },
+    {
+     "text": "it.",
+     "start": 5.0
+    }
+   ],
+   "svg": "<defs>\n  <clipPath id=\"rimCutZone\"><rect x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"/></clipPath>\n</defs>\n<g class=\"far\">\n  <g opacity=\".38\" fill=\"var(--dark)\">\n    <rect x=\"-70\" y=\"120\" width=\"210\" height=\"940\" rx=\"44\"/>\n    <rect x=\"930\" y=\"200\" width=\"230\" height=\"860\" rx=\"44\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <!-- workbench: lit top edge at 1240, front face with drawer line and handle -->\n  <rect x=\"-200\" y=\"1240\" width=\"1500\" height=\"800\" fill=\"#B98B5E\"/>\n  <rect x=\"-200\" y=\"1240\" width=\"1500\" height=\"800\" fill=\"url(#shade)\"/>\n  <rect x=\"-200\" y=\"1240\" width=\"1500\" height=\"24\" fill=\"#F3D9A8\"/>\n  <rect x=\"-200\" y=\"1240\" width=\"1500\" height=\"7\" fill=\"#FFF3D6\" opacity=\".85\"/>\n  <path d=\"M-200 1318H1300\" stroke=\"#8A6238\" stroke-width=\"5\" opacity=\".45\"/>\n  <path d=\"M-200 1620H1300\" stroke=\"#8A6238\" stroke-width=\"5\" opacity=\".45\"/>\n  <path d=\"M-200 1700H1300\" stroke=\"#8A6238\" stroke-width=\"4\" opacity=\".3\"/>\n  <path d=\"M120 1500Q360 1470 560 1506M640 1560Q840 1592 1010 1550M80 1800Q340 1770 620 1810\" fill=\"none\" stroke=\"#000\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".13\"/>\n  <rect x=\"330\" y=\"1650\" width=\"420\" height=\"120\" rx=\"18\" fill=\"#A87B50\"/>\n  <rect x=\"330\" y=\"1650\" width=\"420\" height=\"120\" rx=\"18\" fill=\"url(#shade)\"/>\n  <rect x=\"330\" y=\"1650\" width=\"420\" height=\"10\" rx=\"5\" fill=\"#F3D9A8\" opacity=\".7\"/>\n  <rect x=\"470\" y=\"1698\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#D9A441\"/>\n  <rect x=\"470\" y=\"1698\" width=\"140\" height=\"26\" rx=\"13\" fill=\"url(#tube)\"/>\n  <!-- shadow of the wheel on the bench, clear of the tyre -->\n  <ellipse id=\"shadow\" cx=\"540\" cy=\"1236\" rx=\"430\" ry=\"30\" fill=\"#000\" opacity=\".2\" filter=\"url(#soft)\"/>\n\n  <g id=\"rig\" data-hero=\"1\">\n    <g id=\"wheelWrap\" transform=\"translate(540 690) scale(1.23)\">\n      <g id=\"k\" data-cast=\"wheel-open\" transform=\"translate(0 0)\">\n        <!-- tyre -->\n        <g class=\"tyre\">\n          <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"#1a1a1a\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#sheen)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#shade)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"388\" fill=\"none\" stroke=\"#333333\" stroke-width=\"6\" opacity=\".35\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"382\" fill=\"none\" stroke=\"#0d0d0d\" stroke-width=\"3\" opacity=\".35\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"none\" stroke=\"#000000\" stroke-width=\"8\" opacity=\".4\"/>\n        </g>\n        <!-- rim -->\n        <g class=\"rim\">\n          <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"#c0c0c0\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#sheen)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"url(#shade)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"#a8a8a8\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#shadeX)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"#909090\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"320\" fill=\"url(#shade)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"355\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"3\" opacity=\".6\"/>\n          <g class=\"rimCutaway\">\n            <path d=\"M -96 -334 L 96 -334 L 90 -300 L -90 -300 Z\" fill=\"#8f8f8f\" stroke=\"#6f6f6f\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n            <path d=\"M -96 -334 L 96 -334 L 90 -300 L -90 -300 Z\" fill=\"url(#shade)\"/>\n            <path d=\"M -78 -325 L 78 -325 L 74 -309 L -74 -309 Z\" fill=\"#1c1c1c\"/>\n            <rect x=\"-78\" y=\"-327\" width=\"156\" height=\"4\" rx=\"2\" fill=\"#d9d9d9\" opacity=\".7\"/>\n            <g class=\"cutNipples\">\n              <rect x=\"-58\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n              <rect x=\"-58\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n              <rect x=\"-7\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n              <rect x=\"-7\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n              <rect x=\"44\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#c8a84e\"/>\n              <rect x=\"44\" y=\"-322\" width=\"14\" height=\"14\" rx=\"3\" fill=\"url(#shade)\"/>\n            </g>\n            <rect x=\"-52\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n            <rect x=\"-1\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n            <rect x=\"50\" y=\"-309\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#b0b0b0\"/>\n          </g>\n        </g>\n        <!-- spokes -->\n        <g class=\"spokes\">\n          <g class=\"spoke\" transform=\"rotate(0)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-300\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-300\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(15)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(30)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(45)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(60)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(75)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(90)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(105)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(120)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(135)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(150)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(165)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(180)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(195)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(210)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(225)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(240)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(255)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(270)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(285)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(300)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(315)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(330)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n          <g class=\"spoke\" transform=\"rotate(345)\"><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#b0b0b0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"-28\" x2=\"0\" y2=\"-320\" stroke=\"#d8d8d8\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n        </g>\n        <!-- nipples -->\n        <g class=\"nipples\">\n          <g class=\"nipple\" transform=\"rotate(0)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(15)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(30)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(45)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(60)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(75)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(90)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(105)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(120)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(135)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(150)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(165)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(180)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(195)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(210)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(225)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(240)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(255)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(270)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(285)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(300)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(315)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(330)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n          <g class=\"nipple\" transform=\"rotate(345)\"><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#c8a84e\"/><rect x=\"-4\" y=\"-325\" width=\"8\" height=\"12\" rx=\"2\" fill=\"url(#shade)\"/></g>\n        </g>\n        <!-- hub (slides down) -->\n        <g class=\"hub\" id=\"hub\">\n          <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"#b8b8b8\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#sheen)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"url(#shade)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"#d0d0d0\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"url(#ball)\"/>\n          <g opacity=\".7\">\n            <circle cx=\"0\" cy=\"-30\" r=\"4\" fill=\"#888888\"/>\n            <circle cx=\"26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n            <circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n            <circle cx=\"0\" cy=\"30\" r=\"4\" fill=\"#888888\"/>\n            <circle cx=\"-26\" cy=\"15\" r=\"4\" fill=\"#888888\"/>\n            <circle cx=\"-26\" cy=\"-15\" r=\"4\" fill=\"#888888\"/>\n          </g>\n          <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#a0a0a0\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"url(#tube)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#c8c8c8\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"url(#ball)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#666666\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"url(#shade)\"/>\n          <circle cx=\"0\" cy=\"0\" r=\"42\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"2\" opacity=\".5\"/>\n          <g class=\"hubWindow\">\n            <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\" fill=\"#7a7a7a\" stroke=\"#5a5a5a\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n            <path d=\"M -30 -6 L 30 -6 L 26 22 L -26 22 Z\" fill=\"url(#shade)\"/>\n            <path d=\"M -20 -1 L 20 -1 L 17 17 L -17 17 Z\" fill=\"#1c1c1c\"/>\n            <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"#a8a8a8\"/>\n            <rect x=\"-8\" y=\"-2\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#tube)\"/>\n            <rect x=\"-5\" y=\"-1\" width=\"4\" height=\"18\" rx=\"2\" fill=\"#e6e6e6\" opacity=\".6\"/>\n            <rect x=\"-18\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"#d0d0d0\"/>\n            <rect x=\"-18\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"url(#shade)\"/>\n            <rect x=\"12\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"#d0d0d0\"/>\n            <rect x=\"12\" y=\"0\" width=\"6\" height=\"16\" rx=\"2\" fill=\"url(#shade)\"/>\n            <circle cx=\"-12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n            <circle cx=\"12\" cy=\"8\" r=\"3\" fill=\"#c8c8c8\"/>\n            <rect x=\"-20\" y=\"-1\" width=\"40\" height=\"3\" rx=\"1.5\" fill=\"#e8e8e8\" opacity=\".5\"/>\n          </g>\n        </g>\n      </g>\n\n      <!-- amber tension sleeves, drawn in wheel space above spokes -->\n      <g id=\"sleeves\" fill=\"none\" stroke-linecap=\"round\">\n        <line class=\"slv-top\" data-ang=\"240\" stroke=\"#FFB020\" stroke-width=\"11\"/>\n        <line class=\"slv-top\" data-ang=\"255\" stroke=\"#FFB020\" stroke-width=\"11\"/>\n        <line class=\"slv-top\" data-ang=\"270\" stroke=\"#FFB020\" stroke-width=\"11\"/>\n        <line class=\"slv-top\" data-ang=\"285\" stroke=\"#FFB020\" stroke-width=\"11\"/>\n        <line class=\"slv-top\" data-ang=\"300\" stroke=\"#FFB020\" stroke-width=\"11\"/>\n        <line class=\"slv-bot\" data-ang=\"60\" stroke=\"#E07A10\" stroke-width=\"15\"/>\n        <line class=\"slv-bot\" data-ang=\"75\" stroke=\"#E07A10\" stroke-width=\"15\"/>\n        <line class=\"slv-bot\" data-ang=\"90\" stroke=\"#E07A10\" stroke-width=\"15\"/>\n        <line class=\"slv-bot\" data-ang=\"105\" stroke=\"#E07A10\" stroke-width=\"15\"/>\n        <line class=\"slv-bot\" data-ang=\"120\" stroke=\"#E07A10\" stroke-width=\"15\"/>\n      </g>\n    </g>\n  </g>\n\n  <!-- fingertip pressing the hub: group origin is the fingertip, sleeve top stays inside the frame -->\n  <g id=\"hand\">\n    <path d=\"M-150 -640H150V-300H-150z\" fill=\"var(--b)\"/>\n    <path d=\"M-150 -640H150V-300H-150z\" fill=\"url(#tube)\"/>\n    <rect x=\"-166\" y=\"-336\" width=\"332\" height=\"72\" rx=\"28\" fill=\"var(--body)\"/>\n    <path d=\"M-92 -268H92Q108 -170 126 -96Q134 -10 104 12H-104Q-134 -10 -126 -96Q-108 -170 -92 -268z\" fill=\"#F2B48C\"/>\n    <path d=\"M-92 -268H92Q108 -170 126 -96Q134 -10 104 12H-104Q-134 -10 -126 -96Q-108 -170 -92 -268z\" fill=\"url(#shadeX)\"/>\n    <path d=\"M-64 -30a64 60 0 0 1 128 0L52 320a57 64 0 0 1-114 0z\" fill=\"#F6BD97\"/>\n    <path d=\"M-64 -30a64 60 0 0 1 128 0L52 320a57 64 0 0 1-114 0z\" fill=\"url(#shadeX)\"/>\n    <path d=\"M-34 120q34 12 66 0M-30 142q29 10 58 0\" fill=\"none\" stroke=\"#C97F58\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M-40 316q38-22 76 0v16a38 46 0 0 1-76 0z\" fill=\"#FFE3D0\"/>\n  </g>\n</g>",
+   "js": "// ONE number drives every connected part: drop 0..1 of the hub's travel\nconst drop = S.val(0), relax = S.val(0);\nconst MAXDROP = 34;          // prop units (42 px on screen at scale 1.23)\nconst CX = 540, CY = 690, SC = 1.23;\n\nS.frame(t => {\n  const d = drop.v * MAXDROP;\n  // wheel breathes a hair so the frame is never dead\n  const bob = Math.sin(t * 1.6) * 2;\n  S.$('#wheelWrap').setAttribute('transform', `translate(${CX} ${CY + bob}) scale(${SC})`);\n  // hub slides down inside the wheel\n  S.$('#hub').setAttribute('transform', `translate(0 ${d})`);\n  // fingertip rides the hub flange top\n  const tipY = CY + bob + (-42 + d) * SC;\n  S.$('#hand').setAttribute('transform', `translate(${CX} ${tipY})`);\n  // shadow deepens and widens as the load comes on\n  S.$('#shadow').setAttribute('opacity', 0.16 + 0.14 * drop.v);\n  S.$('#shadow').setAttribute('rx', 410 + 40 * drop.v);\n\n  // sleeves: from the moved flange along the straight spoke to the fixed rim\n  const hubY = CY + bob + d * SC;\n  const setSleeve = (el, rIn, rOut, wob) => {\n    const ang = (+el.dataset.ang) * Math.PI / 180;\n    const sx = CX + Math.sin(ang) * rOut, sy = CY + bob - Math.cos(ang) * rOut;\n    const dx = sx - CX, dy = sy - hubY;\n    const len = Math.hypot(dx, dy);\n    const ix = CX + dx / len * rIn, iy = hubY + dy / len * rIn;\n    let px = 0, py = 0;\n    if (wob > 0) {\n      const q = Math.sin(t * 9 + ang * 5) * wob;\n      px = -dy / len * q; py = dx / len * q;\n    }\n    el.setAttribute('x1', ix); el.setAttribute('y1', iy);\n    el.setAttribute('x2', sx + px); el.setAttribute('y2', sy + py);\n  };\n  S.$$('.slv-top').forEach(el => setSleeve(el, 52 * SC, 300 * SC, 0));\n  S.$$('.slv-bot').forEach(el => setSleeve(el, 52 * SC, 300 * SC, relax.v * 1.4));\n});\n\n// bottom sleeves: thicker, paler, softer as they relax\nS.$$('.slv-bot').forEach(el => {\n  S.fromTo(el, { attr: { 'stroke-width': 15, opacity: 0.95 } },\n    { attr: { 'stroke-width': 22, opacity: 0.5 }, duration: 0.9, ease: 'power2.out' }, S.at('bottom', 0) + 0.1);\n});\n// top sleeves stay bright and thin (a tiny shimmer only)\nS.$$('.slv-top').forEach(el => {\n  S.fromTo(el, { opacity: 0.9 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut', repeat: 4, yoyo: true }, 0.1);\n});\n\n// finger is already pressing: hub gives, then settles at full drop\nS.tl.to(drop, { v: 0.2, duration: 0.5, ease: 'power2.out' }, 0.05)\n  .to(drop, { v: 0.6, duration: 0.55, ease: 'power2.out' }, S.at('hub'))\n  .to(drop, { v: 1, duration: 0.34, ease: 'back.out(2.2)' }, S.at('bottom') - 0.05)\n  .to(drop, { v: 0.94, duration: 0.22, ease: 'sine.inOut' }, S.at('bottom') + 0.34)\n  .to(drop, { v: 1, duration: 0.2, ease: 'sine.out' }, S.at('bottom') + 0.56)\n  // bottom spokes relax progressively with the words\n  .to(relax, { v: 0.4, duration: 0.7, ease: 'sine.inOut' }, S.at('bottom', 0))\n  .to(relax, { v: 0.75, duration: 0.6, ease: 'sine.inOut' }, S.at('spokes'))\n  .to(relax, { v: 1, duration: 0.5, ease: 'back.out(1.5)' }, S.at('relax'));\n\n// camera: push in on the hub and the bottom spokes, then back out to show the gap\nS.cam({ x: 540, y: 830, z: 1.14 }, S.at('bottom'), 0.9);\nS.cam({ x: 540, y: 760, z: 1.0 }, S.at('carry') - 0.2, 0.9);\n\nS.sfx('thud', 0.05).sfx('tick', S.at('bottom')).sfx('hum', S.at('relax'));",
+   "enter": "cut"
+  },
+  {
+   "id": "s9",
+   "start": 29.2333,
+   "dur": 4.5,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.46
+    },
+    {
+     "text": "bottom",
+     "start": 0.49
+    },
+    {
+     "text": "spokes",
+     "start": 0.854
+    },
+    {
+     "text": "change",
+     "start": 1.43
+    },
+    {
+     "text": "the",
+     "start": 1.99
+    },
+    {
+     "text": "most,",
+     "start": 2.27
+    },
+    {
+     "text": "and",
+     "start": 2.741
+    },
+    {
+     "text": "all",
+     "start": 2.988
+    },
+    {
+     "text": "they",
+     "start": 3.236
+    },
+    {
+     "text": "do",
+     "start": 3.533
+    },
+    {
+     "text": "is",
+     "start": 3.731
+    },
+    {
+     "text": "let",
+     "start": 3.93
+    },
+    {
+     "text": "go.",
+     "start": 4.16
+    }
+   ],
+   "svg": "<defs>\n  <linearGradient id=\"plank\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#E4C79A\"/>\n    <stop offset=\"100%\" stop-color=\"#B98C55\"/>\n  </linearGradient>\n  <clipPath id=\"wheelClip\"><rect x=\"40\" y=\"120\" width=\"1000\" height=\"1130\"/></clipPath>\n</defs>\n<g class=\"far\">\n  <g id=\"farDrift\" opacity=\".30\" fill=\"var(--dark)\">\n    <rect x=\"-140\" y=\"140\" width=\"190\" height=\"820\" rx=\"28\"/>\n    <rect x=\"960\" y=\"90\" width=\"230\" height=\"900\" rx=\"28\"/>\n  </g>\n  <g opacity=\".18\" fill=\"var(--dark)\">\n    <rect x=\"180\" y=\"200\" width=\"120\" height=\"560\" rx=\"40\"/>\n  </g>\n</g>\n<g class=\"world\">\n  <!-- wooden workbench the wheel rests on: lit top edge, front, grain, seams -->\n  <rect x=\"-200\" y=\"1248\" width=\"1500\" height=\"672\" fill=\"url(#plank)\"/>\n  <rect x=\"-200\" y=\"1248\" width=\"1500\" height=\"672\" fill=\"url(#shade)\"/>\n  <rect x=\"-200\" y=\"1248\" width=\"1500\" height=\"26\" fill=\"#FFE7B8\"/>\n  <rect x=\"-200\" y=\"1248\" width=\"1500\" height=\"6\" fill=\"#FFF6DC\" opacity=\".9\"/>\n  <path d=\"M-200 1330H1300M-200 1470H1300M-200 1620H1300M-200 1790H1300\" stroke=\"#9A6E3C\" stroke-width=\"5\" opacity=\".35\"/>\n  <path d=\"M120 1400Q360 1378 520 1408M620 1540Q820 1570 1040 1534M80 1690Q320 1660 600 1700\" fill=\"none\" stroke=\"#000\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".12\"/>\n\n  <!-- contact shadow under the rim: widens and darkens as the hub presses down -->\n  <ellipse id=\"contact\" cx=\"540\" cy=\"1252\" rx=\"250\" ry=\"26\" fill=\"#000\" opacity=\".30\" filter=\"url(#soft)\"/>\n  <ellipse id=\"contact2\" cx=\"540\" cy=\"1254\" rx=\"190\" ry=\"16\" fill=\"#000\" opacity=\".38\" filter=\"url(#soft)\"/>\n\n  <g clip-path=\"url(#wheelClip)\">\n    <g id=\"k\" data-hero=\"1\" data-cast=\"wheel-open\" transform=\"translate(540 800) scale(1.16)\"></g>\n  </g>\n\n  <!-- tension sleeves drawn per frame in screen coords, hugging every straight spoke -->\n  <g id=\"botHalo\" filter=\"url(#blur)\" opacity=\"0.55\"></g>\n  <g id=\"topSleeves\" filter=\"url(#glow)\"></g>\n  <g id=\"botSleeves\" filter=\"url(#glow)\"></g>\n</g>",
+   "js": "// shared values: one drop drives every spoke, sleeve and halo\nconst sink = S.val(0);      // hub drop, wheel units (0..64)\nconst ten  = S.val(1);      // bottom tension 1 bright .. 0.2 dim\nconst quiv = S.val(0);      // bottom quiver 0..1\nconst squash = S.val(0);    // tyre contact squash 0..1\n\nconst CX = 540, CY = 800, SC = 1.16;\nconst RIM_R = 320, HUB_R = 28, N = 24;\nconst spokeEls = S.$$('#k .spoke');\n\n// build sleeve lines once, split top / bottom\nconst topG = S.$('#topSleeves'), botG = S.$('#botSleeves'), halG = S.$('#botHalo');\nconst topLines = [], botLines = [];\nfor (let i = 0; i < N; i++) {\n  const isBottom = (i >= 6 && i <= 17);\n  const mk = (parent, color) => {\n    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n    ln.setAttribute('stroke', color);\n    ln.setAttribute('stroke-linecap', 'round');\n    parent.appendChild(ln);\n    return ln;\n  };\n  if (isBottom) {\n    botLines.push({ i, el: mk(botG, '#D98A1E'), halo: mk(halG, '#F0A63A') });\n  } else {\n    topLines.push({ i, el: mk(topG, '#FFE08A') });\n  }\n}\n\nS.frame(t => {\n  const drop = sink.v;\n  const hub = S.$('#k .hub');\n  if (hub) hub.setAttribute('transform', `translate(0 ${drop})`);\n\n  // tyre contact squash: flatten bottom of wheel slightly, widen shadow\n  const sq = squash.v;\n  const wheel = S.$('#k .tyre');\n  if (wheel) wheel.setAttribute('transform', `translate(0 ${-sq * 6}) scale(1, ${1 - sq * 0.018})`);\n  const c1 = S.$('#contact'), c2 = S.$('#contact2');\n  if (c1) { c1.setAttribute('rx', 250 + sq * 80); c1.setAttribute('ry', 26 + sq * 8); c1.setAttribute('opacity', 0.30 + sq * 0.14); }\n  if (c2) { c2.setAttribute('rx', 190 + sq * 70); c2.setAttribute('ry', 16 + sq * 6); c2.setAttribute('opacity', 0.38 + sq * 0.14); }\n\n  const dim = S.clamp(ten.v, 0, 1);\n  const wBot = 9 + (1 - dim) * 9;\n  const oBot = 0.30 + dim * 0.55;\n  const wTop = 6.5, oTop = 0.95;\n\n  const place = (rec, isBottom, w, o, halo) => {\n    const a = rec.i * 15 * Math.PI / 180;\n    const q = isBottom ? quiv.v * Math.sin(t * 30 + rec.i * 1.7) * 3.4 : 0;\n    // hub end follows the drop; rim end fixed; whole spoke stays a straight line\n    const hx = Math.sin(a) * HUB_R;\n    const hy = drop - Math.cos(a) * HUB_R;\n    const rx = Math.sin(a) * RIM_R, ry = -Math.cos(a) * RIM_R;\n    // straight spoke in the prop\n    const g = spokeEls[rec.i];\n    if (g) {\n      const ls = g.querySelectorAll('line');\n      for (let k = 0; k < ls.length; k++) {\n        ls[k].setAttribute('x1', hx); ls[k].setAttribute('y1', hy);\n        ls[k].setAttribute('x2', rx); ls[k].setAttribute('y2', ry);\n      }\n    }\n    // sleeve hugs the middle of the straight spoke; bottom sleeve bulges/slides at the hub end\n    const t0 = 0.10, t1 = 0.88;\n    const bulge = isBottom ? quiv.v * 0.05 : 0;\n    const sx1 = CX + (hx + (rx - hx) * (t0 - bulge)) * SC, sy1 = CY + (hy + (ry - hy) * (t0 - bulge)) * SC;\n    const sx2 = CX + (hx + (rx - hx) * t1) * SC, sy2 = CY + (hy + (ry - hy) * t1) * SC;\n    rec.el.setAttribute('x1', sx1); rec.el.setAttribute('y1', sy1);\n    rec.el.setAttribute('x2', sx2); rec.el.setAttribute('y2', sy2);\n    rec.el.setAttribute('stroke-width', (w + (isBottom ? quiv.v * 5 : 0)) * SC);\n    rec.el.setAttribute('opacity', o);\n    if (halo) {\n      rec.halo.setAttribute('x1', sx1); rec.halo.setAttribute('y1', sy1);\n      rec.halo.setAttribute('x2', sx2); rec.halo.setAttribute('y2', sy2);\n      rec.halo.setAttribute('stroke-width', (w + 10 + quiv.v * 8) * SC);\n      rec.halo.setAttribute('opacity', (0.25 + dim * 0.35));\n    }\n  };\n  topLines.forEach(r => place(r, false, wTop, oTop, false));\n  botLines.forEach(r => place(r, true, wBot, oBot, true));\n});\n\n// camera push-in so the wheel fills the frame height\nS.cam({ x: 540, y: 800, z: 1.13 }, 0.0, 0.6);\n\n// timeline: hub presses further down from 0.7s, quiver peaks on \"change\"/\"most\", sleeves dim on \"let go\"\nS.tl.to(sink, { v: 58, duration: 1.5, ease: 'power2.in' }, 0.7)\n  .to(squash, { v: 1, duration: 1.5, ease: 'power2.in' }, 0.7)\n  .to(sink, { v: 46, duration: 0.5, ease: 'back.out(1.5)' }, 2.2)\n  .to(squash, { v: 0.75, duration: 0.5, ease: 'back.out(1.5)' }, 2.2)\n  .to(sink, { v: 50, duration: 0.4, ease: 'sine.inOut' }, 3.0)\n  .to(squash, { v: 0.85, duration: 0.4, ease: 'sine.inOut' }, 3.0)\n  .to(quiv, { v: 0.55, duration: 0.4, ease: 'power2.out' }, 1.43)\n  .to(quiv, { v: 1, duration: 0.45, ease: 'power2.out' }, 2.0)\n  .to(quiv, { v: 0.35, duration: 0.9, ease: 'power2.out' }, 2.99)\n  .to(quiv, { v: 0.12, duration: 0.5, ease: 'sine.out' }, 3.75)\n  .to(ten, { v: 0.55, duration: 1.4, ease: 'sine.inOut' }, 1.43)\n  .to(ten, { v: 0.20, duration: 1.3, ease: 'sine.inOut' }, 3.1);\n\n// gentle idle shimmer on the bright top sleeves so the frame is never dead\nS.to('#topSleeves', { opacity: 0.8, duration: 0.85, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 0);\nS.to('#botHalo', { opacity: 0.4, duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 0);\n\nS.sfx('tick', 0.7).sfx('thud', 1.43).sfx('chime', 3.93);",
+   "enter": "cut"
+  },
+  {
+   "id": "s10",
+   "start": 33.7333,
+   "dur": 5.2,
+   "words": [
+    {
+     "text": "Pluck",
+     "start": 0.16
+    },
+    {
+     "text": "a",
+     "start": 0.39
+    },
+    {
+     "text": "loaded",
+     "start": 0.42
+    },
+    {
+     "text": "bottom",
+     "start": 0.84
+    },
+    {
+     "text": "spoke.",
+     "start": 1.26
+    },
+    {
+     "text": "It's",
+     "start": 2.188
+    },
+    {
+     "text": "less",
+     "start": 2.218
+    },
+    {
+     "text": "tight,",
+     "start": 2.488
+    },
+    {
+     "text": "but",
+     "start": 2.87
+    },
+    {
+     "text": "still",
+     "start": 3.1
+    },
+    {
+     "text": "taut.",
+     "start": 3.43
+    }
+   ],
+   "svg": "<defs>\n  <radialGradient id=\"sleeveGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n    <stop offset=\"0%\" stop-color=\"#ffb347\" stop-opacity=\"0.95\"/>\n    <stop offset=\"60%\" stop-color=\"#ff9a2e\" stop-opacity=\"0.45\"/>\n    <stop offset=\"100%\" stop-color=\"#ff9a2e\" stop-opacity=\"0\"/>\n  </radialGradient>\n  <linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0%\" stop-color=\"#f4c9a4\"/>\n    <stop offset=\"100%\" stop-color=\"#d79a72\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"far\">\n  <rect x=\"-40\" y=\"1050\" width=\"1160\" height=\"900\" fill=\"#e9d7b8\" opacity=\"0.55\"/>\n  <path d=\"M-40 1050 H1120 V1120 H-40 Z\" fill=\"#d8c19c\" opacity=\"0.5\"/>\n  <g opacity=\"0.35\">\n    <rect x=\"-60\" y=\"130\" width=\"420\" height=\"520\" rx=\"18\" fill=\"#f6ead2\"/>\n    <rect x=\"760\" y=\"90\" width=\"380\" height=\"560\" rx=\"18\" fill=\"#f6ead2\"/>\n  </g>\n  <g opacity=\"0.4\" fill=\"#d9c6a4\">\n    <path d=\"M120 300 h160 v220 h-160 z\"/>\n    <path d=\"M860 260 h180 v260 h-180 z\"/>\n  </g>\n</g>\n\n<g class=\"world\">\n  <ellipse cx=\"540\" cy=\"1216\" rx=\"470\" ry=\"22\" fill=\"#000\" opacity=\"0.28\" filter=\"url(#soft)\"/>\n\n  <g id=\"k\" data-cast=\"bicycle-wheel\" transform=\"translate(540 720) scale(1.24)\"></g>\n\n  <!-- amber tension sleeves, drawn on top of the wheel so the shimmer reads -->\n  <g id=\"sleeves\" opacity=\"0.95\">\n    <g id=\"sleeveTop\" opacity=\"0.9\">\n      <circle cx=\"540\" cy=\"240\" r=\"26\" fill=\"url(#sleeveGlow)\"/>\n      <rect x=\"534\" y=\"256\" width=\"12\" height=\"120\" rx=\"6\" fill=\"#ffb347\" opacity=\"0.55\"/>\n    </g>\n    <g id=\"sleeveBottom\">\n      <circle cx=\"300\" cy=\"900\" r=\"26\" fill=\"url(#sleeveGlow)\"/>\n      <rect x=\"294\" y=\"760\" width=\"12\" height=\"120\" rx=\"6\" fill=\"#ffb347\" opacity=\"0.35\"/>\n    </g>\n    <g id=\"sleeveFlick\">\n      <circle id=\"flickGlow\" cx=\"250\" cy=\"940\" r=\"30\" fill=\"url(#sleeveGlow)\"/>\n      <rect id=\"flickBar\" x=\"244\" y=\"800\" width=\"12\" height=\"120\" rx=\"6\" fill=\"#ffb347\" opacity=\"0.5\"/>\n    </g>\n  </g>\n\n  <!-- pressing fingertip at the hub -->\n  <g id=\"fingerHub\">\n    <rect x=\"540\" y=\"690\" width=\"90\" height=\"60\" rx=\"30\" fill=\"url(#skin)\"/>\n    <circle cx=\"540\" cy=\"720\" r=\"22\" fill=\"#f4c9a4\"/>\n  </g>\n\n  <!-- flicking fingertip, comes in from the left -->\n  <g id=\"fingerFlick\">\n    <rect x=\"-60\" y=\"-24\" width=\"90\" height=\"48\" rx=\"24\" fill=\"url(#skin)\"/>\n    <circle cx=\"30\" cy=\"0\" r=\"20\" fill=\"#f4c9a4\"/>\n  </g>\n</g>",
+   "js": "const pluck = S.at('pluck'), bottom = S.at('bottom'), spoke = S.at('spoke');\nconst flickT = S.at('spoke');\nconst quiver = S.val(0), dim = S.val(1), glow = S.val(1), press = S.val(0);\n\nS.frame(t => {\n  // hub pressed down by the finger: both move together\n  const dy = 3 * press.v;\n  S.$('#k .hub').setAttribute('transform', `translate(0 ${dy})`);\n  S.$('#fingerHub').setAttribute('transform', `translate(0 ${dy})`);\n\n  // flicked spoke quivers: tiny sideways oscillation that dies out\n  const q = quiver.v * Math.sin(t * 46) * 6;\n  S.$('#k .spoke:nth-child(15)').setAttribute('transform', `rotate(210 ${0} ${0}) translate(${q} 0) rotate(-210)`);\n\n  // amber sleeve on the flicked spoke dims and softens, then steadies\n  S.$('#sleeveFlick').setAttribute('opacity', dim.v);\n  S.$('#flickGlow').setAttribute('r', 30 * (0.85 + 0.15 * dim.v));\n  S.$('#flickBar').setAttribute('width', 12 / (0.7 + 0.3 * dim.v));\n  S.$('#flickBar').setAttribute('x', 250 - 6 / (0.7 + 0.3 * dim.v));\n\n  // slow breathing glow on the other sleeves\n  S.$('#sleeveTop').setAttribute('opacity', 0.8 + 0.15 * Math.sin(t * 2.2));\n  S.$('#sleeveBottom').setAttribute('opacity', 0.45 + 0.12 * Math.sin(t * 2.0 + 1));\n  S.$('#sleeveFlick').setAttribute('opacity', dim.v * (0.85 + 0.15 * Math.sin(t * 2.4 + 2)));\n});\n\n// fingertip arrives on \"pluck\", taps the spoke on \"bottom\"/\"spoke\"\nS.set('#fingerFlick', { x: -120, y: 940 }, 0);\nS.tl.to('#fingerFlick', { x: 220, y: 940, duration: 0.42, ease: 'power2.out' }, pluck);\nS.tl.to('#fingerFlick', { x: 262, duration: 0.1, ease: 'power2.in' }, bottom + 0.1);\nS.tl.to('#fingerFlick', { x: 250, duration: 0.18, ease: 'power2.out' }, bottom + 0.22);\n\n// hub press keeps a gentle weight\nS.tl.to(press, { v: 1, duration: 0.6, ease: 'sine.inOut' }, 0);\nS.tl.to(press, { v: 0.85, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.7);\n\n// the flick lands on \"spoke\"\nS.tl.to(quiver, { v: 1, duration: 0.05 }, flickT);\nS.tl.to(quiver, { v: 0, duration: 0.9, ease: 'power2.out' }, flickT + 0.08);\nS.tl.to(dim, { v: 0.42, duration: 0.16, ease: 'power2.out' }, flickT);\nS.tl.to(dim, { v: 0.72, duration: 1.1, ease: 'power2.inOut' }, S.at('less') + 0.15);\n\n// fingertip withdraws after the flick, leaving the wheel whole\nS.tl.to('#fingerFlick', { x: -120, duration: 0.5, ease: 'power2.in' }, S.at('still') + 0.2);\n\n// camera: gentle push during the pluck, settle back for the hold\nS.cam({ x: 540, y: 720, z: 1 }, 0, 0);\nS.cam({ x: 520, y: 760, z: 1.08 }, pluck + 0.2, 1.2, 'sine.inOut');\nS.cam({ x: 540, y: 720, z: 1 }, S.at('taut') - 0.3, 1.0, 'sine.inOut');\n\nS.sfx('tick', bottom + 0.2).sfx('pop', flickT).sfx('hum', flickT + 0.05);",
+   "enter": "cut"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.12,
+   "words": [
+    {
+     "text": "Sit",
+     "start": 0.15
+    },
+    {
+     "text": "on",
+     "start": 0.21
+    },
+    {
+     "text": "your",
+     "start": 0.35
+    },
+    {
+     "text": "bike",
+     "start": 0.63
+    }
+   ]
+  },
+  {
+   "start": 1.12,
+   "end": 2.19,
+   "words": [
+    {
+     "text": "and",
+     "start": 1.12
+    },
+    {
+     "text": "the",
+     "start": 1.15
+    },
+    {
+     "text": "bottom",
+     "start": 1.37
+    },
+    {
+     "text": "spokes",
+     "start": 1.75
+    }
+   ]
+  },
+  {
+   "start": 2.19,
+   "end": 3.475,
+   "words": [
+    {
+     "text": "of",
+     "start": 2.19
+    },
+    {
+     "text": "your",
+     "start": 2.33
+    },
+    {
+     "text": "wheel",
+     "start": 2.61
+    },
+    {
+     "text": "relax.",
+     "start": 2.93
+    }
+   ]
+  },
+  {
+   "start": 3.713,
+   "end": 4.625,
+   "words": [
+    {
+     "text": "They're",
+     "start": 3.713
+    },
+    {
+     "text": "pulled",
+     "start": 4.123
+    }
+   ]
+  },
+  {
+   "start": 4.625,
+   "end": 5.808,
+   "words": [
+    {
+     "text": "tight",
+     "start": 4.625
+    },
+    {
+     "text": "when",
+     "start": 4.906
+    },
+    {
+     "text": "built.",
+     "start": 5.04
+    }
+   ]
+  },
+  {
+   "start": 5.808,
+   "end": 7.319,
+   "words": [
+    {
+     "text": "Most",
+     "start": 5.808
+    },
+    {
+     "text": "rims",
+     "start": 6.11
+    },
+    {
+     "text": "want",
+     "start": 6.412
+    },
+    {
+     "text": "a",
+     "start": 6.715
+    },
+    {
+     "text": "hundred",
+     "start": 6.866
+    }
+   ]
+  },
+  {
+   "start": 7.319,
+   "end": 8.73,
+   "words": [
+    {
+     "text": "kilos",
+     "start": 7.319
+    },
+    {
+     "text": "of",
+     "start": 7.672
+    },
+    {
+     "text": "pull",
+     "start": 7.874
+    },
+    {
+     "text": "or",
+     "start": 8.176
+    },
+    {
+     "text": "more.",
+     "start": 8.287
+    }
+   ]
+  },
+  {
+   "start": 8.98,
+   "end": 10.26,
+   "words": [
+    {
+     "text": "Your",
+     "start": 8.98
+    },
+    {
+     "text": "weight",
+     "start": 9.11
+    },
+    {
+     "text": "shoves",
+     "start": 9.58
+    },
+    {
+     "text": "the",
+     "start": 10.03
+    }
+   ]
+  },
+  {
+   "start": 10.26,
+   "end": 11.309,
+   "words": [
+    {
+     "text": "hub",
+     "start": 10.26
+    },
+    {
+     "text": "toward",
+     "start": 10.5
+    },
+    {
+     "text": "the",
+     "start": 10.825
+    },
+    {
+     "text": "road.",
+     "start": 11.027
+    }
+   ]
+  },
+  {
+   "start": 11.547,
+   "end": 13.412,
+   "words": [
+    {
+     "text": "The",
+     "start": 11.547
+    },
+    {
+     "text": "wheel",
+     "start": 11.597
+    },
+    {
+     "text": "should",
+     "start": 11.977
+    },
+    {
+     "text": "squash",
+     "start": 12.437
+    },
+    {
+     "text": "flat.",
+     "start": 12.937
+    }
+   ]
+  },
+  {
+   "start": 13.412,
+   "end": 14.067,
+   "words": [
+    {
+     "text": "It",
+     "start": 13.412
+    },
+    {
+     "text": "doesn't.",
+     "start": 13.577
+    }
+   ]
+  },
+  {
+   "start": 14.313,
+   "end": 15.503,
+   "words": [
+    {
+     "text": "Your",
+     "start": 14.313
+    },
+    {
+     "text": "weight",
+     "start": 14.393
+    },
+    {
+     "text": "spreads",
+     "start": 14.773
+    },
+    {
+     "text": "over",
+     "start": 15.243
+    }
+   ]
+  },
+  {
+   "start": 15.503,
+   "end": 17.2,
+   "words": [
+    {
+     "text": "three",
+     "start": 15.503
+    },
+    {
+     "text": "or",
+     "start": 15.853
+    },
+    {
+     "text": "four",
+     "start": 15.953
+    },
+    {
+     "text": "bottom",
+     "start": 16.213
+    },
+    {
+     "text": "spokes.",
+     "start": 16.603
+    }
+   ]
+  },
+  {
+   "start": 17.447,
+   "end": 19.076,
+   "words": [
+    {
+     "text": "Each",
+     "start": 17.447
+    },
+    {
+     "text": "eases",
+     "start": 17.807
+    },
+    {
+     "text": "off",
+     "start": 18.227
+    },
+    {
+     "text": "a",
+     "start": 18.437
+    },
+    {
+     "text": "little,",
+     "start": 18.527
+    }
+   ]
+  },
+  {
+   "start": 19.076,
+   "end": 19.963,
+   "words": [
+    {
+     "text": "but",
+     "start": 19.076
+    },
+    {
+     "text": "stays",
+     "start": 19.31
+    },
+    {
+     "text": "taut.",
+     "start": 19.511
+    }
+   ]
+  },
+  {
+   "start": 20.193,
+   "end": 22.503,
+   "words": [
+    {
+     "text": "Up",
+     "start": 20.193
+    },
+    {
+     "text": "top,",
+     "start": 20.223
+    },
+    {
+     "text": "the",
+     "start": 20.533
+    },
+    {
+     "text": "spokes",
+     "start": 20.773
+    },
+    {
+     "text": "barely",
+     "start": 21.203
+    },
+    {
+     "text": "change.",
+     "start": 21.633
+    }
+   ]
+  },
+  {
+   "start": 22.503,
+   "end": 23.833,
+   "words": [
+    {
+     "text": "They",
+     "start": 22.503
+    },
+    {
+     "text": "stay",
+     "start": 22.813
+    },
+    {
+     "text": "tight.",
+     "start": 23.253
+    }
+   ]
+  },
+  {
+   "start": 24.36,
+   "end": 25.19,
+   "words": [
+    {
+     "text": "So",
+     "start": 24.36
+    },
+    {
+     "text": "the",
+     "start": 24.39
+    },
+    {
+     "text": "hub",
+     "start": 24.502
+    },
+    {
+     "text": "doesn't",
+     "start": 24.72
+    }
+   ]
+  },
+  {
+   "start": 25.19,
+   "end": 26.83,
+   "words": [
+    {
+     "text": "stand",
+     "start": 25.19
+    },
+    {
+     "text": "on",
+     "start": 25.62
+    },
+    {
+     "text": "the",
+     "start": 25.79
+    },
+    {
+     "text": "bottom.",
+     "start": 26.05
+    }
+   ]
+  },
+  {
+   "start": 26.83,
+   "end": 28.368,
+   "words": [
+    {
+     "text": "The",
+     "start": 26.83
+    },
+    {
+     "text": "bottom",
+     "start": 27.09
+    },
+    {
+     "text": "spokes",
+     "start": 27.6
+    },
+    {
+     "text": "relax",
+     "start": 28.036
+    }
+   ]
+  },
+  {
+   "start": 28.368,
+   "end": 29.175,
+   "words": [
+    {
+     "text": "and",
+     "start": 28.368
+    },
+    {
+     "text": "carry",
+     "start": 28.606
+    },
+    {
+     "text": "it.",
+     "start": 28.9
+    }
+   ]
+  },
+  {
+   "start": 29.693,
+   "end": 30.663,
+   "words": [
+    {
+     "text": "The",
+     "start": 29.693
+    },
+    {
+     "text": "bottom",
+     "start": 29.723
+    },
+    {
+     "text": "spokes",
+     "start": 30.087
+    }
+   ]
+  },
+  {
+   "start": 30.663,
+   "end": 31.974,
+   "words": [
+    {
+     "text": "change",
+     "start": 30.663
+    },
+    {
+     "text": "the",
+     "start": 31.223
+    },
+    {
+     "text": "most,",
+     "start": 31.503
+    }
+   ]
+  },
+  {
+   "start": 31.974,
+   "end": 32.964,
+   "words": [
+    {
+     "text": "and",
+     "start": 31.974
+    },
+    {
+     "text": "all",
+     "start": 32.221
+    },
+    {
+     "text": "they",
+     "start": 32.469
+    },
+    {
+     "text": "do",
+     "start": 32.766
+    }
+   ]
+  },
+  {
+   "start": 32.964,
+   "end": 33.658,
+   "words": [
+    {
+     "text": "is",
+     "start": 32.964
+    },
+    {
+     "text": "let",
+     "start": 33.163
+    },
+    {
+     "text": "go.",
+     "start": 33.393
+    }
+   ]
+  },
+  {
+   "start": 33.893,
+   "end": 35.921,
+   "words": [
+    {
+     "text": "Pluck",
+     "start": 33.893
+    },
+    {
+     "text": "a",
+     "start": 34.123
+    },
+    {
+     "text": "loaded",
+     "start": 34.153
+    },
+    {
+     "text": "bottom",
+     "start": 34.573
+    },
+    {
+     "text": "spoke.",
+     "start": 34.993
+    }
+   ]
+  },
+  {
+   "start": 35.921,
+   "end": 36.603,
+   "words": [
+    {
+     "text": "It's",
+     "start": 35.921
+    },
+    {
+     "text": "less",
+     "start": 35.951
+    },
+    {
+     "text": "tight,",
+     "start": 36.221
+    }
+   ]
+  },
+  {
+   "start": 36.603,
+   "end": 37.96,
+   "words": [
+    {
+     "text": "but",
+     "start": 36.603
+    },
+    {
+     "text": "still",
+     "start": 36.833
+    },
+    {
+     "text": "taut.",
+     "start": 37.163
+    }
+   ]
+  }
+ ]
+}

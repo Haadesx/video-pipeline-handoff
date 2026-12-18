@@ -1,0 +1,146 @@
+{
+ "world": "paper",
+ "look_of_the_invisible": "Spoke tension: a warm amber shimmer, a tight glowing sleeve hugging each spoke. High tension is bright, thin and crisp; lower tension is paler, softer and slightly thicker, but it always hugs the straight spoke and never sags or droops. Under load it dims on the bottom spokes and stays bright on the top spokes.",
+ "props": [
+  {
+   "name": "bicycle-wheel",
+   "what": "A classic bicycle wheel seen straight from the side, upright and huge, filling the frame width: black rubber tyre with fine tread, polished silver rim with a flat braking surface, many thin steel spokes radiating from a central silver hub and axle, and small brass nipples at the rim. Whole and closed.",
+   "known_by": "black rubber tyre, polished silver rim, thin radiating spokes, central hub",
+   "parts": "hub and axle can slide down a hair; rim stays rigid and perfectly round; individual spokes can quiver"
+  },
+  {
+   "name": "wheel-open",
+   "what": "The same bicycle wheel with the same round outline and colours, cut open as a cutaway: a window cut in the hub shows the axle and hub shell, and a slice cut from the rim shows its hollow box section and the threaded brass spoke nipples seated inside. All thin steel spokes radiate as before. Upright side view.",
+   "known_by": "same black tyre and silver rim, central hub with cutaway window, exposed brass nipples",
+   "parts": "hub and axle slide down a hair under load; individual spokes can quiver or be plucked; rim stays rigid and perfectly round; nipples fixed"
+  },
+  {
+   "name": "spoke-nipple",
+   "what": "Huge close-up of one spoke at the rim, upright: a silver rim section curves across the bottom, a thin steel spoke rises vertically from a brass hexagonal nipple seated in the rim, and a small open-ended wrench grips the nipple from the right. The spoke's amber tension sleeve is visible along its length.",
+   "known_by": "brass nut on a steel spoke at a silver rim, small wrench",
+   "parts": "wrench turns the nipple a quarter turn; nipple screws in; spoke tension shimmer brightens and tightens"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole bicycle-wheel, upright side view, huge, filling the frame width, centred on warm cream paper with a soft road shadow below.",
+   "start": "The complete wheel is already in frame; all spokes glow amber; rim is perfectly round.",
+   "action": "A fingertip descends from above and presses down on the hub; the hub dips a hair and the amber sleeves on the bottom spokes dim slightly while the top spokes stay bright.",
+   "end": "Hub is pressed down a hair; bottom spokes are paler but still straight and taut; top spokes remain bright.",
+   "props": [
+    "bicycle-wheel"
+   ],
+   "kind": "opening",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up on one spoke at the rim: the brass nipple and wrench fill the frame.",
+   "start": "The wrench already grips the brass nipple; the spoke's amber sleeve is medium bright.",
+   "action": "The wrench turns a quarter turn; the nipple screws tighter into the rim and the amber sleeve on the spoke snaps brighter and thinner.",
+   "end": "Nipple is seated tight; the spoke's amber sleeve is bright and crisp.",
+   "props": [
+    "spoke-nipple"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close on the hub and bottom spokes of wheel-open: hub at upper centre, bottom rim at lower edge, cream road line below.",
+   "start": "A fingertip rests on the axle; bottom spokes glow medium amber.",
+   "action": "The fingertip presses the hub down toward the road; the hub moves down a hair and the bottom spokes' amber sleeves dim.",
+   "end": "Hub is lower; bottom spokes are dimmer but still straight.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close on the bottom arc of wheel-open at the road: silver rim touches cream ground, hub above, bottom spokes between.",
+   "start": "Rim sits perfectly round on the road; the fingertip presses the hub above.",
+   "action": "The hub dips down a hair under the press; the rim does not flatten and stays perfectly round.",
+   "end": "Hub is a hair lower; rim is still round and unchanged.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on the hub and three bottom spokes fanning down to the rim; wheel-open fills the frame.",
+   "start": "Hub is pressed down; three bottom spokes glow medium amber.",
+   "action": "The hub presses down onto the three bottom spokes; each amber sleeve dims evenly while each spoke stays straight.",
+   "end": "Three bottom spokes are paler and still taut; hub is down.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on one bottom spoke of wheel-open, hub above and rim below; a fingertip enters from the right.",
+   "start": "One bottom spoke is straight with a medium amber sleeve.",
+   "action": "The fingertip flicks the spoke; it wobbles side to side with a low wide ripple in its amber sleeve, then steadies straight.",
+   "end": "Spoke is straight and taut again; its amber sleeve is a touch dimmer.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "wave",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Close on the top spokes of wheel-open: rim above, hub below; a fingertip enters from the right.",
+   "start": "Top spokes are straight and bright amber; the hub below is pressed down.",
+   "action": "The fingertip flicks one top spoke; it vibrates fast in a tight small ripple and its amber sleeve flashes bright while the hub presses down below.",
+   "end": "Top spoke steadies bright and tight; hub is still pressed down.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "wave",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Full cutaway wheel-open, upright and centred: hub in the middle, top and bottom spokes both visible.",
+   "start": "A fingertip presses the hub; top spokes are bright, bottom spokes medium amber.",
+   "action": "The hub presses down; bottom spokes' amber sleeves ease and dim slightly while top spokes remain bright and unchanged.",
+   "end": "Hub is lower; bottom spokes are paler but taut; top spokes are bright.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Vertical strip through wheel-open: top rim and top spokes at the top, hub in the middle, bottom spokes and rim at the bottom.",
+   "start": "Hub is pressed down; bottom spokes glow medium amber, top spokes bright.",
+   "action": "The hub pushes further down; bottom spokes quiver and their amber sleeves give a little, but every spoke stays straight; top spokes hang straight and bright.",
+   "end": "Bottom spokes are slightly dimmer and still taut; top spokes are unchanged and bright.",
+   "props": [
+    "wheel-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Whole bicycle-wheel again, upright and huge, filling the frame width; one fingertip presses the hub and another flicks a bottom spoke.",
+   "start": "Whole wheel is visible; hub is already pressed by one fingertip; bottom spokes are paler, top spokes bright.",
+   "action": "A second fingertip flicks one bottom spoke; the spoke gives a hair, wobbles, its amber sleeve dims, then steadies straight and taut.",
+   "end": "Whole wheel with hub pressed; bottom spokes paler but straight, top spokes bright; the flicked bottom spoke is steady and taut.",
+   "props": [
+    "bicycle-wheel"
+   ],
+   "kind": "closing",
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

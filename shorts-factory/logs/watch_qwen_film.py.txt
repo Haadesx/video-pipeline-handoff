@@ -1,0 +1,76 @@
+import json, os, subprocess, time, sys
+from pathlib import Path
+
+SF = Path("/Volumes/Auxilary/Hermes/shorts-factory")
+EP = SF / "episodes/20261216-1932-how-a-touch-lamp-knows-your-finger-is-there"
+LEDGER = EP / "llm.jsonl"
+RESULT = EP / "out/report.json"
+PID = 12767
+WATCH_LOG = SF / "logs/qwen-trial-watch.log"
+POLL = 20
+STALL_AFTER = 420  # seconds of zero movement while alive
+DEADLINE = time.time() + 5400  # 90-minute hard cap
+
+def log(msg):
+    line = f"{time.strftime('%H:%M:%S')} {msg}"
+    with WATCH_LOG.open("a") as f:
+        f.write(line + "\n")
+    print(line, flush=True)
+
+def alive():
+    return subprocess.run(["ps", "-p", str(PID)], capture_output=True).returncode == 0
+
+def state():
+    n = 0
+    last_stage = None
+    if LEDGER.exists():
+        lines = LEDGER.read_text().strip().splitlines()
+        n = len(lines)
+        if lines:
+            try:
+                last_stage = json.loads(lines[-1])["stage"]
+            except Exception:
+                pass
+    newest = 0.0
+    for p in EP.rglob("*"):
+        try:
+            newest = max(newest, p.stat().st_mtime)
+        except OSError:
+            pass
+    return n, last_stage, newest
+
+def main():
+    log(f"watcher up: pid={PID} ep={EP.name} stall_after={STALL_AFTER}s")
+    prev_n, prev_stage, prev_mtime = state()
+    quiet_since = time.time()
+
+    while time.time() < DEADLINE:
+        time.sleep(POLL)
+        if RESULT.exists():
+            try:
+                r = json.loads(RESULT.read_text())
+                v = r.get("viewer") or {}
+                log(f"DONE verdict={r.get('verdict')} score={v.get('score')} minutes={r.get('minutes')} "
+                    f"usd={r.get('usd_at_list_price')} calls={r.get('model_calls')} film={r.get('film')}")
+            except Exception:
+                log("DONE result.json present but unreadable")
+            return 0
+        if not alive():
+            log(f"PROCESS EXITED without result.json (ledger rows={prev_n}, last stage={prev_stage}) — check log.txt")
+            return 1
+        n, stage, mtime = state()
+        if n != prev_n or mtime > prev_mtime + 0.5:
+            if stage != prev_stage:
+                log(f"stage -> {stage} (ledger rows={n})")
+            quiet_since = time.time()
+            prev_n, prev_stage, prev_mtime = n, stage, mtime
+        elif time.time() - quiet_since > STALL_AFTER:
+            log(f"STALLED: no ledger/file movement for {STALL_AFTER}s (rows={n}, stage={stage}); process alive")
+            return 2
+
+    log("DEADLINE reached without completion")
+    return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

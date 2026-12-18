@@ -1,0 +1,33 @@
+20:52:35 === Why a key lifts pins to open a lock
+20:53:04 read 6 independent pages: mattblaze.org, explorehall.com, liu.se, locksmithblueprint.com, lockpickworld.com, edukatesingapore.com
+20:53:30 16 facts proposed, 16 quoted correctly by two publishers, 14 confirmed
+20:55:01 picked script 2: Script 2 has the clearest causal chain: hook, no-key jam, key lifts pins, gap insight, shear line, wrong key, success, and a pick payoff. It is the tightest, mo
+20:56:50 fact check, line 5 wrong: One gap off, and one pin still bridges plug and body. The plug won't b (A wrong key can leave a pin crossing the shear line (F8-F9), but the upper driver pin is above the gap; if the)
+20:56:50 fact check, line 6 wrong: Line up every gap, and nothing bridges plug and body. The plug turns. (F7-F10 support rotation and the tailpiece moving the latch, but the lower key pins touch the key and sit in th)
+20:58:45 every line checked against the facts after 1 repairs
+20:58:58 spoken: 45.1 s
+21:02:14 world reef; props lock-cutaway, pin-stack, key, pick; the invisible: The shear line: one thin aqua-white luminous thread lying exactly on the seam between the 
+21:03:22 prop key: 8/10, a stranger called it "A gold and silver key"
+21:03:25 prop pick: 7/10, a stranger called it "a long thin pipe with a bent tip"
+21:04:06 prop pin-stack: 6/10, a stranger called it "A springy machine with two blocks"
+21:04:24 prop lock-cutaway: 7/10, a stranger called it "A gold machine with five lights"
+21:05:09 shot 5: 6/10, A gold plug slides into a grey connector housing, and five small gaps along its top edge move up to meet a glo
+21:05:17 shot 4: 5/10, A cutaway lock cylinder sits still with its pins stacked and a glowing seam, then jumps larger at 3.4s and a d
+21:05:22 shot 6: 3/10, A cutaway lock cylinder with a spring stack and a glowing seam zooms in and out, but no key is ever shown and 
+21:05:23 shot 9: 6/10, A cutaway lock cylinder with a spool pin and spring twists partway and jams, with a yellow line across the sea
+21:05:24 shot 1: 6/10, A brass key slides in from the left into a lock cylinder, and the five pin stacks above it rise to uneven heig
+21:05:41 shot 2: 5/10, A cutaway lock cylinder with a spring and two pins sits still, then the view jumps closer and the pins drop do
+21:05:45 shot 7: 4/10, A brass key and silver plug sit in a lock body, then the plug and key swing down to vertical while the latch a
+21:05:52 shot 3: 7/10, A brass key slides right into a lock cylinder, and the five pin stacks above it rise to uneven heights as the 
+21:05:55 shot 8: 7/10, A pick lifts a key pin inside a lock cylinder until the gap between it and the driver pin reaches a glowing se
+21:06:34 shot 4: 5 to 7/10, A cutaway lock cylinder shows a key pin and driver pin pressed together under a spring, then the key
+21:06:36 shot 7: 4 to 7/10, A keyed plug sits in a lock body, then the plug and key rotate a quarter turn while the upper pins s
+21:06:38 shot 1: 6 to 6/10, A key slides in from the left into a lock cylinder, and the five pin stacks rise to uneven heights a
+21:06:43 shot 6: 3 to 5/10, A cutaway lock cylinder with a key inserted shows a pin stack bridging the glowing seam while the ke
+21:06:48 shot 2: 5 to 6/10, A key blade slides out of a lock chamber, and the spring pushes the pins down until the driver pin s
+21:06:58 shot 5: 6 to 4/10, A gold plug slides into a pale socket housing and a thin glowing line runs along the seam, but the f
+21:07:08 a stranger watched it: 6/10. Around shot 4, when the film cuts from the whole lock to a single pin stack and the geometry becomes hard to reconcile with the earlier cross-section; I might also swipe during shot 8 if the pick and twist are not shown clearly enough to follow.
+21:07:08 redo shot 2: The pin stack changes scale and orientation abruptly, and the spring and plug are not clearly shown as the same mechanis
+21:07:57 shot 2: 6 to 6/10, A key blade slides out of a lock chamber and a spring pushes two pins down so the upper pin sits acr
+21:07:57 filming every frame
+21:08:45 DONE in 16 min, $0.46 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261215-2052-why-a-key-lifts-pins-to-open-a-lock/out/why-a-key-lifts-pins-to-open-a-lock.mp4

@@ -1,0 +1,126 @@
+{
+ "shots": [
+  {
+   "svg": "<g class=\"world\"></g>",
+   "js": "const c1 = S.at('charges'), d1 = S.at('dumps'), c2 = S.at('charges', 2);\n\n// opening: slow push to make the first frame breathe\nS.cam({ z: 1.15 }, 0, 1.2, 'sine.inOut');\n\n// first charge cycle\nS.pose({ charge: 1 }, c1, 0.18);\nS.pose({ charge: 0 }, d1, 0.2);\n\n// second charge cycle\nS.pose({ charge: 1 }, c2, 0.15);\nS.pose({ charge: 0 }, c2 + 0.55, 0.4);\n\n// subtle indicator blink at the end — the sensor is still alive, watching\nS.to('.indicator-glow', { opacity: 0.35, duration: 0.06 }, S.at('it'));\nS.to('.indicator-glow', { opacity: 0, duration: 0.15 }, S.at('it') + 0.1);\n\nS.sfx('zap', c1, 0.5).sfx('zap', c2, 0.5);",
+   "score": 5.0,
+   "seen": "A cutaway lamp with cyan light beads traveling along its internal copper trace and power cord, then returning to normal; the bulb stays dark throughout."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"scale(0.55)\"></g>\n</g>",
+   "js": "S.touch('#hand-point', '.socket', 0.0, 1.2);\nS.cam({ z: 1.6 }, 0.3, 0.8, 'power2.in');\nS.to('#hand-point', { x: -120, duration: 0.4, ease: 'sine.inOut' }, 1.3);\nS.to('#hand-point', { x: 120, duration: 0.5, ease: 'sine.inOut' }, 1.8);\nS.touch('#hand-point', '.pcb', 2.3, 0.8);\nS.to('#hand-point', { opacity: 0, y: -200, duration: 0.5, ease: 'power2.in' }, 3.0);\nS.sfx('tick', 0.83);",
+   "score": 5.0,
+   "seen": "A viewer with sound off would see a lamp with its base cut away showing internals, then a hand sliding up and down the stem and base, but it's unclear what they're searching for or what the result is."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <rect id=\"plate-face\" x=\"562\" y=\"720\" width=\"108\" height=\"130\" rx=\"6\" fill=\"#8899AA\" opacity=\"0.35\"/>\n  <rect id=\"plate-shine\" x=\"570\" y=\"728\" width=\"92\" height=\"114\" rx=\"4\" fill=\"url(#sheen)\" opacity=\"0.25\"/>\n  <circle id=\"ind-bloom\" cx=\"547\" cy=\"1120\" r=\"28\" fill=\"#FF2020\" opacity=\"0\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const beat = 0.55;\nconst start = 1.30;\nconst end = 3.70;\nconst flashCount = Math.floor((end - start) / beat);\n\n// Camera: slow push from wide to frame plate + indicator together\nS.look('.plate, .indicator', 0.55, 0.30, 0.80);\n\n// Make the plate read as a distinct metallic surface\nS.to('#plate-face', { opacity: 0.55, duration: 0.4 }, 0.10);\nS.to('#plate-shine', { opacity: 0.35, duration: 0.4 }, 0.15);\n\n// Discrete charge pulses: flash on, hold, flash off — no continuous flow\nfor (let i = 0; i < flashCount; i++) {\n  const t = start + i * beat;\n  // Charge pulse: trace + plate flash cyan\n  S.pose({ charge: 1 }, t, 0.10);\n  S.pose({ charge: 0 }, t + 0.25, 0.10);\n\n  // Indicator blinks in exact sync: bright bloom on, then off\n  S.to('#ind-bloom', { opacity: 0.9, duration: 0.08 }, t);\n  S.to('#ind-bloom', { opacity: 0, duration: 0.12 }, t + 0.18);\n}\n\n// Subtle sound on a few beats\nS.sfx('tick', start);\nS.sfx('tick', start + beat * 2);\nS.sfx('tick', start + beat * 4);",
+   "score": 5.0,
+   "seen": "A cutaway view of a lamp base shows a stream of blue dots traveling up a wire from the circuit board to a sensor plate."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"desk-spill\" cx=\"616\" cy=\"1260\" rx=\"350\" ry=\"60\" fill=\"#FFF5E0\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"rotate(-90) scale(0.38)\"></g>\n</g>",
+   "js": "const stop = S.at('stops'), near = S.at('near'), light = S.at('light'), rises = S.at('rises'), first = S.at('first');\n\n// Camera: push into upper stem and bulb, there before the words\nS.look('.plate, .bulb', 0.78, 0.10, 0.80);\n\n// Hand enters from right, pointing left toward the stem\nS.touch('#hand-point', '.plate', 0.30, 2.8);\n\n// Charge swells as a thick continuous glow — when the hand is near\nS.pose({ charge: 0.7 }, near, 0.8);\n\n// Paint ghosts to reveal the cyan glow pooling beneath\nS.pose({ paint: 1 }, near + 0.25, 0.6);\n\n// Camera drifts up to include bulb for the light moment\nS.cam({ y: -30 }, light - 0.3, 0.5, 'sine.inOut');\n\n// Bulb lights with a large warm spill\nS.pose({ light: 1 }, light, 0.4);\nS.to('#desk-spill', { opacity: 0.5, duration: 0.5 }, light + 0.05);\n\n// Level rises to a low warm glow\nS.pose({ level: 0.3 }, rises, 0.5);\n\n// Charge reaches full as hand closes the gap — glow was already rising, no jump\nS.pose({ charge: 1 }, first - 0.15, 0.35);\n\n// Gentle settle — hold the final composition\nS.cam({ z: 0.82 }, first + 0.1, 0.35, 'sine.inOut');\n\nS.sfx('hum', near, 0.35).sfx('chime', light, 0.45);",
+   "score": 6.0,
+   "seen": "A hand approaches a lamp, a cyan glow appears on the lamp's stem, and the bulb lights up with warm white light."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"desk\" cx=\"616\" cy=\"1240\" rx=\"420\" ry=\"38\" fill=\"#FFC46A\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <ellipse id=\"stem-spill\" cx=\"616\" cy=\"900\" rx=\"90\" ry=\"200\" fill=\"#FFE4A8\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.084)\"></g>\n</g>",
+   "js": "const covers = S.at('covers'), metal = S.at('metal'), change = S.at('change'), thru = S.at('through');\n\n// Establish the cutaway interior from the very first frame — paint plate fills view, cutaway visible below\nS.look('.paint, .pcb', 0.7, 0, 0);\n\n// Fingertip descends; press lands on \"covers\"\nS.touch('#fingertip', '.paint', covers, 2.2);\n\n// Paint ghosts: material change — translucent coat reveals the metal plate beneath\nS.pose({ paint: 1 }, covers + 0.05, 0.65);\n\n// Camera widens to show plate clearly beneath ghosted paint + cyan halo spreading\nS.look('.plate, .paint', 0.55, metal - 0.35, 0.7);\n\n// Charge activates on \"change\" — cyan bead runs along copper trace\nS.pose({ charge: 1 }, change, 0.9);\n\n// Camera follows charge path upward from trace toward socket and bulb\nS.look('.wire, .socket, .bulb', 0.45, change + 0.25, 0.65);\n\n// Bulb brightens as charge reaches it — timed to \"comes through\"\nS.pose({ level: 1 }, thru - 0.35, 0.5, 'power2.out');\n\n// Pronounced warm light spill onto stem and desk surface\nS.to('#desk', { opacity: 0.55, duration: 0.55 }, thru - 0.25);\nS.to('#stem-spill', { opacity: 0.35, duration: 0.5 }, thru - 0.2);\n\n// Keep the picture alive during the hold: gentle pulse on desk glow\nS.frame(t => {\n  if (t > thru) S.$('#desk').setAttribute('ry', 38 + 3 * Math.sin(t * 4));\n});\n\nS.sfx('tick', covers).sfx('chime', thru);",
+   "score": 7.0,
+   "seen": "A finger touches the stem of a lamp, causing a blue light to travel up the wire and turn on the bulb at the top."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"field\" cx=\"616\" cy=\"785\" rx=\"180\" ry=\"220\" fill=\"url(#glow)\" opacity=\"0\" filter=\"url(#soft)\"/>\n  <ellipse id=\"field-core\" cx=\"616\" cy=\"785\" rx=\"80\" ry=\"110\" fill=\"#B8F0FF\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"scale(0.28)\"></g>\n</g>",
+   "js": "const charge = S.at('charge'), near = S.at('Near'), metal = S.at('metal'), change = S.at('change');\n\n/* Camera: start on the lamp, push to the plate area centred at 75% width */\nS.look('.plate, .shell', 0.75, 0.30, 1.3);\n\n/* \"charge\" at 1.85 — the plate's even flash begins to thicken and swell */\nS.pose({ charge: 0.3 }, charge, 1.4);\n\n/* Camera widens around \"Near\" so hand and plate are both visible */\nS.look('.plate, .paint, .shell, .bulb', 0.82, near - 0.6, 1.0);\n\n/* Hand enters from the right, hovering clear of the paint surface */\nS.touch('#hand-point', '.paint', near, 2.8);\n\n/* \"metal\" at 3.30 — a soft continuous cyan field spreads from the plate toward the hand,\n   replacing discrete beads with a connected capacitive coupling effect */\nS.to('#field', { opacity: 0.45, duration: 0.8 }, metal);\nS.to('#field-core', { opacity: 0.35, duration: 0.7 }, metal + 0.1);\n\n/* The field breathes gently — it is alive, not a loading animation */\nconst breathe = S.val(0);\nS.tl.to(breathe, { v: 1, duration: 3.0, ease: 'sine.inOut' }, metal);\nS.frame(t => {\n  const s = 1 + 0.08 * Math.sin(breathe.v * Math.PI * 2);\n  S.$('#field').setAttribute('rx', 180 * s);\n  S.$('#field').setAttribute('ry', 220 * s);\n  S.$('#field-core').setAttribute('rx', 80 * s);\n  S.$('#field-core').setAttribute('ry', 110 * s);\n});\n\n/* \"change\" at 4.19 — charge swells to full; the field intensifies and holds steady */\nS.pose({ charge: 1 }, change, 0.9);\nS.to('#field', { opacity: 0.7, duration: 0.8 }, change);\nS.to('#field-core', { opacity: 0.55, duration: 0.7 }, change + 0.05);\n\n/* Bulb brightens significantly in response — warm light spill grows clearly */\nS.pose({ level: 0.85 }, change + 0.2, 1.0);\n\n/* Slow push toward the plate and hand, holding the steady glow and brighter bulb */\nS.cam({ z: 1.5 }, change + 0.5, 1.3, 'sine.inOut');\n\nS.sfx('chime', charge + 0.2).sfx('hum', change);",
+   "score": 6.0,
+   "seen": "A cutaway lamp with visible circuitry; a hand approaches and hovers near the stem without touching, and the touch plate glows cyan while the bulb brightens."
+  },
+  {
+   "svg": "<g class=\"world\"/>",
+   "js": "const extra = S.at('extra'), flash = S.at('charge-holding');\nS.cam({ z: 1.35 }, 0.1, 1.8, 'sine.inOut');\nS.look('.plate, .bulb', 0.6, 0.3, 1.5);\n\n// Steady glow stutters into uneven bursts\nS.pose({ charge: 0.3 }, extra, 0.06)\n .pose({ charge: 0.9 }, extra + 0.12, 0.08)\n .pose({ charge: 0.15 }, extra + 0.26, 0.06)\n .pose({ charge: 0.85 }, extra + 0.38, 0.1)\n .pose({ charge: 0.1 }, extra + 0.54, 0.06);\n\n// Single hard flash\nS.pose({ charge: 1 }, flash - 0.08, 0.08);\n\n// On flash: light and level jump together, then charge dies\nS.pose({ level: 1 }, flash, 0.08)\n .shake('#touch-lamp-open', flash, 0.2, 5)\n .pose({ charge: 0 }, flash + 0.55, 1.0);\n\nS.sfx('zap', extra).sfx('click', flash);",
+   "score": 6.0,
+   "seen": "A cutaway lamp with a glowing blue touch plate turns its bulb from dim to bright."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"scale(0.45)\"></g>\n</g>",
+   "js": "const tap1 = S.at('Tap'), tap2 = S.at('again');\nS.pose({ cover: 0 }, 0, 0);\nS.pose({ paint: 1 }, 0, 0);\nS.pose({ light: 1 }, 0, 0);\nS.pose({ bulb: 0 }, 0, 0);\nS.pose({ level: 0.35 }, 0, 0);\n\n// First tap\nS.touch('#hand-point', '.plate', tap1, 0.18);\nS.pose({ charge: 1 }, tap1, 0.12);\nS.pose({ charge: 0 }, tap1 + 0.35, 0.25);\nS.pose({ level: 0.65 }, tap1 + 0.05, 0.15);\n\n// Second tap\nS.touch('#hand-point', '.plate', tap2, 0.18);\nS.pose({ charge: 1 }, tap2, 0.12);\nS.pose({ charge: 0 }, tap2 + 0.35, 0.25);\nS.pose({ level: 1 }, tap2 + 0.05, 0.15);\n\nS.look('#touch-lamp-open', 0.85, 0, 0);\nS.cam({ z: 1.12 }, 1.6, 1.6, 'sine.inOut');\nS.sfx('click', tap1, 0.12).sfx('click', tap2, 0.12);",
+   "score": 4.0,
+   "seen": "A finger taps a lamp, then disappears, and the lamp turns on but stays at the same brightness level for the rest of the clip."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"hand-grip\" data-cast=\"hand-grip\" transform=\"scale(0.5)\"></g>\n</g>",
+   "js": "const wrong = S.at('wrong'), some = S.at('Some');\nS.cam({z:1.06}, 0, 1.3, 'sine.inOut');\nS.pose({level:0.82}, wrong, 0.06);\nS.pose({level:0.35}, wrong+0.06, 0.05);\nS.pose({level:0.95}, wrong+0.11, 0.04);\nS.pose({level:0.20}, wrong+0.15, 0.06);\nS.pose({level:0.70}, wrong+0.21, 0.04);\nS.pose({level:0.45}, wrong+0.25, 0.05);\nS.pose({level:0.90}, wrong+0.30, 0.03);\nS.pose({level:0.15}, wrong+0.33, 0.06);\nS.pose({level:0.65}, wrong+0.39, 0.04);\nS.pose({level:0.30}, wrong+0.43, 0.05);\nS.pose({level:0.85}, wrong+0.48, 0.04);\nS.pose({level:0.50}, wrong+0.52, 0.06);\nS.pose({level:0.25}, wrong+0.58, 0.04);\nS.pose({level:0.75}, wrong+0.62, 0.05);\nS.pose({level:0.40}, wrong+0.67, 0.04);\nS.pose({level:0.90}, wrong+0.71, 0.03);\nS.pose({level:0.18}, wrong+0.74, 0.06);\nS.pose({level:0.55}, wrong+0.80, 0.04);\nS.pose({level:0.35}, wrong+0.84, 0.05);\nS.pose({level:0.70}, wrong+0.89, 0.04);\nS.pose({level:0.22}, wrong+0.93, 0.06);\nS.pose({level:0.60}, wrong+0.99, 0.04);\nS.pose({level:0.40}, wrong+1.03, 0.05);\nS.pose({level:0.80}, wrong+1.08, 0.04);\nS.pose({level:0.30}, wrong+1.12, 0.06);\nS.pose({level:0.55}, wrong+1.18, 0.05);\nS.pose({level:0.35}, wrong+1.23, 0.04);\nS.touch('#hand-grip', '.bulb', 0.75, 1.2);\nS.pose({bulb:1}, 1.55, 0.25);\nS.to('#hand-grip', {x:'-=120', duration:0.5, ease:'power2.in'}, 2.5);\nS.to('#hand-grip', {opacity:0, duration:0.3}, 2.8);\nS.pose({level:0.7}, 3.0, 0.8, 'power2.out');\nS.sfx('tick', wrong).sfx('chime', 3.0);",
+   "score": 5.0,
+   "seen": "A lamp with a clear bulb is shown, then a hand swaps it for a milky LED bulb that glows steadily."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"pinch\" opacity=\"0\"><path d=\"M424 1186C452 1166 494 1160 524 1170\" fill=\"none\" stroke=\"#8E9096\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M424 1214C452 1232 494 1238 524 1228\" fill=\"none\" stroke=\"#8E9096\" stroke-width=\"9\" stroke-linecap=\"round\"/></g>\n  <g id=\"hand-grip\" data-cast=\"hand-grip\" transform=\"translate(486 1200) scale(0.62)\"></g>\n  <ellipse id=\"flare\" cx=\"616\" cy=\"312\" rx=\"190\" ry=\"230\" fill=\"#FFE2AE\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <path id=\"pulse-line\" d=\"M241 1178 C280 1170 340 1155 400 1145 C460 1135 530 1120 580 1050 C600 1020 610 960 620 900 C630 840 640 790 648 785\" fill=\"none\" stroke=\"#7DFEFC\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const grab = S.at('grab'), cord = S.at('cord'), flare = S.at('flare');\nconst lvl = S.val(0.08);\nS.cam({ z: 1.16 }, 0, 0.95, 'sine.in');\nS.look('.cord, .plug, .shell', 0.86, 0.12, 0.95);\n\n// Hand slides in from the right with a quick ease\nS.fromTo('#hand-grip', { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }, grab - 0.1);\nS.touch('#hand-grip', '.cord', grab, 2.4);\n\nconst pin = S.val(0);\nS.tl.to(pin, { v: 1, duration: 0.5, ease: 'power2.out' }, grab + 0.47);\nS.frame(t => {\n  const p = pin.v, k = 5 * Math.sin(t * 9) * p;\n  S.$('#pinch').setAttribute('opacity', p);\n  S.$$('#pinch path').forEach((q, i) => q.setAttribute('transform', `translate(0 ${k * (i ? -1 : 1)})`));\n});\n\n// Cyan pulse: continuous glowing line that draws along the path, not separate beads\nS.pose({ charge: 0.55 }, cord - 0.05, 0.1);\nS.to('#pulse-line', { opacity: 0.85, duration: 0.15 }, cord - 0.05);\nS.draw('#pulse-line', cord - 0.05, 0.6);\nS.pose({ charge: 1 }, cord + 0.5, 0.4);\n\nS.look('.trace, .plate', 0.8, cord + 0.6, 0.75);\nS.to('#flare', { opacity: 0.85, duration: 0.42, ease: 'power2.out' }, flare - 0.08);\nS.tl.to(lvl, { v: 1.18, duration: 0.42, ease: 'power2.out' }, flare - 0.08).to(lvl, { v: 1, duration: 0.5, ease: 'sine.inOut' }, flare + 0.34);\nS.frame(t => {\n  const b = S.clamp(lvl.v, 0, 1.2);\n  S.$('#flare').setAttribute('opacity', 0.85 * b + 0.05 * Math.sin(t * 8));\n});\nS.look('#touch-lamp-open', 0.95, flare + 0.4, 1.3, 'sine.inOut');\nS.sfx('thud', grab + 0.5, 0.5).sfx('chime', flare);",
+   "score": 7.0,
+   "seen": "A hand grabs the power cord of a lamp, causing a cyan light to travel up the cord and into the base, making the bulb shine brightly."
+  }
+ ],
+ "view": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 4,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 8,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 10,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The lamp stem changes from a dark blue solid color in shots 1-4 to a translucent glass-like material in shots 5-10, revealing the internal components."
+  ],
+  "score": 8.0,
+  "would_leave": "I would stay",
+  "ending": "The last shot leaves you with a clear visual of how touching the power cord introduces a different type of interference that causes the lamp to flare.",
+  "redo": [],
+  "false": []
+ }
+}

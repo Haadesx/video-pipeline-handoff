@@ -1,0 +1,88 @@
+{
+ "title": "Why is the back of your fridge hot?",
+ "shots": [
+  {
+   "say": "Your fridge doesn't make cold. It steals heat from your food.",
+   "tone": "hook",
+   "show": "Cutaway of the open fridge: a red-orange blob of heat is dragged out of the food compartment, through the back wall, and into the kitchen.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "So why is its back warm? That's where the heat goes.",
+   "tone": "normal",
+   "show": "A hand touches the warm coils on the back of the running fridge; heat shimmer rises from the coils into the kitchen air.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "Inside, liquid in the pipe boils into gas and steals heat from your food.",
+   "tone": "normal",
+   "show": "Close-up inside the fridge: clear liquid in the pipe boils into bubbles beside the milk, and a warm shimmer is pulled out of the food into the pipe.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "Then a pump squeezes that gas until it's hotter than your kitchen.",
+   "tone": "normal",
+   "show": "The pump at the bottom squeezes the gas in a shrinking chamber; the gas glows from blue to red-hot.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "That hot gas runs through coils on the back and releases its heat.",
+   "tone": "normal",
+   "show": "On the back, red-hot gas runs through the coils; the coils glow red, then orange, and heat waves pour off into the kitchen air.",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "say": "As it cools, the fluid turns back into liquid.",
+   "tone": "normal",
+   "show": "Inside the back coils, the glowing gas cools and thickens into dark liquid, which drips down the pipe.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "A narrow valve lets the pressure crash, and the fluid comes out cold.",
+   "tone": "normal",
+   "show": "The liquid reaches a narrow valve and bursts through; frost races along the pipe behind it.",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "say": "The back gives off more heat than your food lost.",
+   "tone": "reveal",
+   "show": "Cutaway: a thin thread of heat lifts off the milk and slides into the pipe; cut to the back, where a thick red plume pours off the coils into the kitchen.",
+   "facts": [
+    "F9",
+    "F10"
+   ]
+  },
+  {
+   "say": "The squeeze costs energy, so the gas carries extra heat out to the back.",
+   "tone": "reveal",
+   "show": "Close-up of the pump squeezing the gas in a shrinking chamber: the gas glows brighter red, then that glowing gas travels through the pipe to the coils on the back, where the heat plume rolling into the kitchen air grows thicker.",
+   "facts": [
+    "F5",
+    "F6",
+    "F9"
+   ]
+  },
+  {
+   "say": "Your fridge isn't a cold box. It's a heat pump with the cold end inside.",
+   "tone": "reveal",
+   "show": "The open fridge: cold air curls around the milk inside while a thick red plume rolls off the back coils into the kitchen; a hand feels the cold milk, then the warm back.",
+   "facts": [
+    "F1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "title": "A chip switch never moves and never touches",
+ "belief": "A chip is full of tiny moving switches.",
+ "mechanism": "A charged gate bends the electric field in silicon to open a path without any contact.",
+ "last_line": "Your phone's chip has billions of switches that only bend an electric field.",
+ "object": "smartphone-open",
+ "searches": [
+  "MOSFET gate electric field channel animation",
+  "how transistor switches without moving parts",
+  "field effect transistor channel forms"
+ ],
+ "slug": "20261216-0005-a-chip-switch-never-moves-and-never-touches"
+}

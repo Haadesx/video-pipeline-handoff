@@ -1,0 +1,12 @@
+{
+ "title": "Your kettle doesn't know when water boils",
+ "belief": "The kettle measures the water temperature and switches off at boiling.",
+ "mechanism": "Steam travels down a small tube to a strip of two metals that expand differently, so the strip bends and trips the spring latch.",
+ "last_line": "It never measures temperature — it just waits for steam to bend a metal strip.",
+ "object": "Kettle lid cutaway with steam tube and bending bimetallic strip",
+ "searches": [
+  "how kettle auto shut off bimetallic strip steam tube",
+  "why kettle clicks off when boiling",
+  "kettle steam switch mechanism"
+ ]
+}

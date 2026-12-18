@@ -1,0 +1,142 @@
+{
+ "world": "reef",
+ "look_of_the_invisible": "Steam is one continuous soft, pale mint-white curling ribbon with a warm peach core when freshly boiled. It always curls, pours down channels, fills chambers, leaks, or escapes upward; it is never an arrow or icon.",
+ "props": [
+  {
+   "name": "kettle-whole",
+   "what": "The full electric kettle in side view, vertical frame: matte charcoal body, handle on the right, spout on the left, lid with a small upright knob on top, rocker switch low on the front, and a round base at the bottom. The lid sits hinged on the top rim and can lift open.",
+   "parts": "lid, lid knob, switch rocker, handle"
+  },
+  {
+   "name": "kettle-open",
+   "what": "The same kettle cut open along the front face: lower half shows clear water over a coiled metal heating element at the bottom; the lid dome has a small steam opening leading into a narrow tube that runs down inside the right handle to a small chamber near the base. Inside that chamber sits a flat bimetallic strip made of two bonded metal layers, one pale steel and one copper tones, with a short lever touching its tip and linking to the switch latch.",
+   "parts": "glowing element, bimetallic strip bend, lever, switch rocker, lid"
+  },
+  {
+   "name": "fingertip",
+   "what": "Shelf fingertip: one huge fingertip seen from the side, coming down from above, pressing with its pad; nail on the left. Used for extreme close-ups of touching the kettle switch.",
+   "parts": "finger pad"
+  },
+  {
+   "name": "hand-grip",
+   "what": "Shelf hand-grip: a fist closed around something upright, seen from outside, sleeve to the right. Draw the handle or lid knob first and put this in front of it so the thing passes behind the fingers.",
+   "parts": "fingers, sleeve"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole kettle, medium-close, vertical: the kettle fills most of the frame as hand-grip lifts it by the handle; a narrow cutaway slice on the right side shows the steam tube and water inside.",
+   "start": "The kettle is just lifted off its base, tilted slightly. Hand-grip is wrapped around the handle at the right. In the cutaway slice, pale mint-white steam already sits in the lid tube, while the water below is still rolling with bubbles.",
+   "action": "The kettle clicks off in the hand-grip's grip: the switch rocker snaps up, the heating element glow dies, and the kettle settles a little in the fist.",
+   "end": "The switch is up, the element is dull, the steam remains in the lid tube above the still-rolling water, and the lifted kettle hangs in the hand-grip.",
+   "props": [
+    "kettle-whole",
+    "hand-grip"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Inside the kettle: medium cutaway, front wall removed, the water and bottom element filling the lower two thirds of the frame.",
+   "start": "The kettle-open switch is up; the coiled element under the water is dark grey and still.",
+   "action": "Fingertip comes down from the top edge and presses the switch rocker fully down; immediately the element under the water glows orange and bubbles begin to climb from its coils.",
+   "end": "The switch is down, the element glows bright orange, and a first column of bubbles rises through the water.",
+   "props": [
+    "kettle-open",
+    "fingertip"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Cutaway medium-wide: the kettle-open seen from the side, showing the water surface across the middle and the narrow steam channel running down the inside of the right handle.",
+   "start": "Bubbles break at the water surface; the element glows below.",
+   "action": "Steam pours off the boiling surface, gathers under the lid dome, and is drawn into the narrow channel; the pale mint-white ribbon slides down inside the handle toward the base.",
+   "end": "The channel is visibly filled with a moving pale steam ribbon reaching the small chamber at the base, while the water keeps rolling.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up inside the handle near the base: the small sensor chamber fills the frame, with the flat two-layer bimetallic strip across the middle and the short lever at its tip.",
+   "start": "The chamber is dry and empty; the bimetallic strip is perfectly flat, pale steel layer on top and copper-toned layer below.",
+   "action": "Steam arrives from the channel and fills the chamber around the strip; the pale ribbon washes over both metal layers.",
+   "end": "The chamber is full of curling steam and the strip is still flat, with its tip just touching the small lever.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close-up of the bimetallic strip and lever, the chamber walls filling the frame.",
+   "start": "Steam curls over the flat strip; the lever rests against its tip.",
+   "action": "Warmed by the steam, the strip curls upward because one metal swells more than the other; its tip pushes the small lever sideways.",
+   "end": "The strip is visibly bent into an upward arc, and the lever has been pushed past its catch.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Medium cutaway of the kettle-open from the side, showing the switch and latch at the base and the orange element beneath the water.",
+   "start": "The lever has been pushed past its catch; the element still glows orange.",
+   "action": "The latch flips the switch rocker up with a snap; the element glow fades from orange to dull red.",
+   "end": "The switch is up, the element is dull red, and the bent strip remains in the steam chamber.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Split cutaway frame: lower half shows the rolling, bubbling water; upper right shows the steam chamber with the bent strip, separated from the water by the kettle's body.",
+   "start": "Below, the water is still boiling and rolling; above and away, the steam has reached the bent strip.",
+   "action": "A fresh burst of steam travels up from the water surface and down the channel into the chamber, washing over the already bent strip while the water continues to roll.",
+   "end": "The strip stays bent in the steam, far from the water, while the water below still bubbles.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up of the sensor chamber: the curled strip rests against the flipped switch lever; simple latch and contacts are visible, no electronics.",
+   "start": "The strip is bent upward, its tip still resting against the lever; the switch is up.",
+   "action": "The strip stays pressed against the flipped switch lever as the last steam thins, showing the simple mechanical latch holding the kettle off.",
+   "end": "The curled strip and the flipped lever remain in contact; the chamber clears slightly but the switch is still up.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close-up of the strip and lever, chamber walls filling the frame.",
+   "start": "The strip is still bent upward against the lever, with only faint steam left.",
+   "action": "As the chamber cools, the bimetallic strip straightens back with a snap and flicks off the lever; the lever springs back and the switch button pops up.",
+   "end": "The strip is flat again, the lever is released, and the switch is reset up.",
+   "props": [
+    "kettle-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Whole kettle cutaway-visible again, similar to the first shot but from slightly higher: hand-grip lifts the lid knob, the open lid exposes the top; the right-side cutaway still shows the sensor chamber and water.",
+   "start": "Hand-grip is on the lid knob. The kettle sits on its base, water inside is still rolling, and the bimetallic strip in the handle chamber is flat.",
+   "action": "Hand-grip lifts the lid off; steam that would have gone down the channel curls up and out of the open top into the kitchen instead.",
+   "end": "The lid is lifted, steam escapes visibly upward into the room, the channel stays empty, the strip stays flat, and the water keeps boiling.",
+   "props": [
+    "kettle-open",
+    "kettle-whole",
+    "hand-grip"
+   ],
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

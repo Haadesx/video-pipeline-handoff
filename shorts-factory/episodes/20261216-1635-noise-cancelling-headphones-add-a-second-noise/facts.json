@@ -1,0 +1,72 @@
+[
+ {
+  "fact": "A microphone inside the headphones checks the remaining noise and feeds back to the circuit.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "An error microphone picks up the reduced noise so it can be measured by the ANC circuit and used to improve overall noise cancellation."
+   },
+   {
+    "source": "S3",
+    "quote": "The microphone inside the headphones checks that this happens correctly and alters the gain of the amplifier if needs be"
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The circuit adjusts its settings to reduce the remaining noise further.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "If the output is too noisy, the circuit can adjust how it's cancelling to try to improve its performance."
+   },
+   {
+    "source": "S5",
+    "quote": "The system adjusts its parameters automatically in a way that the noise picked up by the error microphone is minimized."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The circuit reverses the noise wave.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The circuit inverts (reverses) the noise and plays it into the loudspeaker that covers your ear."
+   },
+   {
+    "source": "S3",
+    "quote": "The signal from the outside microphone is reversed and then amplified (or reduced) to the level that the noise is expected to leak through to the inside of the headphones."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The original noise and the reversed noise cancel each other out.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The idea is that the noise you would normally hear is canceled out by the inverted noise—so all that's left (and all you hear) is near-silence or the music you want to listen to."
+   },
+   {
+    "source": "S3",
+    "quote": "If perfectly reversed and exactly the same amplitude as the signal that leaks through, then silence results."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "These headphones work best on continuous, low-frequency, constant-tone sounds.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "They don't remove all noise; they're best for reducing continuous, low-frequency, constant-tone sounds."
+   },
+   {
+    "source": "S3",
+    "quote": "Active Noise-Cancelling (ANC) headphones are used mainly by train and plane passengers wanting to listen to radio, music or film without hearing background low-frequency engine and travel noises."
+   }
+  ],
+  "id": "F5"
+ }
+]

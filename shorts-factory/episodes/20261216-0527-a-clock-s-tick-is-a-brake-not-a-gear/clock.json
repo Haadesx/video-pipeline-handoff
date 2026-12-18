@@ -1,0 +1,568 @@
+[
+ {
+  "start": 0.0,
+  "dur": 4.0,
+  "end_of_speech": 3.678,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.06
+   },
+   {
+    "text": "clock's",
+    "start": 0.25
+   },
+   {
+    "text": "tick",
+    "start": 0.69
+   },
+   {
+    "text": "isn't",
+    "start": 0.94
+   },
+   {
+    "text": "time",
+    "start": 1.25
+   },
+   {
+    "text": "passing.",
+    "start": 1.49
+   },
+   {
+    "text": "It's",
+    "start": 2.352
+   },
+   {
+    "text": "a",
+    "start": 2.47
+   },
+   {
+    "text": "brake",
+    "start": 2.5
+   },
+   {
+    "text": "slamming",
+    "start": 2.85
+   },
+   {
+    "text": "on.",
+    "start": 3.31
+   }
+  ]
+ },
+ {
+  "start": 4.0,
+  "dur": 3.5,
+  "end_of_speech": 3.172,
+  "words": [
+   {
+    "text": "Open",
+    "start": 0.18
+   },
+   {
+    "text": "the",
+    "start": 0.28
+   },
+   {
+    "text": "back:",
+    "start": 0.49
+   },
+   {
+    "text": "a",
+    "start": 0.93
+   },
+   {
+    "text": "tight",
+    "start": 1.33
+   },
+   {
+    "text": "spring,",
+    "start": 1.364
+   },
+   {
+    "text": "ready",
+    "start": 1.89
+   },
+   {
+    "text": "to",
+    "start": 2.24
+   },
+   {
+    "text": "let",
+    "start": 2.403
+   },
+   {
+    "text": "go.",
+    "start": 2.663
+   }
+  ]
+ },
+ {
+  "start": 7.5,
+  "dur": 4.2667,
+  "end_of_speech": 3.964,
+  "words": [
+   {
+    "text": "One",
+    "start": 0.18
+   },
+   {
+    "text": "tiny",
+    "start": 0.26
+   },
+   {
+    "text": "stone",
+    "start": 0.59
+   },
+   {
+    "text": "is",
+    "start": 1.03
+   },
+   {
+    "text": "the",
+    "start": 1.2
+   },
+   {
+    "text": "only",
+    "start": 1.71
+   },
+   {
+    "text": "thing",
+    "start": 1.8
+   },
+   {
+    "text": "holding",
+    "start": 2.23
+   },
+   {
+    "text": "all",
+    "start": 2.83
+   },
+   {
+    "text": "the",
+    "start": 3.09
+   },
+   {
+    "text": "gears",
+    "start": 3.35
+   },
+   {
+    "text": "back.",
+    "start": 3.74
+   }
+  ]
+ },
+ {
+  "start": 11.7667,
+  "dur": 4.5333,
+  "end_of_speech": 4.214,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.16
+   },
+   {
+    "text": "tiny",
+    "start": 0.19
+   },
+   {
+    "text": "jewel",
+    "start": 0.43
+   },
+   {
+    "text": "pinned",
+    "start": 0.757
+   },
+   {
+    "text": "to",
+    "start": 1.13
+   },
+   {
+    "text": "the",
+    "start": 1.29
+   },
+   {
+    "text": "swinging",
+    "start": 1.55
+   },
+   {
+    "text": "wheel",
+    "start": 2.24
+   },
+   {
+    "text": "sits",
+    "start": 2.72
+   },
+   {
+    "text": "right",
+    "start": 3.03
+   },
+   {
+    "text": "beside",
+    "start": 3.451
+   },
+   {
+    "text": "the",
+    "start": 3.837
+   },
+   {
+    "text": "lever.",
+    "start": 3.982
+   }
+  ]
+ },
+ {
+  "start": 16.3,
+  "dur": 4.0667,
+  "end_of_speech": 3.742,
+  "words": [
+   {
+    "text": "Swinging",
+    "start": 0.16
+   },
+   {
+    "text": "past,",
+    "start": 0.6
+   },
+   {
+    "text": "it",
+    "start": 1.05
+   },
+   {
+    "text": "shoves",
+    "start": 1.35
+   },
+   {
+    "text": "the",
+    "start": 1.65
+   },
+   {
+    "text": "lever",
+    "start": 1.93
+   },
+   {
+    "text": "and",
+    "start": 2.24
+   },
+   {
+    "text": "frees",
+    "start": 2.46
+   },
+   {
+    "text": "the",
+    "start": 2.84
+   },
+   {
+    "text": "trapped",
+    "start": 3.05
+   },
+   {
+    "text": "tooth.",
+    "start": 3.57
+   }
+  ]
+ },
+ {
+  "start": 20.3667,
+  "dur": 4.1,
+  "end_of_speech": 3.782,
+  "words": [
+   {
+    "text": "Now",
+    "start": 0.18
+   },
+   {
+    "text": "the",
+    "start": 0.21
+   },
+   {
+    "text": "tooth",
+    "start": 0.4
+   },
+   {
+    "text": "slips",
+    "start": 0.75
+   },
+   {
+    "text": "forward",
+    "start": 1.08
+   },
+   {
+    "text": "and",
+    "start": 1.56
+   },
+   {
+    "text": "kicks",
+    "start": 2.0
+   },
+   {
+    "text": "the",
+    "start": 2.14
+   },
+   {
+    "text": "lever",
+    "start": 2.31
+   },
+   {
+    "text": "from",
+    "start": 2.64
+   },
+   {
+    "text": "the",
+    "start": 2.91
+   },
+   {
+    "text": "other",
+    "start": 3.11
+   },
+   {
+    "text": "side.",
+    "start": 3.45
+   }
+  ]
+ },
+ {
+  "start": 24.4667,
+  "dur": 5.0,
+  "end_of_speech": 4.7,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.2
+   },
+   {
+    "text": "lever",
+    "start": 0.23
+   },
+   {
+    "text": "nudges",
+    "start": 0.56
+   },
+   {
+    "text": "the",
+    "start": 0.98
+   },
+   {
+    "text": "jewel,",
+    "start": 1.2
+   },
+   {
+    "text": "a",
+    "start": 1.75
+   },
+   {
+    "text": "small",
+    "start": 2.06
+   },
+   {
+    "text": "push",
+    "start": 2.1
+   },
+   {
+    "text": "that",
+    "start": 2.38
+   },
+   {
+    "text": "keeps",
+    "start": 2.65
+   },
+   {
+    "text": "the",
+    "start": 3.01
+   },
+   {
+    "text": "swinging",
+    "start": 3.22
+   },
+   {
+    "text": "wheel",
+    "start": 3.79
+   },
+   {
+    "text": "going.",
+    "start": 4.14
+   }
+  ]
+ },
+ {
+  "start": 29.4667,
+  "dur": 5.4333,
+  "end_of_speech": 5.13,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.46
+   },
+   {
+    "text": "next",
+    "start": 0.49
+   },
+   {
+    "text": "tooth",
+    "start": 0.71
+   },
+   {
+    "text": "catches",
+    "start": 1.028
+   },
+   {
+    "text": "the",
+    "start": 1.58
+   },
+   {
+    "text": "stone.",
+    "start": 1.83
+   },
+   {
+    "text": "The",
+    "start": 2.64
+   },
+   {
+    "text": "gears",
+    "start": 2.78
+   },
+   {
+    "text": "freeze",
+    "start": 3.16
+   },
+   {
+    "text": "one",
+    "start": 3.67
+   },
+   {
+    "text": "short",
+    "start": 3.92
+   },
+   {
+    "text": "step",
+    "start": 4.34
+   },
+   {
+    "text": "further",
+    "start": 4.67
+   },
+   {
+    "text": "on.",
+    "start": 4.966
+   }
+  ]
+ },
+ {
+  "start": 34.9,
+  "dur": 5.1333,
+  "end_of_speech": 4.825,
+  "words": [
+   {
+    "text": "Between",
+    "start": 0.18
+   },
+   {
+    "text": "ticks,",
+    "start": 0.59
+   },
+   {
+    "text": "for",
+    "start": 1.219
+   },
+   {
+    "text": "most",
+    "start": 1.39
+   },
+   {
+    "text": "of",
+    "start": 1.72
+   },
+   {
+    "text": "its",
+    "start": 1.89
+   },
+   {
+    "text": "swing,",
+    "start": 2.12
+   },
+   {
+    "text": "the",
+    "start": 2.552
+   },
+   {
+    "text": "swinging",
+    "start": 2.79
+   },
+   {
+    "text": "wheel",
+    "start": 3.266
+   },
+   {
+    "text": "stays",
+    "start": 3.57
+   },
+   {
+    "text": "clear",
+    "start": 3.83
+   },
+   {
+    "text": "of",
+    "start": 4.09
+   },
+   {
+    "text": "the",
+    "start": 4.19
+   },
+   {
+    "text": "lever.",
+    "start": 4.34
+   }
+  ]
+ },
+ {
+  "start": 40.0333,
+  "dur": 5.5,
+  "end_of_speech": 4.29,
+  "words": [
+   {
+    "text": "So",
+    "start": 0.46
+   },
+   {
+    "text": "your",
+    "start": 0.49
+   },
+   {
+    "text": "clock",
+    "start": 0.664
+   },
+   {
+    "text": "doesn't",
+    "start": 0.99
+   },
+   {
+    "text": "count",
+    "start": 1.62
+   },
+   {
+    "text": "by",
+    "start": 2.07
+   },
+   {
+    "text": "moving.",
+    "start": 2.27
+   },
+   {
+    "text": "It",
+    "start": 3.06
+   },
+   {
+    "text": "counts",
+    "start": 3.24
+   },
+   {
+    "text": "by",
+    "start": 3.76
+   },
+   {
+    "text": "stopping.",
+    "start": 3.968
+   }
+  ]
+ }
+]

@@ -1,0 +1,49 @@
+{
+ "svg": "<g class=\"world\">\n  <g id=\"hot\" opacity=\"0\">\n    <path d=\"M-118 -58 C-40 -104 96 -86 132 -18 C152 34 96 86 12 76 C-64 88 -152 44 -118 -58Z M-62 -26 C-10 -50 58 -40 78 -8 C88 26 48 44 2 38 C-48 46 -92 14 -62 -26Z\" fill=\"#FF5A1E\" fill-rule=\"evenodd\" filter=\"url(#soft)\"/>\n    <path d=\"M-70 -30 C-15 -55 60 -45 80 -10 C90 25 50 45 0 40 C-50 50 -95 15 -70 -30Z\" fill=\"#FFD24A\" filter=\"url(#soft)\"/>\n    <path d=\"M-52 -22 C-12 -40 44 -32 60 -8 C68 18 38 32 0 28 C-38 36 -72 10 -52 -22Z\" fill=\"#FFF0A8\" opacity=\".85\"/>\n  </g>\n</g>",
+ "js": "const pull = S.at('fridge');\nS.look('.heatblob', 0.55, 0, 0);                       // close on the blob, already sliding\nS.look('#fridge-open', 0.9, 0.15, 1.75);               // pull back to show the whole cutaway and the kitchen air\nS.pose({ pull: 1 }, pull, 3.1);                       // the blob is dragged out through the back wall\nS.to('#hot', { opacity: 1, duration: 0.2 }, 0);        // the same heat, one look\nconst k = S.val(0);\nS.tl.to(k, { v: 1, duration: 3.2, ease: 'none' }, pull);\nS.frame(t => {\n  // the blob stays over the food, crosses the back wall, then hangs in the kitchen air inside the frame\n  const p = k.v;\n  const x = 430 + 530 * p + 14 * Math.sin(t * 2.3);\n  const y = 750 - 110 * p + 16 * Math.sin(t * 1.7 + 1);\n  const s = 1 + 0.12 * p + 0.03 * Math.sin(t * 3);\n  S.$('#hot').setAttribute('transform', `translate(${x} ${y}) scale(${s})`);\n  // half hidden behind the dark back panel and coils while crossing\n  const hide = S.clamp((p - 0.42) / 0.12) * S.clamp((0.72 - p) / 0.12);\n  S.$('#hot').setAttribute('opacity', 1 - 0.55 * hide);\n});\nS.cam({ z: 1.12 }, 3.35, 0.55, 'sine.inOut');         // slow push on the consequence\nS.sfx('whoosh', 0.4, 0.6).sfx('hum', 2.2, 0.5);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/take12/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [],
+ "lost": 0,
+ "broken": false,
+ "n": 12,
+ "score": 6.0,
+ "seen": "A glowing orange blob slides out of a fridge's food shelves, passes over the coils on the back and floats off to the right of the fridge.",
+ "keep": "The blob's travel from the food shelf, across the back coils and out into the air reads clearly in B, with the fridge fully in frame from 1.3s on.",
+ "fixes": [
+  {
+   "kind": "LATE",
+   "when": "3.9s",
+   "what": "The blob is cut off by the right edge of the frame, so the end state 'hangs in the kitchen air' is not fully visible.",
+   "do": "Pull the camera back slightly or stop the blob about 0.15 of the frame width from the right edge so the whole blob is inside the frame."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "3.9s",
+   "what": "The food inside the fridge looks exactly as warm and bright as at 0.0s; nothing shows it lost its heat.",
+   "do": "Desaturate and cool the milk carton, cheese and other food from 2.6s to 3.9s, removing the warm tint and any glow so they read as pale and still."
+  },
+  {
+   "kind": "BROKEN",
+   "when": "0.0s",
+   "what": "The fridge is cropped at the top and right edge, cutting off the top shelf and the coils.",
+   "do": "Start the pull-back already wide enough that the whole fridge, including the top shelf and back coils, is inside the frame."
+  },
+  {
+   "kind": "WEAK",
+   "when": "1.3s",
+   "what": "The blob is a soft blurry oval with no defined edge, so it reads as a lens flare rather than a heat mass wrapped around the food.",
+   "do": "Give the blob a firmer orange rim and a brighter yellow core, and let it visibly hug the milk carton and cheese before it moves."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot01/review15.jpg",
+ "look": "Yes, the event happens: the blob starts over the food, moves right across the back coils and ends hanging in the air right of the fridge. The food does not visibly lose its warm glow or turn pale — the milk carton and cheese look the same brightness at 3.9s as at 0.0s. The blob sits on the middle shelf over the food at 0.0s and 1.3s, overlapping the cheese/eggs area; by 2.6s it is centred on the back coils, about 0.1 of the frame width to the right of the food compartment's right edge, and at 3.9s it is roughly 0.25 of the frame width right of the fridge, clear of the coils."
+}

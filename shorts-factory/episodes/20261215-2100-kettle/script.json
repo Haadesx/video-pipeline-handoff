@@ -1,0 +1,89 @@
+{
+ "title": "Your kettle never touches the water",
+ "shots": [
+  {
+   "say": "Your kettle switches off without ever touching the water.",
+   "tone": "hook",
+   "show": "A hand lifts the kettle as it clicks off; a cutaway shows steam already inside the lid tube while the water below still rolls.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "Press it, and the metal under the water starts to heat.",
+   "tone": "normal",
+   "show": "A finger pushes the switch down; cutaway: the element under the water glows orange and bubbles begin to climb.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "When the water boils, steam gathers at the top and is carried down a narrow channel.",
+   "tone": "normal",
+   "show": "Cutaway: bubbles burst at the surface and steam pours into a narrow channel, sliding down the handle toward the base.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "At the far end sits a strip of two metals, stuck face to face.",
+   "tone": "normal",
+   "show": "Close-up inside the handle near the base: steam arrives and fills the chamber around a flat strip made of two layered metals.",
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "say": "Warm it, and one metal swells more than the other. The strip curls.",
+   "tone": "normal",
+   "show": "Close-up: the strip curves upward as steam washes over it, its tip pushing against a small lever.",
+   "facts": [
+    "F3",
+    "F4"
+   ]
+  },
+  {
+   "say": "That bend flips the switch, and the kettle clicks off.",
+   "tone": "normal",
+   "show": "The curled strip shoves the latch past its catch; the switch flips and the glowing element fades to dull red.",
+   "facts": [
+    "F4",
+    "F6"
+   ]
+  },
+  {
+   "say": "It never measured the water. It only waited for steam to arrive.",
+   "tone": "reveal",
+   "show": "Split cutaway: below, the water is still rolling and bubbling; away from the water, steam reaches the bent strip.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "No chip. No thermometer. Just a simple mechanical strip bending in the steam.",
+   "tone": "normal",
+   "show": "Close-up: the curled strip rests against the flipped switch, with a simple mechanical latch and no electronics.",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "say": "Let it cool, and the strip straightens back. You may hear a click later.",
+   "tone": "normal",
+   "show": "Close-up: the strip straightens and snaps off the lever; a hand presses the switch down again.",
+   "facts": [
+    "F4",
+    "F10"
+   ]
+  },
+  {
+   "say": "Leave the lid off, and steam can escape. The strip may stay flat, and it may keep boiling.",
+   "tone": "reveal",
+   "show": "A hand lifts the lid; steam curls out into the kitchen instead of the channel, the strip stays flat, and the water keeps rolling.",
+   "facts": [
+    "F8"
+   ]
+  }
+ ]
+}

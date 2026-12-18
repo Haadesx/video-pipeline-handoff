@@ -1,0 +1,97 @@
+[
+ {
+  "name": "tick",
+  "at": 0.5,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 1.92,
+  "gain": 1
+ },
+ {
+  "name": "whoosh",
+  "at": 5.279999999999999,
+  "gain": 0.5
+ },
+ {
+  "name": "chime",
+  "at": 11.6967,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 18.265,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 18.786,
+  "gain": 1
+ },
+ {
+  "name": "riser",
+  "at": 20.34,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 21.4667,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 25.2557,
+  "gain": 1
+ },
+ {
+  "name": "hum",
+  "at": 28.509700000000002,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 33.2207,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 34.4967,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 37.466699999999996,
+  "gain": 1
+ },
+ {
+  "name": "pop",
+  "at": 40.19,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 41.11,
+  "gain": 1
+ },
+ {
+  "name": "tick",
+  "at": 43.11,
+  "gain": 1
+ },
+ {
+  "name": "thud",
+  "at": 46.2,
+  "gain": 1
+ },
+ {
+  "name": "chime",
+  "at": 49.63,
+  "gain": 1
+ },
+ {
+  "name": "pop",
+  "at": 50.75,
+  "gain": 1
+ }
+]

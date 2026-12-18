@@ -1,0 +1,13 @@
+{
+ "title": "Your rice cooker waits for the water to vanish",
+ "belief": "The rice cooker has a timer that knows how long rice takes.",
+ "mechanism": "A magnet holds the switch down; while water is left, the pot cannot get hotter than boiling, but when the water is gone the temperature rises past the point where that magnet stops being magnetic, and a spring pops the switch up.",
+ "last_line": "It is not timing the rice; it is waiting for the pot to get hotter than boiling — which can only happen when the water is gone.",
+ "object": "rice-cooker-open",
+ "searches": [
+  "rice cooker magnetic thermostat Curie temperature",
+  "how does rice cooker know when done magnet",
+  "rice cooker switch magnet Curie point"
+ ],
+ "slug": "20261215-2316-your-rice-cooker-waits-for-the-water-to-vanish"
+}

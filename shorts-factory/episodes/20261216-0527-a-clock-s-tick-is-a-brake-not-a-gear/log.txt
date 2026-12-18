@@ -1,0 +1,64 @@
+05:27:23 === A clock's tick is a brake, not a gear
+05:27:36 read 6 independent pages: ahsoc.org, wikipedia.org, hodinkee.com, calibreproject.com, horopedia.org, watchmuseum.org
+05:27:58 16 facts proposed, 16 quoted correctly by two publishers, 8 confirmed
+05:29:40 picked script 1: It has the fastest, most repeatable hook—“tick isn't time passing. It's a brake slamming on”—and the clearest causal chain: spring held by stone, jewel frees le
+05:30:49 line 6 false picture: The lever shoves the swinging wheel, a push that keeps it swinging. (The picture shows the lever striking the wheel's rim directly, whereas F6 says the lever pushes the balance th)
+05:30:49 line 7 false picture: Then the next tooth catches the stone. That catch is your tick. (The picture says everything halts dead still, but F4 and F8 say that while a tooth rests on the pallet the bal)
+05:30:49 line 2 clumsy: One tiny stone is all that's holding the whole gear train back. ("gear train" is clockmaker's jargon; a first-time listener won't picture it.)
+05:30:49 line 3 clumsy: This tiny jewel rides the swinging wheel, right beside the lever. ("jewel" suddenly sounds like a different object from the stone in lines 2 and 7.)
+05:30:49 line 8 clumsy: For most of its swing, the swinging wheel is free of the lever. (After the tick, this steps back to describe the rest of the swing; "swing... swinging" also tangles the ear.)
+05:31:41 line 7 unsupported: The next tooth catches the stone. The gears freeze, and that catch is  (F4 and F7 confirm that a tooth catches a pallet and the train stops, but no fact says the catch produces the c)
+05:31:58 every line checked against the facts after 2 repairs
+05:32:11 spoken: 45.5 s
+05:34:19 staging of shot 5 went beyond the facts (The picture has the escape wheel snap forward one notch as soon as the pallet lifts, before the rele); back to the checked picture
+05:34:19 staging of shot 6 went beyond the facts (The picture says the freed tooth slides into the fork tip—the end that receives the balance jewel—an); back to the checked picture
+05:34:19 staging of shot 8 went beyond the facts (The picture has the next tooth caught on the left pallet, but F7 says the next tooth meets the oppos); back to the checked picture
+05:34:19 world lab; props wall-clock, clock-open, escapement, balance-jewel; the invisible: Stored spring tension: a warm amber, slightly translucent elastic glow that sits in the ma
+05:34:19 prop wall-clock: from the shelf
+05:34:19 prop escapement: from the shelf
+05:34:19 prop clock-open: from the shelf
+05:40:32 prop balance-jewel: 5/10, a stranger called it "Broken ring and little robot arm"
+05:41:19 shot 1: 7/10, A wall clock hangs still, then its thin red second hand snaps forward one small notch and freezes while the ho
+05:41:24 shot 5: 4/10, A red jewel on a gold arc slides past a white lever arm, and the lever's red-tipped end shifts slightly while 
+05:41:25 shot 3: 6/10, A brass escape wheel sits under a pallet fork with red ruby stones, and an amber glow appears at the left ruby
+05:41:28 shot 4: 3/10, A gold curved wheel with a red jewel on it rocks slightly above a small white lever with a red block, and the 
+05:41:30 shot 7: 4/10, A gold curved arm with a red jewel swings down and back up while a white fork-like lever on a dark base tilts 
+05:41:32 shot 6: 4/10, A gold escape wheel and a silver lever with red tips rock back and forth in front of a blue plate, with the wh
+05:41:35 shot 9: 5/10, A gold balance wheel arc with a red jewel pin swings back and forth above a grey lever and fork, with the pin 
+05:41:38 shot 2: 6/10, A gold watch movement with a tightly wound mainspring and meshing gears sits still, then amber light spreads a
+05:42:12 shot 8: 4/10, A gold escape wheel with a pallet fork above it and an orange stone at the right; the wheel grows larger and s
+05:42:13 shot 5: 4 to 4/10, A red jewel on a gold curved arm swings past a small white lever, a yellow flash marks the tap, and the lever'
+05:42:19 shot 4: 3 to 3/10, A gold balance wheel with a red jewel pin swings slightly while a pale forked lever sits below it, but the jew
+05:42:32 shot 7: 4 to 3/10, A small red jewel on a gold arc drifts slightly while a white fork-like lever below it barely moves, and the w
+05:42:48 shot 8: 4 to 4/10, A gold escape wheel with a red-tipped pallet fork sits beside an orange stone, and across the whole shot almos
+05:42:51 shot 6: 4 to 5/10, A gold escape wheel with a silver lever and red-tipped teeth sits in a teal case, and the lever rocks slightly
+05:43:15 shot 10: 4/10, A close-up of a golden escape wheel and ruby pallets holds still, then dissolves into a wall clock whose red s
+05:43:49 shot 10: 4 to 6/10, A close-up of a gold escape wheel and ruby pallet gives way to a wall clock whose red second hand jumps one no
+05:45:07 shot 1: 7 to 7/10, A wall clock hangs still with its red second hand snapping one notch forward and then holding frozen, while th
+05:45:40 shot 8: 4 to 6/10, A golden escape wheel with a red-tipped anchor above it sits in a clock mechanism; in take B the anchor's righ
+05:45:45 shot 9: 5 to 7/10, A gold balance wheel swings back and forth with a red jewel pin on its rim, passing close to but never touchin
+05:46:25 shot 2: 6 to 6/10, A watch movement's mainspring barrel and brass gear train sit in a round case, then the camera pushes in as am
+05:46:33 shot 2: 6 to 6/10, A watch movement's gears sit still, then an amber glow spreads across the wheels and they shift slightly and s
+05:47:20 shot 10: 6 to 4/10, A close-up of a gold escape wheel and ruby pallet holds still, then cuts to a wall clock whose second hand sta
+05:48:03 shot 10: 4 to 6/10, A close-up of a gold escape wheel held by a red-tipped pallet, then a wall clock whose second hand jumps one n
+05:48:09 shot 9: 7 to 7/10, A gold balance wheel swings back and forth with a red jewel pin on its rim, passing close to but never touchin
+05:49:13 shot 3: 6 to 6/10, A brass escape wheel grows larger and presses a tooth against a red ruby on a pallet fork, with a small amber 
+05:49:13 shot 7: 3 to 6/10, A gold fork tip pushes a red jewel on a white lever, and the lever and jewel swing to the right away from the 
+05:49:14 shot 4: 3 to 4/10, A gold curved balance wheel with a red jewel pin rocks slightly above a small fork-shaped lever, but the jewel
+05:49:24 shot 2: 6 to 6/10, A watch movement's gears sit in a gold case while an amber glow spreads from the spring barrel across the whee
+05:49:27 shot 5: 4 to 6/10, A red jewel on a gold arc swings past a small lever, and the lever's far end lifts off a trapped tooth, which 
+05:49:34 shot 6: 5 to 7/10, A gold escape wheel turns a short step while a red-tipped tooth pushes the grey lever sideways, and the lever 
+05:49:49 shot 3: 6 to 6/10, A brass escape wheel creeps up against a red ruby pallet on a white fork, a small amber glow appears at the co
+05:49:50 shot 7: 6 to 6/10, A gold fork tip nudges a red jewel pin, and the balance wheel swings away to the right, clear of the fork.
+05:50:11 shot 4: 4 to 7/10, A gold balance wheel with a red jewel pin swings down toward a silver pallet fork and the jewel comes to rest 
+05:50:18 shot 2: 6 to 6/10, A watch movement's mainspring barrel and brass gear train sit inside a gold case; an amber glow spreads from t
+05:50:26 a stranger watched it: 7/10. I would stay through the mechanism, but I would swipe away around shot 4 or 5 if the lever and jewel keep changing shape and position between shots; the first frame is clear enough to stop me.
+05:50:26 redo shot 4: The lever and jewel are drawn in a different style and orientation from the anchor lever in shots 3 and 6, so the object
+05:50:26 redo shot 10: The final frame repeats the opening clock image instead of showing a new consequence, so the ending does not pay off the
+05:50:26 redo shot 5: The lever is shown as a thin horizontal bar in a different orientation and scale from the anchor lever in shots 3 and 6,
+05:51:01 shot 10: 6 to 6/10, A close-up of a gold escape wheel held by a ruby pallet pulls back to a wall clock whose red second hand jumps
+05:51:06 shot 4: 7 to 7/10, A gold balance wheel with a red jewel pin swings down and left until the pin meets the forked tip of a white p
+05:51:18 shot 5: 6 to 6/10, A red-tipped jewel on a silver arm swings down and taps a small gold lever, which tilts and releases a gold to
+05:51:27 a stranger watched it: 7/10. I would stay through the mechanism shots, but I would swipe away around shot 4–5 if the jewel, lever, and tooth keep changing shape and position between shots, because the cause-and-effect stops being visible and becomes something I have to read.
+05:51:27 filming every frame
+05:54:27 READY in 27 min, $0.43 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-0527-a-clock-s-tick-is-a-brake-not-a-gear/out/a-clock-s-tick-is-a-brake-not-a-gear.mp4

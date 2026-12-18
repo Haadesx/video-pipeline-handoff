@@ -1,0 +1,138 @@
+{
+ "world": "midnight",
+ "look_of_the_invisible": "The thermocouple's tiny voltage and current get ONE look for the whole film: a bright pale aqua (mint-cyan) glow. It behaves like a glowing liquid: a single small round bead with a short tapered tail forms at the heated joint, stretches into a thin aqua thread that crawls down the wire, then runs round the coil turns one by one and leaves each turn's rim glowing aqua; it piles up as a steady aqua outline while the heat lasts, and when the heat is lost it thins, greys out and dies bead by bead from the joint downward, leaving the wire dark. Different, secondary look: gas is pale warm-white curling wisps that drift and stream; it only appears at the pilot hood and along the valve's inlet-to-outlet path. The pilot flame is fire, not the signal: a small teardrop, blue at its base with a bright yellow-white body and a short tip.",
+ "props": [
+  {
+   "name": "pilot-valve-whole",
+   "what": "The whole gas valve and its pilot burner, seen from outside, upright, filling the tall frame. Bottom quarter: a chunky dark-brass valve body (rounded rectangle) with a hex fitting and a gas pipe stub going straight down out of the bottom edge. From the valve body's top-left a slim brass pilot tube rises, bends right near the top and ends in a small cup-shaped pilot hood at about a fifth from the top, on the left. From the valve body's top-right a thin dull-steel thermocouple rod rises straight up, ending in a short thicker cylindrical tip; the tip is level with the pilot hood and sits to its right, roughly a hand's width apart in frame. A threaded nut collar sits where the rod enters the valve body.",
+   "parts": "The thermocouple tip can glow (dull red to orange to bright orange-yellow) and the thermocouple rod can carry an aqua thread down to the collar. The brass valve body can give a small jolt (the click). The pilot tube is rigid; the flame is drawn by the animator at the hood."
+  },
+  {
+   "name": "thermocouple-tip",
+   "what": "Extreme close-up of the thermocouple's joined end, upright. Two flat metal strips rise side by side from the bottom edge and fill the lower two-thirds of the frame: left strip rosy copper-brown, right strip pale grey-silver, a thin dark seam between them, each about a quarter of the frame wide. About a third down from the top they fuse into one smooth rounded bead (the welded joint), the full width of both strips together, with a rounded top. Nothing but background above the joint.",
+   "parts": "The joint and the top stretch of both strips can glow (dull red, orange, bright yellow-white). The right silver strip can carry the aqua thread and a bead; the joint can carry a bead."
+  },
+  {
+   "name": "valve-cutaway",
+   "what": "The same brass valve body cut open down the middle, upright, filling the frame. Thick brass walls at the left and right edges with lighter cut faces; the cavity between them is dark deep blue. Top: two wires (left copper-brown, right silver) enter through the top wall at top-centre and go down into the coil. Coil: upper-middle, a vertical grey-brown metal spool about half the frame wide, with 8 thick horizontal turns drawn as stacked hoops, a rounded top cap and a flat bottom face. Below the coil: the armature — a horizontal steel disc a little wider than the coil, with a raised centre boss and a round dark rubber seal pad fixed on its underside; it moves straight up and down, up against the coil's flat bottom face. On the left, a fixed brass bracket nub juts from the left wall above the disc's left rim and a short vertical coil spring hangs from it, its bottom end resting on the disc's left edge. Lower third: the valve seat — a horizontal brass ledge across the cavity with a round hole at its centre (the port); below it an inlet chamber with a gas pipe entering at the bottom-centre edge; a round outlet port in the left wall just below the seat, leading out to the left.",
+   "parts": "The armature disc (moves up and down, carries the seal pad), the spring on the left (compresses as the disc rises, extends when it drops), the 8 coil turns (each rim can light aqua), the two wires (can carry the aqua thread and bead)."
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole exterior: pilot-valve-whole fills the frame top to bottom — brass valve body low, pilot tube and hood upper left, thermocouple rod and tip upper right, the small pilot flame between hood and tip.",
+   "start": "The pilot flame is already burning, leaning right and licking the thermocouple tip; the tip's rim warm orange; pale gas wisps rising from the pilot hood into the flame; the thermocouple rod still dull steel.",
+   "action": "The flame flutters and keeps licking the tip; the tip glows brighter orange; a small aqua bead forms at the tip and pulls a thin aqua thread down the thermocouple rod, creeping down its length toward the valve body.",
+   "end": "The aqua thread has reached the collar at the top of the brass valve body and a faint aqua glow shows at the seam; flame steady, gas wisps still rising.",
+   "props": [
+    "pilot-valve-whole"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up on the joint: thermocouple-tip fills the frame, both strips rising from the bottom edge, fused into one rounded joint about a third from the top; the pilot flame stands at the joint's left side.",
+   "start": "Left strip rosy copper-brown, right strip pale grey-silver, dark seam between them; the flame licks the joint's left side; the joint dull grey with only a faint warm rim.",
+   "action": "The flame sweeps right across the joint and licks over its top, wrapping the fused bead; as it passes, the bead brightens from dull grey to warm orange.",
+   "end": "Flame wrapped around the joint; the joint glowing orange; the two metal colours still clearly different below it.",
+   "props": [
+    "thermocouple-tip"
+   ],
+   "label": "THERMOCOUPLE",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Closer still: the joint fills the centre of the frame, both strips cropped at the bottom edge, the flame wrapped around the whole top of the joint.",
+   "start": "Flame wrapped around the joint, joint glowing orange.",
+   "action": "The flame tightens and curls right over the top of the joint; the glow climbs from orange to bright yellow-white and spills a little way down both strips; at the exact meeting point of the two metals a small aqua bead swells.",
+   "end": "Joint bright yellow-white, rim white-hot; one bright aqua bead sits at the joint with a hairline aqua thread starting from it.",
+   "props": [
+    "thermocouple-tip"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Wider on thermocouple-tip: joint near the top edge, both strips running the full height down to the bottom edge, the flame licking the joint at the top.",
+   "start": "Joint white-hot with a bright aqua bead at it; only a hairline thread.",
+   "action": "The bead stretches, splits off and crawls down the right-hand silver strip, dragging a thin aqua thread behind it; the thread thickens into a steady aqua line along the strip.",
+   "end": "The bead reaches the bottom edge of the frame; a full-length aqua thread runs from the white-hot joint down the silver strip to the bottom edge.",
+   "props": [
+    "thermocouple-tip"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Inside the valve: valve-cutaway fills the frame — the two wires entering the coil at top centre, the coil in the upper half, the armature disc just below it, the seat and inlet below.",
+   "start": "Cutaway of the gas valve: the wires feed a coil, and current lights up its turns.",
+   "action": "Cutaway of the gas valve: the wires feed a coil, and current lights up its turns.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "valve-cutaway"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Closer on valve-cutaway: coil bottom cropped at the top edge, the armature disc and the left spring in the middle, the seat ledge and port near the bottom edge, inlet wisps rising through the port.",
+   "start": "All coil turns glowing aqua; a hairline gap between the disc's top and the coil's bottom face; the disc hovering just above the seat port; thin gas wisps passing.",
+   "action": "The coil turns flare brighter; the disc snaps up flat against the coil's bottom face, the spring on the left compressing; the gap above the seat port widens and the gas wisps surge up through the port and out the left outlet in a thick stream.",
+   "end": "Disc flush against the coil; spring fully compressed; a strong gas stream rushing through the port and out the left outlet.",
+   "props": [
+    "valve-cutaway"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Pull back to the whole loop in one tall frame: thermocouple-tip at the top with the pilot flame wrapped round the joint, the strips running down the upper half, valve-cutaway filling the lower half — coil glowing aqua, disc held up against the coil, gas streaming out the left port.",
+   "start": "Tight on the valve interior: coil glowing aqua, disc flush against the coil, gas streaming through the seat port.",
+   "action": "The camera pulls back and up, revealing the silver strip and the glowing joint with the flame at the top of the frame; the aqua thread runs unbroken from the joint down the strip into the coil.",
+   "end": "Whole stack in frame: flame wrapped on the hot joint at top, one unbroken aqua thread down to the coil, coil glowing, disc held open, gas streaming out the left port.",
+   "props": [
+    "thermocouple-tip",
+    "valve-cutaway"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Back to the joint: thermocouple-tip close, the joint in the upper third wrapped in the pilot flame, both strips cropped at the bottom edge.",
+   "start": "Flame wrapped round the white-hot joint; bright aqua bead at the joint, aqua thread running down the silver strip.",
+   "action": "A pale curving puff of breath sweeps in from the left edge and hits the flame; the flame stretches left, tears and goes out; the joint's glow fades from white to orange to dull red; the aqua bead shrinks and greys while the thread thins.",
+   "end": "No flame; the joint dull red and dim; the aqua thread a weak greyish line, the bead almost gone.",
+   "props": [
+    "thermocouple-tip"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Back inside the valve: valve-cutaway close on the coil, disc, left spring and seat, same crop as the coil-and-flap shot.",
+   "start": "Coil turns glowing dim aqua and fading turn by turn; disc flush against the coil; spring compressed; the gas stream faltering.",
+   "action": "The last coil glow dies; the disc strains against the coil a moment, then drops and slams down onto the seat, its rubber seal pad covering the port, the spring on the left extending; the gas wisps stop dead at the port and pile up beneath the seat.",
+   "end": "Disc seated on the port with the seal pad covering the hole; coil dark; spring extended; no gas passing, wisps piled under the seat.",
+   "props": [
+    "valve-cutaway"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Back outside, the whole object of the first shot: pilot-valve-whole fills the frame — brass valve body low, pilot tube and hood upper left, thermocouple rod and tip upper right.",
+   "start": "The pilot flame is small and lazy, curling up and to the left straight off the hood, clear of the thermocouple tip; the tip dull grey; the thermocouple rod carries no aqua at all; the valve body sits still.",
+   "action": "The weak flame flickers, leaning away and never reaching the tip; the brass valve body at the bottom gives a small jolt and a thin ring flashes at its seam (the click); the weak flame collapses and goes out.",
+   "end": "No flame anywhere; the pilot hood empty, the thermocouple tip cold dull grey, the rod dark, the valve closed and still — a dead pilot.",
+   "props": [
+    "pilot-valve-whole"
+   ],
+   "label": "MISSING THE TIP",
+   "enter": "cut"
+  }
+ ],
+ "weak_pictures_fixed": [
+  "Opening shot: 'gas flowing' cannot be seen from outside, so the view now shows pale gas wisps rising from the pilot hood into the flame, and the strange thing already happening is made visible — an aqua bead at the thermocouple tip pulling a thread down the rod into the valve body.",
+  "The summary shot and the final shot: the loop shot now stacks thermocouple-tip above valve-cutaway in one tall frame so the unbroken aqua thread reads from flame to coil to open flap, and the last shot returns to the exterior object, showing the weak flame standing off the tip, the dead wire, the valve's jolt-click and the flame dying — the tip never heating."
+ ]
+}

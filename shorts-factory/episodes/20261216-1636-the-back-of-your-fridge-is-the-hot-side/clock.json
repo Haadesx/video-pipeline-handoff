@@ -1,0 +1,560 @@
+[
+ {
+  "start": 0.0,
+  "dur": 3.9333,
+  "end_of_speech": 3.603,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.06
+   },
+   {
+    "text": "fridge",
+    "start": 0.37
+   },
+   {
+    "text": "doesn't",
+    "start": 0.7
+   },
+   {
+    "text": "make",
+    "start": 1.19
+   },
+   {
+    "text": "cold.",
+    "start": 1.46
+   },
+   {
+    "text": "It",
+    "start": 2.04
+   },
+   {
+    "text": "steals",
+    "start": 2.2
+   },
+   {
+    "text": "heat",
+    "start": 2.5
+   },
+   {
+    "text": "from",
+    "start": 2.75
+   },
+   {
+    "text": "your",
+    "start": 3.0
+   },
+   {
+    "text": "food.",
+    "start": 3.25
+   }
+  ]
+ },
+ {
+  "start": 3.9333,
+  "dur": 3.7,
+  "end_of_speech": 3.383,
+  "words": [
+   {
+    "text": "So",
+    "start": 0.18
+   },
+   {
+    "text": "why",
+    "start": 0.21
+   },
+   {
+    "text": "is",
+    "start": 0.45
+   },
+   {
+    "text": "its",
+    "start": 0.63
+   },
+   {
+    "text": "back",
+    "start": 1.03
+   },
+   {
+    "text": "warm?",
+    "start": 1.35
+   },
+   {
+    "text": "That's",
+    "start": 2.07
+   },
+   {
+    "text": "where",
+    "start": 2.623
+   },
+   {
+    "text": "the",
+    "start": 2.906
+   },
+   {
+    "text": "heat",
+    "start": 3.108
+   },
+   {
+    "text": "goes.",
+    "start": 3.235
+   }
+  ]
+ },
+ {
+  "start": 7.6333,
+  "dur": 5.0667,
+  "end_of_speech": 4.736,
+  "words": [
+   {
+    "text": "Inside,",
+    "start": 0.18
+   },
+   {
+    "text": "liquid",
+    "start": 0.64
+   },
+   {
+    "text": "in",
+    "start": 1.13
+   },
+   {
+    "text": "the",
+    "start": 1.34
+   },
+   {
+    "text": "pipe",
+    "start": 1.52
+   },
+   {
+    "text": "boils",
+    "start": 1.84
+   },
+   {
+    "text": "into",
+    "start": 2.24
+   },
+   {
+    "text": "gas",
+    "start": 2.56
+   },
+   {
+    "text": "and",
+    "start": 2.8
+   },
+   {
+    "text": "steals",
+    "start": 3.04
+   },
+   {
+    "text": "heat",
+    "start": 3.52
+   },
+   {
+    "text": "from",
+    "start": 3.87
+   },
+   {
+    "text": "your",
+    "start": 4.16
+   },
+   {
+    "text": "food.",
+    "start": 4.48
+   }
+  ]
+ },
+ {
+  "start": 12.7,
+  "dur": 4.2,
+  "end_of_speech": 3.892,
+  "words": [
+   {
+    "text": "Then",
+    "start": 0.18
+   },
+   {
+    "text": "a",
+    "start": 0.28
+   },
+   {
+    "text": "pump",
+    "start": 0.35
+   },
+   {
+    "text": "squeezes",
+    "start": 0.64
+   },
+   {
+    "text": "that",
+    "start": 1.19
+   },
+   {
+    "text": "gas",
+    "start": 1.47
+   },
+   {
+    "text": "until",
+    "start": 1.68
+   },
+   {
+    "text": "it's",
+    "start": 2.17
+   },
+   {
+    "text": "hotter",
+    "start": 2.31
+   },
+   {
+    "text": "than",
+    "start": 2.82
+   },
+   {
+    "text": "your",
+    "start": 3.01
+   },
+   {
+    "text": "kitchen.",
+    "start": 3.29
+   }
+  ]
+ },
+ {
+  "start": 16.9,
+  "dur": 4.4667,
+  "end_of_speech": 4.163,
+  "words": [
+   {
+    "text": "That",
+    "start": 0.19
+   },
+   {
+    "text": "hot",
+    "start": 0.31
+   },
+   {
+    "text": "gas",
+    "start": 0.66
+   },
+   {
+    "text": "runs",
+    "start": 0.79
+   },
+   {
+    "text": "through",
+    "start": 1.1
+   },
+   {
+    "text": "coils",
+    "start": 1.67
+   },
+   {
+    "text": "on",
+    "start": 2.04
+   },
+   {
+    "text": "the",
+    "start": 2.2
+   },
+   {
+    "text": "back",
+    "start": 2.43
+   },
+   {
+    "text": "and",
+    "start": 2.97
+   },
+   {
+    "text": "releases",
+    "start": 3.05
+   },
+   {
+    "text": "its",
+    "start": 3.72
+   },
+   {
+    "text": "heat.",
+    "start": 3.97
+   }
+  ]
+ },
+ {
+  "start": 21.3667,
+  "dur": 3.4,
+  "end_of_speech": 3.078,
+  "words": [
+   {
+    "text": "As",
+    "start": 0.16
+   },
+   {
+    "text": "it",
+    "start": 0.19
+   },
+   {
+    "text": "cools,",
+    "start": 0.327
+   },
+   {
+    "text": "the",
+    "start": 0.78
+   },
+   {
+    "text": "fluid",
+    "start": 1.004
+   },
+   {
+    "text": "turns",
+    "start": 1.369
+   },
+   {
+    "text": "back",
+    "start": 1.734
+   },
+   {
+    "text": "into",
+    "start": 2.046
+   },
+   {
+    "text": "liquid.",
+    "start": 2.359
+   }
+  ]
+ },
+ {
+  "start": 24.7667,
+  "dur": 4.5667,
+  "end_of_speech": 4.262,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.16
+   },
+   {
+    "text": "narrow",
+    "start": 0.19
+   },
+   {
+    "text": "valve",
+    "start": 0.5
+   },
+   {
+    "text": "lets",
+    "start": 0.86
+   },
+   {
+    "text": "the",
+    "start": 1.15
+   },
+   {
+    "text": "pressure",
+    "start": 1.39
+   },
+   {
+    "text": "crash,",
+    "start": 1.94
+   },
+   {
+    "text": "and",
+    "start": 2.64
+   },
+   {
+    "text": "the",
+    "start": 2.69
+   },
+   {
+    "text": "fluid",
+    "start": 2.94
+   },
+   {
+    "text": "comes",
+    "start": 3.26
+   },
+   {
+    "text": "out",
+    "start": 3.62
+   },
+   {
+    "text": "cold.",
+    "start": 3.84
+   }
+  ]
+ },
+ {
+  "start": 29.3333,
+  "dur": 3.3667,
+  "end_of_speech": 3.052,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.46
+   },
+   {
+    "text": "back",
+    "start": 0.49
+   },
+   {
+    "text": "gives",
+    "start": 0.79
+   },
+   {
+    "text": "off",
+    "start": 1.38
+   },
+   {
+    "text": "more",
+    "start": 1.7
+   },
+   {
+    "text": "heat",
+    "start": 1.963
+   },
+   {
+    "text": "than",
+    "start": 2.222
+   },
+   {
+    "text": "your",
+    "start": 2.421
+   },
+   {
+    "text": "food",
+    "start": 2.621
+   },
+   {
+    "text": "lost.",
+    "start": 2.82
+   }
+  ]
+ },
+ {
+  "start": 32.7,
+  "dur": 5.2667,
+  "end_of_speech": 4.95,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.46
+   },
+   {
+    "text": "squeeze",
+    "start": 0.49
+   },
+   {
+    "text": "costs",
+    "start": 0.933
+   },
+   {
+    "text": "energy,",
+    "start": 1.294
+   },
+   {
+    "text": "so",
+    "start": 1.84
+   },
+   {
+    "text": "the",
+    "start": 2.24
+   },
+   {
+    "text": "gas",
+    "start": 2.39
+   },
+   {
+    "text": "carries",
+    "start": 2.481
+   },
+   {
+    "text": "extra",
+    "start": 3.04
+   },
+   {
+    "text": "heat",
+    "start": 3.45
+   },
+   {
+    "text": "out",
+    "start": 3.76
+   },
+   {
+    "text": "to",
+    "start": 4.0
+   },
+   {
+    "text": "the",
+    "start": 4.16
+   },
+   {
+    "text": "back.",
+    "start": 4.4
+   }
+  ]
+ },
+ {
+  "start": 37.9667,
+  "dur": 6.5333,
+  "end_of_speech": 5.325,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.46
+   },
+   {
+    "text": "fridge",
+    "start": 0.562
+   },
+   {
+    "text": "isn't",
+    "start": 1.031
+   },
+   {
+    "text": "a",
+    "start": 1.441
+   },
+   {
+    "text": "cold",
+    "start": 1.617
+   },
+   {
+    "text": "box.",
+    "start": 1.969
+   },
+   {
+    "text": "It's",
+    "start": 2.91
+   },
+   {
+    "text": "a",
+    "start": 2.94
+   },
+   {
+    "text": "heat",
+    "start": 3.078
+   },
+   {
+    "text": "pump",
+    "start": 3.37
+   },
+   {
+    "text": "with",
+    "start": 3.72
+   },
+   {
+    "text": "the",
+    "start": 4.11
+   },
+   {
+    "text": "cold",
+    "start": 4.33
+   },
+   {
+    "text": "end",
+    "start": 4.68
+   },
+   {
+    "text": "inside.",
+    "start": 4.94
+   }
+  ]
+ }
+]

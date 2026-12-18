@@ -1,0 +1,3 @@
+00:05:13 === A chip switch never moves and never touches
+00:05:21 read 6 independent pages: gatech.edu, doitpoms.ac.uk, uh.edu, cibertransistor.com, exact3dvideo.com, tellurion.dev
+00:05:40 14 facts proposed, 14 quoted correctly by two publishers, 5 confirmed

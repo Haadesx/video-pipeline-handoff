@@ -1,0 +1,507 @@
+[
+ {
+  "world": "reef",
+  "look_of_the_invisible": "A pale cyan-teal compression band, like a heat shimmer in blue-green. It flows in a visible wave, compressing air along its path and pushing obstacles sideways. In the groove, it appears as a faint cyan glow along the walls, making the zigzag pattern visible.",
+  "place": "A dark charcoal workbench with a faint teal undertone. A simple black turntable sits on the left. To the right, the wooden speaker box stands beside a cream candle on a small brass dish. Behind: a dark teal wall with faint concentric circles etched into it, barely visible in the dim light. A thin steel shelf above holds a row of small tools.",
+  "needs": "speaker cone pushes air → air compresses into a wave → wave hits diaphragm → diaphragm vibrates → diamond needle wobbles → zigzag groove carved into disc → metal plate pressed onto disc picks up ridges → plate stamps ridges into soft vinyl → vinyl groove walls push stylus → stylus shakes → signal amplified → current drives speaker cone → cone pushes air → wave bends flame",
+  "props": [
+   {
+    "name": "record-open",
+    "what": "A vinyl record seen from directly above, filling the frame width. When surface=0 the disc is bare silver aluminium lacquer reflecting cool white light; when surface=1 it is finished black vinyl, matte and deep. Fine concentric groove lines spiral from edge to centre hole. A small rectangular cross-section cutaway window at the lower-left edge reveals the V-groove trench in side profile. At the outer edge sits the cutting head: a small steel housing with a flexible diaphragm and a tiny diamond needle pointing down at the disc surface. A playback stylus sits in one of the grooves on the right side, connected to a thin tonearm entering from the right edge. The centre has a pale label circle with a small hole.",
+    "known_by": "black disc with fine concentric grooves spiralling to a pale centre label, a thin tonearm reaching in from the right, cutting head at the outer edge",
+    "parts": "the disc can rotate; the surface can change between silver lacquer and black vinyl; the diamond needle can wobble left-right; the playback stylus can be lifted or dropped into the groove",
+    "inside": false
+   },
+   {
+    "name": "groove-cross",
+    "what": "Extreme magnification of the groove cross-section seen from the side. A flat black plastic surface runs across the top of the frame. Cut into it is a narrow V-shaped trench, its two walls angled inward to a sharp point at the bottom. A tiny diamond stylus (a small pointed crystal on a cantilever) rides in the V, its tip touching both walls. Enough flat black plastic extends left and right beyond the V that a stranger recognises it as a record surface. The walls can bow independently outward.",
+    "known_by": "a V-shaped trench in a flat black surface with a tiny diamond-pointed needle sitting in it",
+    "parts": "the two groove walls can bow outward; the stylus can be lifted above or seated in the V",
+    "inside": true
+   },
+   {
+    "name": "loudspeaker-open",
+    "what": "The same wooden loudspeaker cut in half and seen from the side, its front facing right: big cone with rubber edge, copper coil sitting in the gap of a red ring magnet, round cap, springy yellow spider, small tweeter above, soft wool on the walls.",
+    "known_by": "wooden box cut open showing a large dark cone with rubber surround facing right, copper voice coil in a red magnet ring",
+    "parts": "the cone can move forward and backward along its axis",
+    "inside": false
+   },
+   {
+    "name": "candle",
+    "what": "A thick cream candle burning on a small brass dish, front view, with a tall flame, a black curled wick, a shining pool of melted wax and drips down the sides.",
+    "known_by": "cream candle with tall yellow flame, black curled wick, melted wax pool on a brass dish",
+    "parts": "the flame can bend sideways",
+    "inside": false
+   }
+  ],
+  "handles": [
+   {
+    "name": "cone",
+    "prop": "loudspeaker-open",
+    "zero": "cone at rest, flush with the magnet gap, no cyan wave visible ahead of it",
+    "one": "cone extended forward, a pale cyan-teal compression band flowing outward from the cone face into the air"
+   },
+   {
+    "name": "flame",
+    "prop": "candle",
+    "zero": "flame tall, upright and steady, yellow-orange",
+    "one": "flame bent sharply to the right at forty-five degrees, cyan-tinted at its base where the wave hits"
+   },
+   {
+    "name": "spin",
+    "prop": "record-open",
+    "zero": "disc still, individual groove lines sharp and distinct",
+    "one": "disc rotating, groove lines blur into smooth concentric rings, cutting head and stylus move along their tracks"
+   },
+   {
+    "name": "surface",
+    "prop": "record-open",
+    "zero": "bare silver aluminium lacquer reflecting cool white light, smooth",
+    "one": "finished black vinyl, matte and deep, with fine visible groove lines spiralling inward"
+   },
+   {
+    "name": "cutter",
+    "prop": "record-open",
+    "zero": "diamond needle pointing straight down into the lacquer, stationary",
+    "one": "diamond needle wobbling left-right in a rapid zigzag, carving a wavy groove trail"
+   },
+   {
+    "name": "drop",
+    "prop": "groove-cross",
+    "zero": "stylus tip floating above the V opening, cantilever lifted clear of both walls",
+    "one": "stylus tip seated deep in the V, touching both angled walls"
+   },
+   {
+    "name": "walls",
+    "prop": "groove-cross",
+    "zero": "both V walls perfectly straight and symmetric, stylus centered in the trench",
+    "one": "walls bowed outward asymmetrically, one wall pushing the stylus hard to the opposite side"
+   }
+  ],
+  "shots": [
+   {
+    "view": "from directly above the turntable; the disc surface fills the frame; then the camera plunges downward into the surface until a single groove wall fills the screen vertically",
+    "framing": "record-open, the spinning groove surface fills the full width; after the pull-back the whole disc fills the width; after the slam-in the groove wall fills the full width",
+    "start": "extreme close on the silver aluminium lacquer surface, groove lines visible as fine parallel ridges catching cool white light, disc already spinning; the cutting head's diamond needle sits stationary at the outer edge of the frame",
+    "action": "the diamond needle begins to wobble left-right in a rapid zigzag, carving a fresh wavy groove trail into the silver lacquer; as it wobbles the camera pulls back to reveal the whole silver disc on the turntable with the tonearm reaching in, then slams forward into the surface, diving between two groove ridges until the jagged zigzag wall of one groove towers edge to edge like a canyon cliff against dark space",
+    "end": "a single groove wall fills the entire screen, its silhouette a sharp zigzag against darkness, the cyan glow of the invisible thing faintly tracing its peaks and valleys",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "cutter": [
+      0.0,
+      1.0
+     ],
+     "cone": [
+      0.0,
+      0.0
+     ],
+     "flame": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from the side; loudspeaker-open on the left facing right, candle on the right; the cyan wave flows left to right between them",
+    "framing": "loudspeaker-open, the cone fills the left half of the frame; candle fills the right third; the gap between them shows the wave flowing",
+    "start": "cone at rest, flame upright and steady; the space between them is dark and still",
+    "action": "the cone punches forward; a pale cyan-teal compression band ripples outward from the cone face, flowing across the gap; the wave reaches the candle and the flame snaps sideways to the right, bending at forty-five degrees, its base tinged cyan where the wave strikes",
+    "end": "cone extended forward, the cyan wave still flowing, flame bent hard to the right",
+    "props": [
+     "loudspeaker-open",
+     "candle"
+    ],
+    "states": {
+     "cone": [
+      0.0,
+      1.0
+     ],
+     "flame": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from directly above the disc; close on the cutting head at the outer edge; the disc surface fills the frame",
+    "framing": "record-open, the cutting head and diamond needle fill the centre of the frame, about a third of the width; silver lacquer surface visible around it",
+    "start": "record-open with surface=0, silver lacquer reflecting cool light; the disc is spinning; the diamond needle points straight down, stationary",
+    "action": "the diamond needle begins to wobble left-right in a rapid zigzag; as it wobbles it carves a visible wavy groove trail into the silver surface; the groove line behind the needle shows the exact zigzag pattern of the wobble",
+    "end": "the needle wobbles continuously, carving a fresh zigzag groove into the spinning silver disc; the trail behind the needle is a clear wavy line",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      1.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from directly above; starts close on the groove line, pulls back to reveal the full disc spiral",
+    "framing": "record-open, initially the groove line fills the width; after pulling back the whole disc fills the width with the spiral groove visible from edge to label",
+    "start": "close on the zigzag groove line in the silver disc, spinning; the wavy line runs across the full frame width; the diamond needle wobbles at the outer edge",
+    "action": "the cutter finishes its path: the diamond needle wobble slows and the needle lifts clear of the surface as the camera pulls back smoothly; the groove line shortens in frame, then the spiral shape becomes visible; the line winds inward from the outer edge toward the centre label, never breaking, never splitting, just wiggling continuously; the cyan glow traces its path",
+    "end": "the full disc visible, one unbroken spiralling groove from edge to centre, the wiggles visible as a continuous cyan-traced spiral, the cutter needle lifted clear of the surface",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      1.0,
+      0.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from directly above; the disc fills the frame; a flat silver metal plate descends from above, covers the disc, then lifts",
+    "framing": "record-open, the whole disc fills the frame width; the metal plate is a silver circle the same size, descending from the top of the frame",
+    "start": "silver disc stopped (spin ending to 0); the metal plate enters from above, smooth and featureless",
+    "action": "the plate descends and presses flat onto the disc surface; after a moment it lifts away; as it rises, the plate face now shows raised concentric ridges catching the light, identical to the groove pattern that was in the disc",
+    "end": "the plate hovers above the disc, its underside showing raised groove ridges gleaming in the light; the disc below still shows the original cut groove",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "spin": [
+      1.0,
+      0.0
+     ],
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from directly above; the disc area fills the frame; the stamper (metal plate with ridges) descends onto a soft pale puck",
+    "framing": "record-open, the disc area fills the frame width; the stamper descends from above covering it entirely",
+    "start": "record-open with surface=0, a soft pale smooth vinyl puck (no grooves yet); the stamper (metal plate with raised ridges) hovers above",
+    "action": "the stamper slams down flat onto the soft puck; it presses; then lifts away; the puck beneath is now dark black vinyl with identical grooves, the surface handle transitioning from smooth silver to matte black with visible groove lines",
+    "end": "the stamper lifts clear; below it the finished black record gleams with fine groove lines, surface now at 1",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      0.0,
+      0.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from the side, extreme magnification; the V-groove cross-section fills the entire frame; nothing of the place is visible",
+    "framing": "groove-cross, the V-trench and stylus fill the entire frame width; flat black surface above, V opening below",
+    "start": "the stylus tip floats above the V opening, cantilever lifted clear; both walls are straight and symmetric",
+    "action": "the stylus drops down into the V; the moment it touches both walls the walls begin bowing outward one after another, left wall pushes, right wall pushes, the stylus is slammed left, snapped right, jerked upward; it shakes violently in the trench",
+    "end": "the stylus thrashes in the V, walls rippling outward in sequence, the stylus knocked hard against one wall then the other",
+    "props": [
+     "groove-cross"
+    ],
+    "states": {
+     "drop": [
+      0.0,
+      1.0
+     ],
+     "walls": [
+      0.0,
+      1.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "spin": [
+      0.0,
+      0.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from the front; the candle fills the centre of the frame; behind it the dark teal wall with faint concentric circles",
+    "framing": "candle, the flame fills the upper third of the frame height; the cream body and brass dish fill the lower half",
+    "start": "flame upright and steady, tall and yellow-orange",
+    "action": "the flame bends sharply to the right in the same zigzag rhythm seen in the groove, its base flashing cyan at each pulse, bending and straightening, bending and straightening, same speed, same pattern as the groove walls",
+    "end": "flame bent hard to the right, cyan at its base, still oscillating in the groove's rhythm",
+    "props": [
+     "candle"
+    ],
+    "states": {
+     "flame": [
+      0.0,
+      1.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "spin": [
+      0.0,
+      0.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from the side; loudspeaker-open on the left facing right, candle on the right; the cyan wave flows between them",
+    "framing": "loudspeaker-open, the cone fills the left half; candle fills the right third; wave visible in the gap",
+    "start": "cone at rest, flame upright; the space between them is dark",
+    "action": "the cone pumps outward in the same zigzag rhythm as the groove shake; the cyan wave pulses outward in matching bursts; the wave strikes the candle and the flame bends sideways again, same speed, same pattern, completing the circle from groove to air",
+    "end": "cone extended, cyan wave flowing, flame bent right; the loop is closed: groove shake equals air wave equals flame bend",
+    "props": [
+     "loudspeaker-open",
+     "candle"
+    ],
+    "states": {
+     "cone": [
+      0.0,
+      1.0
+     ],
+     "flame": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      0.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "from directly above; the record fills the frame; a pale fingernail enters from the right edge dragging along a groove; then the record lifts and tilts toward the light",
+    "framing": "record-open, the whole disc fills the frame width; the cross-section window at lower-left becomes visible as the record tilts",
+    "start": "the finished black record spinning on the turntable; a pale fingernail shape enters from the right, its flat edge catching the outer groove",
+    "action": "the fingernail catches the groove and the friction of the nail against the ridges slows and stops the disc; the nail continues to drag inward along the now-still groove, bumping and vibrating against each visible ridge; a faint cyan shimmer traces the groove path beneath the nail; then the nail lifts away and the record lifts, tilting toward the light; as it tilts the cross-section window at the lower-left catches the viewer's eye, revealing the V-groove trench in profile, the hidden shape that IS the sound",
+    "end": "the record held at an angle, stopped, light running across the grooves making the zigzag shimmer; the cross-section window clearly shows the V-trench; the viewer now sees the sound's shape in the groove",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      0.0
+     ],
+     "cone": [
+      1.0,
+      1.0
+     ],
+     "flame": [
+      1.0,
+      1.0
+     ],
+     "cutter": [
+      0.0,
+      0.0
+     ],
+     "drop": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   }
+  ]
+ },
+ 2
+]

@@ -1,0 +1,24 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "title": "Why a key isn't a password",
+ "other_titles": [
+  "The gap that turns a lock",
+  "What a key actually lines up"
+ ],
+ "description": "A key doesn't carry a secret. It sets a row of gaps to one line inside the lock.\n\nSources:\n- How does a pin tumbler lock work inside? A 3D cutaway (explorehall.com): https://explorehall.com/en/how/pin-tumbler-lock/\n- Chapter 2: How a Key Opens a Lock (liu.se): https://www.lysator.liu.se/mit-guide/chapter2.html\n- How Does a Pin Tumbler Lock Work Inside? (See the Pins Move) (locksmithblueprint.com): https://locksmithblueprint.com/how-locks-work/\n- Pin Tumbler Locks Explained (lockpickworld.com): https://www.lockpickworld.com/pages/pin-tumbler-locks-explained\n- eduKate Learning Manual: The Pin-Tumbler Lock | How a Key Creates One Perfect Shear Line – eduKateSingapore (edukatesingapore.com): https://edukatesingapore.com/science-world/physical-world-science/edukate-learning-manual-pin-tumbler-lock-shear-line-key-pins-driver-pins/\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "how a pin tumbler lock works",
+  "how locks work",
+  "pin tumbler lock",
+  "lock picking explained",
+  "shear line lock",
+  "key pins and driver pins",
+  "how a key works",
+  "lock mechanism animation",
+  "why a wrong key won't turn",
+  "spool pins explained",
+  "locksmith basics"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

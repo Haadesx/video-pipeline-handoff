@@ -1,0 +1,90 @@
+{
+ "title": "Why a tiny weight clips onto your car wheel?",
+ "shots": [
+  {
+   "say": "That tiny clip on your wheel isn't for alignment.",
+   "tone": "hook",
+   "show": "Close-up of a car rim with one small clip-on weight clinging to the edge. A finger taps it, and it stays put.",
+   "facts": []
+  },
+  {
+   "say": "The car sits still, and the wheel looks fine.",
+   "tone": "normal",
+   "show": "A parked car rests on its tires, the wheel dead still, a hand resting on the fender, no hint of a wobble.",
+   "facts": []
+  },
+  {
+   "say": "No wheel is born perfectly balanced.",
+   "tone": "normal",
+   "show": "Rubber fills the tire mold unevenly, leaving a dense dark patch off to one side.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "There's a heavy spot inside. Spin the wheel and the spot gets pulled outward.",
+   "tone": "normal",
+   "show": "Cutaway of the tire shows a dense dark patch off to one side. The wheel turns, and the dark patch strains out toward the rim, tugging the tire off-center.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "say": "The faster it spins, the harder that pull gets.",
+   "tone": "normal",
+   "show": "The spin blurs. The dark patch streaks outward and the rim visibly bends toward it.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "At rest, you'd never notice. At highway speed, it shudders.",
+   "tone": "normal",
+   "show": "Hands rest easy on a still steering wheel. Then the wheel shivers, the hands shake, and coffee ripples in a cup.",
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "say": "So a machine spins the wheel and finds the heavy spot.",
+   "tone": "normal",
+   "show": "The wheel spins on a balancing machine, and a marker touches the rim and leaves one dot at the heavy spot.",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "say": "A tiny weight clips onto the opposite side. Its pull cancels the heavy spot's.",
+   "tone": "normal",
+   "show": "A gloved hand presses a small weight onto the rim directly opposite the dark patch. The rim settles and the wheel spins smooth.",
+   "facts": [
+    "F7",
+    "F8"
+   ]
+  },
+  {
+   "say": "Standing still, that clip does almost nothing. At highway speed, it's what stops the shudder.",
+   "tone": "reveal",
+   "show": "At a standstill the weight sits idle on the rim. The wheel blurs up to highway speed and the hands on the steering wheel hold steady, coffee flat in the cup.",
+   "facts": [
+    "F3",
+    "F4",
+    "F5",
+    "F8",
+    "F10"
+   ]
+  },
+  {
+   "say": "Some wheels get a weight inside and out. Without them, tires and steering parts wear early.",
+   "tone": "normal",
+   "show": "Cutaway of the rim shows one weight on the inner face and one on the outer face. Then a tire tread with one bald patch and steering joints shivering.",
+   "facts": [
+    "F9",
+    "F11",
+    "F12"
+   ]
+  }
+ ]
+}

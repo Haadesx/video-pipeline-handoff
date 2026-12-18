@@ -1,0 +1,1579 @@
+{
+ "world": "paper",
+ "cast": {
+  "fingertip": "<path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"#EBAE85\"/><path d=\"M-150 -400V170C-150 320 -78 400 12 400C112 400 160 316 160 196V-400Z\" fill=\"url(#shadeX)\" opacity=\".7\"/>\n<path d=\"M-96 -390V120C-96 170 -90 210 -76 246\" fill=\"none\" stroke=\"#F8CDAB\" stroke-width=\"34\" stroke-linecap=\"round\" opacity=\".55\"/>\n<path class=\"nail\" d=\"M-152 10C-176 60 -182 190 -128 296C-112 312 -98 300 -104 280C-124 210 -128 100 -116 30C-118 8 -142 -4 -152 10Z\" fill=\"#FCE6D8\"/><path d=\"M-150 40C-162 110 -158 190 -130 258\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".9\"/>\n<path d=\"M158 -96C120 -84 92 -90 70 -108M158 -60C128 -50 104 -54 86 -66\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/>\n<g class=\"prints\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".45\"><path d=\"M-40 356C20 382 96 350 118 268\"/><path d=\"M-24 326C22 346 76 322 92 262\"/><path d=\"M-6 298C22 308 54 294 64 254\"/></g>",
+  "hand-grip": "<path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"#EBAE85\"/><path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"url(#shade)\" opacity=\".55\"/>\n<g class=\"fingers\"><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"#EBAE85\"/><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-218.0 -174H10\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-178 -186q-10 36 0 72\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"#EBAE85\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-239.0 -75H20\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-200 -88q-10 37 0 74\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"#EBAE85\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-231.0 23H16\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-190 12q-10 35 0 70\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"#EBAE85\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-206.0 117H4\" stroke=\"#F8CDAB\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-160 108q-10 30 0 60\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n<path d=\"M30 -150q14 26 0 52M42 -50q14 26 0 52M36 48q14 24 0 48M24 136q10 18 0 34\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".55\"/>\n<g class=\"thumb\"><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"#EBAE85\"/><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"url(#shade)\" opacity=\".45\"/><path d=\"M-172 -248q34 -14 58 -4q4 22 -10 38q-36 -2 -52 -12q-6 -12 4 -22z\" fill=\"#FCE6D8\"/></g>\n<g class=\"cuff\"><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"var(--b)\"/><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"url(#shade)\"/><path d=\"M196 -140Q232 -152 250 -152Q228 0 250 155Q226 152 196 144Q176 0 196 -140Z\" fill=\"#fff\" opacity=\".28\"/></g>",
+  "car-wheel-open": "<defs>\n  <linearGradient id=\"tire-rubber\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#3c4046\"/>\n    <stop offset=\"0.45\" stop-color=\"#25282c\"/>\n    <stop offset=\"1\" stop-color=\"#101114\"/>\n  </linearGradient>\n  <linearGradient id=\"rim-alloy\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#fbfdff\"/>\n    <stop offset=\"0.32\" stop-color=\"#dce3ea\"/>\n    <stop offset=\"0.64\" stop-color=\"#a7b1bc\"/>\n    <stop offset=\"1\" stop-color=\"#76818d\"/>\n  </linearGradient>\n  <linearGradient id=\"rim-hollow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#646e7b\"/>\n    <stop offset=\"0.5\" stop-color=\"#3a414b\"/>\n    <stop offset=\"1\" stop-color=\"#1e2228\"/>\n  </linearGradient>\n  <linearGradient id=\"heavy-rubber\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#5c6169\"/>\n    <stop offset=\"0.45\" stop-color=\"#3d4148\"/>\n    <stop offset=\"1\" stop-color=\"#1e2125\"/>\n  </linearGradient>\n  <linearGradient id=\"brass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#fff2c4\"/>\n    <stop offset=\"0.4\" stop-color=\"#e3ae44\"/>\n    <stop offset=\"1\" stop-color=\"#875c14\"/>\n  </linearGradient>\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.4\"/>\n    <stop offset=\"0.4\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.22\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.5\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.5\"/>\n  </linearGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n    <stop offset=\"0.35\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"0.65\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.45\"/>\n  </linearGradient>\n  <radialGradient id=\"ball\" cx=\"0.35\" cy=\"0.3\" r=\"0.85\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.8\"/>\n    <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.12\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.45\"/>\n  </radialGradient>\n</defs>\n\n<g class=\"tire\">\n  <circle cx=\"0\" cy=\"0\" r=\"346\" fill=\"none\" stroke=\"#2b2f34\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-dasharray=\"12 60\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#tire-rubber)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"340\" fill=\"url(#shade)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"326\" fill=\"none\" stroke=\"#4d535c\" stroke-width=\"9\" opacity=\"0.4\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"300\" fill=\"none\" stroke=\"#3a3f47\" stroke-width=\"12\" opacity=\"0.55\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"270\" fill=\"none\" stroke=\"#353a41\" stroke-width=\"7\" opacity=\"0.5\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"238\" fill=\"none\" stroke=\"#2c3036\" stroke-width=\"10\" opacity=\"0.6\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"216\" fill=\"#15171a\"/>\n</g>\n\n<g class=\"tire-window\">\n  <path d=\"M 279.86 -174.87 A 330 330 0 0 1 237.38 229.24 L 158.26 152.83 A 220 220 0 0 0 186.57 -116.58 Z\" fill=\"#0d0f12\"/>\n  <path d=\"M 279.86 -174.87 A 330 330 0 0 1 237.38 229.24\" fill=\"none\" stroke=\"#3f444c\" stroke-width=\"12\" opacity=\"0.7\"/>\n  <path d=\"M 269.7 -168.5 A 318 318 0 0 1 228.9 220.9\" fill=\"none\" stroke=\"#282c31\" stroke-width=\"6\" opacity=\"0.9\"/>\n  <path d=\"M 186.57 -116.58 A 220 220 0 0 1 158.26 152.83\" fill=\"none\" stroke=\"#2b2f35\" stroke-width=\"10\"/>\n</g>\n\n<g class=\"spin\">\n  <circle cx=\"0\" cy=\"0\" r=\"212\" fill=\"url(#rim-alloy)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"212\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"212\" fill=\"url(#shade)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"204\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" opacity=\"0.6\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"176\" fill=\"none\" stroke=\"#6d7784\" stroke-width=\"4\" opacity=\"0.65\"/>\n  <path d=\"M 211.48 14.79 A 212 212 0 0 1 152.50 147.27 L 122.29 118.09 A 170 170 0 0 0 169.59 11.86 Z\" fill=\"url(#rim-hollow)\"/>\n  <path d=\"M 177.57 12.42 A 178 178 0 0 1 128.04 123.65\" fill=\"none\" stroke=\"#9aa6b3\" stroke-width=\"7\" opacity=\"0.5\"/>\n  <path d=\"M 191.53 13.39 A 192 192 0 0 1 138.11 133.37\" fill=\"none\" stroke=\"#9aa6b3\" stroke-width=\"6\" opacity=\"0.35\"/>\n  <path d=\"M 169.59 11.86 L 211.48 14.79\" fill=\"none\" stroke=\"#eef3f8\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <path d=\"M 122.29 118.09 L 152.50 147.27\" fill=\"none\" stroke=\"#eef3f8\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"170\" fill=\"#20242a\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"170\" fill=\"url(#shade)\" opacity=\"0.5\"/>\n  <g fill=\"url(#rim-alloy)\">\n    <path d=\"M 56 -34 L 160 -30 Q 172 -28 172 -14 L 172 14 Q 172 28 160 30 L 56 34 Z\"/>\n    <path d=\"M 56 -34 L 160 -30 Q 172 -28 172 -14 L 172 14 Q 172 28 160 30 L 56 34 Z\" transform=\"rotate(72)\"/>\n    <path d=\"M 56 -34 L 160 -30 Q 172 -28 172 -14 L 172 14 Q 172 28 160 30 L 56 34 Z\" transform=\"rotate(144)\"/>\n    <path d=\"M 56 -34 L 160 -30 Q 172 -28 172 -14 L 172 14 Q 172 28 160 30 L 56 34 Z\" transform=\"rotate(216)\"/>\n    <path d=\"M 56 -34 L 160 -30 Q 172 -28 172 -14 L 172 14 Q 172 28 160 30 L 56 34 Z\" transform=\"rotate(288)\"/>\n  </g>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.6\">\n    <path d=\"M 66 -24 L 152 -21\"/>\n    <path d=\"M 66 -24 L 152 -21\" transform=\"rotate(72)\"/>\n    <path d=\"M 66 -24 L 152 -21\" transform=\"rotate(144)\"/>\n    <path d=\"M 66 -24 L 152 -21\" transform=\"rotate(216)\"/>\n    <path d=\"M 66 -24 L 152 -21\" transform=\"rotate(288)\"/>\n  </g>\n  <circle cx=\"0\" cy=\"0\" r=\"82\" fill=\"url(#rim-alloy)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"82\" fill=\"url(#ball)\" opacity=\"0.5\"/>\n  <g fill=\"#6e7884\">\n    <circle cx=\"64\" cy=\"0\" r=\"8\"/>\n    <circle cx=\"19.78\" cy=\"60.87\" r=\"8\"/>\n    <circle cx=\"-51.78\" cy=\"37.62\" r=\"8\"/>\n    <circle cx=\"-51.78\" cy=\"-37.62\" r=\"8\"/>\n    <circle cx=\"19.78\" cy=\"-60.87\" r=\"8\"/>\n  </g>\n</g>\n\n<g class=\"pull\">\n  <g fill=\"none\" stroke=\"#f0a53a\" stroke-linecap=\"round\" opacity=\"0.85\">\n    <path d=\"M 239.2 -96.6 L 298.5 -120.6\" stroke-width=\"13\"/>\n    <path d=\"M 250.4 -53.2 L 316.9 -67.4\" stroke-width=\"13\"/>\n    <path d=\"M 253.8 -8.9 L 325.8 -11.4\" stroke-width=\"13\"/>\n    <path d=\"M 255.5 35.9 L 318.9 44.8\" stroke-width=\"13\"/>\n    <path d=\"M 251.1 81.6 L 300.5 97.6\" stroke-width=\"13\"/>\n  </g>\n  <g fill=\"none\" stroke=\"#ffe2a0\" stroke-linecap=\"round\" opacity=\"0.85\">\n    <path d=\"M 239.2 -96.6 L 298.5 -120.6\" stroke-width=\"5\"/>\n    <path d=\"M 250.4 -53.2 L 316.9 -67.4\" stroke-width=\"5\"/>\n    <path d=\"M 253.8 -8.9 L 325.8 -11.4\" stroke-width=\"5\"/>\n    <path d=\"M 255.5 35.9 L 318.9 44.8\" stroke-width=\"5\"/>\n    <path d=\"M 251.1 81.6 L 300.5 97.6\" stroke-width=\"5\"/>\n  </g>\n  <path d=\"M 293.01 -142.91 A 326 326 0 0 1 321.05 56.61 A 29 29 0 0 1 263.93 46.54 A 268 268 0 0 0 240.88 -117.48 A 29 29 0 0 1 293.01 -142.91 Z\" fill=\"url(#heavy-rubber)\"/>\n  <path d=\"M 293.01 -142.91 A 326 326 0 0 1 321.05 56.61 A 29 29 0 0 1 263.93 46.54 A 268 268 0 0 0 240.88 -117.48 A 29 29 0 0 1 293.01 -142.91 Z\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n  <path d=\"M 293.01 -142.91 A 326 326 0 0 1 321.05 56.61 A 29 29 0 0 1 263.93 46.54 A 268 268 0 0 0 240.88 -117.48 A 29 29 0 0 1 293.01 -142.91 Z\" fill=\"url(#shade)\" opacity=\"0.55\"/>\n  <circle cx=\"296\" cy=\"-96\" r=\"16\" fill=\"#22262b\" opacity=\"0.6\"/>\n  <circle cx=\"308\" cy=\"-42\" r=\"18\" fill=\"#22262b\" opacity=\"0.55\"/>\n  <circle cx=\"314\" cy=\"14\" r=\"15\" fill=\"#22262b\" opacity=\"0.5\"/>\n  <circle cx=\"282\" cy=\"-128\" r=\"10\" fill=\"#666c75\" opacity=\"0.55\"/>\n  <circle cx=\"303\" cy=\"-70\" r=\"8\" fill=\"#666c75\" opacity=\"0.5\"/>\n</g>\n\n<g class=\"cover\" transform=\"translate(760 160)\">\n  <path d=\"M 273.45 -198.67 A 338 338 0 0 1 226.57 251.18 L 111.08 123.36 A 166 166 0 0 0 134.30 -97.57 Z\" fill=\"url(#rim-alloy)\"/>\n  <path d=\"M 273.45 -198.67 A 338 338 0 0 1 226.57 251.18 L 143.19 159.03 A 214 214 0 0 0 173.13 -125.79 Z\" fill=\"url(#tire-rubber)\"/>\n  <path d=\"M 273.45 -198.67 A 338 338 0 0 1 226.57 251.18 L 143.19 159.03 A 214 214 0 0 0 173.13 -125.79 Z\" fill=\"url(#sheen)\" opacity=\"0.6\"/>\n  <path d=\"M 273.45 -198.67 A 338 338 0 0 1 226.57 251.18\" fill=\"none\" stroke=\"#5a616a\" stroke-width=\"8\" opacity=\"0.7\"/>\n  <circle cx=\"206\" cy=\"-130\" r=\"5\" fill=\"#7d8894\"/>\n  <circle cx=\"120\" cy=\"60\" r=\"5\" fill=\"#7d8894\"/>\n</g>\n\n<g class=\"weight\" transform=\"rotate(184) translate(206 0)\">\n  <rect x=\"-18\" y=\"-30\" width=\"44\" height=\"60\" rx=\"12\" fill=\"url(#brass)\"/>\n  <rect x=\"-18\" y=\"-30\" width=\"44\" height=\"60\" rx=\"12\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n  <rect x=\"-18\" y=\"-30\" width=\"44\" height=\"60\" rx=\"12\" fill=\"url(#shade)\" opacity=\"0.45\"/>\n  <rect x=\"-3\" y=\"-21\" width=\"11\" height=\"42\" rx=\"5.5\" fill=\"#6f4a10\" opacity=\"0.75\"/>\n  <rect x=\"-11\" y=\"-24\" width=\"7\" height=\"26\" rx=\"3.5\" fill=\"#fff2c9\" opacity=\"0.9\"/>\n  <circle cx=\"12\" cy=\"-16\" r=\"4.5\" fill=\"#7a5312\" opacity=\"0.7\"/>\n  <circle cx=\"12\" cy=\"16\" r=\"4.5\" fill=\"#7a5312\" opacity=\"0.7\"/>\n</g>\n\n<g class=\"pair\">\n  <g transform=\"rotate(210) translate(186 0)\">\n    <rect x=\"-14\" y=\"-22\" width=\"30\" height=\"44\" rx=\"9\" fill=\"#b98c2c\"/>\n    <rect x=\"-14\" y=\"-22\" width=\"30\" height=\"44\" rx=\"9\" fill=\"url(#shade)\" opacity=\"0.6\"/>\n    <rect x=\"-3\" y=\"-15\" width=\"8\" height=\"30\" rx=\"4\" fill=\"#6f4a10\" opacity=\"0.7\"/>\n  </g>\n  <g transform=\"rotate(232) translate(206 0)\">\n    <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#brass)\"/>\n    <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n    <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#shade)\" opacity=\"0.45\"/>\n    <rect x=\"-3\" y=\"-20\" width=\"10\" height=\"40\" rx=\"5\" fill=\"#6f4a10\" opacity=\"0.75\"/>\n    <rect x=\"-10\" y=\"-22\" width=\"6\" height=\"24\" rx=\"3\" fill=\"#fff2c9\" opacity=\"0.9\"/>\n  </g>\n</g>\n\n<g class=\"measure\">\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"#2c3138\"/>\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"url(#sheen)\" opacity=\"0.6\"/>\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"url(#shade)\" opacity=\"0.7\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"#4c545f\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"url(#sheen)\" opacity=\"0.4\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#1b1f25\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#9da9b7\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"url(#ball)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"5.5\" fill=\"#e6edf4\"/>\n  <circle cx=\"-29\" cy=\"-29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"29\" cy=\"-29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"-29\" cy=\"29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"29\" cy=\"29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"128.7\" cy=\"-18.1\" r=\"12\" fill=\"#14171b\"/>\n  <circle cx=\"128.7\" cy=\"-18.1\" r=\"7.5\" fill=\"#ffffff\"/>\n</g><g class=\"spin-blur\" opacity=\"0\" filter=\"url(#blur)\" fill=\"none\" stroke=\"#e6eef8\" stroke-linecap=\"round\">\n  <circle cx=\"0\" cy=\"0\" r=\"212\" stroke-width=\"18\" opacity=\"0.55\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"176\" stroke-width=\"10\" opacity=\"0.35\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"108\" stroke-width=\"76\" opacity=\"0.16\"/>\n</g>\n\n<g class=\"pull-haze\" opacity=\"0\" fill=\"none\" stroke=\"#ffb347\" stroke-linecap=\"round\">\n  <path d=\"M 282 -103 L 318 -116\" stroke-width=\"9\"/>\n  <path d=\"M 295 -52 L 333 -59\" stroke-width=\"8\"/>\n  <path d=\"M 300 0 L 338 0\" stroke-width=\"9\"/>\n  <path d=\"M 297 42 L 335 47\" stroke-width=\"8\"/>\n  <path d=\"M 291 85 L 326 96\" stroke-width=\"7\"/>\n</g>\n\n<g class=\"sensor-pad\">\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"#2c3138\"/>\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"url(#sheen)\" opacity=\"0.6\"/>\n  <rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"14\" fill=\"url(#shade)\" opacity=\"0.7\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"#4c545f\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"url(#sheen)\" opacity=\"0.4\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#1b1f25\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#9da9b7\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"url(#ball)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"5.5\" fill=\"#e6edf4\"/>\n  <circle cx=\"-29\" cy=\"-29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"29\" cy=\"-29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"-29\" cy=\"29\" r=\"4.5\" fill=\"#7f8a96\"/>\n  <circle cx=\"29\" cy=\"29\" r=\"4.5\" fill=\"#7f8a96\"/>\n</g>\n\n<g class=\"sensor-dot\" opacity=\"0\">\n  <circle cx=\"128.7\" cy=\"-18.1\" r=\"12\" fill=\"#14171b\"/>\n  <circle cx=\"128.7\" cy=\"-18.1\" r=\"7.5\" fill=\"#ffffff\"/>\n</g>\n\n<g class=\"pair-in\" opacity=\"0\" transform=\"rotate(210) translate(186 0)\">\n  <rect x=\"-14\" y=\"-22\" width=\"30\" height=\"44\" rx=\"9\" fill=\"#b98c2c\"/>\n  <rect x=\"-14\" y=\"-22\" width=\"30\" height=\"44\" rx=\"9\" fill=\"url(#shade)\" opacity=\"0.6\"/>\n  <rect x=\"-3\" y=\"-15\" width=\"8\" height=\"30\" rx=\"4\" fill=\"#6f4a10\" opacity=\"0.7\"/>\n</g>\n\n<g class=\"pair-out\" opacity=\"0\" transform=\"rotate(232) translate(206 0)\">\n  <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#brass)\"/>\n  <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n  <rect x=\"-17\" y=\"-28\" width=\"42\" height=\"56\" rx=\"12\" fill=\"url(#shade)\" opacity=\"0.45\"/>\n  <rect x=\"-3\" y=\"-20\" width=\"10\" height=\"40\" rx=\"5\" fill=\"#6f4a10\" opacity=\"0.75\"/>\n  <rect x=\"-10\" y=\"-22\" width=\"6\" height=\"24\" rx=\"3\" fill=\"#fff2c9\" opacity=\"0.9\"/>\n</g>",
+  "steering-rig": "<defs>\n  <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.42\"/>\n    <stop offset=\"0.4\" stop-color=\"#ffffff\" stop-opacity=\"0.06\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.25\"/>\n  </linearGradient>\n  <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.5\"/>\n  </linearGradient>\n  <linearGradient id=\"shadeX\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.5\"/>\n  </linearGradient>\n  <linearGradient id=\"tube\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#000000\" stop-opacity=\"0.4\"/>\n    <stop offset=\"0.35\" stop-color=\"#ffffff\" stop-opacity=\"0.35\"/>\n    <stop offset=\"0.65\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.45\"/>\n  </linearGradient>\n  <radialGradient id=\"ball\" cx=\"0.35\" cy=\"0.3\" r=\"0.85\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.8\"/>\n    <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.12\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.45\"/>\n  </radialGradient>\n  <linearGradient id=\"rim-black\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#3a4049\"/>\n    <stop offset=\"0.45\" stop-color=\"#242830\"/>\n    <stop offset=\"1\" stop-color=\"#0f1114\"/>\n  </linearGradient>\n  <linearGradient id=\"hub-black\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#353b44\"/>\n    <stop offset=\"0.5\" stop-color=\"#22262d\"/>\n    <stop offset=\"1\" stop-color=\"#101216\"/>\n  </linearGradient>\n  <linearGradient id=\"hub-pad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#4a515c\"/>\n    <stop offset=\"0.55\" stop-color=\"#2b3038\"/>\n    <stop offset=\"1\" stop-color=\"#14171b\"/>\n  </linearGradient>\n  <linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#fbdcb8\"/>\n    <stop offset=\"0.5\" stop-color=\"#eeb98a\"/>\n    <stop offset=\"1\" stop-color=\"#c98f5f\"/>\n  </linearGradient>\n  <linearGradient id=\"ceramic\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#fffdf6\"/>\n    <stop offset=\"0.5\" stop-color=\"#ece5d6\"/>\n    <stop offset=\"1\" stop-color=\"#c6bda8\"/>\n  </linearGradient>\n  <linearGradient id=\"sleeve\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#93b3cc\"/>\n    <stop offset=\"0.45\" stop-color=\"#6d90ab\"/>\n    <stop offset=\"1\" stop-color=\"#3f5d77\"/>\n  </linearGradient>\n  <linearGradient id=\"metal-dark\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#58616e\"/>\n    <stop offset=\"0.5\" stop-color=\"#343a44\"/>\n    <stop offset=\"1\" stop-color=\"#191c22\"/>\n  </linearGradient>\n  <radialGradient id=\"coffee\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\">\n    <stop offset=\"0\" stop-color=\"#7a5230\"/>\n    <stop offset=\"0.5\" stop-color=\"#44290f\"/>\n    <stop offset=\"1\" stop-color=\"#241407\"/>\n  </radialGradient>\n</defs>\n\n<g class=\"column\">\n  <rect x=\"-32\" y=\"-30\" width=\"64\" height=\"452\" rx=\"18\" fill=\"#2b2f37\"/>\n  <rect x=\"-32\" y=\"-30\" width=\"64\" height=\"452\" rx=\"18\" fill=\"url(#tube)\"/>\n  <rect x=\"-50\" y=\"374\" width=\"100\" height=\"48\" rx=\"16\" fill=\"#232730\"/>\n  <rect x=\"-50\" y=\"374\" width=\"100\" height=\"48\" rx=\"16\" fill=\"url(#tube)\"/>\n  <circle cx=\"0\" cy=\"398\" r=\"10\" fill=\"#14171c\"/>\n  <circle cx=\"-3\" cy=\"395\" r=\"4\" fill=\"#5e6773\" opacity=\"0.75\"/>\n</g>\n\n<g class=\"steering-wheel\">\n  <path fill-rule=\"evenodd\" fill=\"url(#rim-black)\" d=\"M -300 -60 A 300 300 0 1 0 300 -60 A 300 300 0 1 0 -300 -60 Z M -232 -60 A 232 232 0 1 1 232 -60 A 232 232 0 1 1 -232 -60 Z\"/>\n  <path fill-rule=\"evenodd\" fill=\"url(#sheen)\" d=\"M -300 -60 A 300 300 0 1 0 300 -60 A 300 300 0 1 0 -300 -60 Z M -232 -60 A 232 232 0 1 1 232 -60 A 232 232 0 1 1 -232 -60 Z\"/>\n  <path fill-rule=\"evenodd\" fill=\"url(#shade)\" d=\"M -300 -60 A 300 300 0 1 0 300 -60 A 300 300 0 1 0 -300 -60 Z M -232 -60 A 232 232 0 1 1 232 -60 A 232 232 0 1 1 -232 -60 Z\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"284\" fill=\"none\" stroke=\"#4a515c\" stroke-width=\"10\" stroke-dasharray=\"6 24\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"262\" fill=\"none\" stroke=\"#0c0e11\" stroke-width=\"7\" opacity=\"0.55\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"246\" fill=\"none\" stroke=\"#565e6a\" stroke-width=\"5\" opacity=\"0.35\"/>\n  <path d=\"M -232 -215 A 288 288 0 0 1 -48 -342\" fill=\"none\" stroke=\"#8b95a3\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.35\"/>\n  <g fill=\"url(#hub-black)\">\n    <rect x=\"-248\" y=\"-88\" width=\"172\" height=\"56\" rx=\"26\"/>\n    <rect x=\"76\" y=\"-88\" width=\"172\" height=\"56\" rx=\"26\"/>\n    <rect x=\"-28\" y=\"8\" width=\"56\" height=\"188\" rx=\"26\"/>\n  </g>\n  <g fill=\"url(#sheen)\" opacity=\"0.8\">\n    <rect x=\"-248\" y=\"-88\" width=\"172\" height=\"56\" rx=\"26\"/>\n    <rect x=\"76\" y=\"-88\" width=\"172\" height=\"56\" rx=\"26\"/>\n    <rect x=\"-28\" y=\"8\" width=\"56\" height=\"188\" rx=\"26\"/>\n  </g>\n  <g fill=\"#ffffff\" opacity=\"0.16\">\n    <rect x=\"-236\" y=\"-80\" width=\"146\" height=\"10\" rx=\"5\"/>\n    <rect x=\"90\" y=\"-80\" width=\"146\" height=\"10\" rx=\"5\"/>\n    <rect x=\"-18\" y=\"22\" width=\"10\" height=\"158\" rx=\"5\"/>\n  </g>\n  <circle cx=\"0\" cy=\"-60\" r=\"92\" fill=\"url(#hub-black)\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"92\" fill=\"url(#sheen)\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"92\" fill=\"url(#shade)\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"86\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" opacity=\"0.14\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"58\" fill=\"url(#hub-pad)\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"58\" fill=\"url(#ball)\" opacity=\"0.55\"/>\n  <circle cx=\"0\" cy=\"-60\" r=\"58\" fill=\"none\" stroke=\"#0e1014\" stroke-width=\"5\" opacity=\"0.7\"/>\n  <path d=\"M -62 -83 A 66 66 0 0 1 -33 -117\" fill=\"none\" stroke=\"#aeb9c7\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\"0.35\"/>\n  <circle cx=\"-72\" cy=\"-60\" r=\"6\" fill=\"#0d0f12\"/>\n  <circle cx=\"72\" cy=\"-60\" r=\"6\" fill=\"#0d0f12\"/>\n  <circle cx=\"0\" cy=\"-132\" r=\"6\" fill=\"#0d0f12\"/>\n</g>\n\n<g class=\"right-hand\" transform=\"translate(218 93) rotate(-55)\">\n  <g fill=\"url(#skin)\">\n    <rect x=\"-34\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"-16\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"2\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"20\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n  </g>\n  <g fill=\"url(#shade)\" opacity=\"0.5\">\n    <rect x=\"-34\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"-16\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"2\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"20\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n  </g>\n  <path d=\"M 50 70 Q 70 22 44 -18\" fill=\"none\" stroke=\"#e8b184\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <path d=\"M 48 64 Q 64 22 42 -12\" fill=\"none\" stroke=\"#fbd9b6\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>\n  <ellipse cx=\"43\" cy=\"-20\" rx=\"8.5\" ry=\"7\" fill=\"#fde6cd\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#skin)\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#shade)\" opacity=\"0.6\"/>\n  <rect x=\"-56\" y=\"142\" width=\"112\" height=\"34\" rx=\"15\" fill=\"#a9c4d8\"/>\n  <rect x=\"-58\" y=\"168\" width=\"116\" height=\"172\" rx=\"28\" fill=\"url(#sleeve)\"/>\n  <rect x=\"-58\" y=\"168\" width=\"116\" height=\"172\" rx=\"28\" fill=\"url(#tube)\" opacity=\"0.7\"/>\n</g>\n\n<g class=\"left-hand\" transform=\"translate(-218 93) rotate(55) scale(-1 1)\">\n  <g fill=\"url(#skin)\">\n    <rect x=\"-34\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"-16\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"2\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"20\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n  </g>\n  <g fill=\"url(#shade)\" opacity=\"0.5\">\n    <rect x=\"-34\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"-16\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"2\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n    <rect x=\"20\" y=\"-40\" width=\"14\" height=\"100\" rx=\"7\"/>\n  </g>\n  <path d=\"M 50 70 Q 70 22 44 -18\" fill=\"none\" stroke=\"#e8b184\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <path d=\"M 48 64 Q 64 22 42 -12\" fill=\"none\" stroke=\"#fbd9b6\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>\n  <ellipse cx=\"43\" cy=\"-20\" rx=\"8.5\" ry=\"7\" fill=\"#fde6cd\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#skin)\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#sheen)\" opacity=\"0.7\"/>\n  <rect x=\"-48\" y=\"36\" width=\"96\" height=\"122\" rx=\"30\" fill=\"url(#shade)\" opacity=\"0.6\"/>\n  <rect x=\"-56\" y=\"142\" width=\"112\" height=\"34\" rx=\"15\" fill=\"#a9c4d8\"/>\n  <rect x=\"-58\" y=\"168\" width=\"116\" height=\"172\" rx=\"28\" fill=\"url(#sleeve)\"/>\n  <rect x=\"-58\" y=\"168\" width=\"116\" height=\"172\" rx=\"28\" fill=\"url(#tube)\" opacity=\"0.7\"/>\n</g>\n\n<g class=\"cup\">\n  <path d=\"M 84 258 H 180 L 172 340 Q 170 354 156 354 H 108 Q 94 354 92 340 Z\" fill=\"url(#ceramic)\"/>\n  <path d=\"M 86.9 286 H 177.1 L 174.4 312 H 89.6 Z\" fill=\"var(--a)\"/>\n  <path d=\"M 84 258 H 180 L 172 340 Q 170 354 156 354 H 108 Q 94 354 92 340 Z\" fill=\"url(#sheen)\" opacity=\"0.5\"/>\n  <path d=\"M 84 258 H 180 L 172 340 Q 170 354 156 354 H 108 Q 94 354 92 340 Z\" fill=\"url(#shadeX)\" opacity=\"0.55\"/>\n  <path d=\"M 179 274 Q 216 276 213 300 Q 210 318 173 318\" fill=\"none\" stroke=\"#e3dccb\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n  <path d=\"M 179 274 Q 216 276 213 300 Q 210 318 173 318\" fill=\"none\" stroke=\"#000000\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.18\" transform=\"translate(2 3)\"/>\n  <ellipse cx=\"132\" cy=\"258\" rx=\"48\" ry=\"14\" fill=\"#fdfaf2\"/>\n  <ellipse cx=\"132\" cy=\"258\" rx=\"48\" ry=\"14\" fill=\"url(#shadeX)\" opacity=\"0.4\"/>\n  <ellipse cx=\"132\" cy=\"259\" rx=\"41\" ry=\"10.5\" fill=\"#2a1708\"/>\n</g>\n\n<g class=\"coffee-surface\">\n  <ellipse cx=\"132\" cy=\"261\" rx=\"38\" ry=\"8.6\" fill=\"url(#coffee)\"/>\n  <ellipse cx=\"121\" cy=\"258.5\" rx=\"15\" ry=\"3.2\" fill=\"#ffe6c2\" opacity=\"0.45\"/>\n  <path d=\"M 104 262 Q 118 267 136 263\" fill=\"none\" stroke=\"#a06d3e\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n</g>\n\n<g class=\"cup-holder\">\n  <rect x=\"-46\" y=\"272\" width=\"92\" height=\"48\" rx=\"15\" fill=\"url(#metal-dark)\"/>\n  <rect x=\"-46\" y=\"272\" width=\"92\" height=\"48\" rx=\"15\" fill=\"url(#tube)\" opacity=\"0.7\"/>\n  <circle cx=\"0\" cy=\"296\" r=\"8\" fill=\"#14171c\"/>\n  <circle cx=\"-2\" cy=\"294\" r=\"3.2\" fill=\"#7b8593\" opacity=\"0.8\"/>\n  <path d=\"M 40 292 Q 66 296 86 324\" fill=\"none\" stroke=\"#3b424d\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <path d=\"M 40 290 Q 66 294 86 322\" fill=\"none\" stroke=\"#66707e\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n  <rect x=\"86\" y=\"318\" width=\"94\" height=\"30\" rx=\"15\" fill=\"#333944\"/>\n  <rect x=\"86\" y=\"318\" width=\"94\" height=\"30\" rx=\"15\" fill=\"url(#tube)\" opacity=\"0.7\"/>\n  <rect x=\"170\" y=\"318\" width=\"20\" height=\"30\" rx=\"8\" fill=\"#4a5260\"/>\n  <circle cx=\"180\" cy=\"333\" r=\"5\" fill=\"#1b1f26\"/>\n</g><defs>\n  <filter id=\"shakeblur\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n    <feGaussianBlur stdDeviation=\"3.2\"/>\n  </filter>\n</defs>\n\n<g class=\"ghost-a\" opacity=\"0\">\n  <circle cx=\"0\" cy=\"-60\" r=\"266\" fill=\"none\" stroke=\"#8b95a3\" stroke-width=\"28\"/>\n</g>\n<g class=\"ghost-b\" opacity=\"0\">\n  <circle cx=\"0\" cy=\"-60\" r=\"266\" fill=\"none\" stroke=\"#8b95a3\" stroke-width=\"28\"/>\n</g>\n\n<g class=\"ripples\" opacity=\"0\" fill=\"none\" stroke-linecap=\"round\">\n  <ellipse class=\"ripple\" cx=\"132\" cy=\"261\" rx=\"13\" ry=\"3.1\" stroke=\"#ffe9c9\" stroke-width=\"2.4\"/>\n  <ellipse class=\"ripple\" cx=\"132\" cy=\"261\" rx=\"23\" ry=\"4.7\" stroke=\"#c18a52\" stroke-width=\"2.2\"/>\n  <ellipse class=\"ripple\" cx=\"132\" cy=\"261\" rx=\"32\" ry=\"6.2\" stroke=\"#ffe9c9\" stroke-width=\"2\"/>\n  <path d=\"M 100 263 Q 111 258 123 262 T 147 261 T 164 264\" stroke=\"#a06d3e\" stroke-width=\"2.4\"/>\n  <path d=\"M 106 267 Q 121 263 135 266 T 160 267\" stroke=\"#ffe9c9\" stroke-width=\"1.8\" opacity=\"0.8\"/>\n</g>"
+ },
+ "rigs": {
+  "car-wheel-open": "cover: (v) => {\n  P.move('.cover', -760 * (1 - v), -160 * (1 - v));\n},\nspin: (v, t, run) => {\n  P.turn('.spin', v * run * 720, 0, 0);\n  P.fade('.spin-blur', v * (0.55 + 0.08 * Math.sin(t * 4)));\n},\npull: (v, t) => {\n  P.set('.pull', 'stroke-opacity', v * (0.75 + 0.25 * Math.sin(t * 10)));\n  P.move('.pull', 34 * v, -5 * v);\n  P.fade('.pull-haze', v * (0.7 + 0.3 * Math.sin(t * 11)));\n  P.grow('.pull-haze', 1 + 0.05 * v + 0.03 * v * Math.sin(t * 12), 1 + 0.05 * v + 0.03 * v * Math.sin(t * 12), 0, 0);\n  const amp = v * 2.2;\n  const dx = amp * Math.sin(t * 47);\n  const dy = amp * 0.55 * Math.sin(t * 53 + 1);\n  P.move('.tire', dx, dy);\n  P.move('.tire-window', dx, dy);\n  P.move('.spin', dx, dy);\n  P.move('.pull', dx, dy);\n  P.move('.weight', dx, dy);\n  P.move('.sensor-pad', dx, dy);\n  P.move('.sensor-dot', dx, dy);\n  P.move('.pair-in', dx, dy);\n  P.move('.pair-out', dx, dy);\n  P.move('.cover', dx, dy);\n},\nweight: (v) => {\n  P.fade('.weight', Math.max(0, (v - 0.5) * 2));\n  P.move('.weight', -60 * (1 - v), -4 * (1 - v));\n},\nmeasure: (v, t, run, all) => {\n  P.fade('.measure', 0);\n  const p = all && all.pull ? all.pull : 0;\n  const bend = v * (0.25 + 0.75 * p) * (0.75 + 0.25 * Math.sin(t * 8));\n  P.grow('.sensor-pad', 1 + 0.035 * bend, 1 - 0.02 * bend, 0, 0);\n  P.turn('.sensor-pad', 2.2 * bend * Math.sin(t * 7), 0, 0);\n  P.fade('.sensor-dot', v * (0.85 + 0.15 * Math.sin(t * 6)));\n},\npair: (v) => {\n  P.fade('.pair', 0);\n  const k = 1 - v;\n  P.fade('.pair-in', v);\n  P.fade('.pair-out', v);\n  P.move('.pair-in', -43.3 * k, -25 * k);\n  P.move('.pair-out', -30.8 * k, -39.4 * k);\n},",
+  "steering-rig": "shiver: (v, t) => {\n  const w = t * 34;\n  const a = 1.5 * v * Math.sin(w);\n  const dx = 2 * v * Math.cos(w);\n  const dy = 2 * v * Math.sin(w);\n\n  P.turn('.steering-wheel', a, 0, -60);\n  P.move('.steering-wheel', dx, dy);\n\n  P.turn('.right-hand', a, 0, -60);\n  P.move('.right-hand', dx, dy);\n\n  P.turn('.left-hand', a, 0, -60);\n  P.move('.left-hand', dx, dy);\n\n  const filt = v > 0.02 ? 'url(#shakeblur)' : 'none';\n  P.set('.steering-wheel', 'filter', filt);\n  P.set('.right-hand', 'filter', filt);\n  P.set('.left-hand', 'filter', filt);\n\n  const go = 5 * v;\n  P.fade('.ghost-a', 0.35 * v);\n  P.fade('.ghost-b', 0.35 * v);\n  P.move('.ghost-a', go + 2.5 * v * Math.sin(w + 0.8), go * 0.55 + 2 * v * Math.cos(w + 0.8));\n  P.move('.ghost-b', -go - 2.5 * v * Math.sin(w + 0.8), -go * 0.55 - 2 * v * Math.cos(w + 0.8));\n\n  const ripplePhase = 0.5 + 0.5 * Math.sin(t * 40);\n  P.grow('.coffee-surface', 1, 1 + 0.25 * v * ripplePhase, 132, 267);\n  P.fade('.ripples', v * (0.7 + 0.3 * Math.abs(Math.sin(t * 40))));\n  P.grow('.ripples', 1, 1 + 0.12 * v * ripplePhase, 132, 267);\n},"
+ },
+ "at": {
+  "fingertip": "translate(547 710) scale(1.325)",
+  "hand-grip": "translate(463 973) scale(1.391)",
+  "car-wheel-open": "translate(290 967) scale(0.665)",
+  "steering-rig": "translate(540 858) scale(0.906)"
+ },
+ "box": {
+  "fingertip": [
+   321.75,
+   180.0,
+   759.0,
+   1240.0
+  ],
+  "hand-grip": [
+   59.610000000000014,
+   607.1669999999999,
+   1019.4,
+   1240.0720000000001
+  ],
+  "car-wheel-open": [
+   59.91,
+   736.91,
+   1020.1700000000001,
+   1240.315
+  ],
+  "steering-rig": [
+   59.81999999999999,
+   531.8399999999999,
+   1020.1800000000001,
+   1240.3319999999999
+  ]
+ },
+ "set": {
+  "far": "<g opacity=\"0.5\">\n  <rect x=\"-200\" y=\"60\" width=\"1480\" height=\"2140\" fill=\"#f2e7cd\"/>\n  <rect x=\"-200\" y=\"60\" width=\"1480\" height=\"260\" fill=\"#e6d8b8\"/>\n  <rect x=\"-200\" y=\"300\" width=\"1480\" height=\"60\" fill=\"#d9c9a4\"/>\n  <rect x=\"300\" y=\"150\" width=\"480\" height=\"900\" rx=\"18\" fill=\"#e3d3ae\"/>\n  <rect x=\"330\" y=\"180\" width=\"420\" height=\"840\" rx=\"8\" fill=\"#d8c69e\" opacity=\"0.7\"/>\n  <g fill=\"#cdb98d\">\n    <rect x=\"-160\" y=\"420\" width=\"440\" height=\"26\" rx=\"6\"/>\n    <rect x=\"-160\" y=\"700\" width=\"440\" height=\"26\" rx=\"6\"/>\n    <rect x=\"-160\" y=\"980\" width=\"440\" height=\"26\" rx=\"6\"/>\n    <rect x=\"820\" y=\"420\" width=\"460\" height=\"26\" rx=\"6\"/>\n    <rect x=\"820\" y=\"700\" width=\"460\" height=\"26\" rx=\"6\"/>\n    <rect x=\"820\" y=\"980\" width=\"460\" height=\"26\" rx=\"6\"/>\n  </g>\n  <g fill=\"#c9b487\">\n    <rect x=\"-120\" y=\"330\" width=\"90\" height=\"90\" rx=\"10\"/>\n    <rect x=\"-10\" y=\"350\" width=\"70\" height=\"70\" rx=\"10\"/>\n    <rect x=\"80\" y=\"320\" width=\"100\" height=\"100\" rx=\"10\"/>\n    <rect x=\"200\" y=\"360\" width=\"60\" height=\"60\" rx=\"10\"/>\n    <rect x=\"880\" y=\"330\" width=\"100\" height=\"90\" rx=\"10\"/>\n    <rect x=\"1010\" y=\"350\" width=\"80\" height=\"70\" rx=\"10\"/>\n    <rect x=\"1120\" y=\"320\" width=\"90\" height=\"100\" rx=\"10\"/>\n    <rect x=\"-100\" y=\"610\" width=\"80\" height=\"90\" rx=\"10\"/>\n    <rect x=\"20\" y=\"630\" width=\"110\" height=\"70\" rx=\"10\"/>\n    <rect x=\"170\" y=\"600\" width=\"70\" height=\"100\" rx=\"10\"/>\n    <rect x=\"900\" y=\"610\" width=\"90\" height=\"90\" rx=\"10\"/>\n    <rect x=\"1030\" y=\"620\" width=\"100\" height=\"80\" rx=\"10\"/>\n    <rect x=\"1160\" y=\"600\" width=\"70\" height=\"100\" rx=\"10\"/>\n  </g>\n  <rect x=\"-200\" y=\"1160\" width=\"1480\" height=\"80\" fill=\"#d3c096\"/>\n</g>\n<g opacity=\"0.4\">\n  <rect x=\"180\" y=\"1280\" width=\"260\" height=\"380\" rx=\"18\" fill=\"#c25a48\"/>\n  <rect x=\"180\" y=\"1280\" width=\"260\" height=\"70\" rx=\"18\" fill=\"#a84a3a\"/>\n  <rect x=\"210\" y=\"1310\" width=\"200\" height=\"20\" rx=\"8\" fill=\"#d98a74\"/>\n  <rect x=\"220\" y=\"1400\" width=\"180\" height=\"120\" rx=\"10\" fill=\"#b04e3e\"/>\n  <rect x=\"760\" y=\"1420\" width=\"220\" height=\"240\" rx=\"20\" fill=\"#cdb88c\"/>\n  <rect x=\"790\" y=\"1450\" width=\"160\" height=\"180\" rx=\"14\" fill=\"#b9a274\"/>\n</g>",
+  "ground": "<g>\n  <rect x=\"0\" y=\"1240\" width=\"1080\" height=\"760\" fill=\"#e8dcc0\"/>\n  <rect x=\"0\" y=\"1240\" width=\"1080\" height=\"760\" fill=\"url(#shade)\"/>\n  <rect x=\"0\" y=\"1240\" width=\"1080\" height=\"26\" fill=\"#f7eed8\"/>\n  <rect x=\"0\" y=\"1266\" width=\"1080\" height=\"14\" fill=\"#d6c7a4\"/>\n  <g opacity=\"0.35\">\n    <rect x=\"0\" y=\"1600\" width=\"1080\" height=\"6\" fill=\"#c9b98f\"/>\n    <rect x=\"0\" y=\"1760\" width=\"1080\" height=\"6\" fill=\"#c9b98f\"/>\n    <rect x=\"0\" y=\"1900\" width=\"1080\" height=\"6\" fill=\"#c9b98f\"/>\n    <rect x=\"260\" y=\"1290\" width=\"4\" height=\"700\" fill=\"#d0c09c\"/>\n    <rect x=\"700\" y=\"1290\" width=\"4\" height=\"700\" fill=\"#d0c09c\"/>\n  </g>\n</g>"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 3.0667,
+   "words": [
+    {
+     "text": "That",
+     "start": 0.08
+    },
+    {
+     "text": "tiny",
+     "start": 0.28
+    },
+    {
+     "text": "clip",
+     "start": 0.5
+    },
+    {
+     "text": "on",
+     "start": 0.75
+    },
+    {
+     "text": "your",
+     "start": 0.87
+    },
+    {
+     "text": "wheel",
+     "start": 1.11
+    },
+    {
+     "text": "isn't",
+     "start": 1.62
+    },
+    {
+     "text": "for",
+     "start": 1.74
+    },
+    {
+     "text": "alignment.",
+     "start": 1.961
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(130 956) scale(0.34)\"></g>\n</g>",
+   "js": "const clip = S.at('clip');\nS.pose({ weight: 1 }, clip + 0.08, 0.14);\nS.shake('#car-wheel-open', clip + 0.1, 0.4, 5);\nS.to('#fingertip', { y: 40, duration: 0.5, ease: 'sine.inOut' }, 0.05);\nS.to('#fingertip', { y: 0, duration: 0.5, ease: 'sine.inOut' }, 1.15);\nS.to('#fingertip', { opacity: 0, duration: 0.3 }, 1.6);\nS.sfx('click', clip + 0.08);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "spin": [
+     0.0,
+     0.04
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.5,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "start": 3.0667,
+   "dur": 3.0667,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.18
+    },
+    {
+     "text": "car",
+     "start": 0.22
+    },
+    {
+     "text": "sits",
+     "start": 0.44
+    },
+    {
+     "text": "still,",
+     "start": 0.73
+    },
+    {
+     "text": "and",
+     "start": 1.47
+    },
+    {
+     "text": "the",
+     "start": 1.51
+    },
+    {
+     "text": "wheel",
+     "start": 1.69
+    },
+    {
+     "text": "looks",
+     "start": 2.05
+    },
+    {
+     "text": "fine.",
+     "start": 2.43
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"axle-stand\">\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"var(--body2)\"/>\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"url(#tube)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"var(--body)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"url(#shade)\"/>\n    <ellipse cx=\"290\" cy=\"1258\" rx=\"70\" ry=\"12\" fill=\"var(--dark)\" opacity=\"0.35\" filter=\"url(#soft)\"/>\n  </g>\n  <path id=\"heavy-patch\" d=\"M452 892 C486 900 502 950 498 996 C494 1040 470 1068 444 1066 C462 1020 466 950 452 892 Z\" fill=\"#1E1F24\" opacity=\"0.55\" filter=\"url(#soft)\"/>\n  <ellipse id=\"press-shade\" cx=\"430\" cy=\"1000\" rx=\"26\" ry=\"9\" fill=\"#3A2E22\" opacity=\"0.22\" filter=\"url(#soft)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(470 560) scale(0.62)\"></g>\n</g>",
+   "js": "// frame the wheel large and high: the rim and the brass clip weight must read\nS.look('#car-wheel-open', 0.92, 0, 0);\nS.cam({ x: 300, y: 900, z: 1.15 }, 0.0, 0.9, 'sine.out');\n\n// the fingertip comes down onto the rim's upper-right edge and presses\nS.to('#fingertip', { x: -8, y: 12, duration: 0.45, ease: 'sine.out' }, 0.10);\nS.to('#press-shade', { opacity: 0.34, attr: { rx: 32 }, duration: 0.45, ease: 'sine.out' }, 0.10);\n\n// the wheel rocks on its axle: a small decaying wobble that dies as the finger presses\nconst rock = { v: 1 };\nS.tl.to(rock, { v: 0, duration: 1.05, ease: 'power2.out' }, 0.45);\nS.frame(t => {\n  const a = rock.v * 0.55 * Math.sin(t * 22) * Math.exp(-t * 1.2);\n  S.$('#car-wheel-open').setAttribute('transform', `translate(290 967) rotate(${a}) scale(0.665)`);\n});\n\n// slow push toward the rim and the clip weight while the narrator says \"still\"\nS.cam({ x: 330, y: 950, z: 1.18 }, 0.6, 1.1, 'sine.inOut');\n\n// the fingertip lifts away, the wheel stands true\nS.to('#fingertip', { x: 40, y: -160, duration: 0.6, ease: 'sine.in' }, 1.70);\nS.to('#press-shade', { opacity: 0, duration: 0.5 }, 1.70);\nS.cam({ x: 300, y: 960, z: 1.05 }, 2.05, 0.9, 'sine.inOut');\nS.sfx('tick', 0.12).sfx('thud', 0.5, 0.5);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "spin": [
+     0.04,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "start": 6.1333,
+   "dur": 2.6333,
+   "words": [
+    {
+     "text": "No",
+     "start": 0.18
+    },
+    {
+     "text": "wheel",
+     "start": 0.21
+    },
+    {
+     "text": "is",
+     "start": 0.67
+    },
+    {
+     "text": "born",
+     "start": 0.92
+    },
+    {
+     "text": "perfectly",
+     "start": 1.25
+    },
+    {
+     "text": "balanced.",
+     "start": 2.007
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(197 872) scale(0.30)\"></g>\n  <g id=\"haze\" opacity=\"0\" fill=\"none\" stroke=\"#FF9A2E\" stroke-width=\"9\" stroke-linecap=\"round\" filter=\"url(#soft)\">\n    <path d=\"M470 1002 Q492 962 486 912\" opacity=\".55\"/>\n    <path d=\"M494 1010 Q518 964 510 906\" opacity=\".4\"/>\n  </g>\n</g>",
+   "js": "const pluck = 0.6;\n// fingertip comes down on the clip weight, presses (the run-up), then flicks it off\nS.to('#fingertip', { x: 6, y: 10, duration: 0.22, ease: 'power2.in' }, S.at('No') - 0.05);\nS.to('#fingertip', { x: 14, y: -22, duration: 0.3, ease: 'power2.out' }, pluck);\nS.to('#fingertip', { x: 40, y: -90, duration: 0.5, ease: 'power1.out' }, pluck + 0.35);\nS.pose({ weight: 0 }, pluck + 0.06, 0.35);\nS.sfx('click', S.at('No') + 0.12).sfx('pop', pluck + 0.06);\n// the cover slides out of the picture, the heavy patch is revealed, a thin amber outline shows on it\nS.look('.tire-window, .cover', 0.62, 1.05, 0.85);\nS.pose({ cover: 1 }, S.at('born') + 0.1, 0.85);\nS.to('#haze', { opacity: 0.5, duration: 0.8 }, 1.55);\nS.to('#haze', { opacity: 0.35, duration: 0.6 }, 2.0);\nS.cam({ z: 1.06 }, 1.9, 0.7, 'sine.out');\nS.sfx('whoosh', S.at('born') + 0.1);",
+   "enter": "zoom",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     0.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "start": 8.7667,
+   "dur": 5.2,
+   "words": [
+    {
+     "text": "There's",
+     "start": 0.2
+    },
+    {
+     "text": "a",
+     "start": 0.5
+    },
+    {
+     "text": "heavy",
+     "start": 0.56
+    },
+    {
+     "text": "spot",
+     "start": 0.93
+    },
+    {
+     "text": "inside.",
+     "start": 1.22
+    },
+    {
+     "text": "Spin",
+     "start": 2.13
+    },
+    {
+     "text": "the",
+     "start": 2.21
+    },
+    {
+     "text": "wheel",
+     "start": 2.39
+    },
+    {
+     "text": "and",
+     "start": 2.75
+    },
+    {
+     "text": "the",
+     "start": 2.97
+    },
+    {
+     "text": "spot",
+     "start": 3.21
+    },
+    {
+     "text": "gets",
+     "start": 3.53
+    },
+    {
+     "text": "pulled",
+     "start": 3.81
+    },
+    {
+     "text": "outward.",
+     "start": 4.21
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"haze\" fill=\"none\" stroke=\"#FF9A2E\" stroke-linecap=\"round\" filter=\"url(#soft)\" opacity=\"0\">\n    <path d=\"M470 893 L506 884\" stroke-width=\"13\"/>\n    <path d=\"M476 925 L514 920\" stroke-width=\"15\"/>\n    <path d=\"M474 958 L512 960\" stroke-width=\"15\"/>\n    <path d=\"M470 990 L506 998\" stroke-width=\"13\"/>\n    <path d=\"M462 1018 L494 1030\" stroke-width=\"11\"/>\n  </g>\n</g>",
+   "js": "const spinAt = S.at('Spin'), pullAt = S.at('gets');\n// Frame larger and centered from the start, whole wheel visible\nS.cam({ z: 1.45, x: 290, y: 967 }, 0, 0.01, 'none');\nS.cam({ z: 1.55, x: 290, y: 967 }, 0.2, 1.1, 'sine.inOut');              // lean toward the heavy spot\n// Spin: rotate spokes/rim progressively from 0 to 3.4s, blur builds\nconst spinAngle = S.val(0), blur = S.val(0);\nS.tl.to(spinAngle, { v: 1, duration: 3.4, ease: 'power1.inOut' }, 0);\nS.tl.to(blur, { v: 1, duration: 1.7, ease: 'power1.in' }, 1.7);\nS.pose({ spin: 0.5 }, spinAt, 1.6);                                     // handle spin up halfway\n// Pull outward: patch strains toward outer edge, haze grows\nS.pose({ pull: 0.5 }, pullAt, 1.1);\nS.to('#haze', { opacity: 0.85, duration: 1.1 }, pullAt);\nconst strain = S.val(0);\nS.tl.to(strain, { v: 1, duration: 1.1, ease: 'sine.out' }, pullAt);\nS.frame(t => {\n  const k = strain.v, sa = spinAngle.v, bl = blur.v;\n  // rotate the rim/spokes: apply to .spin group (rotate about axle 0,0 in wheel coords)\n  const spinEl = S.$('.spin');\n  if (spinEl) {\n    const deg = sa * 720;\n    spinEl.setAttribute('transform', `rotate(${deg})`);\n    spinEl.setAttribute('opacity', 1 - 0.35 * bl);\n    spinEl.setAttribute('filter', bl > 0.05 ? `url(#blur)` : 'none');\n  }\n  // haze streaks pulse outward, growing from the patch\n  S.$$('#haze path').forEach((p, i) => {\n    const pulse = 0.5 + 0.5 * Math.sin(t * 9 - i * 1.1);\n    const len = 0.35 + 0.65 * k * (0.6 + 0.4 * pulse);\n    const [x0, y0, x1, y1] = [[470,893,506,884],[476,925,514,920],[474,958,512,960],[470,990,506,998],[462,1018,494,1030]][i];\n    const ax = x0 + (x1 - x0) * len, ay = y0 + (y1 - y0) * len;\n    p.setAttribute('d', `M${x0 + 3 * pulse * k} ${y0} L${ax + 4 * pulse * k} ${ay}`);\n    p.setAttribute('stroke-width', 11 + 6 * k * pulse);\n  });\n});\nS.shake('#car-wheel-open', pullAt + 0.35, 0.35, 4);\nS.shake('#car-wheel-open', pullAt + 0.95, 0.4, 3);\n// Gentle push keeping whole wheel in frame\nS.cam({ z: 1.5, x: 290, y: 967 }, pullAt + 0.6, 1.2, 'sine.inOut');\nS.sfx('whoosh', spinAt, 0.7).sfx('hum', spinAt + 0.5, 1.2).sfx('tick', pullAt + 0.4);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.5
+    ],
+    "pull": [
+     0.0,
+     0.5
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "start": 13.9667,
+   "dur": 3.2333,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.18
+    },
+    {
+     "text": "faster",
+     "start": 0.22
+    },
+    {
+     "text": "it",
+     "start": 0.67
+    },
+    {
+     "text": "spins,",
+     "start": 0.82
+    },
+    {
+     "text": "the",
+     "start": 1.57
+    },
+    {
+     "text": "harder",
+     "start": 1.61
+    },
+    {
+     "text": "that",
+     "start": 2.02
+    },
+    {
+     "text": "pull",
+     "start": 2.32
+    },
+    {
+     "text": "gets.",
+     "start": 2.62
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"ripples\" fill=\"none\" stroke=\"#FF9A3C\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#soft)\">\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n  </g>\n</g>",
+   "js": "const spinWord = S.at('spins'), pullWord = S.at('pull');\nS.cam({ z: 1.06 }, 0, 1.3, 'sine.out');\nS.pose({ spin: 1 }, spinWord, 0.9);                                   // the wheel winds up to full speed\nS.look('.pull, .spin', 0.62, 0.22, 0.8);                              // on rim and heavy patch before \"faster\"\nS.cam({ z: 1.16 }, 1.9, 1.6, 'sine.inOut');                           // a slow push while the pull builds\nS.pose({ pull: 1 }, pullWord, 0.85);                                  // the patch strains outward, streaks pulse\nS.look('.pull-haze', 0.5, 2.05, 0.5);                                 // close on the outward streaks before \"pull\"\nS.shake('#car-wheel-open', pullWord, 0.35, 5);                        // the wheel shudders, rim stays round\nS.sfx('hum', 0.2, 2.4).sfx('whoosh', 0.8, 0.9);\nS.frame(t => {\n  const k = S.clamp((t - 0.9) / 1.6), amp = (1 + 1.6 * k) * (1 + 0.5 * Math.sin(t * 9));\n  S.$$('#ripples path').forEach((p, i) => {\n    const r = 60 + 34 * i + 18 * Math.sin(t * 6 + i * 1.7);\n    const cx = 484, cy = 960;                                          // over the heavy patch in the window\n    p.setAttribute('d', `M${cx - r} ${cy} A${r} ${r * 0.82} 0 0 1 ${cx + r} ${cy}`);\n    p.setAttribute('opacity', S.clamp((k - 0.25) * 1.4) * (0.55 + 0.25 * Math.sin(t * 11 + i)));\n    p.setAttribute('stroke-width', 5 + 3 * amp);\n  });\n  S.$('#ripples').setAttribute('opacity', S.clamp((k - 0.25) * 1.6));\n});",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.5,
+     1.0
+    ],
+    "pull": [
+     0.5,
+     1.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "start": 17.2,
+   "dur": 4.2,
+   "words": [
+    {
+     "text": "At",
+     "start": 0.16
+    },
+    {
+     "text": "rest,",
+     "start": 0.19
+    },
+    {
+     "text": "you'd",
+     "start": 0.58
+    },
+    {
+     "text": "never",
+     "start": 0.93
+    },
+    {
+     "text": "notice.",
+     "start": 1.29
+    },
+    {
+     "text": "At",
+     "start": 2.171
+    },
+    {
+     "text": "highway",
+     "start": 2.201
+    },
+    {
+     "text": "speed,",
+     "start": 2.63
+    },
+    {
+     "text": "it",
+     "start": 3.15
+    },
+    {
+     "text": "shudders.",
+     "start": 3.27
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <ellipse id=\"cup-ripple\" cx=\"132\" cy=\"1099\" rx=\"30\" ry=\"3.2\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"2.4\" opacity=\"0\"/>\n</g>",
+   "js": "const speed = S.at('speed'), shud = S.at('shudders');\n// first half second: the camera drifts in on the rim and the cup\nS.cam({ x: 540, y: 980, z: 1.14 }, 0.16, 1.0, 'sine.inOut');\n// the shiver turns on with the wheel: run-up tremble, then full shiver\nS.pose({ shiver: 0.18 }, speed - 0.12, 0.08);\nS.pose({ shiver: 1 }, speed + 0.04, 0.34);\nS.cam({ x: 560, y: 1000, z: 1.28 }, shud + 0.05, 0.9, 'sine.inOut');\n// coffee surface answers the shiver, a beat after the wheel\nS.to('#cup-ripple', { opacity: 0.7, duration: 0.25 }, shud + 0.02);\nS.frame(t => {\n  const on = S.clamp((t - (shud + 0.02)) / 0.3);          // ripple arrives just after the rim\n  const r = S.$('#cup-ripple');\n  r.setAttribute('ry', 3.2 + 2.4 * on * (0.6 + 0.4 * Math.sin(t * 11)));\n  r.setAttribute('rx', 30 + 6 * on * Math.sin(t * 9 + 1));\n});\nS.sfx('hum', speed + 0.05, 0.5).sfx('tick', shud + 0.02, 0.6);",
+   "enter": "cut",
+   "main": "steering-rig",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     1.0,
+     1.0
+    ],
+    "pull": [
+     1.0,
+     1.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "start": 21.4,
+   "dur": 3.7333,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.18
+    },
+    {
+     "text": "a",
+     "start": 0.23
+    },
+    {
+     "text": "machine",
+     "start": 0.27
+    },
+    {
+     "text": "spins",
+     "start": 0.9
+    },
+    {
+     "text": "the",
+     "start": 1.35
+    },
+    {
+     "text": "wheel",
+     "start": 1.62
+    },
+    {
+     "text": "and",
+     "start": 2.07
+    },
+    {
+     "text": "finds",
+     "start": 2.34
+    },
+    {
+     "text": "the",
+     "start": 2.724
+    },
+    {
+     "text": "heavy",
+     "start": 2.97
+    },
+    {
+     "text": "spot.",
+     "start": 3.19
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"amber\" filter=\"url(#glow)\" opacity=\"0\">\n    <path d=\"M500 920 L545 895 L560 915 L515 935 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M505 955 L556 950 L558 972 L506 975 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M498 990 L545 1010 L538 1032 L492 1008 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M488 895 L520 862 L535 876 L502 910 Z\" fill=\"#FF9A2E\"/>\n  </g>\n  <circle id=\"dotglow\" cx=\"376\" cy=\"955\" r=\"16\" fill=\"#fff\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"padbend\" transform=\"translate(310 967)\">\n    <rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#5A6B7A\" opacity=\"0.0\"/>\n  </g>\n</g>",
+   "js": "const spin = S.at('spins'), find = S.at('finds'), heavy = S.at('heavy');\nconst rot = S.val(0), pullV = S.val(0), bend = S.val(0), spinUp = S.val(0);\nS.cam({ z: 1.15 }, 0, 0.01);\nS.to('.cover', { x: 700, opacity: 0, duration: 0.8, ease: 'power2.in' }, 0.15);\nS.cam({ z: 1.75 }, 0.45, 0.9, 'sine.inOut');\nS.tl.to(spinUp, { v: 1, duration: 1.3, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(rot, { v: 1500, duration: 3.0, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(pullV, { v: 0.5, duration: 0.9 }, spin + 0.55);\nS.look('.pull, .measure', 0.62, spin + 0.7, 0.8);\nS.to('#amber', { opacity: 0.85, duration: 0.6 }, spin + 0.6);\nS.tl.to(bend, { v: 1, duration: 0.3 }, find - 0.15);\nS.pose({ measure: 1 }, find - 0.15, 0.3);\nS.to('#dotglow', { opacity: 0.7, duration: 0.25 }, find);\nS.tl.to(pullV, { v: 0.72, duration: 0.3, yoyo: true, repeat: 3 }, heavy);\nS.shake('#car-wheel-open', heavy, 0.3, 4);\nS.look('.pull, .measure', 0.68, heavy + 0.05, 0.6);\nS.to('#dotglow', { attr: { r: 22 }, duration: 0.5, yoyo: true, repeat: 3 }, find + 0.2);\nS.frame(t => {\n  const sp = spinUp.v, pv = pullV.v, pu = 0.5 + 0.5 * Math.sin(t * 9);\n  S.$$('.spin').forEach(el => {\n    el.setAttribute('transform', `rotate(${rot.v})`);\n    el.setAttribute('opacity', 1 - 0.55 * sp);\n  });\n  S.$$('.spin-blur').forEach(el => el.setAttribute('opacity', 0.6 * sp));\n  S.$('#amber').setAttribute('opacity', S.clamp(pv * 1.6, 0, 0.9) * (0.7 + 0.3 * pu));\n  S.$('#amber').setAttribute('transform', `translate(505 955) scale(${0.85 + 0.25 * pv * (0.8 + 0.4 * pu)}) translate(-505 -955)`);\n  const b = S.clamp(bend.v * pv * 1.4, 0, 1);\n  S.$('#padbend').setAttribute('transform', `translate(310 967) scale(${1 + 0.12 * b}) rotate(${3 * b * (0.5 + 0.5 * pu)}) translate(-310 -967)`);\n  S.$('#dotglow').setAttribute('opacity', (0.45 + 0.3 * pu) * S.clamp((t - find) / 0.25, 0, 1));\n});\nS.sfx('hum', spin, 0.8).sfx('tick', find).sfx('thud', heavy, 0.5);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.5
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     1.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "start": 25.1333,
+   "dur": 5.2,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.16
+    },
+    {
+     "text": "tiny",
+     "start": 0.19
+    },
+    {
+     "text": "weight",
+     "start": 0.36
+    },
+    {
+     "text": "clips",
+     "start": 0.8
+    },
+    {
+     "text": "onto",
+     "start": 1.24
+    },
+    {
+     "text": "the",
+     "start": 1.45
+    },
+    {
+     "text": "opposite",
+     "start": 1.66
+    },
+    {
+     "text": "side.",
+     "start": 2.25
+    },
+    {
+     "text": "Its",
+     "start": 2.96
+    },
+    {
+     "text": "pull",
+     "start": 3.02
+    },
+    {
+     "text": "cancels",
+     "start": 3.31
+    },
+    {
+     "text": "the",
+     "start": 3.81
+    },
+    {
+     "text": "heavy",
+     "start": 4.03
+    },
+    {
+     "text": "spot's.",
+     "start": 4.38
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(150 800) scale(0.42)\"></g>\n  <g id=\"held-clip\" transform=\"translate(150 958) scale(0.665)\">\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"#D9A441\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#sheen)\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#shade)\"/>\n    <rect x=\"-16\" y=\"-8\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#8A5F1E\" opacity=\".55\"/>\n  </g>\n</g>",
+   "js": "const seat = S.at('clips'), opp = S.at('opposite'), pull = S.at('pull');\nS.cam({ x: 330, y: 955, z: 2.1 }, 0.1, 0.85, 'sine.inOut');              // push to the rim edge opposite the patch\nS.to('#fingertip', { opacity: 1, duration: 0.18 }, 0.12);\nS.to('#fingertip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);   // finger comes down onto rim edge\nS.to('#held-clip', { opacity: 1, duration: 0.12 }, 0.12);\nS.to('#held-clip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);\nS.pose({ weight: 1 }, seat, 0.14);                                        // clip seats on the spoken word\nS.to('#held-clip', { opacity: 0, duration: 0.1 }, seat + 0.02);\nS.shake('#car-wheel-open', seat + 0.02, 0.22, 5);\nS.to('#fingertip', { y: -1, duration: 0.3, ease: 'power2.out' }, seat + 0.2);\nS.to('#fingertip', { opacity: 0, duration: 0.25 }, seat + 0.35);\nS.look('.pull', 0.45, opp, 0.75);                                         // show the heavy spot opposite\nS.cam({ x: 300, y: 960, z: 1.55 }, pull - 0.1, 0.9, 'sine.inOut');\nS.pose({ spin: 1 }, pull, 1.1);                                           // wheel spins up, smooth\nS.look('#car-wheel-open', 0.92, S.at(\"spot's\") + 0.1, 0.75);\nS.cam({ z: 1.12 }, S.at(\"spot's\") + 0.15, 0.55, 'sine.inOut');\nS.sfx('click', seat).sfx('whoosh', pull, 0.5).sfx('hum', pull + 0.3, 0.4);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "start": 30.3333,
+   "dur": 6.7,
+   "words": [
+    {
+     "text": "Standing",
+     "start": 0.49
+    },
+    {
+     "text": "still,",
+     "start": 0.731
+    },
+    {
+     "text": "that",
+     "start": 1.18
+    },
+    {
+     "text": "clip",
+     "start": 1.74
+    },
+    {
+     "text": "does",
+     "start": 1.82
+    },
+    {
+     "text": "almost",
+     "start": 2.21
+    },
+    {
+     "text": "nothing.",
+     "start": 2.62
+    },
+    {
+     "text": "At",
+     "start": 3.614
+    },
+    {
+     "text": "highway",
+     "start": 3.65
+    },
+    {
+     "text": "speed,",
+     "start": 4.13
+    },
+    {
+     "text": "it's",
+     "start": 4.65
+    },
+    {
+     "text": "what",
+     "start": 5.0
+    },
+    {
+     "text": "stops",
+     "start": 5.27
+    },
+    {
+     "text": "the",
+     "start": 5.7
+    },
+    {
+     "text": "shudder.",
+     "start": 5.926
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"rig-hold\" transform=\"translate(760 1160) scale(0.5)\">\n    <g id=\"steering-rig\" data-cast=\"steering-rig\"></g>\n  </g>\n</g>",
+   "js": "const go = S.at('highway'), stop = S.at('shudder');\nS.look('.spin', 0.6, 0, 0.9);                                             // the wheel is the star, there from frame one\nS.cam({ z: 1.18 }, 3.6, 1.1, 'sine.inOut');                              // lean in on the spin-up\nS.pose({ spin: 1 }, go, 1.15);                                          // the wheel blurs up to highway speed\nS.pose({ pull: 0.08 }, go + 0.25, 0.5).pose({ pull: 0.04 }, go + 1.0, 0.6);  // the clip weight holds the pull down to a shadow\nS.frame(t => {                                                           // the steering rig and the hands answer to the spin\n  const k = S.clamp((t - (go + 0.4)) / 1.2);\n  S.$('#rig-hold').setAttribute('transform', `translate(${760 + 2 * k * Math.sin(t * 34)} ${1160 + 1.5 * k * Math.sin(t * 41)}) scale(0.5)`);\n});\nS.look('#car-wheel-open', 0.92, stop - 0.6, 0.9);                        // back out to the whole wheel and the steady coffee\nS.sfx('whoosh', go).sfx('hum', go + 0.5);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "start": 37.0333,
+   "dur": 6.8667,
+   "words": [
+    {
+     "text": "Some",
+     "start": 0.21
+    },
+    {
+     "text": "wheels",
+     "start": 0.29
+    },
+    {
+     "text": "get",
+     "start": 0.69
+    },
+    {
+     "text": "a",
+     "start": 0.91
+    },
+    {
+     "text": "weight",
+     "start": 0.98
+    },
+    {
+     "text": "inside",
+     "start": 1.4
+    },
+    {
+     "text": "and",
+     "start": 1.82
+    },
+    {
+     "text": "out.",
+     "start": 2.03
+    },
+    {
+     "text": "Without",
+     "start": 2.69
+    },
+    {
+     "text": "them,",
+     "start": 3.06
+    },
+    {
+     "text": "tires",
+     "start": 3.54
+    },
+    {
+     "text": "and",
+     "start": 3.88
+    },
+    {
+     "text": "steering",
+     "start": 4.11
+    },
+    {
+     "text": "parts",
+     "start": 4.73
+    },
+    {
+     "text": "wear",
+     "start": 5.12
+    },
+    {
+     "text": "early.",
+     "start": 5.42
+    }
+   ],
+   "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(178 742) scale(0.55)\"></g>\n</g>",
+   "js": "const seat = S.at('weight'), outw = S.at('out');\nS.cam({ z: 1.12 }, 0, 1.1, 'sine.out');\nS.look('.pair', 0.42, 0.2, 0.7);\nS.to('#fingertip', { y: 760, duration: 0.5, ease: 'sine.inOut' }, 0.35);\nS.pose({ pair: 1 }, seat, 0.9);\nS.to('#fingertip', { y: 700, opacity: 0, duration: 0.55, ease: 'sine.in' }, outw + 0.1);\nS.cam({ x: 330, y: 940, z: 1.05 }, 2.3, 0.9, 'sine.inOut');\nS.cam({ z: 1.0 }, 5.2, 1.1, 'sine.inOut');\nS.sfx('click', seat + 0.8).sfx('pop', outw + 0.15);",
+   "enter": "cut",
+   "main": "car-wheel-open",
+   "full": false,
+   "set": true,
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 0.87,
+   "words": [
+    {
+     "text": "That",
+     "start": 0.08
+    },
+    {
+     "text": "tiny",
+     "start": 0.28
+    },
+    {
+     "text": "clip",
+     "start": 0.5
+    },
+    {
+     "text": "on",
+     "start": 0.75
+    }
+   ]
+  },
+  {
+   "start": 0.87,
+   "end": 3.015,
+   "words": [
+    {
+     "text": "your",
+     "start": 0.87
+    },
+    {
+     "text": "wheel",
+     "start": 1.11
+    },
+    {
+     "text": "isn't",
+     "start": 1.62
+    },
+    {
+     "text": "for",
+     "start": 1.74
+    },
+    {
+     "text": "alignment.",
+     "start": 1.961
+    }
+   ]
+  },
+  {
+   "start": 3.247,
+   "end": 4.537,
+   "words": [
+    {
+     "text": "The",
+     "start": 3.247
+    },
+    {
+     "text": "car",
+     "start": 3.287
+    },
+    {
+     "text": "sits",
+     "start": 3.507
+    },
+    {
+     "text": "still,",
+     "start": 3.797
+    }
+   ]
+  },
+  {
+   "start": 4.537,
+   "end": 6.056,
+   "words": [
+    {
+     "text": "and",
+     "start": 4.537
+    },
+    {
+     "text": "the",
+     "start": 4.577
+    },
+    {
+     "text": "wheel",
+     "start": 4.757
+    },
+    {
+     "text": "looks",
+     "start": 5.117
+    },
+    {
+     "text": "fine.",
+     "start": 5.497
+    }
+   ]
+  },
+  {
+   "start": 6.313,
+   "end": 7.053,
+   "words": [
+    {
+     "text": "No",
+     "start": 6.313
+    },
+    {
+     "text": "wheel",
+     "start": 6.343
+    },
+    {
+     "text": "is",
+     "start": 6.803
+    }
+   ]
+  },
+  {
+   "start": 7.053,
+   "end": 8.689,
+   "words": [
+    {
+     "text": "born",
+     "start": 7.053
+    },
+    {
+     "text": "perfectly",
+     "start": 7.383
+    },
+    {
+     "text": "balanced.",
+     "start": 8.14
+    }
+   ]
+  },
+  {
+   "start": 8.967,
+   "end": 10.897,
+   "words": [
+    {
+     "text": "There's",
+     "start": 8.967
+    },
+    {
+     "text": "a",
+     "start": 9.267
+    },
+    {
+     "text": "heavy",
+     "start": 9.327
+    },
+    {
+     "text": "spot",
+     "start": 9.697
+    },
+    {
+     "text": "inside.",
+     "start": 9.987
+    }
+   ]
+  },
+  {
+   "start": 10.897,
+   "end": 11.737,
+   "words": [
+    {
+     "text": "Spin",
+     "start": 10.897
+    },
+    {
+     "text": "the",
+     "start": 10.977
+    },
+    {
+     "text": "wheel",
+     "start": 11.157
+    },
+    {
+     "text": "and",
+     "start": 11.517
+    }
+   ]
+  },
+  {
+   "start": 11.737,
+   "end": 13.899,
+   "words": [
+    {
+     "text": "the",
+     "start": 11.737
+    },
+    {
+     "text": "spot",
+     "start": 11.977
+    },
+    {
+     "text": "gets",
+     "start": 12.297
+    },
+    {
+     "text": "pulled",
+     "start": 12.577
+    },
+    {
+     "text": "outward.",
+     "start": 12.977
+    }
+   ]
+  },
+  {
+   "start": 14.147,
+   "end": 15.537,
+   "words": [
+    {
+     "text": "The",
+     "start": 14.147
+    },
+    {
+     "text": "faster",
+     "start": 14.187
+    },
+    {
+     "text": "it",
+     "start": 14.637
+    },
+    {
+     "text": "spins,",
+     "start": 14.787
+    }
+   ]
+  },
+  {
+   "start": 15.537,
+   "end": 17.12,
+   "words": [
+    {
+     "text": "the",
+     "start": 15.537
+    },
+    {
+     "text": "harder",
+     "start": 15.577
+    },
+    {
+     "text": "that",
+     "start": 15.987
+    },
+    {
+     "text": "pull",
+     "start": 16.287
+    },
+    {
+     "text": "gets.",
+     "start": 16.587
+    }
+   ]
+  },
+  {
+   "start": 17.36,
+   "end": 19.371,
+   "words": [
+    {
+     "text": "At",
+     "start": 17.36
+    },
+    {
+     "text": "rest,",
+     "start": 17.39
+    },
+    {
+     "text": "you'd",
+     "start": 17.78
+    },
+    {
+     "text": "never",
+     "start": 18.13
+    },
+    {
+     "text": "notice.",
+     "start": 18.49
+    }
+   ]
+  },
+  {
+   "start": 19.371,
+   "end": 20.35,
+   "words": [
+    {
+     "text": "At",
+     "start": 19.371
+    },
+    {
+     "text": "highway",
+     "start": 19.401
+    },
+    {
+     "text": "speed,",
+     "start": 19.83
+    }
+   ]
+  },
+  {
+   "start": 20.35,
+   "end": 21.318,
+   "words": [
+    {
+     "text": "it",
+     "start": 20.35
+    },
+    {
+     "text": "shudders.",
+     "start": 20.47
+    }
+   ]
+  },
+  {
+   "start": 21.58,
+   "end": 22.75,
+   "words": [
+    {
+     "text": "So",
+     "start": 21.58
+    },
+    {
+     "text": "a",
+     "start": 21.63
+    },
+    {
+     "text": "machine",
+     "start": 21.67
+    },
+    {
+     "text": "spins",
+     "start": 22.3
+    }
+   ]
+  },
+  {
+   "start": 22.75,
+   "end": 23.74,
+   "words": [
+    {
+     "text": "the",
+     "start": 22.75
+    },
+    {
+     "text": "wheel",
+     "start": 23.02
+    },
+    {
+     "text": "and",
+     "start": 23.47
+    }
+   ]
+  },
+  {
+   "start": 23.74,
+   "end": 25.059,
+   "words": [
+    {
+     "text": "finds",
+     "start": 23.74
+    },
+    {
+     "text": "the",
+     "start": 24.124
+    },
+    {
+     "text": "heavy",
+     "start": 24.37
+    },
+    {
+     "text": "spot.",
+     "start": 24.59
+    }
+   ]
+  },
+  {
+   "start": 25.293,
+   "end": 26.373,
+   "words": [
+    {
+     "text": "A",
+     "start": 25.293
+    },
+    {
+     "text": "tiny",
+     "start": 25.323
+    },
+    {
+     "text": "weight",
+     "start": 25.493
+    },
+    {
+     "text": "clips",
+     "start": 25.933
+    }
+   ]
+  },
+  {
+   "start": 26.373,
+   "end": 28.093,
+   "words": [
+    {
+     "text": "onto",
+     "start": 26.373
+    },
+    {
+     "text": "the",
+     "start": 26.583
+    },
+    {
+     "text": "opposite",
+     "start": 26.793
+    },
+    {
+     "text": "side.",
+     "start": 27.383
+    }
+   ]
+  },
+  {
+   "start": 28.093,
+   "end": 28.943,
+   "words": [
+    {
+     "text": "Its",
+     "start": 28.093
+    },
+    {
+     "text": "pull",
+     "start": 28.153
+    },
+    {
+     "text": "cancels",
+     "start": 28.443
+    }
+   ]
+  },
+  {
+   "start": 28.943,
+   "end": 30.28,
+   "words": [
+    {
+     "text": "the",
+     "start": 28.943
+    },
+    {
+     "text": "heavy",
+     "start": 29.163
+    },
+    {
+     "text": "spot's.",
+     "start": 29.513
+    }
+   ]
+  },
+  {
+   "start": 30.823,
+   "end": 31.513,
+   "words": [
+    {
+     "text": "Standing",
+     "start": 30.823
+    },
+    {
+     "text": "still,",
+     "start": 31.064
+    }
+   ]
+  },
+  {
+   "start": 31.513,
+   "end": 32.153,
+   "words": [
+    {
+     "text": "that",
+     "start": 31.513
+    },
+    {
+     "text": "clip",
+     "start": 32.073
+    }
+   ]
+  },
+  {
+   "start": 32.153,
+   "end": 33.947,
+   "words": [
+    {
+     "text": "does",
+     "start": 32.153
+    },
+    {
+     "text": "almost",
+     "start": 32.543
+    },
+    {
+     "text": "nothing.",
+     "start": 32.953
+    }
+   ]
+  },
+  {
+   "start": 33.947,
+   "end": 34.983,
+   "words": [
+    {
+     "text": "At",
+     "start": 33.947
+    },
+    {
+     "text": "highway",
+     "start": 33.983
+    },
+    {
+     "text": "speed,",
+     "start": 34.463
+    }
+   ]
+  },
+  {
+   "start": 34.983,
+   "end": 35.603,
+   "words": [
+    {
+     "text": "it's",
+     "start": 34.983
+    },
+    {
+     "text": "what",
+     "start": 35.333
+    }
+   ]
+  },
+  {
+   "start": 35.603,
+   "end": 36.961,
+   "words": [
+    {
+     "text": "stops",
+     "start": 35.603
+    },
+    {
+     "text": "the",
+     "start": 36.033
+    },
+    {
+     "text": "shudder.",
+     "start": 36.259
+    }
+   ]
+  },
+  {
+   "start": 37.243,
+   "end": 38.013,
+   "words": [
+    {
+     "text": "Some",
+     "start": 37.243
+    },
+    {
+     "text": "wheels",
+     "start": 37.323
+    },
+    {
+     "text": "get",
+     "start": 37.723
+    },
+    {
+     "text": "a",
+     "start": 37.943
+    }
+   ]
+  },
+  {
+   "start": 38.013,
+   "end": 39.723,
+   "words": [
+    {
+     "text": "weight",
+     "start": 38.013
+    },
+    {
+     "text": "inside",
+     "start": 38.433
+    },
+    {
+     "text": "and",
+     "start": 38.853
+    },
+    {
+     "text": "out.",
+     "start": 39.063
+    }
+   ]
+  },
+  {
+   "start": 39.723,
+   "end": 40.573,
+   "words": [
+    {
+     "text": "Without",
+     "start": 39.723
+    },
+    {
+     "text": "them,",
+     "start": 40.093
+    }
+   ]
+  },
+  {
+   "start": 40.573,
+   "end": 41.763,
+   "words": [
+    {
+     "text": "tires",
+     "start": 40.573
+    },
+    {
+     "text": "and",
+     "start": 40.913
+    },
+    {
+     "text": "steering",
+     "start": 41.143
+    }
+   ]
+  },
+  {
+   "start": 41.763,
+   "end": 42.92,
+   "words": [
+    {
+     "text": "parts",
+     "start": 41.763
+    },
+    {
+     "text": "wear",
+     "start": 42.153
+    },
+    {
+     "text": "early.",
+     "start": 42.453
+    }
+   ]
+  }
+ ]
+}

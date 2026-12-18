@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:00,940
+Your clock's tick
+
+2
+00:00:00,940 --> 00:00:02,352
+isn't time passing.
+
+3
+00:00:02,352 --> 00:00:03,928
+It's a brake slamming on.
+
+4
+00:00:04,180 --> 00:00:04,930
+Open the back:
+
+5
+00:00:04,930 --> 00:00:05,890
+a tight spring,
+
+6
+00:00:05,890 --> 00:00:07,422
+ready to let go.
+
+7
+00:00:07,680 --> 00:00:08,700
+One tiny stone is
+
+8
+00:00:08,700 --> 00:00:10,330
+the only thing holding
+
+9
+00:00:10,330 --> 00:00:11,714
+all the gears back.
+
+10
+00:00:11,927 --> 00:00:12,897
+A tiny jewel pinned
+
+11
+00:00:12,897 --> 00:00:14,797
+to the swinging wheel sits
+
+12
+00:00:14,797 --> 00:00:16,231
+right beside the lever.
+
+13
+00:00:16,460 --> 00:00:17,350
+Swinging past,
+
+14
+00:00:17,350 --> 00:00:18,540
+it shoves the lever
+
+15
+00:00:18,540 --> 00:00:20,292
+and frees the trapped tooth.
+
+16
+00:00:20,547 --> 00:00:21,447
+Now the tooth slips
+
+17
+00:00:21,447 --> 00:00:23,007
+forward and kicks the lever
+
+18
+00:00:23,007 --> 00:00:24,399
+from the other side.
+
+19
+00:00:24,667 --> 00:00:26,217
+The lever nudges the jewel,
+
+20
+00:00:26,217 --> 00:00:27,117
+a small push that
+
+21
+00:00:27,117 --> 00:00:29,417
+keeps the swinging wheel going.
+
+22
+00:00:29,927 --> 00:00:32,107
+The next tooth catches the stone.
+
+23
+00:00:32,107 --> 00:00:33,387
+The gears freeze one
+
+24
+00:00:33,387 --> 00:00:34,847
+short step further on.
+
+25
+00:00:35,080 --> 00:00:36,119
+Between ticks,
+
+26
+00:00:36,119 --> 00:00:37,452
+for most of its swing,
+
+27
+00:00:37,452 --> 00:00:38,730
+the swinging wheel stays
+
+28
+00:00:38,730 --> 00:00:39,975
+clear of the lever.
+
+29
+00:00:40,493 --> 00:00:41,653
+So your clock doesn't
+
+30
+00:00:41,653 --> 00:00:43,093
+count by moving.
+
+31
+00:00:43,093 --> 00:00:44,573
+It counts by stopping.

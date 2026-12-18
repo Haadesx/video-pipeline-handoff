@@ -1,0 +1,1351 @@
+{
+ "total": 4,
+ "problems": [],
+ "lint": {},
+ "sfx": [],
+ "boxes": {
+  "root": [
+   0,
+   0,
+   1080,
+   1920
+  ]
+ },
+ "parts": [
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -2.05,
+   "cam": [
+    6.4,
+    2.3,
+    1.7
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -2.037,
+   "cam": [
+    6.39,
+    2.298,
+    1.702
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -2.023,
+   "cam": [
+    6.38,
+    2.297,
+    1.705
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -2.01,
+   "cam": [
+    6.37,
+    2.295,
+    1.707
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.997,
+   "cam": [
+    6.359,
+    2.294,
+    1.709
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.983,
+   "cam": [
+    6.349,
+    2.292,
+    1.711
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.97,
+   "cam": [
+    6.338,
+    2.29,
+    1.713
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.957,
+   "cam": [
+    6.328,
+    2.288,
+    1.715
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.943,
+   "cam": [
+    6.317,
+    2.287,
+    1.717
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.93,
+   "cam": [
+    6.307,
+    2.285,
+    1.719
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.917,
+   "cam": [
+    6.296,
+    2.283,
+    1.72
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.903,
+   "cam": [
+    6.285,
+    2.281,
+    1.722
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.89,
+   "cam": [
+    6.274,
+    2.279,
+    1.723
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.877,
+   "cam": [
+    6.263,
+    2.278,
+    1.724
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.863,
+   "cam": [
+    6.252,
+    2.276,
+    1.725
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.85,
+   "cam": [
+    6.241,
+    2.274,
+    1.725
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.837,
+   "cam": [
+    6.23,
+    2.272,
+    1.726
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.823,
+   "cam": [
+    6.219,
+    2.27,
+    1.726
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.81,
+   "cam": [
+    6.207,
+    2.268,
+    1.726
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.797,
+   "cam": [
+    6.196,
+    2.266,
+    1.726
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.783,
+   "cam": [
+    6.185,
+    2.264,
+    1.725
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.77,
+   "cam": [
+    6.173,
+    2.261,
+    1.724
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.757,
+   "cam": [
+    6.162,
+    2.259,
+    1.723
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.743,
+   "cam": [
+    6.15,
+    2.257,
+    1.722
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.73,
+   "cam": [
+    6.139,
+    2.255,
+    1.72
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.717,
+   "cam": [
+    6.127,
+    2.252,
+    1.719
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.703,
+   "cam": [
+    6.116,
+    2.25,
+    1.717
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.69,
+   "cam": [
+    6.104,
+    2.248,
+    1.714
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.677,
+   "cam": [
+    6.092,
+    2.245,
+    1.711
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.663,
+   "cam": [
+    6.08,
+    2.243,
+    1.708
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.65,
+   "cam": [
+    6.068,
+    2.241,
+    1.705
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.637,
+   "cam": [
+    6.056,
+    2.238,
+    1.702
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.623,
+   "cam": [
+    6.045,
+    2.236,
+    1.698
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.61,
+   "cam": [
+    6.033,
+    2.233,
+    1.694
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.597,
+   "cam": [
+    6.021,
+    2.23,
+    1.689
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.583,
+   "cam": [
+    6.009,
+    2.228,
+    1.685
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.57,
+   "cam": [
+    5.996,
+    2.225,
+    1.68
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.557,
+   "cam": [
+    5.984,
+    2.222,
+    1.675
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.543,
+   "cam": [
+    5.972,
+    2.22,
+    1.669
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.53,
+   "cam": [
+    5.96,
+    2.217,
+    1.663
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.517,
+   "cam": [
+    5.948,
+    2.214,
+    1.657
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.503,
+   "cam": [
+    5.936,
+    2.211,
+    1.651
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.49,
+   "cam": [
+    5.923,
+    2.208,
+    1.645
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.477,
+   "cam": [
+    5.911,
+    2.205,
+    1.638
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.463,
+   "cam": [
+    5.899,
+    2.202,
+    1.631
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.45,
+   "cam": [
+    5.886,
+    2.199,
+    1.624
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.437,
+   "cam": [
+    5.874,
+    2.196,
+    1.617
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.423,
+   "cam": [
+    5.862,
+    2.193,
+    1.609
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.41,
+   "cam": [
+    5.849,
+    2.19,
+    1.601
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.397,
+   "cam": [
+    5.837,
+    2.187,
+    1.594
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.383,
+   "cam": [
+    5.825,
+    2.184,
+    1.586
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.37,
+   "cam": [
+    5.812,
+    2.181,
+    1.577
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.357,
+   "cam": [
+    5.8,
+    2.177,
+    1.569
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.343,
+   "cam": [
+    5.787,
+    2.174,
+    1.561
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.33,
+   "cam": [
+    5.775,
+    2.171,
+    1.552
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.317,
+   "cam": [
+    5.762,
+    2.167,
+    1.544
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.303,
+   "cam": [
+    5.75,
+    2.164,
+    1.535
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.29,
+   "cam": [
+    5.737,
+    2.161,
+    1.526
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.277,
+   "cam": [
+    5.725,
+    2.157,
+    1.518
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.263,
+   "cam": [
+    5.712,
+    2.154,
+    1.509
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.25,
+   "cam": [
+    5.7,
+    2.15,
+    1.5
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.237,
+   "cam": [
+    5.688,
+    2.146,
+    1.491
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.223,
+   "cam": [
+    5.675,
+    2.143,
+    1.482
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.21,
+   "cam": [
+    5.663,
+    2.139,
+    1.474
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.197,
+   "cam": [
+    5.65,
+    2.135,
+    1.465
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.183,
+   "cam": [
+    5.638,
+    2.132,
+    1.456
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.17,
+   "cam": [
+    5.625,
+    2.128,
+    1.448
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.157,
+   "cam": [
+    5.613,
+    2.124,
+    1.439
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.143,
+   "cam": [
+    5.6,
+    2.12,
+    1.431
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.13,
+   "cam": [
+    5.588,
+    2.117,
+    1.423
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.117,
+   "cam": [
+    5.575,
+    2.113,
+    1.414
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.103,
+   "cam": [
+    5.563,
+    2.109,
+    1.406
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.09,
+   "cam": [
+    5.551,
+    2.105,
+    1.399
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.077,
+   "cam": [
+    5.538,
+    2.101,
+    1.391
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.063,
+   "cam": [
+    5.526,
+    2.097,
+    1.383
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.05,
+   "cam": [
+    5.514,
+    2.093,
+    1.376
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.037,
+   "cam": [
+    5.501,
+    2.089,
+    1.369
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.023,
+   "cam": [
+    5.489,
+    2.085,
+    1.362
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -1.01,
+   "cam": [
+    5.477,
+    2.081,
+    1.355
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.997,
+   "cam": [
+    5.464,
+    2.077,
+    1.349
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.983,
+   "cam": [
+    5.452,
+    2.072,
+    1.343
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.97,
+   "cam": [
+    5.44,
+    2.068,
+    1.337
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.957,
+   "cam": [
+    5.428,
+    2.064,
+    1.331
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.943,
+   "cam": [
+    5.416,
+    2.06,
+    1.325
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.93,
+   "cam": [
+    5.404,
+    2.056,
+    1.32
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.917,
+   "cam": [
+    5.391,
+    2.052,
+    1.315
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.903,
+   "cam": [
+    5.379,
+    2.047,
+    1.311
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.89,
+   "cam": [
+    5.367,
+    2.043,
+    1.306
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.877,
+   "cam": [
+    5.355,
+    2.039,
+    1.302
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.863,
+   "cam": [
+    5.344,
+    2.034,
+    1.298
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.85,
+   "cam": [
+    5.332,
+    2.03,
+    1.295
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.837,
+   "cam": [
+    5.32,
+    2.026,
+    1.292
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.823,
+   "cam": [
+    5.308,
+    2.021,
+    1.289
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.81,
+   "cam": [
+    5.296,
+    2.017,
+    1.286
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.797,
+   "cam": [
+    5.284,
+    2.013,
+    1.283
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.783,
+   "cam": [
+    5.273,
+    2.008,
+    1.281
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.77,
+   "cam": [
+    5.261,
+    2.004,
+    1.28
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.757,
+   "cam": [
+    5.25,
+    2,
+    1.278
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.743,
+   "cam": [
+    5.238,
+    1.995,
+    1.277
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.73,
+   "cam": [
+    5.227,
+    1.991,
+    1.276
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.717,
+   "cam": [
+    5.215,
+    1.986,
+    1.275
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.703,
+   "cam": [
+    5.204,
+    1.982,
+    1.274
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.69,
+   "cam": [
+    5.193,
+    1.978,
+    1.274
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.677,
+   "cam": [
+    5.181,
+    1.973,
+    1.274
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.663,
+   "cam": [
+    5.17,
+    1.969,
+    1.274
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.65,
+   "cam": [
+    5.159,
+    1.965,
+    1.275
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.637,
+   "cam": [
+    5.148,
+    1.96,
+    1.275
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.623,
+   "cam": [
+    5.137,
+    1.956,
+    1.276
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.61,
+   "cam": [
+    5.126,
+    1.951,
+    1.277
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.597,
+   "cam": [
+    5.115,
+    1.947,
+    1.278
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.583,
+   "cam": [
+    5.104,
+    1.943,
+    1.28
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.57,
+   "cam": [
+    5.093,
+    1.938,
+    1.281
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.557,
+   "cam": [
+    5.083,
+    1.934,
+    1.283
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.543,
+   "cam": [
+    5.072,
+    1.93,
+    1.285
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.53,
+   "cam": [
+    5.062,
+    1.925,
+    1.287
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.517,
+   "cam": [
+    5.051,
+    1.921,
+    1.289
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.503,
+   "cam": [
+    5.041,
+    1.917,
+    1.291
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.49,
+   "cam": [
+    5.03,
+    1.913,
+    1.293
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.477,
+   "cam": [
+    5.02,
+    1.908,
+    1.295
+   ]
+  },
+  {
+   "gl": "WebGL2RenderingContext",
+   "rendererInfo": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "three": "183",
+   "stylusX": -0.463,
+   "cam": [
+    5.01,
+    1.904,
+    1.298
+   ]
+  }
+ ],
+ "meta": {
+  "frames_requested": 120,
+  "frames_captured": 120,
+  "fps": 30,
+  "total": 4.0,
+  "render_wall_seconds": 53.24,
+  "sec_per_frame": 0.444,
+  "frames_bytes_total": 30430598,
+  "frame_bytes_mean": 253588,
+  "chrome": "/Users/vareshpatel/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-152.0.7928.2/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "camera_rc": 0,
+  "encode_seconds": 3.07,
+  "mp4_bytes": 2190822,
+  "contact_sheet": "/Volumes/Auxilary/Hermes/shorts-factory/experiments/three-proof/out/contact-sheet.jpg"
+ }
+}

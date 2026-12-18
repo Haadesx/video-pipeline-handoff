@@ -1,0 +1,198 @@
+[
+ {
+  "fact": "A pin tumbler lock has a rotating plug inside a fixed outer body, and stacked pins sit between them.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "A pin tumbler lock is a lock in which spring-loaded pin stacks prevent a cylinder plug from turning until a matching key aligns their joints with the plug’s boundary."
+   },
+   {
+    "source": "S5",
+    "quote": "A pin tumbler lock holds a rotating plug inside a fixed outer housing. Between the plug and the housing sit stacked pairs of pins: a lower key pin, which touches the key, and an upper driver pin, which is pushed down by a spring."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "Each pin stack has a lower key pin that touches the key and an upper driver pin that a spring pushes down.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "Key pins: the lower pins that contact the key cuts. Driver pins: the upper pins that normally cross from the shell into the plug and prevent rotation. Springs: the parts that push each pin stack toward the keyway."
+   },
+   {
+    "source": "S6",
+    "quote": "Each chamber contains a lower key pin , an upper driver pin and a spring that pushes the stack downward."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "With no key in the lock, the springs push the stacks down so the driver pins cross the boundary between plug and body and block turning.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "No key in. Springs push the pin stacks down, and the driver pins sit across the shear line, so the plug cannot turn."
+   },
+   {
+    "source": "S6",
+    "quote": "With no key inserted, springs push the stacks down. In the usual locked position, each driver pin extends downward far enough to cross the shear line."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The boundary between the rotating plug and the fixed body is called the shear line.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Shear line : the boundary between plug and housing."
+   },
+   {
+    "source": "S4",
+    "quote": "Shear line: the circular boundary where the rotating plug meets the stationary shell."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The key enters the keyway in the plug, and each cut on the key lifts its key pin to a particular height.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The key is inserted into the keyway of the plug ."
+   },
+   {
+    "source": "S5",
+    "quote": "The key enters: each cut on the key lifts one key pin to a specific height."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "The correct key lifts each pin pair until the gap between the key pin and the driver pin reaches the shear line.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The proper key lifts each pin pair until the gap between the key pin and the driver pin reaches the sheer line ."
+   },
+   {
+    "source": "S4",
+    "quote": "The correct key, inserted teeth up on a typical U.S. lock, lifts each pin stack so the gap between the key pin and the driver pin lines up at the shear line."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "When every pin pair is lined up at the shear line, no pin bridges the plug and the body, and the plug can turn.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Once every joint clears the boundary, the plug can turn its cam and withdraw the bolt."
+   },
+   {
+    "source": "S6",
+    "quote": "When every stack is correctly aligned at the same time, no pin bridges the plug-shell boundary and the plug can rotate."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "A wrong key lifts the stacks to mismatched heights, so at least one pin still crosses the shear line and blocks the plug.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "An incorrect key will leave some of the pins protruding between the hull and the plug, and these pins will prevent the plug from rotating."
+   },
+   {
+    "source": "S4",
+    "quote": "A wrong key lifts the pin stacks to the wrong heights, so at least one pin still sits across the shear line and blocks the plug."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "One pin in the wrong position is enough to stop the plug from turning.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "A cut error of just one 0.381 mm step leaves one of those pieces bridging the plug and housing."
+   },
+   {
+    "source": "S6",
+    "quote": "One badly positioned pin is enough to bridge that boundary and block rotation."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "When the plug turns, it moves a cam or tailpiece that works the latch or bolt.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "The turning plug moves the cam or tailpiece that works the latch or bolt for that lock."
+   },
+   {
+    "source": "S5",
+    "quote": "The plug turns: the key can now rotate the plug and move the lock bolt or latch."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "The springs do not check which key is used; their job is to push the pins back down and keep the stack engaged.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The spring does not identify the key. Its job is reset and engagement."
+   },
+   {
+    "source": "S4",
+    "quote": "Springs: the parts that push each pin stack toward the keyway."
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "The keyway has a shaped cross-section that guides a compatible key and fixes its orientation, so the height map only works when the key sits in the intended position.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The keyway has a shaped cross-section that guides an appropriate key blank and fixes its lateral orientation."
+   },
+   {
+    "source": "S4",
+    "quote": "Keyway: the shaped opening through the plug that guides a compatible key profile."
+   }
+  ],
+  "id": "F12"
+ },
+ {
+  "fact": "Because the plug turns as soon as every gap sits at the shear line, a picker can use a light turning force to make one stack bind at a time and lift each gap into place.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "In picking, a light turning force on the plug makes the pin holes line up slightly unevenly, so one pin stack binds at a time; lifting that stack until its gap reaches the shear line lets the plug turn a hair, and the next stack binds."
+   },
+   {
+    "source": "S5",
+    "quote": "A tension wrench turns the plug slightly and lets one pin bind at a time."
+   }
+  ],
+  "id": "F13"
+ },
+ {
+  "fact": "Special pin shapes such as spool or serrated pins can catch on the edge and make the plug feel open when it is not, so the same simple mechanism can range from easy to demanding.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Manufacturers fight both with spool-shaped or serrated pins that catch on the edge, extra-tight tolerances and pins that stay across the shear line when struck."
+   },
+   {
+    "source": "S5",
+    "quote": "A spool pin can make the plug feel as if it is open when it is not. A serrated pin can catch in several false positions."
+   }
+  ],
+  "id": "F14"
+ }
+]

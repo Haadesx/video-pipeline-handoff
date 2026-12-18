@@ -1,0 +1,1117 @@
+{
+ "record-open": {
+  "name": "record-open",
+  "what": "A vinyl record seen from directly above, filling the frame width. When surface=0 the disc is bare silver aluminium lacquer reflecting cool white light; when surface=1 it is finished black vinyl, matte and deep. Fine concentric groove lines spiral from edge to centre hole. A small rectangular cross-section cutaway window at the lower-left edge reveals the V-groove trench in side profile. At the outer edge sits the cutting head: a small steel housing with a flexible diaphragm and a tiny diamond needle pointing down at the disc surface. A playback stylus sits in one of the grooves on the right side, connected to a thin tonearm entering from the right edge. The centre has a pale label circle with a small hole.",
+  "parts": "disc: the whole spinning record centred 0,0 (r 390); turn about 0,0 for steady rotation.; surface-black: finished black vinyl layer on the disc at 0,0; fade opacity 0→1 to switch from bare silver aluminium (surface=0) to deep matte black (surface=1).; grooves: concentric groove rings on the disc, radii 132–372; morph each ring into a wavy path to make the groove lines wiggle left/right (cut state); frozen circles = smooth/uncut.; glow: amber rings at radii 156–360, opacity 0 by default; pulse opacity with a brightening at each groove wiggle crest (glow=0→1).; cutaway: zoomed side-profile V-groove window mounted on the lower-left edge at -252,252 (rotated 45°); static.; cutting-head: steel housing at 0,-403 sitting on the outer edge; static.; diaphragm: flexible plate inside the head at 0,-384; flex inward (curve downward / squash) and back, rhythmically.; cut-needle: diamond needle below the head, tip on the outer groove at 0,-372; slide left-right (translate x ±10) as the diaphragm flexes.; tonearm: arm entering from the right edge, pivot block at 386,-32, arm to head-shell 206,36; rests on the disc.; stylus: diamond playback tip in the groove at 206,48 (radius 203); vibrate left-right ±4 about its tip.; Artist: Default drawing is the finished black vinyl, smooth grooves, no glow, diaphragm flat, needle centred. To animate: spin the disc group, fade surface-black and grooves/glow per the states, oscillate diaphragm + cut-needle together, vibrate stylus. The cutaway window, cutting head and tonearm do not spin. The cut-needle tip and stylus tip each sit exactly on a groove ",
+  "box": [
+   -390,
+   -446,
+   400,
+   390
+  ],
+  "score": 8.0,
+  "svg": "<defs>\n  <linearGradient id=\"record-alum\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#f4f8fb\"/><stop offset=\"0.3\" stop-color=\"#cfd8e2\"/>\n    <stop offset=\"0.62\" stop-color=\"#9aa6b4\"/><stop offset=\"1\" stop-color=\"#6b7686\"/>\n  </linearGradient>\n  <linearGradient id=\"record-vinyl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#3a4150\"/><stop offset=\"0.45\" stop-color=\"#191d26\"/>\n    <stop offset=\"1\" stop-color=\"#05070b\"/>\n  </linearGradient>\n  <radialGradient id=\"record-label\" cx=\"0.4\" cy=\"0.35\" r=\"0.8\">\n    <stop offset=\"0\" stop-color=\"#fbf1d6\"/><stop offset=\"0.7\" stop-color=\"#e7d3a6\"/>\n    <stop offset=\"1\" stop-color=\"#c8ac74\"/>\n  </radialGradient>\n  <linearGradient id=\"record-steel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#eef2f7\"/><stop offset=\"0.4\" stop-color=\"#aeb8c6\"/>\n    <stop offset=\"1\" stop-color=\"#5c6675\"/>\n  </linearGradient>\n  <linearGradient id=\"record-diamond\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#eafdff\"/><stop offset=\"0.5\" stop-color=\"#9fe3ef\"/>\n    <stop offset=\"1\" stop-color=\"#3a93a6\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"disc\">\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#record-alum)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#sheen)\" opacity=\".7\"/>\n  <g class=\"surface-black\">\n    <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#record-vinyl)\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"url(#shade)\" opacity=\".55\"/>\n    <path d=\"M-278 -278A390 390 0 0 1 110 -376\" fill=\"none\" stroke=\"#cdd6e2\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".22\"/>\n  </g>\n  <circle cx=\"0\" cy=\"0\" r=\"390\" fill=\"none\" stroke=\"#0c0f15\" stroke-width=\"10\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"383\" fill=\"none\" stroke=\"#7d8896\" stroke-width=\"3\" opacity=\".5\"/>\n\n  <g class=\"grooves\" fill=\"none\" stroke=\"#cdd6e2\" stroke-opacity=\".16\" stroke-width=\"2\">\n    <circle cx=\"0\" cy=\"0\" r=\"132\"/><circle cx=\"0\" cy=\"0\" r=\"144\"/><circle cx=\"0\" cy=\"0\" r=\"156\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"168\"/><circle cx=\"0\" cy=\"0\" r=\"180\"/><circle cx=\"0\" cy=\"0\" r=\"192\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"204\"/><circle cx=\"0\" cy=\"0\" r=\"216\"/><circle cx=\"0\" cy=\"0\" r=\"228\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"240\"/><circle cx=\"0\" cy=\"0\" r=\"252\"/><circle cx=\"0\" cy=\"0\" r=\"264\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"276\"/><circle cx=\"0\" cy=\"0\" r=\"288\"/><circle cx=\"0\" cy=\"0\" r=\"300\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"312\"/><circle cx=\"0\" cy=\"0\" r=\"324\"/><circle cx=\"0\" cy=\"0\" r=\"336\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"348\"/><circle cx=\"0\" cy=\"0\" r=\"360\"/><circle cx=\"0\" cy=\"0\" r=\"372\"/>\n  </g>\n\n  <g class=\"glow\" fill=\"none\" stroke=\"var(--a)\" stroke-opacity=\"0\" stroke-width=\"3\">\n    <circle cx=\"0\" cy=\"0\" r=\"156\"/><circle cx=\"0\" cy=\"0\" r=\"192\"/><circle cx=\"0\" cy=\"0\" r=\"228\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"264\"/><circle cx=\"0\" cy=\"0\" r=\"300\"/><circle cx=\"0\" cy=\"0\" r=\"336\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"360\"/>\n  </g>\n\n  <circle cx=\"0\" cy=\"0\" r=\"124\" fill=\"#0c0f15\" opacity=\".5\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"url(#record-label)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"url(#sheen)\" opacity=\".55\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"4\" opacity=\".8\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"96\" fill=\"none\" stroke=\"#c8ac74\" stroke-width=\"2\" opacity=\".7\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"var(--ink)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"none\" stroke=\"#9c8250\" stroke-width=\"3\"/>\n</g>\n\n<g class=\"cutaway\" transform=\"translate(-252 252) rotate(45)\">\n  <rect x=\"-92\" y=\"-66\" width=\"184\" height=\"132\" rx=\"14\" fill=\"var(--body2)\"/>\n  <rect x=\"-92\" y=\"-66\" width=\"184\" height=\"132\" rx=\"14\" fill=\"url(#shadeX)\" opacity=\".6\"/>\n  <rect x=\"-70\" y=\"-44\" width=\"140\" height=\"88\" rx=\"6\" fill=\"var(--ink)\"/>\n  <rect x=\"-70\" y=\"-2\" width=\"140\" height=\"46\" rx=\"4\" fill=\"#3a4150\"/>\n  <rect x=\"-70\" y=\"-8\" width=\"140\" height=\"7\" rx=\"3\" fill=\"url(#record-alum)\"/>\n  <path d=\"M-12 -1 L0 26 L12 -1 Z\" fill=\"#05070b\"/>\n  <path d=\"M-3 -30 L0 -2 L3 -30 Z\" fill=\"url(#record-diamond)\"/>\n  <path d=\"M-12 -1 L0 26 L12 -1\" fill=\"none\" stroke=\"#9fe3ef\" stroke-width=\"2\" opacity=\".7\"/>\n</g>\n<path d=\"M-186 186 L-212 212\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/>\n<circle cx=\"-247\" cy=\"247\" r=\"6\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"3\" opacity=\".9\"/>\n\n<g class=\"cutting-head\">\n  <rect x=\"-72\" y=\"-446\" width=\"144\" height=\"86\" rx=\"16\" fill=\"url(#record-steel)\"/>\n  <rect x=\"-72\" y=\"-446\" width=\"144\" height=\"86\" rx=\"16\" fill=\"url(#sheen)\" opacity=\".7\"/>\n  <rect x=\"-72\" y=\"-446\" width=\"144\" height=\"86\" rx=\"16\" fill=\"url(#shade)\" opacity=\".55\"/>\n  <rect x=\"-72\" y=\"-372\" width=\"144\" height=\"14\" rx=\"6\" fill=\"#46505e\"/>\n  <circle cx=\"-52\" cy=\"-426\" r=\"6\" fill=\"#2b313b\"/>\n  <circle cx=\"52\" cy=\"-426\" r=\"6\" fill=\"#2b313b\"/>\n  <g class=\"diaphragm\">\n    <rect x=\"-46\" y=\"-392\" width=\"92\" height=\"16\" rx=\"8\" fill=\"#7d8896\"/>\n    <rect x=\"-46\" y=\"-392\" width=\"92\" height=\"16\" rx=\"8\" fill=\"url(#sheen)\" opacity=\".8\"/>\n    <path d=\"M-46 -384 Q0 -372 46 -384\" fill=\"none\" stroke=\"#3a4150\" stroke-width=\"3\" opacity=\".6\"/>\n  </g>\n  <g class=\"cut-needle\">\n    <rect x=\"-5\" y=\"-372\" width=\"10\" height=\"22\" rx=\"4\" fill=\"url(#record-steel)\"/>\n    <path d=\"M-8 -352 L0 -374 L8 -352 L0 -330 Z\" fill=\"url(#record-diamond)\"/>\n    <path d=\"M-8 -352 L0 -374 L8 -352\" fill=\"none\" stroke=\"#eafdff\" stroke-width=\"2\" opacity=\".8\"/>\n  </g>\n</g>\n\n<g class=\"tonearm\">\n  <rect x=\"372\" y=\"-78\" width=\"28\" height=\"92\" rx=\"12\" fill=\"url(#record-steel)\"/>\n  <rect x=\"372\" y=\"-78\" width=\"28\" height=\"92\" rx=\"12\" fill=\"url(#shadeX)\" opacity=\".5\"/>\n  <path d=\"M392 -30 L206 36\" fill=\"none\" stroke=\"url(#record-steel)\" stroke-width=\"13\" stroke-linecap=\"round\"/>\n  <path d=\"M392 -30 L206 36\" fill=\"none\" stroke=\"#eef2f7\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".55\"/>\n  <circle cx=\"206\" cy=\"36\" r=\"11\" fill=\"#46505e\"/>\n  <circle cx=\"206\" cy=\"36\" r=\"11\" fill=\"url(#sheen)\" opacity=\".6\"/>\n  <g class=\"stylus\">\n    <path d=\"M206 36 L206 52\" fill=\"none\" stroke=\"#9aa6b4\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M199 50 L206 30 L213 50 L206 64 Z\" fill=\"url(#record-diamond)\"/>\n    <path d=\"M199 50 L206 30 L213 50\" fill=\"none\" stroke=\"#eafdff\" stroke-width=\"2\" opacity=\".8\"/>\n  </g>\n</g><g class=\"wavy-grooves\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"2.5\" opacity=\"0\">\n  <path d=\"M200 0L198 53.1L168.9 97.5L141.4 141.4L102.5 177.5L50.5 188.4L0 200L-53.1 198L-97.5 168.9L-141.4 141.4L-177.5 102.5L-188.4 50.5L-200 0L-198-53.1L-168.9-97.5L-141.4-141.4L-102.5-177.5L-50.5-188.4L0-200L53.1-198L97.5-168.9L141.4-141.4L177.5-102.5L188.4-50.5Z\" transform=\"scale(0.78)\"/>\n  <path d=\"M200 0L198 53.1L168.9 97.5L141.4 141.4L102.5 177.5L50.5 188.4L0 200L-53.1 198L-97.5 168.9L-141.4 141.4L-177.5 102.5L-188.4 50.5L-200 0L-198-53.1L-168.9-97.5L-141.4-141.4L-102.5-177.5L-50.5-188.4L0-200L53.1-198L97.5-168.9L141.4-141.4L177.5-102.5L188.4-50.5Z\" transform=\"scale(1.2)\"/>\n  <path d=\"M200 0L198 53.1L168.9 97.5L141.4 141.4L102.5 177.5L50.5 188.4L0 200L-53.1 198L-97.5 168.9L-141.4 141.4L-177.5 102.5L-188.4 50.5L-200 0L-198-53.1L-168.9-97.5L-141.4-141.4L-102.5-177.5L-50.5-188.4L0-200L53.1-198L97.5-168.9L141.4-141.4L177.5-102.5L188.4-50.5Z\" transform=\"scale(1.62)\"/>\n  <path d=\"M200 0L198 53.1L168.9 97.5L141.4 141.4L102.5 177.5L50.5 188.4L0 200L-53.1 198L-97.5 168.9L-141.4 141.4L-177.5 102.5L-188.4 50.5L-200 0L-198-53.1L-168.9-97.5L-141.4-141.4L-102.5-177.5L-50.5-188.4L0-200L53.1-198L97.5-168.9L141.4-141.4L177.5-102.5L188.4-50.5Z\" transform=\"scale(1.86)\"/>\n</g>\n<circle class=\"cut-spark\" cx=\"0\" cy=\"-330\" r=\"10\" fill=\"var(--a)\" opacity=\"0\" filter=\"url(#glow)\"/>\n<g class=\"blur-rings\" fill=\"none\" stroke=\"#dfe7f0\" stroke-width=\"6\" opacity=\"0\" filter=\"url(#blur)\">\n  <circle cx=\"0\" cy=\"0\" r=\"138\"/><circle cx=\"0\" cy=\"0\" r=\"162\"/><circle cx=\"0\" cy=\"0\" r=\"186\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"210\"/><circle cx=\"0\" cy=\"0\" r=\"234\"/><circle cx=\"0\" cy=\"0\" r=\"258\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"282\"/><circle cx=\"0\" cy=\"0\" r=\"306\"/><circle cx=\"0\" cy=\"0\" r=\"330\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"354\"/><circle cx=\"0\" cy=\"0\" r=\"366\"/>\n</g>",
+  "inside": false,
+  "rig": "spin: (v, t, run, all) => {\n  P.turn('.disc', run * 200, 0, 0);\n  P.turn('.wavy-grooves', run * 200, 0, 0);\n  P.set('.grooves', 'stroke-opacity', 0.16 * (1 - v));\n  P.fade('.blur-rings', v * 0.55);\n  P.move('.stylus', 4 * v * Math.sin(t * 55), 0);\n},\nsurface: (v) => {\n  P.fade('.surface-black', v);\n},\ncutter: (v, t) => {\n  P.move('.cut-needle', 10 * v * Math.sin(t * 42), 0);\n  P.grow('.diaphragm', 1, 1 - 0.28 * v * Math.abs(Math.sin(t * 42)), 0, -384);\n  P.fade('.glow', v * (0.3 + 0.7 * Math.abs(Math.sin(t * 42))));\n  P.fade('.wavy-grooves', v);\n  P.fade('.cut-spark', v * (0.4 + 0.6 * Math.abs(Math.sin(t * 42))));\n},",
+  "moments": [
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 0.0,
+     "cutter": 0.0
+    },
+    "box": [
+     -533,
+     -533,
+     533,
+     533
+    ],
+    "parts": {
+     "disc": [
+      -533,
+      -533,
+      535,
+      534
+     ],
+     "surface-black": [
+      -533,
+      -533,
+      535,
+      534
+     ],
+     "grooves": [
+      -508,
+      -508,
+      508,
+      508
+     ],
+     "glow": [
+      -492,
+      -492,
+      492,
+      492
+     ],
+     "cutaway": [
+      -364,
+      140,
+      -140,
+      364
+     ],
+     "cutting-head": [
+      -72,
+      -446,
+      72,
+      -330
+     ],
+     "diaphragm": [
+      -46,
+      -392,
+      46,
+      -376
+     ],
+     "cut-needle": [
+      -8,
+      -374,
+      8,
+      -330
+     ],
+     "tonearm": [
+      195,
+      -78,
+      400,
+      64
+     ],
+     "stylus": [
+      203,
+      30,
+      217,
+      64
+     ],
+     "wavy-grooves": [
+      -508,
+      -508,
+      508,
+      508
+     ],
+     "cut-spark": [
+      -10,
+      -340,
+      10,
+      -320
+     ],
+     "blur-rings": [
+      -366,
+      -366,
+      366,
+      366
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 0.0,
+     "cutter": 1.0
+    },
+    "box": [
+     -546,
+     -546,
+     546,
+     546
+    ],
+    "parts": {
+     "disc": [
+      -546,
+      -546,
+      548,
+      547
+     ],
+     "surface-black": [
+      -546,
+      -546,
+      548,
+      547
+     ],
+     "grooves": [
+      -521,
+      -521,
+      521,
+      521
+     ],
+     "glow": [
+      -504,
+      -504,
+      504,
+      504
+     ],
+     "cutaway": [
+      -364,
+      140,
+      -140,
+      364
+     ],
+     "cutting-head": [
+      -72,
+      -446,
+      72,
+      -330
+     ],
+     "diaphragm": [
+      -46,
+      -392,
+      46,
+      -376
+     ],
+     "cut-needle": [
+      -7,
+      -374,
+      9,
+      -330
+     ],
+     "tonearm": [
+      195,
+      -78,
+      400,
+      64
+     ],
+     "stylus": [
+      203,
+      30,
+      217,
+      64
+     ],
+     "wavy-grooves": [
+      -521,
+      -521,
+      521,
+      521
+     ],
+     "cut-spark": [
+      -10,
+      -340,
+      10,
+      -320
+     ],
+     "blur-rings": [
+      -366,
+      -366,
+      366,
+      366
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 0.0,
+     "cutter": 0.0
+    },
+    "box": [
+     -390,
+     -446,
+     400,
+     390
+    ],
+    "parts": {
+     "disc": [
+      -390,
+      -392,
+      390,
+      390
+     ],
+     "surface-black": [
+      -390,
+      -392,
+      390,
+      390
+     ],
+     "grooves": [
+      -372,
+      -372,
+      372,
+      372
+     ],
+     "glow": [
+      -360,
+      -360,
+      360,
+      360
+     ],
+     "cutaway": [
+      -364,
+      140,
+      -140,
+      364
+     ],
+     "cutting-head": [
+      -72,
+      -446,
+      72,
+      -330
+     ],
+     "diaphragm": [
+      -46,
+      -392,
+      46,
+      -376
+     ],
+     "cut-needle": [
+      -8,
+      -374,
+      8,
+      -330
+     ],
+     "tonearm": [
+      195,
+      -78,
+      400,
+      64
+     ],
+     "stylus": [
+      199,
+      30,
+      213,
+      64
+     ],
+     "wavy-grooves": [
+      -372,
+      -372,
+      372,
+      372
+     ],
+     "cut-spark": [
+      -10,
+      -340,
+      10,
+      -320
+     ],
+     "blur-rings": [
+      -366,
+      -366,
+      366,
+      366
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 1.0,
+     "cutter": 0.0
+    },
+    "box": [
+     -390,
+     -446,
+     400,
+     390
+    ],
+    "parts": {
+     "disc": [
+      -390,
+      -392,
+      390,
+      390
+     ],
+     "surface-black": [
+      -390,
+      -392,
+      390,
+      390
+     ],
+     "grooves": [
+      -372,
+      -372,
+      372,
+      372
+     ],
+     "glow": [
+      -360,
+      -360,
+      360,
+      360
+     ],
+     "cutaway": [
+      -364,
+      140,
+      -140,
+      364
+     ],
+     "cutting-head": [
+      -72,
+      -446,
+      72,
+      -330
+     ],
+     "diaphragm": [
+      -46,
+      -392,
+      46,
+      -376
+     ],
+     "cut-needle": [
+      -8,
+      -374,
+      8,
+      -330
+     ],
+     "tonearm": [
+      195,
+      -78,
+      400,
+      64
+     ],
+     "stylus": [
+      199,
+      30,
+      213,
+      64
+     ],
+     "wavy-grooves": [
+      -372,
+      -372,
+      372,
+      372
+     ],
+     "cut-spark": [
+      -10,
+      -340,
+      10,
+      -320
+     ],
+     "blur-rings": [
+      -366,
+      -366,
+      366,
+      366
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 1.0,
+     "cutter": 0.0
+    },
+    "box": [
+     -533,
+     -533,
+     533,
+     533
+    ],
+    "parts": {
+     "disc": [
+      -533,
+      -533,
+      535,
+      534
+     ],
+     "surface-black": [
+      -533,
+      -533,
+      535,
+      534
+     ],
+     "grooves": [
+      -508,
+      -508,
+      508,
+      508
+     ],
+     "glow": [
+      -492,
+      -492,
+      492,
+      492
+     ],
+     "cutaway": [
+      -364,
+      140,
+      -140,
+      364
+     ],
+     "cutting-head": [
+      -72,
+      -446,
+      72,
+      -330
+     ],
+     "diaphragm": [
+      -46,
+      -392,
+      46,
+      -376
+     ],
+     "cut-needle": [
+      -8,
+      -374,
+      8,
+      -330
+     ],
+     "tonearm": [
+      195,
+      -78,
+      400,
+      64
+     ],
+     "stylus": [
+      203,
+      30,
+      217,
+      64
+     ],
+     "wavy-grooves": [
+      -508,
+      -508,
+      508,
+      508
+     ],
+     "cut-spark": [
+      -10,
+      -340,
+      10,
+      -320
+     ],
+     "blur-rings": [
+      -366,
+      -366,
+      366,
+      366
+     ]
+    }
+   }
+  ]
+ },
+ "groove-cross": {
+  "name": "groove-cross",
+  "what": "Extreme magnification of the groove cross-section seen from the side. A flat black plastic surface runs across the top of the frame. Cut into it is a narrow V-shaped trench, its two walls angled inward to a sharp point at the bottom. A tiny diamond stylus (a small pointed crystal on a cantilever) rides in the V, its tip touching both walls. Enough flat black plastic extends left and right beyond the V that a stranger recognises it as a record surface. The walls can bow independently outward.",
+  "parts": "air-space: warm sunset above the surface, fills y -820 to -350, x -620 to 620; does not move.; vinyl-body: flat black record plastic, fills y -350 to 1320, x -620 to 620, bright surface line at y -350; does not move.; surface-detail: the line of neighbouring groove notches in the surface, x -576 to 576 at y -350; does not move.; groove-void: the dark trench behind the walls, V from (-80,-350) and (80,-350) to (0,300); does not move; revealed wherever a wall bows outward.; left-wall: solid slab of plastic, top edge x -300 to -80 at y -350, inner face running down to the point (0,300); pivot at its foot (0,300); rotate its top about -7 deg so it bows outward (to the left) while the right wall stays straight, then hold.; right-wall: solid slab of plastic, top edge x 80 to 300 at y -350, inner face running down to the point (0,300); pivot at its foot (0,300); rotate its top about +7 deg so it bows outward (to the right) while the left wall stays straight; swap with left-wall.; stylus: whole assembly; translate down from y -110 (hovers above the opening, diamond clear of the walls) to y 0 (diamond seated, its lower-left and lower-right edges touching both inner faces at about (-13,120) and (13,120)); then translate left-right about 10 rapidly.; cantilever: the thin rod, angled 17 deg from vertical, running up to x 294,y -820; pivot at the diamond (0,0); rotate +-3 deg to vibrate in step with the stylus.; cant-tip: metal stub joining rod to crystal at (0,-18); moves with the cantilever.; diamond: pointed diamond crystal, rhombus corners (-30,0) (0,-36) (30,0) (0,36), centre (0,0)",
+  "box": [
+   -620,
+   -960,
+   670,
+   1320
+  ],
+  "score": 8.0,
+  "svg": "<defs>\n<linearGradient id=\"gr-vinyl\" x1=\"0\" y1=\"0\" x2=\"0.12\" y2=\"1\">\n  <stop offset=\"0\" stop-color=\"#2b2238\"/><stop offset=\"0.4\" stop-color=\"#1a1424\"/>\n  <stop offset=\"0.75\" stop-color=\"#110d1a\"/><stop offset=\"1\" stop-color=\"#090712\"/>\n</linearGradient>\n<linearGradient id=\"gr-surface\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n  <stop offset=\"0\" stop-color=\"#43345a\"/><stop offset=\"0.3\" stop-color=\"#2a2038\"/>\n  <stop offset=\"0.55\" stop-color=\"#57467a\"/><stop offset=\"0.8\" stop-color=\"#2a2038\"/>\n  <stop offset=\"1\" stop-color=\"#211a33\"/>\n</linearGradient>\n<linearGradient id=\"gr-void\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n  <stop offset=\"0\" stop-color=\"#191126\"/><stop offset=\"0.5\" stop-color=\"#0a0714\"/>\n  <stop offset=\"1\" stop-color=\"#020106\"/>\n</linearGradient>\n<linearGradient id=\"gr-wall-l\" x1=\"1\" y1=\"0\" x2=\"0\" y2=\"0.35\">\n  <stop offset=\"0\" stop-color=\"#3a2c50\"/><stop offset=\"0.3\" stop-color=\"#221834\"/>\n  <stop offset=\"1\" stop-color=\"#0e0a18\"/>\n</linearGradient>\n<linearGradient id=\"gr-wall-r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.35\">\n  <stop offset=\"0\" stop-color=\"#3a2c50\"/><stop offset=\"0.3\" stop-color=\"#221834\"/>\n  <stop offset=\"1\" stop-color=\"#0e0a18\"/>\n</linearGradient>\n<linearGradient id=\"gr-diamond\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n  <stop offset=\"0\" stop-color=\"#eafdff\"/><stop offset=\"0.4\" stop-color=\"#9fe3ef\"/>\n  <stop offset=\"0.7\" stop-color=\"#5fbcd0\"/><stop offset=\"1\" stop-color=\"#2e7a8c\"/>\n</linearGradient>\n<linearGradient id=\"gr-cant\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n  <stop offset=\"0\" stop-color=\"#8b97a6\"/><stop offset=\"0.25\" stop-color=\"#f0f4f8\"/>\n  <stop offset=\"0.55\" stop-color=\"#b8c2d0\"/><stop offset=\"1\" stop-color=\"#5e6a7a\"/>\n</linearGradient>\n</defs>\n\n<!-- AIR: warm purple sunset, fills the space above the record surface -->\n<g class=\"air-space\">\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"470\" fill=\"#3a2a4e\"/>\n  <ellipse cx=\"150\" cy=\"-700\" rx=\"520\" ry=\"240\" fill=\"#7a3f78\" opacity=\".55\"/>\n  <ellipse cx=\"180\" cy=\"-660\" rx=\"320\" ry=\"150\" fill=\"#a85a86\" opacity=\".35\"/>\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"470\" fill=\"url(#shade)\" opacity=\".28\"/>\n</g>\n\n<!-- VINYL BODY: the flat black plastic of the record, seen in cross-section -->\n<g class=\"vinyl-body\">\n  <rect x=\"-620\" y=\"-350\" width=\"1240\" height=\"1670\" fill=\"url(#gr-vinyl)\"/>\n  <rect x=\"-620\" y=\"-350\" width=\"1240\" height=\"1670\" fill=\"url(#shadeX)\" opacity=\".38\"/>\n  <rect x=\"-620\" y=\"-350\" width=\"1240\" height=\"8\" fill=\"url(#gr-surface)\"/>\n  <rect x=\"-620\" y=\"-350\" width=\"1240\" height=\"3\" fill=\"#7a6498\" opacity=\".7\"/>\n  <rect x=\"-620\" y=\"-347\" width=\"1240\" height=\"1.5\" fill=\"#9a82b8\" opacity=\".45\"/>\n</g>\n\n<!-- Neighbouring groove notches in the surface line: this is a record, many grooves -->\n<g class=\"surface-detail\">\n  <path d=\"M-560 -350 l16 34 l16 -34 z\" fill=\"#050308\" opacity=\".85\"/>\n  <path d=\"M-490 -350 l13 26 l13 -26 z\" fill=\"#050308\" opacity=\".7\"/>\n  <path d=\"M-430 -350 l11 22 l11 -22 z\" fill=\"#050308\" opacity=\".6\"/>\n  <path d=\"M430 -350 l11 22 l11 -22 z\" fill=\"#050308\" opacity=\".6\"/>\n  <path d=\"M490 -350 l13 26 l13 -26 z\" fill=\"#050308\" opacity=\".7\"/>\n  <path d=\"M560 -350 l16 34 l16 -34 z\" fill=\"#050308\" opacity=\".85\"/>\n  <circle cx=\"-380\" cy=\"-349\" r=\"2.5\" fill=\"#4a3a62\" opacity=\".55\"/>\n  <circle cx=\"300\" cy=\"-348.5\" r=\"1.8\" fill=\"#5a4a72\" opacity=\".45\"/>\n  <circle cx=\"-300\" cy=\"-348.5\" r=\"1.8\" fill=\"#5a4a72\" opacity=\".5\"/>\n  <circle cx=\"380\" cy=\"-349\" r=\"2.2\" fill=\"#4a3a62\" opacity=\".5\"/>\n</g>\n\n<!-- THE V GROOVE: a narrow trench cut into the record. -->\n<!-- The void sits behind everything, so a bowing wall reveals dark material behind it. -->\n<g class=\"groove-void\">\n  <path d=\"M-80 -350 L0 300 L80 -350 Z\" fill=\"url(#gr-void)\"/>\n  <path d=\"M-60 -300 L0 240 L60 -300 Z\" fill=\"#040208\" opacity=\".55\"/>\n</g>\n\n<!-- Left wall: a solid slab of plastic. Its right edge is the bright inner face. -->\n<g class=\"left-wall\">\n  <path d=\"M-300 -350 H -80 L 0 300 V -350 Z\" fill=\"url(#gr-wall-l)\"/>\n  <path d=\"M-300 -350 H -80 L 0 300 V -350 Z\" fill=\"url(#sheen)\" opacity=\".22\"/>\n  <path d=\"M-80 -350 L 0 300\" fill=\"none\" stroke=\"#6a5488\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/>\n  <path d=\"M-80 -350 L 0 300\" fill=\"none\" stroke=\"#c3b0e0\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\".55\"/>\n  <path d=\"M-230 -348 L -150 260\" fill=\"none\" stroke=\"#3a2e52\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".4\"/>\n  <path d=\"M-160 -348 L -80 280\" fill=\"none\" stroke=\"#2e2244\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".4\"/>\n</g>\n\n<!-- Right wall: a solid slab of plastic. Its left edge is the bright inner face. -->\n<g class=\"right-wall\">\n  <path d=\"M80 -350 H 300 V 300 L 0 300 Z\" fill=\"url(#gr-wall-r)\"/>\n  <path d=\"M80 -350 H 300 V 300 L 0 300 Z\" fill=\"url(#shadeX)\" opacity=\".3\"/>\n  <path d=\"M80 -350 L 0 300\" fill=\"none\" stroke=\"#6a5488\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/>\n  <path d=\"M80 -350 L 0 300\" fill=\"none\" stroke=\"#c3b0e0\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\".55\"/>\n  <path d=\"M230 -348 L 150 260\" fill=\"none\" stroke=\"#3a2e52\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".4\"/>\n  <path d=\"M160 -348 L 80 280\" fill=\"none\" stroke=\"#2e2244\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".4\"/>\n</g>\n\n<!-- STYLUS: a pointed diamond crystal on a thin cantilever, angled like a real cartridge. -->\n<g class=\"stylus\">\n  <g class=\"cantilever\">\n    <rect x=\"-7\" y=\"-960\" width=\"14\" height=\"946\" rx=\"7\" fill=\"url(#gr-cant)\"/>\n    <rect x=\"-7\" y=\"-960\" width=\"14\" height=\"946\" rx=\"7\" fill=\"url(#tube)\" opacity=\".85\"/>\n    <rect x=\"-3.5\" y=\"-960\" width=\"3\" height=\"946\" rx=\"1.5\" fill=\"#ffffff\" opacity=\".4\"/>\n    <g class=\"cant-tip\">\n      <rect x=\"-14\" y=\"-30\" width=\"28\" height=\"24\" rx=\"7\" fill=\"#5e6a7a\"/>\n      <rect x=\"-14\" y=\"-30\" width=\"28\" height=\"24\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".65\"/>\n    </g>\n    <g class=\"diamond\">\n      <path d=\"M-30 0 L0 36 L30 0 L0 -36 Z\" fill=\"url(#gr-diamond)\"/>\n      <path d=\"M-30 0 L0 36 L30 0 Z\" fill=\"#2e7a8c\" opacity=\".38\"/>\n      <path d=\"M-30 0 L0 -36 L30 0\" fill=\"none\" stroke=\"#eafdff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".8\"/>\n      <path d=\"M-16 -12 L0 8 L16 -12\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".45\"/>\n    </g>\n  </g>\n</g>\n\n<!-- Contact sparkle where the diamond kisses the walls -->\n<g class=\"contact-glow\">\n  <ellipse cx=\"0\" cy=\"136\" rx=\"14\" ry=\"4\" fill=\"var(--a)\" opacity=\".28\"/>\n  <ellipse cx=\"0\" cy=\"136\" rx=\"6\" ry=\"2\" fill=\"#ffffff\" opacity=\".5\"/>\n</g><g class=\"stylus-ghost\" opacity=\"0\">\n  <path d=\"M-30 0 L0 36 L30 0 L0 -36 Z\" fill=\"var(--a)\" opacity=\".22\" filter=\"url(#blur)\"/>\n</g>\n<ellipse class=\"diamond-glow\" cx=\"0\" cy=\"18\" rx=\"24\" ry=\"10\" fill=\"var(--a)\" opacity=\"0\" filter=\"url(#glow)\"/>",
+  "inside": true,
+  "rig": "drop: (v, t) => {\n  P.move('.stylus', 0, -420 * (1 - v));\n  P.move('.stylus', 8 * v * Math.sin(t * 45), 0);\n  P.turn('.cantilever', 3 * v * Math.sin(t * 45), 0, 0);\n  P.fade('.contact-glow', v * (0.8 + 0.2 * Math.sin(t * 12)));\n  P.move('.contact-glow', 0, -420 * (1 - v));\n  P.move('.contact-glow', 8 * v * Math.sin(t * 45), 0);\n  P.fade('.stylus-ghost', v * 0.25);\n  P.move('.stylus-ghost', 0, -420 * (1 - v));\n  P.move('.stylus-ghost', -8 * v * Math.sin(t * 45), 0);\n  P.fade('.diamond-glow', v * (0.5 + 0.2 * Math.sin(t * 8)));\n  P.move('.diamond-glow', 0, -420 * (1 - v));\n  P.move('.diamond-glow', 8 * v * Math.sin(t * 45), 0);\n},\nwalls: (v, t) => {\n  P.turn('.right-wall', 7 * v, 0, 300);\n  P.move('.stylus', -10 * v, 0);\n  P.turn('.cantilever', -2 * v, 0, 0);\n  P.move('.contact-glow', -10 * v, 0);\n  P.move('.stylus-ghost', -10 * v, 0);\n  P.move('.diamond-glow', -10 * v, 0);\n},",
+  "moments": [
+   {
+    "at": {
+     "drop": 0.0,
+     "walls": 0.0
+    },
+    "box": [
+     -620,
+     -1380,
+     670,
+     1320
+    ],
+    "parts": {
+     "air-space": [
+      -620,
+      -940,
+      670,
+      -350
+     ],
+     "vinyl-body": [
+      -620,
+      -350,
+      620,
+      1320
+     ],
+     "surface-detail": [
+      -560,
+      -351,
+      592,
+      -316
+     ],
+     "groove-void": [
+      -80,
+      -350,
+      80,
+      300
+     ],
+     "left-wall": [
+      -300,
+      -350,
+      0,
+      300
+     ],
+     "right-wall": [
+      0,
+      -350,
+      300,
+      300
+     ],
+     "stylus": [
+      -30,
+      -1380,
+      30,
+      -384
+     ],
+     "cantilever": [
+      -30,
+      -1380,
+      30,
+      -384
+     ],
+     "cant-tip": [
+      -14,
+      -450,
+      14,
+      -426
+     ],
+     "diamond": [
+      -30,
+      -456,
+      30,
+      -384
+     ],
+     "contact-glow": [
+      -14,
+      -288,
+      14,
+      -280
+     ],
+     "stylus-ghost": [
+      -30,
+      -456,
+      30,
+      -384
+     ],
+     "diamond-glow": [
+      -24,
+      -412,
+      24,
+      -392
+     ]
+    }
+   },
+   {
+    "at": {
+     "drop": 1.0,
+     "walls": 1.0
+    },
+    "box": [
+     -620,
+     -960,
+     670,
+     1320
+    ],
+    "parts": {
+     "air-space": [
+      -620,
+      -940,
+      670,
+      -350
+     ],
+     "vinyl-body": [
+      -620,
+      -350,
+      620,
+      1320
+     ],
+     "surface-detail": [
+      -560,
+      -351,
+      592,
+      -316
+     ],
+     "groove-void": [
+      -80,
+      -350,
+      80,
+      300
+     ],
+     "left-wall": [
+      -300,
+      -350,
+      0,
+      300
+     ],
+     "right-wall": [
+      0,
+      -345,
+      377,
+      337
+     ],
+     "stylus": [
+      -33,
+      -960,
+      42,
+      36
+     ],
+     "cantilever": [
+      -33,
+      -960,
+      42,
+      36
+     ],
+     "cant-tip": [
+      -16,
+      -30,
+      12,
+      -6
+     ],
+     "diamond": [
+      -33,
+      -36,
+      28,
+      36
+     ],
+     "contact-glow": [
+      -16,
+      132,
+      12,
+      140
+     ],
+     "stylus-ghost": [
+      -48,
+      -36,
+      12,
+      36
+     ],
+     "diamond-glow": [
+      -26,
+      8,
+      22,
+      28
+     ]
+    }
+   }
+  ]
+ },
+ "loudspeaker-open": {
+  "name": "loudspeaker-open",
+  "what": "The same wooden loudspeaker cut in half and seen from the side, its front facing right: big cone with rubber edge, copper coil sitting in the gap of a red ring magnet, round cap, springy yellow spider, small tweeter above, soft wool on the walls.",
+  "parts": "box: cut wooden cabinet 0,0, 460 deep, 792 high; woofer: whole big speaker 60,128; magnet: red ring with steel plates and centre pole -58,128; cone: MOVING part, cone with coil and cap, 140,128, slide it in x from -14 to 14; coil: copper coil in the magnet gap, inside cone -12,128; surround: rubber edge, 232,-50 and 232,306; spider: yellow springy disc 66,128; basket: steel frame 130,128; tweeter: small speaker 170,-242; tweeter-dome: 215,-242; crossover: circuit -73,311; terminals: cable sockets at the back -246,263; wires; wool: soft lining -178,0; sound leaves to the right from 250,128. Artist: Surround and spider are separate from the moving cone group, so keep cone travel within about 14 units or a gap shows.",
+  "box": [
+   -262,
+   -400,
+   250,
+   410
+  ],
+  "score": 9,
+  "svg": "<defs><linearGradient id=\"loudspeaker-open-wood\" x1=\"0\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e3b27c\"/><stop offset=\"0.5\" stop-color=\"#cf9459\"/><stop offset=\"1\" stop-color=\"#a86a3a\"/></linearGradient><linearGradient id=\"loudspeaker-open-cone\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2e3442\"/><stop offset=\"1\" stop-color=\"#667083\"/></linearGradient><clipPath id=\"loudspeaker-open-clip\"><path d=\"M-178 -360H178Q190 -360 190 -348V340Q190 352 178 352H-178Q-190 352 -190 340V-348Q-190 -360 -178 -360Z\"/></clipPath></defs>\n<g class=\"feet\">\n<path d=\"M-182 386H-118A8 8 0 0 1 -110 394V402A8 8 0 0 1 -118 410H-182A8 8 0 0 1 -190 402V394A8 8 0 0 1 -182 386Z\" fill=\"#2b2f3a\" />\n<path d=\"M118 386H182A8 8 0 0 1 190 394V402A8 8 0 0 1 182 410H118A8 8 0 0 1 110 402V394A8 8 0 0 1 118 386Z\" fill=\"#2b2f3a\" />\n</g>\n<g class=\"box\">\n<path d=\"M-200 -400H200Q230 -400 230 -370V362Q230 392 200 392H-200Q-230 392 -230 362V-370Q-230 -400 -200 -400Z\" fill=\"#8a5230\" />\n<path d=\"M-200 -392H200Q222 -392 222 -370V362Q222 384 200 384H-200Q-222 384 -222 362V-370Q-222 -392 -200 -392Z\" fill=\"url(#loudspeaker-open-wood)\" /><path d=\"M-200 -392H200Q222 -392 222 -370V362Q222 384 200 384H-200Q-222 384 -222 362V-370Q-222 -392 -200 -392Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n<path d=\"M-206 -340V330\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M206 -366V-336M206 -140V-96M206 350V370\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M-170 -376H170M-170 368H170\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M-178 -360H178Q190 -360 190 -348V340Q190 352 178 352H-178Q-190 352 -190 340V-348Q-190 -360 -178 -360Z\" fill=\"var(--ink)\" />\n</g>\n<g clip-path=\"url(#loudspeaker-open-clip)\"><g class=\"wool\">\n<g fill=\"#bfae84\"><circle cx=\"-182\" cy=\"-338\" r=\"34\"/><circle cx=\"-182\" cy=\"-286\" r=\"34\"/><circle cx=\"-182\" cy=\"-234\" r=\"34\"/><circle cx=\"-182\" cy=\"-182\" r=\"34\"/><circle cx=\"-182\" cy=\"-130\" r=\"34\"/><circle cx=\"-182\" cy=\"-78\" r=\"34\"/><circle cx=\"-182\" cy=\"-26\" r=\"34\"/><circle cx=\"-182\" cy=\"26\" r=\"34\"/><circle cx=\"-182\" cy=\"78\" r=\"34\"/><circle cx=\"-182\" cy=\"130\" r=\"34\"/><circle cx=\"-182\" cy=\"182\" r=\"34\"/><circle cx=\"-182\" cy=\"234\" r=\"34\"/><circle cx=\"-182\" cy=\"286\" r=\"34\"/><circle cx=\"-182\" cy=\"338\" r=\"34\"/><circle cx=\"-130\" cy=\"-350\" r=\"30\"/><circle cx=\"-80\" cy=\"-350\" r=\"30\"/><circle cx=\"-30\" cy=\"-350\" r=\"30\"/><circle cx=\"20\" cy=\"-350\" r=\"30\"/><circle cx=\"70\" cy=\"-350\" r=\"30\"/><circle cx=\"120\" cy=\"-350\" r=\"30\"/><circle cx=\"170\" cy=\"-350\" r=\"30\"/><circle cx=\"-130\" cy=\"346\" r=\"28\"/><circle cx=\"-80\" cy=\"346\" r=\"28\"/><circle cx=\"-30\" cy=\"346\" r=\"28\"/><circle cx=\"20\" cy=\"346\" r=\"28\"/><circle cx=\"70\" cy=\"346\" r=\"28\"/><circle cx=\"120\" cy=\"346\" r=\"28\"/><circle cx=\"170\" cy=\"346\" r=\"28\"/></g><g fill=\"#e9dcba\"><circle cx=\"-187\" cy=\"-343\" r=\"31\"/><circle cx=\"-187\" cy=\"-291\" r=\"31\"/><circle cx=\"-187\" cy=\"-239\" r=\"31\"/><circle cx=\"-187\" cy=\"-187\" r=\"31\"/><circle cx=\"-187\" cy=\"-135\" r=\"31\"/><circle cx=\"-187\" cy=\"-83\" r=\"31\"/><circle cx=\"-187\" cy=\"-31\" r=\"31\"/><circle cx=\"-187\" cy=\"21\" r=\"31\"/><circle cx=\"-187\" cy=\"73\" r=\"31\"/><circle cx=\"-187\" cy=\"125\" r=\"31\"/><circle cx=\"-187\" cy=\"177\" r=\"31\"/><circle cx=\"-187\" cy=\"229\" r=\"31\"/><circle cx=\"-187\" cy=\"281\" r=\"31\"/><circle cx=\"-187\" cy=\"333\" r=\"31\"/><circle cx=\"-135\" cy=\"-355\" r=\"27\"/><circle cx=\"-85\" cy=\"-355\" r=\"27\"/><circle cx=\"-35\" cy=\"-355\" r=\"27\"/><circle cx=\"15\" cy=\"-355\" r=\"27\"/><circle cx=\"65\" cy=\"-355\" r=\"27\"/><circle cx=\"115\" cy=\"-355\" r=\"27\"/><circle cx=\"165\" cy=\"-355\" r=\"27\"/><circle cx=\"-135\" cy=\"341\" r=\"25\"/><circle cx=\"-85\" cy=\"341\" r=\"25\"/><circle cx=\"-35\" cy=\"341\" r=\"25\"/><circle cx=\"15\" cy=\"341\" r=\"25\"/><circle cx=\"65\" cy=\"341\" r=\"25\"/><circle cx=\"115\" cy=\"341\" r=\"25\"/><circle cx=\"165\" cy=\"341\" r=\"25\"/></g><path d=\"M-194 -342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -290q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -238q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -186q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -134q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -82q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -30q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 22q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 74q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 126q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 178q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 230q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 282q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 334q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-142 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-92 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-42 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M8 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M58 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M108 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M158 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-142 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-92 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-42 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M8 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M58 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M108 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M158 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n</g>\n</g>\n<g class=\"wires\">\n<path d=\"M-196 262C-160 262 -150 296 -122 296\" fill=\"none\" stroke=\"#d9803f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M-70 296C-190 190 -168 -60 -60 -170S60 -236 98 -236\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M-30 306C40 320 80 280 78 232\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n</g>\n<g class=\"crossover\" transform=\"translate(-6 46)\">\n<path d=\"M-128 282H-6A4 4 0 0 1 -2 286V292A4 4 0 0 1 -6 296H-128A4 4 0 0 1 -132 292V286A4 4 0 0 1 -128 282Z\" fill=\"#2f8f64\" /><path d=\"M-128 282H-6A4 4 0 0 1 -2 286V292A4 4 0 0 1 -6 296H-128A4 4 0 0 1 -132 292V286A4 4 0 0 1 -128 282Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-114 234H-86A8 8 0 0 1 -78 242V274A8 8 0 0 1 -86 282H-114A8 8 0 0 1 -122 274V242A8 8 0 0 1 -114 234Z\" fill=\"#d9803f\" /><path d=\"M-114 234H-86A8 8 0 0 1 -78 242V274A8 8 0 0 1 -86 282H-114A8 8 0 0 1 -122 274V242A8 8 0 0 1 -114 234Z\" fill=\"url(#tube)\" opacity=\"1\" />\n<path d=\"M-120 240H-80A2 2 0 0 1 -78 242V242A2 2 0 0 1 -80 244H-120A2 2 0 0 1 -122 242V242A2 2 0 0 1 -120 240Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 250H-80A2 2 0 0 1 -78 252V252A2 2 0 0 1 -80 254H-120A2 2 0 0 1 -122 252V252A2 2 0 0 1 -120 250Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 260H-80A2 2 0 0 1 -78 262V262A2 2 0 0 1 -80 264H-120A2 2 0 0 1 -122 262V262A2 2 0 0 1 -120 260Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 270H-80A2 2 0 0 1 -78 272V272A2 2 0 0 1 -80 274H-120A2 2 0 0 1 -122 272V272A2 2 0 0 1 -120 270Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-61 246H-51A7 7 0 0 1 -44 253V275A7 7 0 0 1 -51 282H-61A7 7 0 0 1 -68 275V253A7 7 0 0 1 -61 246Z\" fill=\"var(--b)\" /><path d=\"M-61 246H-51A7 7 0 0 1 -44 253V275A7 7 0 0 1 -51 282H-61A7 7 0 0 1 -68 275V253A7 7 0 0 1 -61 246Z\" fill=\"url(#tube)\" opacity=\"1\" />\n<path d=\"M-30 256H-20A6 6 0 0 1 -14 262V276A6 6 0 0 1 -20 282H-30A6 6 0 0 1 -36 276V262A6 6 0 0 1 -30 256Z\" fill=\"#e8d9a8\" /><path d=\"M-30 256H-20A6 6 0 0 1 -14 262V276A6 6 0 0 1 -20 282H-30A6 6 0 0 1 -36 276V262A6 6 0 0 1 -30 256Z\" fill=\"url(#tube)\" opacity=\"1\" />\n</g>\n<g class=\"terminals\">\n<path d=\"M-240 226H-226A6 6 0 0 1 -220 232V294A6 6 0 0 1 -226 300H-240A6 6 0 0 1 -246 294V232A6 6 0 0 1 -240 226Z\" fill=\"#2b2f3a\" /><path d=\"M-240 226H-226A6 6 0 0 1 -220 232V294A6 6 0 0 1 -226 300H-240A6 6 0 0 1 -246 294V232A6 6 0 0 1 -240 226Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-256 238H-248A6 6 0 0 1 -242 244V250A6 6 0 0 1 -248 256H-256A6 6 0 0 1 -262 250V244A6 6 0 0 1 -256 238Z\" fill=\"var(--bad)\" /><path d=\"M-256 238H-248A6 6 0 0 1 -242 244V250A6 6 0 0 1 -248 256H-256A6 6 0 0 1 -262 250V244A6 6 0 0 1 -256 238Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-256 270H-248A6 6 0 0 1 -242 276V282A6 6 0 0 1 -248 288H-256A6 6 0 0 1 -262 282V276A6 6 0 0 1 -256 270Z\" fill=\"#15181f\" /><path d=\"M-256 270H-248A6 6 0 0 1 -242 276V282A6 6 0 0 1 -248 288H-256A6 6 0 0 1 -262 282V276A6 6 0 0 1 -256 270Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n</g>\n<path d=\"M188 -84H232V340H188Z\" fill=\"var(--ink)\" />\n<path d=\"M188 -302H232V-182H188Z\" fill=\"var(--ink)\" />\n<g class=\"tweeter\" transform=\"translate(0 -242)\">\n<path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"#99a3b1\" /><path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"var(--bad)\" /><path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"#99a3b1\" /><path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"url(#sheen)\" opacity=\".7\" /><path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"var(--body2)\" /><path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M194 -40L238 -62V62L194 40Z\" fill=\"#151820\" />\n<path d=\"M176.0 -43H176.0A5 5 0 0 1 181.0 -38V-38A5 5 0 0 1 176.0 -33H176.0A5 5 0 0 1 171.0 -38V-38A5 5 0 0 1 176.0 -43Z\" fill=\"#d9803f\" /><path d=\"M176.0 -43H176.0A5 5 0 0 1 181.0 -38V-38A5 5 0 0 1 176.0 -33H176.0A5 5 0 0 1 171.0 -38V-38A5 5 0 0 1 176.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M185.0 -43H185.0A5 5 0 0 1 190.0 -38V-38A5 5 0 0 1 185.0 -33H185.0A5 5 0 0 1 180.0 -38V-38A5 5 0 0 1 185.0 -43Z\" fill=\"#d9803f\" /><path d=\"M185.0 -43H185.0A5 5 0 0 1 190.0 -38V-38A5 5 0 0 1 185.0 -33H185.0A5 5 0 0 1 180.0 -38V-38A5 5 0 0 1 185.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M194.0 -43H194.0A5 5 0 0 1 199.0 -38V-38A5 5 0 0 1 194.0 -33H194.0A5 5 0 0 1 189.0 -38V-38A5 5 0 0 1 194.0 -43Z\" fill=\"#d9803f\" /><path d=\"M194.0 -43H194.0A5 5 0 0 1 199.0 -38V-38A5 5 0 0 1 194.0 -33H194.0A5 5 0 0 1 189.0 -38V-38A5 5 0 0 1 194.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M176.0 33H176.0A5 5 0 0 1 181.0 38V38A5 5 0 0 1 176.0 43H176.0A5 5 0 0 1 171.0 38V38A5 5 0 0 1 176.0 33Z\" fill=\"#d9803f\" /><path d=\"M176.0 33H176.0A5 5 0 0 1 181.0 38V38A5 5 0 0 1 176.0 43H176.0A5 5 0 0 1 171.0 38V38A5 5 0 0 1 176.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M185.0 33H185.0A5 5 0 0 1 190.0 38V38A5 5 0 0 1 185.0 43H185.0A5 5 0 0 1 180.0 38V38A5 5 0 0 1 185.0 33Z\" fill=\"#d9803f\" /><path d=\"M185.0 33H185.0A5 5 0 0 1 190.0 38V38A5 5 0 0 1 185.0 43H185.0A5 5 0 0 1 180.0 38V38A5 5 0 0 1 185.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M194.0 33H194.0A5 5 0 0 1 199.0 38V38A5 5 0 0 1 194.0 43H194.0A5 5 0 0 1 189.0 38V38A5 5 0 0 1 194.0 33Z\" fill=\"#d9803f\" /><path d=\"M194.0 33H194.0A5 5 0 0 1 199.0 38V38A5 5 0 0 1 194.0 43H194.0A5 5 0 0 1 189.0 38V38A5 5 0 0 1 194.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<g class=\"tweeter-dome\">\n<path d=\"M196 -37C240 -34 240 34 196 37Z\" fill=\"var(--a)\" /><path d=\"M196 -37C240 -34 240 34 196 37Z\" fill=\"url(#ball)\" opacity=\"1\" />\n</g>\n</g>\n<g class=\"woofer\" transform=\"translate(0 128)\">\n<g class=\"basket\">\n<path d=\"M236 -212V-186H222L196 -178L72 -104H4V-120H66L188 -194L214 -212Z\" fill=\"#8d97a6\" /><path d=\"M236 -212V-186H222L196 -178L72 -104H4V-120H66L188 -194L214 -212Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n<path d=\"M236 212V186H222L196 178L72 104H4V120H66L188 194L214 212Z\" fill=\"#8d97a6\" /><path d=\"M236 212V186H222L196 178L72 104H4V120H66L188 194L214 212Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n</g>\n<g class=\"spider\">\n<path d=\"M66 -40L75 -50L57 -59L75 -68L57 -78L75 -88L57 -97L66 -106\" fill=\"none\" stroke=\"#e2a23a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M66 40L75 50L57 59L75 68L57 78L75 88L57 97L66 106\" fill=\"none\" stroke=\"#e2a23a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n</g>\n<g class=\"magnet\">\n<path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"#99a3b1\" /><path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"#99a3b1\" /><path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"url(#sheen)\" opacity=\".7\" /><path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-83 -130H-27A5 5 0 0 1 -22 -125V-53A5 5 0 0 1 -27 -48H-83A5 5 0 0 1 -88 -53V-125A5 5 0 0 1 -83 -130Z\" fill=\"var(--bad)\" /><path d=\"M-83 -130H-27A5 5 0 0 1 -22 -125V-53A5 5 0 0 1 -27 -48H-83A5 5 0 0 1 -88 -53V-125A5 5 0 0 1 -83 -130Z\" fill=\"url(#sheen)\" opacity=\".8\" />\n<path d=\"M-83 48H-27A5 5 0 0 1 -22 53V125A5 5 0 0 1 -27 130H-83A5 5 0 0 1 -88 125V53A5 5 0 0 1 -83 48Z\" fill=\"var(--bad)\" /><path d=\"M-83 48H-27A5 5 0 0 1 -22 53V125A5 5 0 0 1 -27 130H-83A5 5 0 0 1 -88 125V53A5 5 0 0 1 -83 48Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-18 -124H2A4 4 0 0 1 6 -120V-48A4 4 0 0 1 2 -44H-18A4 4 0 0 1 -22 -48V-120A4 4 0 0 1 -18 -124Z\" fill=\"#99a3b1\" /><path d=\"M-18 -124H2A4 4 0 0 1 6 -120V-48A4 4 0 0 1 2 -44H-18A4 4 0 0 1 -22 -48V-120A4 4 0 0 1 -18 -124Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-18 44H2A4 4 0 0 1 6 48V120A4 4 0 0 1 2 124H-18A4 4 0 0 1 -22 120V48A4 4 0 0 1 -18 44Z\" fill=\"#99a3b1\" /><path d=\"M-18 44H2A4 4 0 0 1 6 48V120A4 4 0 0 1 2 124H-18A4 4 0 0 1 -22 120V48A4 4 0 0 1 -18 44Z\" fill=\"url(#shade)\" opacity=\"1\" />\n</g>\n<g class=\"cone\">\n<path d=\"M74 -38Q130 -92 212 -160Q224 -80 224 0T212 160Q130 92 74 38Z\" fill=\"url(#loudspeaker-open-cone)\" />\n<path d=\"M112 -72Q122 0 112 72\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/>\n<path d=\"M152 -108Q166 0 152 108\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/>\n<path d=\"M68 -44Q124 -98 208 -170L218 -158Q134 -88 80 -33Z\" fill=\"#f4ecd8\" />\n<path d=\"M68 44Q124 98 208 170L218 158Q134 88 80 33Z\" fill=\"#d8ceb4\" />\n<g class=\"coil\">\n<path d=\"M-50 -39H78A2 2 0 0 1 80 -37V-34A2 2 0 0 1 78 -32H-50A2 2 0 0 1 -52 -34V-37A2 2 0 0 1 -50 -39Z\" fill=\"#f6e8c8\" />\n<path d=\"M-50 32H78A2 2 0 0 1 80 34V37A2 2 0 0 1 78 39H-50A2 2 0 0 1 -52 37V34A2 2 0 0 1 -50 32Z\" fill=\"#f6e8c8\" />\n<path d=\"M-44.0 -43H-44.0A6 6 0 0 1 -38.0 -37V-37A6 6 0 0 1 -44.0 -31H-44.0A6 6 0 0 1 -50.0 -37V-37A6 6 0 0 1 -44.0 -43Z\" fill=\"#d9803f\" /><path d=\"M-44.0 -43H-44.0A6 6 0 0 1 -38.0 -37V-37A6 6 0 0 1 -44.0 -31H-44.0A6 6 0 0 1 -50.0 -37V-37A6 6 0 0 1 -44.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-33.333333333333336 -43H-33.333333333333336A6 6 0 0 1 -27.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -31H-33.333333333333336A6 6 0 0 1 -39.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -43Z\" fill=\"#d9803f\" /><path d=\"M-33.333333333333336 -43H-33.333333333333336A6 6 0 0 1 -27.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -31H-33.333333333333336A6 6 0 0 1 -39.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-22.666666666666668 -43H-22.666666666666668A6 6 0 0 1 -16.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -31H-22.666666666666668A6 6 0 0 1 -28.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -43Z\" fill=\"#d9803f\" /><path d=\"M-22.666666666666668 -43H-22.666666666666668A6 6 0 0 1 -16.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -31H-22.666666666666668A6 6 0 0 1 -28.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-12.0 -43H-12.0A6 6 0 0 1 -6.0 -37V-37A6 6 0 0 1 -12.0 -31H-12.0A6 6 0 0 1 -18.0 -37V-37A6 6 0 0 1 -12.0 -43Z\" fill=\"#d9803f\" /><path d=\"M-12.0 -43H-12.0A6 6 0 0 1 -6.0 -37V-37A6 6 0 0 1 -12.0 -31H-12.0A6 6 0 0 1 -18.0 -37V-37A6 6 0 0 1 -12.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-1.3333333333333357 -43H-1.3333333333333357A6 6 0 0 1 4.666666666666664 -37V-37A6 6 0 0 1 -1.3333333333333357 -31H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 -37V-37A6 6 0 0 1 -1.3333333333333357 -43Z\" fill=\"#d9803f\" /><path d=\"M-1.3333333333333357 -43H-1.3333333333333357A6 6 0 0 1 4.666666666666664 -37V-37A6 6 0 0 1 -1.3333333333333357 -31H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 -37V-37A6 6 0 0 1 -1.3333333333333357 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M9.333333333333329 -43H9.333333333333329A6 6 0 0 1 15.333333333333329 -37V-37A6 6 0 0 1 9.333333333333329 -31H9.333333333333329A6 6 0 0 1 3.3333333333333286 -37V-37A6 6 0 0 1 9.333333333333329 -43Z\" fill=\"#d9803f\" /><path d=\"M9.333333333333329 -43H9.333333333333329A6 6 0 0 1 15.333333333333329 -37V-37A6 6 0 0 1 9.333333333333329 -31H9.333333333333329A6 6 0 0 1 3.3333333333333286 -37V-37A6 6 0 0 1 9.333333333333329 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M20.0 -43H20.0A6 6 0 0 1 26.0 -37V-37A6 6 0 0 1 20.0 -31H20.0A6 6 0 0 1 14.0 -37V-37A6 6 0 0 1 20.0 -43Z\" fill=\"#d9803f\" /><path d=\"M20.0 -43H20.0A6 6 0 0 1 26.0 -37V-37A6 6 0 0 1 20.0 -31H20.0A6 6 0 0 1 14.0 -37V-37A6 6 0 0 1 20.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-44.0 31H-44.0A6 6 0 0 1 -38.0 37V37A6 6 0 0 1 -44.0 43H-44.0A6 6 0 0 1 -50.0 37V37A6 6 0 0 1 -44.0 31Z\" fill=\"#d9803f\" /><path d=\"M-44.0 31H-44.0A6 6 0 0 1 -38.0 37V37A6 6 0 0 1 -44.0 43H-44.0A6 6 0 0 1 -50.0 37V37A6 6 0 0 1 -44.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-33.333333333333336 31H-33.333333333333336A6 6 0 0 1 -27.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 43H-33.333333333333336A6 6 0 0 1 -39.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 31Z\" fill=\"#d9803f\" /><path d=\"M-33.333333333333336 31H-33.333333333333336A6 6 0 0 1 -27.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 43H-33.333333333333336A6 6 0 0 1 -39.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-22.666666666666668 31H-22.666666666666668A6 6 0 0 1 -16.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 43H-22.666666666666668A6 6 0 0 1 -28.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 31Z\" fill=\"#d9803f\" /><path d=\"M-22.666666666666668 31H-22.666666666666668A6 6 0 0 1 -16.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 43H-22.666666666666668A6 6 0 0 1 -28.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-12.0 31H-12.0A6 6 0 0 1 -6.0 37V37A6 6 0 0 1 -12.0 43H-12.0A6 6 0 0 1 -18.0 37V37A6 6 0 0 1 -12.0 31Z\" fill=\"#d9803f\" /><path d=\"M-12.0 31H-12.0A6 6 0 0 1 -6.0 37V37A6 6 0 0 1 -12.0 43H-12.0A6 6 0 0 1 -18.0 37V37A6 6 0 0 1 -12.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-1.3333333333333357 31H-1.3333333333333357A6 6 0 0 1 4.666666666666664 37V37A6 6 0 0 1 -1.3333333333333357 43H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 37V37A6 6 0 0 1 -1.3333333333333357 31Z\" fill=\"#d9803f\" /><path d=\"M-1.3333333333333357 31H-1.3333333333333357A6 6 0 0 1 4.666666666666664 37V37A6 6 0 0 1 -1.3333333333333357 43H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 37V37A6 6 0 0 1 -1.3333333333333357 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M9.333333333333329 31H9.333333333333329A6 6 0 0 1 15.333333333333329 37V37A6 6 0 0 1 9.333333333333329 43H9.333333333333329A6 6 0 0 1 3.3333333333333286 37V37A6 6 0 0 1 9.333333333333329 31Z\" fill=\"#d9803f\" /><path d=\"M9.333333333333329 31H9.333333333333329A6 6 0 0 1 15.333333333333329 37V37A6 6 0 0 1 9.333333333333329 43H9.333333333333329A6 6 0 0 1 3.3333333333333286 37V37A6 6 0 0 1 9.333333333333329 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M20.0 31H20.0A6 6 0 0 1 26.0 37V37A6 6 0 0 1 20.0 43H20.0A6 6 0 0 1 14.0 37V37A6 6 0 0 1 20.0 31Z\" fill=\"#d9803f\" /><path d=\"M20.0 31H20.0A6 6 0 0 1 26.0 37V37A6 6 0 0 1 20.0 43H20.0A6 6 0 0 1 14.0 37V37A6 6 0 0 1 20.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n</g>\n<path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"var(--a)\" /><path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"url(#ball)\" opacity=\"1\" /><path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"url(#shade)\" opacity=\".4\" />\n</g>\n<g class=\"surround\">\n<path d=\"M206 -172L218 -156C252 -150 262 -196 234 -200L222 -198V-188C244 -186 238 -166 222 -168Z\" fill=\"#4f5869\" /><path d=\"M206 -172L218 -156C252 -150 262 -196 234 -200L222 -198V-188C244 -186 238 -166 222 -168Z\" fill=\"url(#sheen)\" opacity=\".6\" />\n<path d=\"M206 172L218 156C252 150 262 196 234 200L222 198V188C244 186 238 166 222 168Z\" fill=\"#4f5869\" /><path d=\"M206 172L218 156C252 150 262 196 234 200L222 198V188C244 186 238 166 222 168Z\" fill=\"url(#sheen)\" opacity=\".6\" />\n<path d=\"M232 -162Q246 -168 246 -180\" fill=\"none\" stroke=\"#8a93a5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n</g>\n</g>\n<path class=\"wave\" d=\"M240 128H540\" fill=\"none\" stroke=\"none\"/>\n<ellipse class=\"wave-glow\" cx=\"244\" cy=\"128\" rx=\"28\" ry=\"130\" fill=\"#7FE8E0\" opacity=\"0\" filter=\"url(#glow)\"/>",
+  "rig": "cone: (v, t, run) => { P.move('.cone', 14 * v, 0); P.flow('.wave', v, run, {n: 9, r: 26, color: '#7FE8E0', speed: 0.5, soft: true}); P.fade('.wave-glow', v * (0.55 + 0.15 * Math.sin(t * 7))); },",
+  "moments": [
+   {
+    "at": {
+     "cone": 0.0
+    },
+    "box": [
+     -262,
+     -400,
+     250,
+     410
+    ],
+    "parts": {
+     "feet": [
+      -190,
+      386,
+      190,
+      410
+     ],
+     "box": [
+      -230,
+      -400,
+      230,
+      392
+     ],
+     "wool": [
+      -218,
+      -382,
+      200,
+      374
+     ],
+     "wires": [
+      -196,
+      -245,
+      98,
+      309
+     ],
+     "crossover": [
+      -138,
+      280,
+      -8,
+      342
+     ],
+     "terminals": [
+      -262,
+      226,
+      -220,
+      300
+     ],
+     "tweeter": [
+      96,
+      -330,
+      244,
+      -154
+     ],
+     "tweeter-dome": [
+      196,
+      -279,
+      229,
+      -205
+     ],
+     "woofer": [
+      -122,
+      -84,
+      250,
+      340
+     ],
+     "basket": [
+      4,
+      -84,
+      236,
+      340
+     ],
+     "spider": [
+      57,
+      22,
+      75,
+      234
+     ],
+     "magnet": [
+      -122,
+      -2,
+      6,
+      258
+     ],
+     "cone": [
+      -52,
+      -42,
+      224,
+      298
+     ],
+     "coil": [
+      -52,
+      85,
+      80,
+      171
+     ],
+     "surround": [
+      206,
+      -72,
+      250,
+      328
+     ],
+     "wave": [
+      240,
+      128,
+      540,
+      128
+     ],
+     "wave-glow": [
+      216,
+      -2,
+      272,
+      258
+     ]
+    }
+   },
+   {
+    "at": {
+     "cone": 1.0
+    },
+    "box": [
+     -262,
+     -400,
+     569,
+     410
+    ],
+    "parts": {
+     "feet": [
+      -190,
+      386,
+      190,
+      410
+     ],
+     "box": [
+      -230,
+      -400,
+      230,
+      392
+     ],
+     "wool": [
+      -218,
+      -382,
+      200,
+      374
+     ],
+     "wires": [
+      -196,
+      -245,
+      98,
+      309
+     ],
+     "crossover": [
+      -138,
+      280,
+      -8,
+      342
+     ],
+     "terminals": [
+      -262,
+      226,
+      -220,
+      300
+     ],
+     "tweeter": [
+      96,
+      -330,
+      244,
+      -154
+     ],
+     "tweeter-dome": [
+      196,
+      -279,
+      229,
+      -205
+     ],
+     "woofer": [
+      -122,
+      -84,
+      250,
+      340
+     ],
+     "basket": [
+      4,
+      -84,
+      236,
+      340
+     ],
+     "spider": [
+      57,
+      22,
+      75,
+      234
+     ],
+     "magnet": [
+      -122,
+      -2,
+      6,
+      258
+     ],
+     "cone": [
+      -38,
+      -42,
+      238,
+      298
+     ],
+     "coil": [
+      -38,
+      85,
+      94,
+      171
+     ],
+     "surround": [
+      206,
+      -72,
+      250,
+      328
+     ],
+     "wave": [
+      240,
+      128,
+      540,
+      128
+     ],
+     "wave-glow": [
+      216,
+      -2,
+      272,
+      258
+     ]
+    }
+   }
+  ]
+ },
+ "candle": {
+  "name": "candle",
+  "what": "A thick cream candle burning on a small brass dish, front view, with a tall flame, a black curled wick, a shining pool of melted wax and drips down the sides.",
+  "parts": "flame: the whole flame, pivot at its foot 4,-140, centre 4,-270 (scale or skew it from the foot to flicker), holds flame-mid and flame-core; halo: soft light round the flame, 0,-250; wick and wick-front: the black wick with glowing tip, 4,-150 (move them together); pool: melted wax, 0,-111; rim: top edge of the candle, 0,-118; wax: candle body with drips, 0,115; dish: brass dish, 0,350. Artist: Pool and dish are seen slightly from above, not a strict side view; wick is two groups (wick, wick-front) that must move together.",
+  "box": [
+   -250,
+   -460,
+   250,
+   400
+  ],
+  "score": 9,
+  "svg": "<defs><linearGradient id=\"candle-lit\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffb648\" stop-opacity=\".85\"/><stop offset=\".38\" stop-color=\"#ffc56a\" stop-opacity=\".25\"/><stop offset=\".7\" stop-color=\"#ffc56a\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"candle-flame\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff7a1c\"/><stop offset=\".55\" stop-color=\"#ffb02e\"/><stop offset=\"1\" stop-color=\"#ff8f24\"/></linearGradient>\n<radialGradient id=\"candle-halo\"><stop offset=\"0\" stop-color=\"#ffd27a\" stop-opacity=\".55\"/><stop offset=\".5\" stop-color=\"#ffb648\" stop-opacity=\".18\"/><stop offset=\"1\" stop-color=\"#ffb648\" stop-opacity=\"0\"/></radialGradient></defs>\n<g class=\"halo\" >\n<ellipse cx=\"0\" cy=\"-250\" rx=\"210\" ry=\"210\" fill=\"url(#candle-halo)\"/>\n</g>\n<g class=\"dish\" >\n<path d=\"M -250 318 C -246 372 -180 396 -120 396 L 120 396 C 180 396 246 372 250 318 Z\" fill=\"#dba843\"/>\n<path d=\"M -250 318 C -246 372 -180 396 -120 396 L 120 396 C 180 396 246 372 250 318 Z\" fill=\"url(#tube)\"/>\n<path d=\"M -250 318 C -246 372 -180 396 -120 396 L 120 396 C 180 396 246 372 250 318 Z\" fill=\"url(#shade)\" opacity=\".8\"/>\n<rect x=\"-116\" y=\"384\" width=\"232\" height=\"16\" rx=\"8\" fill=\"#a87426\"/>\n<rect x=\"-116\" y=\"384\" width=\"232\" height=\"16\" rx=\"8\" fill=\"url(#tube)\"/>\n<ellipse cx=\"0\" cy=\"318\" rx=\"250\" ry=\"42\" fill=\"#f2c766\"/>\n<ellipse cx=\"0\" cy=\"318\" rx=\"250\" ry=\"42\" fill=\"url(#shadeX)\" opacity=\".6\"/>\n<ellipse cx=\"0\" cy=\"320\" rx=\"228\" ry=\"32\" fill=\"#a87426\"/>\n<ellipse cx=\"0\" cy=\"320\" rx=\"228\" ry=\"32\" fill=\"url(#shadeX)\" opacity=\".6\"/>\n<ellipse cx=\"0\" cy=\"328\" rx=\"158\" ry=\"20\" fill=\"#7c5219\"/>\n</g>\n<g class=\"wax\" >\n<path d=\"M -140 -118 L -140 306 C -140 344 140 344 140 306 L 140 -118 Z\" fill=\"#f7ecd4\"/>\n<path d=\"M -140 -118 L -140 306 C -140 344 140 344 140 306 L 140 -118 Z\" fill=\"url(#tube)\"/>\n<path d=\"M -140 -118 L -140 306 C -140 344 140 344 140 306 L 140 -118 Z\" fill=\"url(#candle-lit)\"/>\n<path d=\"M 60 -118 L 140 -118 L 140 60 C 140 82 112 82 112 60 L 112 10 C 112 -10 92 -10 92 8 L 92 128 C 92 152 62 152 62 128 Z\" fill=\"#fdf3de\"/>\n<path d=\"M 60 -118 L 140 -118 L 140 60 C 140 82 112 82 112 60 L 112 10 C 112 -10 92 -10 92 8 L 92 128 C 92 152 62 152 62 128 Z\" fill=\"url(#sheen)\" opacity=\".6\"/>\n<path d=\"M 60 -118 L 140 -118 L 140 60 C 140 82 112 82 112 60 L 112 10 C 112 -10 92 -10 92 8 L 92 128 C 92 152 62 152 62 128 Z\" fill=\"url(#shadeX)\" opacity=\".6\"/>\n<path d=\"M -140 -118 L -70 -118 L -74 -10 C -74 10 -98 10 -98 -10 L -100 -30 C -100 -44 -114 -44 -114 -30 L -114 190 C -114 214 -144 214 -144 190 L -144 -100 Z\" fill=\"#fffaf0\"/>\n<path d=\"M -140 -118 L -70 -118 L -74 -10 C -74 10 -98 10 -98 -10 L -100 -30 C -100 -44 -114 -44 -114 -30 L -114 190 C -114 214 -144 214 -144 190 L -144 -100 Z\" fill=\"url(#sheen)\" opacity=\".6\"/>\n<path d=\"M -140 -118 L -70 -118 L -74 -10 C -74 10 -98 10 -98 -10 L -100 -30 C -100 -44 -114 -44 -114 -30 L -114 190 C -114 214 -144 214 -144 190 L -144 -100 Z\" fill=\"url(#shade)\" opacity=\".5\"/>\n<ellipse cx=\"-131\" cy=\"176\" rx=\"8\" ry=\"18\" fill=\"#ffffff\" opacity=\".8\"/>\n<ellipse cx=\"76\" cy=\"118\" rx=\"7\" ry=\"16\" fill=\"#ffffff\" opacity=\".8\"/>\n</g>\n<g class=\"rim\" >\n<ellipse cx=\"0\" cy=\"-118\" rx=\"140\" ry=\"34\" fill=\"#fff4dc\"/>\n<ellipse cx=\"0\" cy=\"-118\" rx=\"140\" ry=\"34\" fill=\"url(#shadeX)\" opacity=\".5\"/>\n<ellipse cx=\"0\" cy=\"-114\" rx=\"122\" ry=\"26\" fill=\"#e9b15a\"/>\n</g>\n<g class=\"pool\" >\n<ellipse cx=\"0\" cy=\"-111\" rx=\"116\" ry=\"22\" fill=\"#ffcf7a\"/>\n<ellipse cx=\"0\" cy=\"-111\" rx=\"116\" ry=\"22\" fill=\"url(#sheen)\" opacity=\".5\"/>\n<ellipse cx=\"0\" cy=\"-109\" rx=\"62\" ry=\"12\" fill=\"#ffe9b4\"/>\n<path d=\"M -92 -112 Q -70 -128 -34 -130 Q -62 -120 -80 -108 Z\" fill=\"#ffffff\" opacity=\".8\"/>\n</g>\n<g class=\"wick\" >\n<path d=\"M -8 -106 C -10 -140 -8 -160 2 -186 Q 8 -196 15 -190 Q 20 -184 16 -176 C 8 -152 8 -134 9 -106 Q 0 -100 -8 -106 Z\" fill=\"#2b2422\"/>\n<path d=\"M -8 -106 C -10 -140 -8 -160 2 -186 Q 8 -196 15 -190 Q 20 -184 16 -176 C 8 -152 8 -134 9 -106 Q 0 -100 -8 -106 Z\" fill=\"url(#sheen)\" opacity=\".4\"/>\n<ellipse cx=\"10\" cy=\"-184\" rx=\"9\" ry=\"9\" fill=\"#ff6a2a\"/>\n<ellipse cx=\"10\" cy=\"-184\" rx=\"9\" ry=\"9\" fill=\"url(#ball)\"/>\n</g>\n<g class=\"flame\" >\n<path d=\"M 4 -400 C 26 -330 74 -290 74 -220 C 74 -168 44 -138 4 -138 C -36 -138 -66 -168 -66 -220 C -66 -282 -14 -318 4 -400 Z\" fill=\"url(#candle-flame)\"/>\n<g class=\"flame-mid\" >\n<path d=\"M 4 -346 C 18 -300 50 -268 50 -216 C 50 -176 30 -150 4 -150 C -22 -150 -42 -176 -42 -216 C -42 -264 -8 -294 4 -346 Z\" fill=\"#ffd84d\"/>\n</g>\n<g class=\"flame-core\" >\n<path d=\"M 4 -290 C 12 -262 30 -242 30 -210 C 30 -182 20 -164 4 -164 C -12 -164 -22 -182 -22 -210 C -22 -240 -4 -260 4 -290 Z\" fill=\"#fffbe2\"/>\n</g>\n<path d=\"M -50 -184 C -40 -152 -20 -138 4 -138 C 28 -138 48 -152 58 -184 C 44 -164 26 -156 4 -156 C -18 -156 -36 -164 -50 -184 Z\" fill=\"#3f86ff\" opacity=\".8\"/>\n</g>\n<g class=\"wick-front\" >\n<path d=\"M -6 -130 C -7 -152 -4 -166 3 -184 Q 8 -193 14 -188 Q 18 -183 15 -176 C 8 -156 7 -146 8 -130 Z\" fill=\"#2b2422\"/>\n<ellipse cx=\"10\" cy=\"-184\" rx=\"8\" ry=\"8\" fill=\"#ff6a2a\"/>\n<ellipse cx=\"10\" cy=\"-184\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\"/>\n</g>\n<ellipse class=\"cyan-base\" cx=\"4\" cy=\"-152\" rx=\"55\" ry=\"28\" fill=\"#4dd9ff\" opacity=\"0\" filter=\"url(#glow)\"/>\n<ellipse class=\"cyan-base2\" cx=\"4\" cy=\"-160\" rx=\"35\" ry=\"18\" fill=\"#80f0ff\" opacity=\"0\" filter=\"url(#blur)\"/>",
+  "rig": "flame: (v, t) => {\n  P.turn('.flame', 45 * v, 4, -140);\n  P.turn('.wick', 22 * v, 0, -106);\n  P.turn('.wick-front', 22 * v, 0, -106);\n  P.move('.halo', 90 * v, 38 * v);\n  P.fade('.cyan-base', v * (0.7 + 0.3 * Math.sin(t * 7)));\n  P.fade('.cyan-base2', v * (0.5 + 0.3 * Math.sin(t * 5 + 1)));\n},",
+  "moments": [
+   {
+    "at": {
+     "flame": 0.0
+    },
+    "box": [
+     -250,
+     -460,
+     250,
+     400
+    ],
+    "parts": {
+     "halo": [
+      -210,
+      -460,
+      210,
+      -40
+     ],
+     "dish": [
+      -250,
+      276,
+      250,
+      400
+     ],
+     "wax": [
+      -144,
+      -118,
+      140,
+      335
+     ],
+     "rim": [
+      -140,
+      -152,
+      140,
+      -84
+     ],
+     "pool": [
+      -116,
+      -133,
+      116,
+      -89
+     ],
+     "wick": [
+      -9,
+      -193,
+      19,
+      -103
+     ],
+     "flame": [
+      -66,
+      -400,
+      74,
+      -138
+     ],
+     "flame-mid": [
+      -42,
+      -346,
+      50,
+      -150
+     ],
+     "flame-core": [
+      -22,
+      -290,
+      30,
+      -164
+     ],
+     "wick-front": [
+      -6,
+      -192,
+      18,
+      -130
+     ],
+     "cyan-base": [
+      -51,
+      -180,
+      59,
+      -124
+     ],
+     "cyan-base2": [
+      -31,
+      -178,
+      39,
+      -142
+     ]
+    }
+   },
+   {
+    "at": {
+     "flame": 1.0
+    },
+    "box": [
+     -250,
+     -422,
+     300,
+     400
+    ],
+    "parts": {
+     "halo": [
+      -120,
+      -422,
+      300,
+      -2
+     ],
+     "dish": [
+      -250,
+      276,
+      250,
+      400
+     ],
+     "wax": [
+      -144,
+      -118,
+      140,
+      335
+     ],
+     "rim": [
+      -140,
+      -152,
+      140,
+      -84
+     ],
+     "pool": [
+      -116,
+      -133,
+      116,
+      -89
+     ],
+     "wick": [
+      -9,
+      -190,
+      50,
+      -96
+     ],
+     "flame": [
+      -47,
+      -373,
+      237,
+      -89
+     ],
+     "flame-mid": [
+      -21,
+      -318,
+      182,
+      -115
+     ],
+     "flame-core": [
+      3,
+      -264,
+      128,
+      -139
+     ],
+     "wick-front": [
+      3,
+      -188,
+      49,
+      -122
+     ],
+     "cyan-base": [
+      -51,
+      -180,
+      59,
+      -124
+     ],
+     "cyan-base2": [
+      -31,
+      -178,
+      39,
+      -142
+     ]
+    }
+   }
+  ]
+ }
+}

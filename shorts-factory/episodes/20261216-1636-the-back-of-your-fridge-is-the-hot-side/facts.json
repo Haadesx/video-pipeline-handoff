@@ -1,0 +1,142 @@
+[
+ {
+  "fact": "A refrigerator moves heat out of its cabinet rather than making cold.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "That heat is the result of the appliance moving warmth from inside the cabinet and releasing it into the room."
+   },
+   {
+    "source": "S3",
+    "quote": "The fridge removes heat from the inside and releases it into the room, which is why the coils at the back are warm."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The warmth at the back of a running fridge is normal.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "Put your hand near the back of a running fridge and it feels warm. Nothing is wrong."
+   },
+   {
+    "source": "S3",
+    "quote": "Warm coils mean the fridge is working normally."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The refrigerant loop has four parts: evaporator, compressor, condenser and expansion valve.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Heat pumps and refrigerators use the same four components: evaporator, compressor, condenser, and expansion valve."
+   },
+   {
+    "source": "S3",
+    "quote": "The refrigerant loop has four parts: evaporator, compressor, condenser and expansion valve."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "Inside the fridge, the refrigerant evaporates and absorbs heat from the food and air.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The evaporator coils inside the fridge are where the refrigerant boils and soaks up heat."
+   },
+   {
+    "source": "S6",
+    "quote": "It boils into a gas, and boiling soaks up heat from the air and the food inside."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "Squeezing the vapor makes it hotter than the kitchen.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "Squeezing a gas makes it hot, hotter than your kitchen."
+   },
+   {
+    "source": "S5",
+    "quote": "The vapour is squeezed to high pressure, which also makes it hotter than your kitchen."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "The hot gas gives its heat to the kitchen air through the coils on the back.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The hot gas runs through the coils on the back. Because it is hotter than the room, it gives its heat to the kitchen air"
+   },
+   {
+    "source": "S5",
+    "quote": "Condenser coils (back or bottom, hot). Because the gas is now hotter than the room, heat flows out of it into the air"
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "As the refrigerant cools in the condenser coils, it turns back into a liquid.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "as it cools it turns back into a liquid."
+   },
+   {
+    "source": "S4",
+    "quote": "The condenser coils should be warm/hot as this is where the refrigerant condenses back from a gas to a liquid"
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "The expansion valve drops the refrigerant's pressure and makes it cold again.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The liquid is forced through a tiny opening. On the other side the pressure drops, part of it flashes to vapour, and what is left goes ice cold."
+   },
+   {
+    "source": "S5",
+    "quote": "The liquid passes through a narrow tube or valve, its pressure drops, it turns cold again, and it goes back to the evaporator."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The heat released at the back equals the heat taken from inside plus the compressor's work.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The heat released outside equals the heat removed plus the work: Qh = Qc + W."
+   },
+   {
+    "source": "S5",
+    "quote": "Energy is conserved, so the heat released at the back equals the heat taken from inside plus the compressor's work."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "The back of the fridge gives off more heat than the food inside lost.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "So the back of a fridge always gives off more heat than it took from your food."
+   },
+   {
+    "source": "S5",
+    "quote": "The back gives out more heat than the inside lost"
+   }
+  ],
+  "id": "F10"
+ }
+]

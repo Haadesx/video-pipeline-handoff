@@ -1,0 +1,46 @@
+23:06:52 ideas, best first: Why noise-cancelling headphones make silence out of sound (49) / Why the last 10% of a phone charge takes forever (48) / Why a toilet flush pulls the water out (48) / Your watch counts a tiny crystal 32,768 times a second (48) / Why AM radio survives the hill that kills FM (46) / Why the internet is light trapped in a glass hair (46)
+23:38:25 trouble: ModelError: critic: HTTP 429: {"error":{"type":"rate_limit_error","message":"Your workspace has reached the concurrency limit for this model (current limit: 20). We may adjust this limit during peak hours to keep access fair across workspaces. Please send fewer requests in parallel and retry when a slot is available."}}
+Traceback (most recent call last):
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 214, in make
+    result = produce(topic, EPISODES / slug)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 171, in produce
+    done = step(folder / "shots.json", shoot)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 44, in step
+    return json.loads(path.read_text()) if path.exists() else save(path, make())
+                                                                         ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 153, in shoot
+    shots = art.animate(script, plan, clock, cast, folder / "shots", log)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 311, in animate
+    list(pool.map(lambda s: s.start(), shots))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 311, in <lambda>
+    list(pool.map(lambda s: s.start(), shots))
+                            ^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 283, in start
+    self.best = self.judge(good)
+                ^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 261, in judge
+    v = ask_json("critic", f"""NARRATION: "{self.film['shots'][self.i]['say']}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 152, in ask_json
+    reply = ask(stage, prompt + "\n\nReply with JSON only." + note, **kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 137, in ask
+    raise ModelError(f"{stage}: {error}")
+factory.llm.ModelError: critic: HTTP 429: {"error":{"type":"rate_limit_error","message":"Your workspace has reached the concurrency limit for this model (current limit: 20). We may adjust this limit during peak hours to keep access fair across workspaces. Please send fewer requests in parallel and retry when a slot is available."}}

@@ -1,0 +1,1403 @@
+{
+ "loudspeaker-open": {
+  "name": "loudspeaker-open",
+  "what": "The same wooden loudspeaker cut in half and seen from the side, its front facing right: big cone with rubber edge, copper coil sitting in the gap of a red ring magnet, round cap, springy yellow spider, small tweeter above, soft wool on the walls.",
+  "parts": "box: cut wooden cabinet 0,0, 460 deep, 792 high; woofer: whole big speaker 60,128; magnet: red ring with steel plates and centre pole -58,128; cone: MOVING part, cone with coil and cap, 140,128, slide it in x from -14 to 14; coil: copper coil in the magnet gap, inside cone -12,128; surround: rubber edge, 232,-50 and 232,306; spider: yellow springy disc 66,128; basket: steel frame 130,128; tweeter: small speaker 170,-242; tweeter-dome: 215,-242; crossover: circuit -73,311; terminals: cable sockets at the back -246,263; wires; wool: soft lining -178,0; sound leaves to the right from 250,128. Artist: Surround and spider are separate from the moving cone group, so keep cone travel within about 14 units or a gap shows.",
+  "box": [
+   -262,
+   -400,
+   250,
+   410
+  ],
+  "score": 9,
+  "svg": "<defs><linearGradient id=\"loudspeaker-open-wood\" x1=\"0\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e3b27c\"/><stop offset=\"0.5\" stop-color=\"#cf9459\"/><stop offset=\"1\" stop-color=\"#a86a3a\"/></linearGradient><linearGradient id=\"loudspeaker-open-cone\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2e3442\"/><stop offset=\"1\" stop-color=\"#667083\"/></linearGradient><clipPath id=\"loudspeaker-open-clip\"><path d=\"M-178 -360H178Q190 -360 190 -348V340Q190 352 178 352H-178Q-190 352 -190 340V-348Q-190 -360 -178 -360Z\"/></clipPath></defs>\n<g class=\"feet\">\n<path d=\"M-182 386H-118A8 8 0 0 1 -110 394V402A8 8 0 0 1 -118 410H-182A8 8 0 0 1 -190 402V394A8 8 0 0 1 -182 386Z\" fill=\"#2b2f3a\" />\n<path d=\"M118 386H182A8 8 0 0 1 190 394V402A8 8 0 0 1 182 410H118A8 8 0 0 1 110 402V394A8 8 0 0 1 118 386Z\" fill=\"#2b2f3a\" />\n</g>\n<g class=\"box\">\n<path d=\"M-200 -400H200Q230 -400 230 -370V362Q230 392 200 392H-200Q-230 392 -230 362V-370Q-230 -400 -200 -400Z\" fill=\"#8a5230\" />\n<path d=\"M-200 -392H200Q222 -392 222 -370V362Q222 384 200 384H-200Q-222 384 -222 362V-370Q-222 -392 -200 -392Z\" fill=\"url(#loudspeaker-open-wood)\" /><path d=\"M-200 -392H200Q222 -392 222 -370V362Q222 384 200 384H-200Q-222 384 -222 362V-370Q-222 -392 -200 -392Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n<path d=\"M-206 -340V330\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M206 -366V-336M206 -140V-96M206 350V370\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M-170 -376H170M-170 368H170\" fill=\"none\" stroke=\"#8a5230\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.4\"/>\n<path d=\"M-178 -360H178Q190 -360 190 -348V340Q190 352 178 352H-178Q-190 352 -190 340V-348Q-190 -360 -178 -360Z\" fill=\"var(--ink)\" />\n</g>\n<g clip-path=\"url(#loudspeaker-open-clip)\"><g class=\"wool\">\n<g fill=\"#bfae84\"><circle cx=\"-182\" cy=\"-338\" r=\"34\"/><circle cx=\"-182\" cy=\"-286\" r=\"34\"/><circle cx=\"-182\" cy=\"-234\" r=\"34\"/><circle cx=\"-182\" cy=\"-182\" r=\"34\"/><circle cx=\"-182\" cy=\"-130\" r=\"34\"/><circle cx=\"-182\" cy=\"-78\" r=\"34\"/><circle cx=\"-182\" cy=\"-26\" r=\"34\"/><circle cx=\"-182\" cy=\"26\" r=\"34\"/><circle cx=\"-182\" cy=\"78\" r=\"34\"/><circle cx=\"-182\" cy=\"130\" r=\"34\"/><circle cx=\"-182\" cy=\"182\" r=\"34\"/><circle cx=\"-182\" cy=\"234\" r=\"34\"/><circle cx=\"-182\" cy=\"286\" r=\"34\"/><circle cx=\"-182\" cy=\"338\" r=\"34\"/><circle cx=\"-130\" cy=\"-350\" r=\"30\"/><circle cx=\"-80\" cy=\"-350\" r=\"30\"/><circle cx=\"-30\" cy=\"-350\" r=\"30\"/><circle cx=\"20\" cy=\"-350\" r=\"30\"/><circle cx=\"70\" cy=\"-350\" r=\"30\"/><circle cx=\"120\" cy=\"-350\" r=\"30\"/><circle cx=\"170\" cy=\"-350\" r=\"30\"/><circle cx=\"-130\" cy=\"346\" r=\"28\"/><circle cx=\"-80\" cy=\"346\" r=\"28\"/><circle cx=\"-30\" cy=\"346\" r=\"28\"/><circle cx=\"20\" cy=\"346\" r=\"28\"/><circle cx=\"70\" cy=\"346\" r=\"28\"/><circle cx=\"120\" cy=\"346\" r=\"28\"/><circle cx=\"170\" cy=\"346\" r=\"28\"/></g><g fill=\"#e9dcba\"><circle cx=\"-187\" cy=\"-343\" r=\"31\"/><circle cx=\"-187\" cy=\"-291\" r=\"31\"/><circle cx=\"-187\" cy=\"-239\" r=\"31\"/><circle cx=\"-187\" cy=\"-187\" r=\"31\"/><circle cx=\"-187\" cy=\"-135\" r=\"31\"/><circle cx=\"-187\" cy=\"-83\" r=\"31\"/><circle cx=\"-187\" cy=\"-31\" r=\"31\"/><circle cx=\"-187\" cy=\"21\" r=\"31\"/><circle cx=\"-187\" cy=\"73\" r=\"31\"/><circle cx=\"-187\" cy=\"125\" r=\"31\"/><circle cx=\"-187\" cy=\"177\" r=\"31\"/><circle cx=\"-187\" cy=\"229\" r=\"31\"/><circle cx=\"-187\" cy=\"281\" r=\"31\"/><circle cx=\"-187\" cy=\"333\" r=\"31\"/><circle cx=\"-135\" cy=\"-355\" r=\"27\"/><circle cx=\"-85\" cy=\"-355\" r=\"27\"/><circle cx=\"-35\" cy=\"-355\" r=\"27\"/><circle cx=\"15\" cy=\"-355\" r=\"27\"/><circle cx=\"65\" cy=\"-355\" r=\"27\"/><circle cx=\"115\" cy=\"-355\" r=\"27\"/><circle cx=\"165\" cy=\"-355\" r=\"27\"/><circle cx=\"-135\" cy=\"341\" r=\"25\"/><circle cx=\"-85\" cy=\"341\" r=\"25\"/><circle cx=\"-35\" cy=\"341\" r=\"25\"/><circle cx=\"15\" cy=\"341\" r=\"25\"/><circle cx=\"65\" cy=\"341\" r=\"25\"/><circle cx=\"115\" cy=\"341\" r=\"25\"/><circle cx=\"165\" cy=\"341\" r=\"25\"/></g><path d=\"M-194 -342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -290q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -238q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -186q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -134q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -82q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 -30q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 22q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 74q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 126q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 178q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 230q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 282q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-194 334q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-142 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-92 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-42 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M8 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M58 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M108 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M158 -354q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-142 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-92 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M-42 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M8 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M58 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M108 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n<path d=\"M158 342q8 -12 18 -4t14 2\" fill=\"none\" stroke=\"#bfae84\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n</g>\n</g>\n<g class=\"wires\">\n<path d=\"M-196 262C-160 262 -150 296 -122 296\" fill=\"none\" stroke=\"#d9803f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M-70 296C-190 190 -168 -60 -60 -170S60 -236 98 -236\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M-30 306C40 320 80 280 78 232\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n</g>\n<g class=\"crossover\" transform=\"translate(-6 46)\">\n<path d=\"M-128 282H-6A4 4 0 0 1 -2 286V292A4 4 0 0 1 -6 296H-128A4 4 0 0 1 -132 292V286A4 4 0 0 1 -128 282Z\" fill=\"#2f8f64\" /><path d=\"M-128 282H-6A4 4 0 0 1 -2 286V292A4 4 0 0 1 -6 296H-128A4 4 0 0 1 -132 292V286A4 4 0 0 1 -128 282Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-114 234H-86A8 8 0 0 1 -78 242V274A8 8 0 0 1 -86 282H-114A8 8 0 0 1 -122 274V242A8 8 0 0 1 -114 234Z\" fill=\"#d9803f\" /><path d=\"M-114 234H-86A8 8 0 0 1 -78 242V274A8 8 0 0 1 -86 282H-114A8 8 0 0 1 -122 274V242A8 8 0 0 1 -114 234Z\" fill=\"url(#tube)\" opacity=\"1\" />\n<path d=\"M-120 240H-80A2 2 0 0 1 -78 242V242A2 2 0 0 1 -80 244H-120A2 2 0 0 1 -122 242V242A2 2 0 0 1 -120 240Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 250H-80A2 2 0 0 1 -78 252V252A2 2 0 0 1 -80 254H-120A2 2 0 0 1 -122 252V252A2 2 0 0 1 -120 250Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 260H-80A2 2 0 0 1 -78 262V262A2 2 0 0 1 -80 264H-120A2 2 0 0 1 -122 262V262A2 2 0 0 1 -120 260Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-120 270H-80A2 2 0 0 1 -78 272V272A2 2 0 0 1 -80 274H-120A2 2 0 0 1 -122 272V272A2 2 0 0 1 -120 270Z\" fill=\"#8f4a1c\" opacity=\".6\"/>\n<path d=\"M-61 246H-51A7 7 0 0 1 -44 253V275A7 7 0 0 1 -51 282H-61A7 7 0 0 1 -68 275V253A7 7 0 0 1 -61 246Z\" fill=\"var(--b)\" /><path d=\"M-61 246H-51A7 7 0 0 1 -44 253V275A7 7 0 0 1 -51 282H-61A7 7 0 0 1 -68 275V253A7 7 0 0 1 -61 246Z\" fill=\"url(#tube)\" opacity=\"1\" />\n<path d=\"M-30 256H-20A6 6 0 0 1 -14 262V276A6 6 0 0 1 -20 282H-30A6 6 0 0 1 -36 276V262A6 6 0 0 1 -30 256Z\" fill=\"#e8d9a8\" /><path d=\"M-30 256H-20A6 6 0 0 1 -14 262V276A6 6 0 0 1 -20 282H-30A6 6 0 0 1 -36 276V262A6 6 0 0 1 -30 256Z\" fill=\"url(#tube)\" opacity=\"1\" />\n</g>\n<g class=\"terminals\">\n<path d=\"M-240 226H-226A6 6 0 0 1 -220 232V294A6 6 0 0 1 -226 300H-240A6 6 0 0 1 -246 294V232A6 6 0 0 1 -240 226Z\" fill=\"#2b2f3a\" /><path d=\"M-240 226H-226A6 6 0 0 1 -220 232V294A6 6 0 0 1 -226 300H-240A6 6 0 0 1 -246 294V232A6 6 0 0 1 -240 226Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-256 238H-248A6 6 0 0 1 -242 244V250A6 6 0 0 1 -248 256H-256A6 6 0 0 1 -262 250V244A6 6 0 0 1 -256 238Z\" fill=\"var(--bad)\" /><path d=\"M-256 238H-248A6 6 0 0 1 -242 244V250A6 6 0 0 1 -248 256H-256A6 6 0 0 1 -262 250V244A6 6 0 0 1 -256 238Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-256 270H-248A6 6 0 0 1 -242 276V282A6 6 0 0 1 -248 288H-256A6 6 0 0 1 -262 282V276A6 6 0 0 1 -256 270Z\" fill=\"#15181f\" /><path d=\"M-256 270H-248A6 6 0 0 1 -242 276V282A6 6 0 0 1 -248 288H-256A6 6 0 0 1 -262 282V276A6 6 0 0 1 -256 270Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n</g>\n<path d=\"M188 -84H232V340H188Z\" fill=\"var(--ink)\" />\n<path d=\"M188 -302H232V-182H188Z\" fill=\"var(--ink)\" />\n<g class=\"tweeter\" transform=\"translate(0 -242)\">\n<path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"#99a3b1\" /><path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M101 -46H115A5 5 0 0 1 120 -41V41A5 5 0 0 1 115 46H101A5 5 0 0 1 96 41V-41A5 5 0 0 1 101 -46Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"var(--bad)\" /><path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M123 -52H155A5 5 0 0 1 160 -47V47A5 5 0 0 1 155 52H123A5 5 0 0 1 118 47V-47A5 5 0 0 1 123 -52Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"#99a3b1\" /><path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"url(#sheen)\" opacity=\".7\" /><path d=\"M162 -46H186A4 4 0 0 1 190 -42V42A4 4 0 0 1 186 46H162A4 4 0 0 1 158 42V-42A4 4 0 0 1 162 -46Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"var(--body2)\" /><path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M236 -88H224V-60L190 -42V42L224 60V88H236Q244 88 244 80V-80Q244 -88 236 -88Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M194 -40L238 -62V62L194 40Z\" fill=\"#151820\" />\n<path d=\"M176.0 -43H176.0A5 5 0 0 1 181.0 -38V-38A5 5 0 0 1 176.0 -33H176.0A5 5 0 0 1 171.0 -38V-38A5 5 0 0 1 176.0 -43Z\" fill=\"#d9803f\" /><path d=\"M176.0 -43H176.0A5 5 0 0 1 181.0 -38V-38A5 5 0 0 1 176.0 -33H176.0A5 5 0 0 1 171.0 -38V-38A5 5 0 0 1 176.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M185.0 -43H185.0A5 5 0 0 1 190.0 -38V-38A5 5 0 0 1 185.0 -33H185.0A5 5 0 0 1 180.0 -38V-38A5 5 0 0 1 185.0 -43Z\" fill=\"#d9803f\" /><path d=\"M185.0 -43H185.0A5 5 0 0 1 190.0 -38V-38A5 5 0 0 1 185.0 -33H185.0A5 5 0 0 1 180.0 -38V-38A5 5 0 0 1 185.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M194.0 -43H194.0A5 5 0 0 1 199.0 -38V-38A5 5 0 0 1 194.0 -33H194.0A5 5 0 0 1 189.0 -38V-38A5 5 0 0 1 194.0 -43Z\" fill=\"#d9803f\" /><path d=\"M194.0 -43H194.0A5 5 0 0 1 199.0 -38V-38A5 5 0 0 1 194.0 -33H194.0A5 5 0 0 1 189.0 -38V-38A5 5 0 0 1 194.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M176.0 33H176.0A5 5 0 0 1 181.0 38V38A5 5 0 0 1 176.0 43H176.0A5 5 0 0 1 171.0 38V38A5 5 0 0 1 176.0 33Z\" fill=\"#d9803f\" /><path d=\"M176.0 33H176.0A5 5 0 0 1 181.0 38V38A5 5 0 0 1 176.0 43H176.0A5 5 0 0 1 171.0 38V38A5 5 0 0 1 176.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M185.0 33H185.0A5 5 0 0 1 190.0 38V38A5 5 0 0 1 185.0 43H185.0A5 5 0 0 1 180.0 38V38A5 5 0 0 1 185.0 33Z\" fill=\"#d9803f\" /><path d=\"M185.0 33H185.0A5 5 0 0 1 190.0 38V38A5 5 0 0 1 185.0 43H185.0A5 5 0 0 1 180.0 38V38A5 5 0 0 1 185.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M194.0 33H194.0A5 5 0 0 1 199.0 38V38A5 5 0 0 1 194.0 43H194.0A5 5 0 0 1 189.0 38V38A5 5 0 0 1 194.0 33Z\" fill=\"#d9803f\" /><path d=\"M194.0 33H194.0A5 5 0 0 1 199.0 38V38A5 5 0 0 1 194.0 43H194.0A5 5 0 0 1 189.0 38V38A5 5 0 0 1 194.0 33Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<g class=\"tweeter-dome\">\n<path d=\"M196 -37C240 -34 240 34 196 37Z\" fill=\"var(--a)\" /><path d=\"M196 -37C240 -34 240 34 196 37Z\" fill=\"url(#ball)\" opacity=\"1\" />\n</g>\n</g>\n<g class=\"woofer\" transform=\"translate(0 128)\">\n<g class=\"basket\">\n<path d=\"M236 -212V-186H222L196 -178L72 -104H4V-120H66L188 -194L214 -212Z\" fill=\"#8d97a6\" /><path d=\"M236 -212V-186H222L196 -178L72 -104H4V-120H66L188 -194L214 -212Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n<path d=\"M236 212V186H222L196 178L72 104H4V120H66L188 194L214 212Z\" fill=\"#8d97a6\" /><path d=\"M236 212V186H222L196 178L72 104H4V120H66L188 194L214 212Z\" fill=\"url(#sheen)\" opacity=\".5\" />\n</g>\n<g class=\"spider\">\n<path d=\"M66 -40L75 -50L57 -59L75 -68L57 -78L75 -88L57 -97L66 -106\" fill=\"none\" stroke=\"#e2a23a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n<path d=\"M66 40L75 50L57 59L75 68L57 78L75 88L57 97L66 106\" fill=\"none\" stroke=\"#e2a23a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\"/>\n</g>\n<g class=\"magnet\">\n<path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"#99a3b1\" /><path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"url(#sheen)\" opacity=\"1\" /><path d=\"M-114 -122H-96A8 8 0 0 1 -88 -114V114A8 8 0 0 1 -96 122H-114A8 8 0 0 1 -122 114V-114A8 8 0 0 1 -114 -122Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"#99a3b1\" /><path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"url(#sheen)\" opacity=\".7\" /><path d=\"M-86 -27H2A4 4 0 0 1 6 -23V23A4 4 0 0 1 2 27H-86A4 4 0 0 1 -90 23V-23A4 4 0 0 1 -86 -27Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-83 -130H-27A5 5 0 0 1 -22 -125V-53A5 5 0 0 1 -27 -48H-83A5 5 0 0 1 -88 -53V-125A5 5 0 0 1 -83 -130Z\" fill=\"var(--bad)\" /><path d=\"M-83 -130H-27A5 5 0 0 1 -22 -125V-53A5 5 0 0 1 -27 -48H-83A5 5 0 0 1 -88 -53V-125A5 5 0 0 1 -83 -130Z\" fill=\"url(#sheen)\" opacity=\".8\" />\n<path d=\"M-83 48H-27A5 5 0 0 1 -22 53V125A5 5 0 0 1 -27 130H-83A5 5 0 0 1 -88 125V53A5 5 0 0 1 -83 48Z\" fill=\"var(--bad)\" /><path d=\"M-83 48H-27A5 5 0 0 1 -22 53V125A5 5 0 0 1 -27 130H-83A5 5 0 0 1 -88 125V53A5 5 0 0 1 -83 48Z\" fill=\"url(#shade)\" opacity=\"1\" />\n<path d=\"M-18 -124H2A4 4 0 0 1 6 -120V-48A4 4 0 0 1 2 -44H-18A4 4 0 0 1 -22 -48V-120A4 4 0 0 1 -18 -124Z\" fill=\"#99a3b1\" /><path d=\"M-18 -124H2A4 4 0 0 1 6 -120V-48A4 4 0 0 1 2 -44H-18A4 4 0 0 1 -22 -48V-120A4 4 0 0 1 -18 -124Z\" fill=\"url(#sheen)\" opacity=\"1\" />\n<path d=\"M-18 44H2A4 4 0 0 1 6 48V120A4 4 0 0 1 2 124H-18A4 4 0 0 1 -22 120V48A4 4 0 0 1 -18 44Z\" fill=\"#99a3b1\" /><path d=\"M-18 44H2A4 4 0 0 1 6 48V120A4 4 0 0 1 2 124H-18A4 4 0 0 1 -22 120V48A4 4 0 0 1 -18 44Z\" fill=\"url(#shade)\" opacity=\"1\" />\n</g>\n<g class=\"cone\">\n<path d=\"M74 -38Q130 -92 212 -160Q224 -80 224 0T212 160Q130 92 74 38Z\" fill=\"url(#loudspeaker-open-cone)\" />\n<path d=\"M112 -72Q122 0 112 72\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/>\n<path d=\"M152 -108Q166 0 152 108\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/>\n<path d=\"M68 -44Q124 -98 208 -170L218 -158Q134 -88 80 -33Z\" fill=\"#f4ecd8\" />\n<path d=\"M68 44Q124 98 208 170L218 158Q134 88 80 33Z\" fill=\"#d8ceb4\" />\n<g class=\"coil\">\n<path d=\"M-50 -39H78A2 2 0 0 1 80 -37V-34A2 2 0 0 1 78 -32H-50A2 2 0 0 1 -52 -34V-37A2 2 0 0 1 -50 -39Z\" fill=\"#f6e8c8\" />\n<path d=\"M-50 32H78A2 2 0 0 1 80 34V37A2 2 0 0 1 78 39H-50A2 2 0 0 1 -52 37V34A2 2 0 0 1 -50 32Z\" fill=\"#f6e8c8\" />\n<path d=\"M-44.0 -43H-44.0A6 6 0 0 1 -38.0 -37V-37A6 6 0 0 1 -44.0 -31H-44.0A6 6 0 0 1 -50.0 -37V-37A6 6 0 0 1 -44.0 -43Z\" fill=\"#d9803f\" /><path d=\"M-44.0 -43H-44.0A6 6 0 0 1 -38.0 -37V-37A6 6 0 0 1 -44.0 -31H-44.0A6 6 0 0 1 -50.0 -37V-37A6 6 0 0 1 -44.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-33.333333333333336 -43H-33.333333333333336A6 6 0 0 1 -27.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -31H-33.333333333333336A6 6 0 0 1 -39.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -43Z\" fill=\"#d9803f\" /><path d=\"M-33.333333333333336 -43H-33.333333333333336A6 6 0 0 1 -27.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -31H-33.333333333333336A6 6 0 0 1 -39.333333333333336 -37V-37A6 6 0 0 1 -33.333333333333336 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-22.666666666666668 -43H-22.666666666666668A6 6 0 0 1 -16.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -31H-22.666666666666668A6 6 0 0 1 -28.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -43Z\" fill=\"#d9803f\" /><path d=\"M-22.666666666666668 -43H-22.666666666666668A6 6 0 0 1 -16.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -31H-22.666666666666668A6 6 0 0 1 -28.666666666666668 -37V-37A6 6 0 0 1 -22.666666666666668 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-12.0 -43H-12.0A6 6 0 0 1 -6.0 -37V-37A6 6 0 0 1 -12.0 -31H-12.0A6 6 0 0 1 -18.0 -37V-37A6 6 0 0 1 -12.0 -43Z\" fill=\"#d9803f\" /><path d=\"M-12.0 -43H-12.0A6 6 0 0 1 -6.0 -37V-37A6 6 0 0 1 -12.0 -31H-12.0A6 6 0 0 1 -18.0 -37V-37A6 6 0 0 1 -12.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-1.3333333333333357 -43H-1.3333333333333357A6 6 0 0 1 4.666666666666664 -37V-37A6 6 0 0 1 -1.3333333333333357 -31H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 -37V-37A6 6 0 0 1 -1.3333333333333357 -43Z\" fill=\"#d9803f\" /><path d=\"M-1.3333333333333357 -43H-1.3333333333333357A6 6 0 0 1 4.666666666666664 -37V-37A6 6 0 0 1 -1.3333333333333357 -31H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 -37V-37A6 6 0 0 1 -1.3333333333333357 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M9.333333333333329 -43H9.333333333333329A6 6 0 0 1 15.333333333333329 -37V-37A6 6 0 0 1 9.333333333333329 -31H9.333333333333329A6 6 0 0 1 3.3333333333333286 -37V-37A6 6 0 0 1 9.333333333333329 -43Z\" fill=\"#d9803f\" /><path d=\"M9.333333333333329 -43H9.333333333333329A6 6 0 0 1 15.333333333333329 -37V-37A6 6 0 0 1 9.333333333333329 -31H9.333333333333329A6 6 0 0 1 3.3333333333333286 -37V-37A6 6 0 0 1 9.333333333333329 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M20.0 -43H20.0A6 6 0 0 1 26.0 -37V-37A6 6 0 0 1 20.0 -31H20.0A6 6 0 0 1 14.0 -37V-37A6 6 0 0 1 20.0 -43Z\" fill=\"#d9803f\" /><path d=\"M20.0 -43H20.0A6 6 0 0 1 26.0 -37V-37A6 6 0 0 1 20.0 -31H20.0A6 6 0 0 1 14.0 -37V-37A6 6 0 0 1 20.0 -43Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-44.0 31H-44.0A6 6 0 0 1 -38.0 37V37A6 6 0 0 1 -44.0 43H-44.0A6 6 0 0 1 -50.0 37V37A6 6 0 0 1 -44.0 31Z\" fill=\"#d9803f\" /><path d=\"M-44.0 31H-44.0A6 6 0 0 1 -38.0 37V37A6 6 0 0 1 -44.0 43H-44.0A6 6 0 0 1 -50.0 37V37A6 6 0 0 1 -44.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-33.333333333333336 31H-33.333333333333336A6 6 0 0 1 -27.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 43H-33.333333333333336A6 6 0 0 1 -39.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 31Z\" fill=\"#d9803f\" /><path d=\"M-33.333333333333336 31H-33.333333333333336A6 6 0 0 1 -27.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 43H-33.333333333333336A6 6 0 0 1 -39.333333333333336 37V37A6 6 0 0 1 -33.333333333333336 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-22.666666666666668 31H-22.666666666666668A6 6 0 0 1 -16.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 43H-22.666666666666668A6 6 0 0 1 -28.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 31Z\" fill=\"#d9803f\" /><path d=\"M-22.666666666666668 31H-22.666666666666668A6 6 0 0 1 -16.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 43H-22.666666666666668A6 6 0 0 1 -28.666666666666668 37V37A6 6 0 0 1 -22.666666666666668 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-12.0 31H-12.0A6 6 0 0 1 -6.0 37V37A6 6 0 0 1 -12.0 43H-12.0A6 6 0 0 1 -18.0 37V37A6 6 0 0 1 -12.0 31Z\" fill=\"#d9803f\" /><path d=\"M-12.0 31H-12.0A6 6 0 0 1 -6.0 37V37A6 6 0 0 1 -12.0 43H-12.0A6 6 0 0 1 -18.0 37V37A6 6 0 0 1 -12.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M-1.3333333333333357 31H-1.3333333333333357A6 6 0 0 1 4.666666666666664 37V37A6 6 0 0 1 -1.3333333333333357 43H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 37V37A6 6 0 0 1 -1.3333333333333357 31Z\" fill=\"#d9803f\" /><path d=\"M-1.3333333333333357 31H-1.3333333333333357A6 6 0 0 1 4.666666666666664 37V37A6 6 0 0 1 -1.3333333333333357 43H-1.3333333333333357A6 6 0 0 1 -7.333333333333336 37V37A6 6 0 0 1 -1.3333333333333357 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M9.333333333333329 31H9.333333333333329A6 6 0 0 1 15.333333333333329 37V37A6 6 0 0 1 9.333333333333329 43H9.333333333333329A6 6 0 0 1 3.3333333333333286 37V37A6 6 0 0 1 9.333333333333329 31Z\" fill=\"#d9803f\" /><path d=\"M9.333333333333329 31H9.333333333333329A6 6 0 0 1 15.333333333333329 37V37A6 6 0 0 1 9.333333333333329 43H9.333333333333329A6 6 0 0 1 3.3333333333333286 37V37A6 6 0 0 1 9.333333333333329 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n<path d=\"M20.0 31H20.0A6 6 0 0 1 26.0 37V37A6 6 0 0 1 20.0 43H20.0A6 6 0 0 1 14.0 37V37A6 6 0 0 1 20.0 31Z\" fill=\"#d9803f\" /><path d=\"M20.0 31H20.0A6 6 0 0 1 26.0 37V37A6 6 0 0 1 20.0 43H20.0A6 6 0 0 1 14.0 37V37A6 6 0 0 1 20.0 31Z\" fill=\"url(#ball)\" opacity=\"1\" />\n</g>\n<path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"var(--a)\" /><path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"url(#ball)\" opacity=\"1\" /><path d=\"M78 -42C142 -38 142 38 78 42Z\" fill=\"url(#shade)\" opacity=\".4\" />\n</g>\n<g class=\"surround\">\n<path d=\"M206 -172L218 -156C252 -150 262 -196 234 -200L222 -198V-188C244 -186 238 -166 222 -168Z\" fill=\"#4f5869\" /><path d=\"M206 -172L218 -156C252 -150 262 -196 234 -200L222 -198V-188C244 -186 238 -166 222 -168Z\" fill=\"url(#sheen)\" opacity=\".6\" />\n<path d=\"M206 172L218 156C252 150 262 196 234 200L222 198V188C244 186 238 166 222 168Z\" fill=\"#4f5869\" /><path d=\"M206 172L218 156C252 150 262 196 234 200L222 198V188C244 186 238 166 222 168Z\" fill=\"url(#sheen)\" opacity=\".6\" />\n<path d=\"M232 -162Q246 -168 246 -180\" fill=\"none\" stroke=\"#8a93a5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n</g>\n</g>\n<path class=\"signal-path\" d=\"M-246 263C-200 263 -160 296 -122 296C-90 296 -50 300 -30 306C40 320 80 280 78 232C60 190 40 150 15 128\" fill=\"none\" stroke=\"none\"/>\n<rect class=\"coil-glow\" x=\"-54\" y=\"80\" width=\"140\" height=\"96\" rx=\"10\" fill=\"#FFB347\" opacity=\"0\" filter=\"url(#glow)\"/>\n<rect class=\"wire-glow\" x=\"-250\" y=\"256\" width=\"130\" height=\"14\" rx=\"7\" fill=\"#FFB347\" opacity=\"0\" filter=\"url(#glow)\"/>",
+  "rig": "signal: (v, t, run, all) => {\n    P.move('.cone', 14 * v, 0);\n    P.move('.surround', 7 * v, 0);\n    P.move('.spider', 7 * v, 0);\n    P.fade('.coil-glow', v * (0.7 + 0.3 * Math.sin(t * 7)));\n    P.fade('.wire-glow', v * (0.6 + 0.4 * Math.sin(t * 5)));\n    P.flow('.signal-path', v, run, {n: 10, r: 7, color: '#FFB347', speed: 0.6});\n},",
+  "moments": [
+   {
+    "at": {
+     "signal": 0.0
+    },
+    "box": [
+     -262,
+     -400,
+     250,
+     410
+    ],
+    "parts": {
+     "feet": [
+      -190,
+      386,
+      190,
+      410
+     ],
+     "box": [
+      -230,
+      -400,
+      230,
+      392
+     ],
+     "wool": [
+      -218,
+      -382,
+      200,
+      374
+     ],
+     "wires": [
+      -196,
+      -245,
+      98,
+      309
+     ],
+     "crossover": [
+      -138,
+      280,
+      -8,
+      342
+     ],
+     "terminals": [
+      -262,
+      226,
+      -220,
+      300
+     ],
+     "tweeter": [
+      96,
+      -330,
+      244,
+      -154
+     ],
+     "tweeter-dome": [
+      196,
+      -279,
+      229,
+      -205
+     ],
+     "woofer": [
+      -122,
+      -84,
+      250,
+      340
+     ],
+     "basket": [
+      4,
+      -84,
+      236,
+      340
+     ],
+     "spider": [
+      57,
+      22,
+      75,
+      234
+     ],
+     "magnet": [
+      -122,
+      -2,
+      6,
+      258
+     ],
+     "cone": [
+      -52,
+      -42,
+      224,
+      298
+     ],
+     "coil": [
+      -52,
+      85,
+      80,
+      171
+     ],
+     "surround": [
+      206,
+      -72,
+      250,
+      328
+     ],
+     "signal-path": [
+      -246,
+      128,
+      78,
+      309
+     ],
+     "coil-glow": [
+      -54,
+      80,
+      86,
+      176
+     ],
+     "wire-glow": [
+      -250,
+      256,
+      -120,
+      270
+     ]
+    }
+   },
+   {
+    "at": {
+     "signal": 1.0
+    },
+    "box": [
+     -262,
+     -400,
+     257,
+     410
+    ],
+    "parts": {
+     "feet": [
+      -190,
+      386,
+      190,
+      410
+     ],
+     "box": [
+      -230,
+      -400,
+      230,
+      392
+     ],
+     "wool": [
+      -218,
+      -382,
+      200,
+      374
+     ],
+     "wires": [
+      -196,
+      -245,
+      98,
+      309
+     ],
+     "crossover": [
+      -138,
+      280,
+      -8,
+      342
+     ],
+     "terminals": [
+      -262,
+      226,
+      -220,
+      300
+     ],
+     "tweeter": [
+      96,
+      -330,
+      244,
+      -154
+     ],
+     "tweeter-dome": [
+      196,
+      -279,
+      229,
+      -205
+     ],
+     "woofer": [
+      -122,
+      -84,
+      257,
+      340
+     ],
+     "basket": [
+      4,
+      -84,
+      236,
+      340
+     ],
+     "spider": [
+      64,
+      22,
+      82,
+      234
+     ],
+     "magnet": [
+      -122,
+      -2,
+      6,
+      258
+     ],
+     "cone": [
+      -38,
+      -42,
+      238,
+      298
+     ],
+     "coil": [
+      -38,
+      85,
+      94,
+      171
+     ],
+     "surround": [
+      213,
+      -72,
+      257,
+      328
+     ],
+     "signal-path": [
+      -246,
+      128,
+      78,
+      309
+     ],
+     "coil-glow": [
+      -54,
+      80,
+      86,
+      176
+     ],
+     "wire-glow": [
+      -250,
+      256,
+      -120,
+      270
+     ]
+    }
+   }
+  ]
+ },
+ "hand-grip": {
+  "name": "hand-grip",
+  "what": "a fist closed around something upright, seen from outside, sleeve to the right. Draw the handle or lever first and put this in front of it, so the thing passes behind the fingers at x -150. Keep the sleeve end (or the cut top of the finger) out of the frame, it never ends in mid-air",
+  "parts": "fingers: the four closed fingers, -130,0; thumb: on top, -80,-220; cuff: the sleeve at 300,0",
+  "box": [
+   -290,
+   -263,
+   400,
+   192
+  ],
+  "score": 9,
+  "svg": "<path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"#EBAE85\"/><path d=\"M-60 -196C40 -214 150 -190 206 -124C232 -60 232 60 206 128C150 186 40 200 -60 188Z\" fill=\"url(#shade)\" opacity=\".55\"/>\n<g class=\"fingers\"><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"#EBAE85\"/><path d=\"M30 -200H-218.0A50.0 50.0 0 0 0 -218.0 -100H30Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-218.0 -174H10\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-178 -186q-10 36 0 72\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"#EBAE85\"/><path d=\"M40 -102H-239.0A51.0 51.0 0 0 0 -239.0 0H40Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-239.0 -75H20\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-200 -88q-10 37 0 74\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"#EBAE85\"/><path d=\"M36 -2H-231.0A49.0 49.0 0 0 0 -231.0 96H36Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-231.0 23H16\" stroke=\"#F8CDAB\" stroke-width=\"14\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-190 12q-10 35 0 70\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"#EBAE85\"/><path d=\"M24 94H-206.0A44.0 44.0 0 0 0 -206.0 182H24Z\" fill=\"url(#shade)\" opacity=\".6\"/><path d=\"M-206.0 117H4\" stroke=\"#F8CDAB\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M-160 108q-10 30 0 60\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/></g>\n<path d=\"M30 -150q14 26 0 52M42 -50q14 26 0 52M36 48q14 24 0 48M24 136q10 18 0 34\" fill=\"none\" stroke=\"#CF8560\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".55\"/>\n<g class=\"thumb\"><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"#EBAE85\"/><path d=\"M120 -168C60 -236 -60 -270 -150 -262C-196 -256 -200 -206 -160 -194C-90 -180 -20 -160 40 -110Z\" fill=\"url(#shade)\" opacity=\".45\"/><path d=\"M-172 -248q34 -14 58 -4q4 22 -10 38q-36 -2 -52 -12q-6 -12 4 -22z\" fill=\"#FCE6D8\"/></g>\n<g class=\"cuff\"><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"var(--b)\"/><path d=\"M196 -140Q232 -152 262 -152H400V156H262Q232 154 196 144Q176 0 196 -140Z\" fill=\"url(#shade)\"/><path d=\"M196 -140Q232 -152 250 -152Q228 0 250 155Q226 152 196 144Q176 0 196 -140Z\" fill=\"#fff\" opacity=\".28\"/></g>",
+  "tip": [
+   -150,
+   0,
+   1,
+   0
+  ],
+  "moments": [
+   {
+    "at": {},
+    "box": [
+     -290,
+     -263,
+     400,
+     192
+    ],
+    "parts": {
+     "fingers": [
+      -290,
+      -200,
+      40,
+      182
+     ],
+     "thumb": [
+      -187,
+      -263,
+      120,
+      -110
+     ],
+     "cuff": [
+      186,
+      -152,
+      400,
+      156
+     ]
+    }
+   }
+  ]
+ },
+ "record-open": {
+  "name": "record-open",
+  "what": "A vinyl record seen from directly above, filling the frame width. When surface=0 the disc is bare silver aluminium lacquer reflecting cool white light; when surface=1 it is finished black vinyl, matte and deep. Fine concentric groove lines spiral from edge to centre hole. A small rectangular cross-section cutaway window at the lower-left edge reveals the V-groove trench in side profile. At the outer edge sits the cutting head: a small steel housing with a flexible diaphragm and a tiny diamond needle pointing down at the disc surface. A playback stylus sits in one of the grooves on the right side, connected to a thin tonearm entering from the right edge. The centre has a pale label circle with a small hole.",
+  "parts": "disc: vinyl record disc, centre at 0,0, r=398, spins around 0,0 continuously; grooves: concentric groove circles, fill r 148-394, wiggle laterally in wavy spiral when cut=1; groove-glow: amber glow circles overlaid on grooves, opacity 0→1 when glow=1, pulse at wiggle crests; label: centre label circle at 0,0 r=132, pale cream, rotates with disc; cutaway: rectangular window at -290,235, rotates with disc, shows V-groove cross-section profile; surface: disc surface toggle, opacity of black overlay 0→1 (surface=0 silver, surface=1 black); cutting-head: steel housing at 0,-355, fixed position at outer disc edge; diaphragm: flexible dome at 0,-383 (relative to housing at 0,-28), flexes inward (translate y +3) and oscillates rhythmically; cutting-needle: diamond tip at 0,-333 (housing local 0,22), moves laterally (translate x ±4) following audio signal, always touching disc surface at the groove being cut; tonearm: arm from pivot 400,-10 to headshell at 254,32, fixed (or slowly slides inward); stylus: playback needle at 254,56, vibrates laterally (translate x ±1.5) following groove modulation",
+  "box": [
+   -398,
+   -418,
+   418,
+   398
+  ],
+  "score": 5,
+  "svg": "<defs>\n  <linearGradient id=\"vinyl-black\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#28282e\"/>\n    <stop offset=\"0.4\" stop-color=\"#141418\"/>\n    <stop offset=\"1\" stop-color=\"#08080c\"/>\n  </linearGradient>\n  <linearGradient id=\"vinyl-silver\" x1=\"0.2\" y1=\"0\" x2=\"0.9\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#eef3f8\"/>\n    <stop offset=\"0.3\" stop-color=\"#d4dee8\"/>\n    <stop offset=\"0.6\" stop-color=\"#b0bcc8\"/>\n    <stop offset=\"1\" stop-color=\"#8896a4\"/>\n  </linearGradient>\n  <linearGradient id=\"steel-housing\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#dce4ec\"/>\n    <stop offset=\"0.4\" stop-color=\"#a8b4c2\"/>\n    <stop offset=\"1\" stop-color=\"#6a7686\"/>\n  </linearGradient>\n  <linearGradient id=\"steel-housing-x\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#f0f4f8\"/>\n    <stop offset=\"0.3\" stop-color=\"#c8d2dc\"/>\n    <stop offset=\"1\" stop-color=\"#7a8694\"/>\n  </linearGradient>\n  <linearGradient id=\"label-cream\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#f8f3ea\"/>\n    <stop offset=\"0.5\" stop-color=\"#efe6d8\"/>\n    <stop offset=\"1\" stop-color=\"#e0d4c4\"/>\n  </linearGradient>\n  <radialGradient id=\"disc-sheen\" cx=\"0.35\" cy=\"0.35\" r=\"0.7\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.25\"/>\n  </radialGradient>\n  <radialGradient id=\"disc-sheen-silver\" cx=\"0.3\" cy=\"0.3\" r=\"0.75\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.4\"/>\n    <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.1\"/>\n    <stop offset=\"1\" stop-color=\"#606a78\" stop-opacity=\"0.25\"/>\n  </radialGradient>\n  <radialGradient id=\"diaphragm-grad\" cx=\"0.4\" cy=\"0.4\" r=\"0.6\">\n    <stop offset=\"0\" stop-color=\"#c8d8e8\"/>\n    <stop offset=\"1\" stop-color=\"#7a8ea0\"/>\n  </radialGradient>\n  <linearGradient id=\"arm-metal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#e8eef4\"/>\n    <stop offset=\"0.5\" stop-color=\"#b8c4d0\"/>\n    <stop offset=\"1\" stop-color=\"#7a8894\"/>\n  </linearGradient>\n  <linearGradient id=\"cutaway-bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#1a1a20\"/>\n    <stop offset=\"1\" stop-color=\"#0c0c10\"/>\n  </linearGradient>\n</defs>\n\n<!-- Silver disc base (visible when surface=0) -->\n<g class=\"disc\">\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#vinyl-silver)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#disc-sheen-silver)\"/>\n  <!-- Black vinyl overlay (opacity=1 when surface=1, 0 when surface=0) -->\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#vinyl-black)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#disc-sheen)\"/>\n  <!-- Outer rim highlight -->\n  <circle cx=\"0\" cy=\"0\" r=\"396\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" opacity=\"0.15\"/>\n\n  <!-- Grooves: concentric circles from label edge to near disc edge -->\n  <g class=\"grooves\" fill=\"none\" stroke=\"#3a3a44\" stroke-width=\"1.2\" opacity=\"0.7\">\n    <circle cx=\"0\" cy=\"0\" r=\"148\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"156\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"164\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"172\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"180\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"188\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"196\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"204\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"212\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"220\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"228\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"236\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"244\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"252\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"260\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"268\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"276\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"284\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"292\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"300\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"308\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"316\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"324\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"332\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"340\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"348\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"356\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"364\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"372\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"380\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"388\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"394\"/>\n  </g>\n\n  <!-- Groove glow (amber, visible when glow=1) -->\n  <g class=\"groove-glow\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"2\" opacity=\"0\">\n    <circle cx=\"0\" cy=\"0\" r=\"156\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"180\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"204\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"228\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"252\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"276\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"300\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"324\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"348\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"372\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"394\"/>\n  </g>\n\n  <!-- Centre label -->\n  <g class=\"label\">\n    <circle cx=\"0\" cy=\"0\" r=\"132\" fill=\"url(#label-cream)\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"132\" fill=\"url(#shade)\" opacity=\".3\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"128\" fill=\"none\" stroke=\"#c8b898\" stroke-width=\"2\" opacity=\"0.6\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"108\" fill=\"none\" stroke=\"#d4c8b0\" stroke-width=\"1\" opacity=\"0.4\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"88\" fill=\"none\" stroke=\"#d4c8b0\" stroke-width=\"1\" opacity=\"0.3\"/>\n    <!-- Label ring detail -->\n    <path d=\"M-60 -40 Q0 -70 60 -40\" fill=\"none\" stroke=\"#8a7050\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.5\"/>\n    <path d=\"M-50 30 Q0 55 50 30\" fill=\"none\" stroke=\"#8a7050\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.4\"/>\n  </g>\n  <!-- Spindle hole -->\n  <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"var(--ink)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"url(#shade)\" opacity=\".5\"/>\n\n  <!-- Cutaway window at lower-left edge showing V-groove cross-section -->\n  <g class=\"cutaway\" transform=\"translate(-290 235)\">\n    <!-- Window frame -->\n    <rect x=\"-60\" y=\"-42\" width=\"120\" height=\"84\" rx=\"8\" fill=\"#2a2a32\"/>\n    <rect x=\"-60\" y=\"-42\" width=\"120\" height=\"84\" rx=\"8\" fill=\"url(#sheen)\" opacity=\".4\"/>\n    <!-- Interior background -->\n    <rect x=\"-54\" y=\"-36\" width=\"108\" height=\"72\" rx=\"4\" fill=\"url(#cutaway-bg)\"/>\n    <!-- Vinyl substrate (upper layer) -->\n    <rect x=\"-54\" y=\"-36\" width=\"108\" height=\"36\" fill=\"#1e1e24\"/>\n    <rect x=\"-54\" y=\"-36\" width=\"108\" height=\"36\" fill=\"url(#sheen)\" opacity=\".2\"/>\n    <!-- Surface line -->\n    <rect x=\"-54\" y=\"-2\" width=\"108\" height=\"2\" fill=\"#4a4a58\"/>\n    <!-- V-groove trench -->\n    <path d=\"M-12 -2 L0 30 L12 -2 Z\" fill=\"#0a0a0e\"/>\n    <!-- V-groove walls -->\n    <path d=\"M-12 -2 L0 30\" fill=\"none\" stroke=\"#5a6070\" stroke-width=\"1.5\"/>\n    <path d=\"M12 -2 L0 30\" fill=\"none\" stroke=\"#5a6070\" stroke-width=\"1.5\"/>\n    <!-- Groove highlight on right wall -->\n    <path d=\"M12 -2 L0 30\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"1\" opacity=\"0.4\"/>\n    <!-- Substrate below -->\n    <rect x=\"-54\" y=\"30\" width=\"108\" height=\"6\" fill=\"#3a3028\"/>\n    <!-- Label backing below substrate -->\n    <rect x=\"-54\" y=\"36\" width=\"108\" height=\"0\" fill=\"#e0d4c0\" opacity=\"0.3\"/>\n    <!-- Frame screws -->\n    <circle cx=\"-50\" cy=\"-32\" r=\"4\" fill=\"#8a94a2\"/>\n    <circle cx=\"-50\" cy=\"-32\" r=\"4\" fill=\"url(#ball)\" opacity=\"1\"/>\n    <circle cx=\"50\" cy=\"-32\" r=\"4\" fill=\"#8a94a2\"/>\n    <circle cx=\"50\" cy=\"-32\" r=\"4\" fill=\"url(#ball)\" opacity=\"1\"/>\n    <circle cx=\"-50\" cy=\"32\" r=\"4\" fill=\"#8a94a2\"/>\n    <circle cx=\"-50\" cy=\"32\" r=\"4\" fill=\"url(#ball)\" opacity=\"1\"/>\n    <circle cx=\"50\" cy=\"32\" r=\"4\" fill=\"#8a94a2\"/>\n    <circle cx=\"50\" cy=\"32\" r=\"4\" fill=\"url(#ball)\" opacity=\"1\"/>\n  </g>\n</g>\n\n<!-- Cutting head: sits on disc surface at upper edge -->\n<g class=\"cutting-head\" transform=\"translate(0 -355)\">\n  <!-- Housing base (touching disc surface) -->\n  <rect x=\"-26\" y=\"-5\" width=\"52\" height=\"10\" rx=\"4\" fill=\"#4a5464\"/>\n  <rect x=\"-26\" y=\"-5\" width=\"52\" height=\"10\" rx=\"4\" fill=\"url(#sheen)\" opacity=\".6\"/>\n  <!-- Housing body -->\n  <rect x=\"-22\" y=\"-52\" width=\"44\" height=\"50\" rx=\"6\" fill=\"url(#steel-housing)\"/>\n  <rect x=\"-22\" y=\"-52\" width=\"44\" height=\"50\" rx=\"6\" fill=\"url(#sheen)\" opacity=\".5\"/>\n  <rect x=\"-22\" y=\"-52\" width=\"44\" height=\"50\" rx=\"6\" fill=\"url(#shadeX)\" opacity=\".4\"/>\n  <!-- Housing top plate -->\n  <rect x=\"-18\" y=\"-58\" width=\"36\" height=\"8\" rx=\"3\" fill=\"#8a96a6\"/>\n  <rect x=\"-18\" y=\"-58\" width=\"36\" height=\"8\" rx=\"3\" fill=\"url(#sheen)\" opacity=\".7\"/>\n  <!-- Mounting screws -->\n  <circle cx=\"-16\" cy=\"-44\" r=\"3.5\" fill=\"#5a6474\"/>\n  <circle cx=\"-16\" cy=\"-44\" r=\"3.5\" fill=\"url(#ball)\" opacity=\"1\"/>\n  <circle cx=\"16\" cy=\"-44\" r=\"3.5\" fill=\"#5a6474\"/>\n  <circle cx=\"16\" cy=\"-44\" r=\"3.5\" fill=\"url(#ball)\" opacity=\"1\"/>\n  <!-- Diaphragm (flexible dome visible on housing face) -->\n  <g class=\"diaphragm\">\n    <ellipse cx=\"0\" cy=\"-28\" rx=\"14\" ry=\"14\" fill=\"url(#diaphragm-grad)\"/>\n    <ellipse cx=\"0\" cy=\"-28\" rx=\"14\" ry=\"14\" fill=\"url(#ball)\" opacity=\".8\"/>\n    <ellipse cx=\"0\" cy=\"-28\" rx=\"10\" ry=\"10\" fill=\"none\" stroke=\"#6a7a8a\" stroke-width=\"1.2\" opacity=\".6\"/>\n    <ellipse cx=\"-4\" cy=\"-32\" rx=\"5\" ry=\"3\" fill=\"#ffffff\" opacity=\".3\" transform=\"rotate(-20 -4 -32)\"/>\n  </g>\n  <!-- Needle holder extending downward from housing -->\n  <rect x=\"-4\" y=\"-5\" width=\"8\" height=\"18\" rx=\"3\" fill=\"#6a7a8a\"/>\n  <rect x=\"-4\" y=\"-5\" width=\"8\" height=\"18\" rx=\"3\" fill=\"url(#tube)\" opacity=\"1\"/>\n  <!-- Diamond needle (tiny, pointing down to disc surface) -->\n  <g class=\"cutting-needle\">\n    <path d=\"M-3 13 L0 22 L3 13 Z\" fill=\"#f0f8ff\"/>\n    <path d=\"M-3 13 L0 22 L3 13 Z\" fill=\"url(#ball)\" opacity=\".9\"/>\n    <!-- Needle glint -->\n    <circle cx=\"0\" cy=\"16\" r=\"1.5\" fill=\"#ffffff\" opacity=\".8\"/>\n  </g>\n  <!-- Wire connections on top -->\n  <circle cx=\"-10\" cy=\"-60\" r=\"3\" fill=\"#d9803f\"/>\n  <circle cx=\"-10\" cy=\"-60\" r=\"3\" fill=\"url(#ball)\" opacity=\"1\"/>\n  <circle cx=\"10\" cy=\"-60\" r=\"3\" fill=\"#d9803f\"/>\n  <circle cx=\"10\" cy=\"-60\" r=\"3\" fill=\"url(#ball)\" opacity=\"1\"/>\n</g>\n\n<!-- Tonearm entering from right edge -->\n<g class=\"tonearm\">\n  <!-- Arm pivot base at right edge -->\n  <circle cx=\"400\" cy=\"-10\" r=\"18\" fill=\"#3a4250\"/>\n  <circle cx=\"400\" cy=\"-10\" r=\"18\" fill=\"url(#ball)\" opacity=\".6\"/>\n  <circle cx=\"400\" cy=\"-10\" r=\"10\" fill=\"#1a2028\"/>\n  <circle cx=\"400\" cy=\"-10\" r=\"6\" fill=\"#8a94a2\"/>\n  <circle cx=\"400\" cy=\"-10\" r=\"6\" fill=\"url(#ball)\" opacity=\".8\"/>\n  <!-- Arm tube -->\n  <path d=\"M388 -10 L258 30\" fill=\"none\" stroke=\"url(#arm-metal)\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <path d=\"M388 -10 L258 30\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".3\" transform=\"translate(-1.5 -1.5)\"/>\n  <path d=\"M388 -10 L258 30\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".2\" transform=\"translate(1.5 1.5)\"/>\n  <!-- Headshell (wider section at tip) -->\n  <path d=\"M270 24 L248 32 L244 44 L252 48 L274 40 L278 28 Z\" fill=\"#4a5868\"/>\n  <path d=\"M270 24 L248 32 L244 44 L252 48 L274 40 L278 28 Z\" fill=\"url(#sheen)\" opacity=\".5\"/>\n  <!-- Stylus/cantilever -->\n  <g class=\"stylus\">\n    <rect x=\"252\" y=\"44\" width=\"4\" height=\"12\" rx=\"1\" fill=\"#b0c0d0\"/>\n    <rect x=\"252\" y=\"44\" width=\"4\" height=\"12\" rx=\"1\" fill=\"url(#tube)\" opacity=\"1\"/>\n    <!-- Diamond tip -->\n    <path d=\"M252.5 56 L254 62 L255.5 56 Z\" fill=\"#f8fcff\"/>\n    <path d=\"M252.5 56 L254 62 L255.5 56 Z\" fill=\"url(#ball)\" opacity=\".9\"/>\n    <circle cx=\"254\" cy=\"58\" r=\"1\" fill=\"#ffffff\" opacity=\".9\"/>\n  </g>\n</g><!-- Silver overlay for surface=0 (covers black vinyl to show bare lacquer) -->\n<g class=\"surface-silver\">\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#vinyl-silver)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"398\" fill=\"url(#disc-sheen-silver)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"132\" fill=\"url(#label-cream)\"/>\n  <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"var(--ink)\"/>\n</g>\n\n<!-- Wavy groove paths revealed when cut=1 -->\n<g class=\"groove-wavy\" fill=\"none\" stroke=\"#7a8a9a\" stroke-width=\"1.8\" opacity=\"0\">\n  <path d=\"M200 0 L198 53 L173 100 L138 138 L100 173 L53 198 L0 200 L-50 188 L-100 173 L-145 145 L-173 100 L-188 50 L-200 0 L-198 -53 L-173 -100 L-138 -138 L-100 -173 L-53 -198 L0 -200 L50 -188 L100 -173 L145 -145 L173 -100 L188 -50 Z\"/>\n  <path d=\"M260 0 L256 69 L225 130 L180 180 L130 225 L69 256 L0 260 L-66 246 L-130 225 L-187 187 L-225 130 L-246 66 L-260 0 L-256 -69 L-225 -130 L-180 -180 L-130 -225 L-69 -256 L0 -260 L66 -246 L130 -225 L187 -187 L225 -130 L246 -66 Z\"/>\n  <path d=\"M320 0 L314 84 L277 160 L223 223 L160 277 L84 314 L0 320 L-81 304 L-160 277 L-230 230 L-277 160 L-304 81 L-320 0 L-314 -84 L-277 -160 L-223 -223 L-160 -277 L-84 -314 L0 -320 L81 -304 L160 -277 L230 -230 L277 -160 L304 -81 Z\"/>\n  <path d=\"M380 0 L372 100 L329 190 L265 265 L190 329 L100 372 L0 380 L-97 362 L-190 329 L-272 272 L-329 190 L-362 97 L-380 0 L-372 -100 L-329 -190 L-265 -265 L-190 -329 L-100 -372 L0 -380 L97 -362 L190 -329 L272 -272 L329 -190 L362 -97 Z\"/>\n</g>\n\n<!-- Cutting spark at needle contact point -->\n<circle class=\"cut-spark\" cx=\"0\" cy=\"-333\" r=\"7\" fill=\"var(--a)\" filter=\"url(#glow)\" opacity=\"0\"/>",
+  "inside": false,
+  "rig": "spin: (v, t, run) => {\n  P.turn('.disc', run * 180, 0, 0);\n},\nsurface: (v) => {\n  P.fade('.surface-silver', 1 - v);\n},\ndiaphragm: (v, t, run, all) => {\n  P.move('.diaphragm', 0, 3 * v);\n  P.move('.cutting-needle', 4 * v * Math.sin(t * 12), 0);\n  P.fade('.cut-spark', v * all.cut * 0.7 * (0.5 + 0.5 * Math.sin(t * 15)));\n},\ncut: (v, t, run, all) => {\n  P.fade('.groove-wavy', v);\n  P.set('.grooves', 'opacity', 0.1 + 0.2 * v);\n  P.move('.stylus', 1.5 * v * Math.sin(t * (8 + 10 * all.spin)), 0);\n},\nglow: (v, t, run, all) => {\n  P.fade('.groove-glow', v * (0.5 + 0.5 * Math.sin(t * 6 * (1 + 2 * all.spin))));\n},",
+  "moments": [
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 1.0,
+     "diaphragm": 0.0,
+     "cut": 1.0,
+     "glow": 1.0
+    },
+    "box": [
+     -398,
+     -418,
+     418,
+     398
+    ],
+    "parts": {
+     "disc": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "grooves": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "groove-glow": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "label": [
+      -132,
+      -132,
+      132,
+      132
+     ],
+     "cutaway": [
+      -350,
+      193,
+      -230,
+      277
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -397,
+      14,
+      -369
+     ],
+     "cutting-needle": [
+      -3,
+      -342,
+      3,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 1.0,
+     "diaphragm": 0.0,
+     "cut": 1.0,
+     "glow": 0.0
+    },
+    "box": [
+     -398,
+     -418,
+     418,
+     398
+    ],
+    "parts": {
+     "disc": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "grooves": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "groove-glow": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "label": [
+      -132,
+      -132,
+      132,
+      132
+     ],
+     "cutaway": [
+      -350,
+      193,
+      -230,
+      277
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -397,
+      14,
+      -369
+     ],
+     "cutting-needle": [
+      -3,
+      -342,
+      3,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 0.0,
+     "diaphragm": 0.0,
+     "cut": 0.0,
+     "glow": 0.0
+    },
+    "box": [
+     -398,
+     -418,
+     418,
+     398
+    ],
+    "parts": {
+     "disc": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "grooves": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "groove-glow": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "label": [
+      -132,
+      -132,
+      132,
+      132
+     ],
+     "cutaway": [
+      -350,
+      193,
+      -230,
+      277
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -397,
+      14,
+      -369
+     ],
+     "cutting-needle": [
+      -3,
+      -342,
+      3,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      252,
+      44,
+      256,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 0.0,
+     "diaphragm": 0.0,
+     "cut": 0.0,
+     "glow": 0.0
+    },
+    "box": [
+     -525,
+     -525,
+     525,
+     525
+    ],
+    "parts": {
+     "disc": [
+      -525,
+      -525,
+      525,
+      525
+     ],
+     "grooves": [
+      -520,
+      -520,
+      520,
+      520
+     ],
+     "groove-glow": [
+      -520,
+      -520,
+      520,
+      520
+     ],
+     "label": [
+      -174,
+      -174,
+      174,
+      174
+     ],
+     "cutaway": [
+      -160,
+      -432,
+      -34,
+      -289
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -397,
+      14,
+      -369
+     ],
+     "cutting-needle": [
+      -3,
+      -342,
+      3,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      252,
+      44,
+      256,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 0.0,
+     "diaphragm": 1.0,
+     "cut": 0.0,
+     "glow": 0.0
+    },
+    "box": [
+     -502,
+     -502,
+     502,
+     502
+    ],
+    "parts": {
+     "disc": [
+      -502,
+      -502,
+      502,
+      502
+     ],
+     "grooves": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "groove-glow": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "label": [
+      -166,
+      -166,
+      166,
+      166
+     ],
+     "cutaway": [
+      -192,
+      -418,
+      -75,
+      -278
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -394,
+      14,
+      -366
+     ],
+     "cutting-needle": [
+      0,
+      -342,
+      6,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      252,
+      44,
+      256,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 0.0,
+     "diaphragm": 1.0,
+     "cut": 1.0,
+     "glow": 0.0
+    },
+    "box": [
+     -502,
+     -502,
+     502,
+     502
+    ],
+    "parts": {
+     "disc": [
+      -502,
+      -502,
+      502,
+      502
+     ],
+     "grooves": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "groove-glow": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "label": [
+      -166,
+      -166,
+      166,
+      166
+     ],
+     "cutaway": [
+      -192,
+      -418,
+      -75,
+      -278
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -394,
+      14,
+      -366
+     ],
+     "cutting-needle": [
+      0,
+      -342,
+      6,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 1.0,
+     "diaphragm": 1.0,
+     "cut": 1.0,
+     "glow": 0.0
+    },
+    "box": [
+     -502,
+     -502,
+     502,
+     502
+    ],
+    "parts": {
+     "disc": [
+      -502,
+      -502,
+      502,
+      502
+     ],
+     "grooves": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "groove-glow": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "label": [
+      -166,
+      -166,
+      166,
+      166
+     ],
+     "cutaway": [
+      -192,
+      -418,
+      -75,
+      -278
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -394,
+      14,
+      -366
+     ],
+     "cutting-needle": [
+      0,
+      -342,
+      6,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 1.0,
+     "surface": 1.0,
+     "diaphragm": 1.0,
+     "cut": 1.0,
+     "glow": 1.0
+    },
+    "box": [
+     -502,
+     -502,
+     502,
+     502
+    ],
+    "parts": {
+     "disc": [
+      -502,
+      -502,
+      502,
+      502
+     ],
+     "grooves": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "groove-glow": [
+      -496,
+      -496,
+      496,
+      496
+     ],
+     "label": [
+      -166,
+      -166,
+      166,
+      166
+     ],
+     "cutaway": [
+      -192,
+      -418,
+      -75,
+      -278
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -394,
+      14,
+      -366
+     ],
+     "cutting-needle": [
+      0,
+      -342,
+      6,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   },
+   {
+    "at": {
+     "spin": 0.0,
+     "surface": 1.0,
+     "diaphragm": 1.0,
+     "cut": 1.0,
+     "glow": 1.0
+    },
+    "box": [
+     -398,
+     -418,
+     418,
+     398
+    ],
+    "parts": {
+     "disc": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "grooves": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "groove-glow": [
+      -394,
+      -394,
+      394,
+      394
+     ],
+     "label": [
+      -132,
+      -132,
+      132,
+      132
+     ],
+     "cutaway": [
+      -350,
+      193,
+      -230,
+      277
+     ],
+     "cutting-head": [
+      -26,
+      -418,
+      26,
+      -333
+     ],
+     "diaphragm": [
+      -14,
+      -394,
+      14,
+      -366
+     ],
+     "cutting-needle": [
+      0,
+      -342,
+      6,
+      -333
+     ],
+     "tonearm": [
+      244,
+      -28,
+      418,
+      62
+     ],
+     "stylus": [
+      251,
+      44,
+      255,
+      62
+     ],
+     "surface-silver": [
+      -398,
+      -398,
+      398,
+      398
+     ],
+     "groove-wavy": [
+      -380,
+      -380,
+      380,
+      380
+     ],
+     "cut-spark": [
+      -7,
+      -340,
+      7,
+      -326
+     ]
+    }
+   }
+  ]
+ },
+ "groove-cross": {
+  "name": "groove-cross",
+  "what": "Extreme magnification of the groove cross-section seen from the side. A flat black plastic surface runs across the top of the frame. Cut into it is a narrow V-shaped trench, its two walls angled inward to a sharp point at the bottom. A tiny diamond stylus (a small pointed crystal on a cantilever) rides in the V, its tip touching both walls. Enough flat black plastic extends left and right beyond the V that a stranger recognises it as a record surface. The walls can bow independently outward.",
+  "parts": "left-wall: left side of V-groove, wedge from (-215,-80) to (0,350), bows outward (inner face curves left, pivot at bottom point 0,350, max bow 30px at midpoint); right-wall: right side of V-groove, wedge from (215,-80) to (0,350), bows outward (inner face curves right, pivot at bottom point 0,350, max bow 30px at midpoint); stylus: diamond tip + cantilever centered at 0,200, drops from y-60 (hovering above groove) to y+200 (seated in V touching both walls), vibrates ±8px horizontally at high frequency; cantilever: thin rod extending up from diamond to (-0,-80), pivot at diamond top 0,140, rotates ±3° during vibration; diamond-tip: faceted crystal at 0,210, moves with stylus group; vinyl-body: solid black vinyl slab filling entire frame; groove-void: dark V-shaped void at 0,135; surface-detail: micro-scratches and dust on vinyl surface. Artist: The walls bow independently — one at a time — while the stylus tracks the deformed V. The diamond tip must always touch both wall inner surfaces when seated. Drawn in the seated/vibrating state; to show hovering, translate the stylus group up by 260.",
+  "box": [
+   -620,
+   -820,
+   620,
+   1320
+  ],
+  "score": 5,
+  "svg": "<defs>\n  <linearGradient id=\"groove-vinyl\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#2e2436\"/>\n    <stop offset=\"0.35\" stop-color=\"#1e1624\"/>\n    <stop offset=\"0.7\" stop-color=\"#140e18\"/>\n    <stop offset=\"1\" stop-color=\"#0c0810\"/>\n  </linearGradient>\n  <linearGradient id=\"groove-surface\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#4a3a56\"/>\n    <stop offset=\"0.08\" stop-color=\"#382a44\"/>\n    <stop offset=\"0.3\" stop-color=\"#261a30\"/>\n    <stop offset=\"1\" stop-color=\"#1a1020\"/>\n  </linearGradient>\n  <linearGradient id=\"groove-wall-l\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.3\">\n    <stop offset=\"0\" stop-color=\"#1a1222\"/>\n    <stop offset=\"0.6\" stop-color=\"#2c2038\"/>\n    <stop offset=\"1\" stop-color=\"#3e2e4c\"/>\n  </linearGradient>\n  <linearGradient id=\"groove-wall-r\" x1=\"1\" y1=\"0\" x2=\"0\" y2=\"0.3\">\n    <stop offset=\"0\" stop-color=\"#181020\"/>\n    <stop offset=\"0.6\" stop-color=\"#281c34\"/>\n    <stop offset=\"1\" stop-color=\"#382844\"/>\n  </linearGradient>\n  <linearGradient id=\"groove-void\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#0e0812\"/>\n    <stop offset=\"0.5\" stop-color=\"#080408\"/>\n    <stop offset=\"1\" stop-color=\"#040204\"/>\n  </linearGradient>\n  <linearGradient id=\"diamond-grad\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#fffef8\"/>\n    <stop offset=\"0.2\" stop-color=\"#ffe8a8\"/>\n    <stop offset=\"0.5\" stop-color=\"#f0b840\"/>\n    <stop offset=\"0.8\" stop-color=\"#c88020\"/>\n    <stop offset=\"1\" stop-color=\"#905810\"/>\n  </linearGradient>\n  <linearGradient id=\"cant-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#4a6880\"/>\n    <stop offset=\"0.25\" stop-color=\"#8ab8d8\"/>\n    <stop offset=\"0.5\" stop-color=\"#a0d0f0\"/>\n    <stop offset=\"0.75\" stop-color=\"#7098b8\"/>\n    <stop offset=\"1\" stop-color=\"#3a5060\"/>\n  </linearGradient>\n  <linearGradient id=\"cant-sheen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.4\"/>\n    <stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.3\"/>\n  </linearGradient>\n  <radialGradient id=\"diamond-glint\" cx=\"0.3\" cy=\"0.25\" r=\"0.6\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.9\"/>\n    <stop offset=\"0.4\" stop-color=\"#fff8e0\" stop-opacity=\"0.3\"/>\n    <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n  </radialGradient>\n  <linearGradient id=\"surface-sheen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.12\"/>\n    <stop offset=\"0.06\" stop-color=\"#ffffff\" stop-opacity=\"0.04\"/>\n    <stop offset=\"0.12\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    <stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.2\"/>\n  </linearGradient>\n</defs>\n\n<g class=\"vinyl-body\">\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"2140\" fill=\"url(#groove-vinyl)\"/>\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"160\" fill=\"url(#groove-surface)\"/>\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"2140\" fill=\"url(#surface-sheen)\"/>\n  <rect x=\"-620\" y=\"-660\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.35\"/>\n  <rect x=\"-620\" y=\"-610\" width=\"1240\" height=\"3\" rx=\"1.5\" fill=\"#342840\" opacity=\"0.3\"/>\n  <rect x=\"-620\" y=\"-560\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.28\"/>\n  <rect x=\"-620\" y=\"-510\" width=\"1240\" height=\"3\" rx=\"1.5\" fill=\"#342840\" opacity=\"0.25\"/>\n  <rect x=\"-620\" y=\"-460\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.22\"/>\n  <rect x=\"-620\" y=\"-410\" width=\"1240\" height=\"3\" rx=\"1.5\" fill=\"#342840\" opacity=\"0.2\"/>\n  <rect x=\"-620\" y=\"-360\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.18\"/>\n  <rect x=\"-620\" y=\"-310\" width=\"1240\" height=\"3\" rx=\"1.5\" fill=\"#342840\" opacity=\"0.16\"/>\n  <rect x=\"-620\" y=\"-260\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.14\"/>\n  <rect x=\"-620\" y=\"-210\" width=\"1240\" height=\"3\" rx=\"1.5\" fill=\"#342840\" opacity=\"0.12\"/>\n  <rect x=\"-620\" y=\"-160\" width=\"1240\" height=\"4\" rx=\"2\" fill=\"#3a2c44\" opacity=\"0.1\"/>\n  <rect x=\"-620\" y=\"-820\" width=\"1240\" height=\"6\" rx=\"3\" fill=\"#5a4868\" opacity=\"0.5\"/>\n  <path d=\"M-620 -80 H-150\" fill=\"none\" stroke=\"#4a3858\" stroke-width=\"2\" opacity=\"0.6\"/>\n  <path d=\"M150 -80 H620\" fill=\"none\" stroke=\"#4a3858\" stroke-width=\"2\" opacity=\"0.6\"/>\n  <rect x=\"-620\" y=\"350\" width=\"1240\" height=\"970\" fill=\"#0e0a12\" opacity=\"0.3\"/>\n</g>\n\n<g class=\"groove-void\">\n  <path d=\"M-150 -80 L0 350 L150 -80 Z\" fill=\"url(#groove-void)\"/>\n  <path d=\"M-150 -80 L0 350 L150 -80 Z\" fill=\"url(#shade)\" opacity=\"0.4\"/>\n</g>\n\n<g class=\"left-wall\">\n  <path d=\"M-150 -80 L-280 -80 L-280 200 Q-260 300 -80 350 L0 350 Z\" fill=\"url(#groove-wall-l)\"/>\n  <path d=\"M-150 -80 L-280 -80 L-280 200 Q-260 300 -80 350 L0 350 Z\" fill=\"url(#shadeX)\" opacity=\"0.5\"/>\n  <path d=\"M-150 -80 L0 350\" fill=\"none\" stroke=\"#4a3860\" stroke-width=\"3\" opacity=\"0.5\"/>\n  <path d=\"M-148 -76 L-2 346\" fill=\"none\" stroke=\"#5a4870\" stroke-width=\"1.5\" opacity=\"0.4\"/>\n  <path d=\"M-280 -80 H-150\" fill=\"none\" stroke=\"#5a4868\" stroke-width=\"2.5\" opacity=\"0.5\"/>\n  <rect x=\"-280\" y=\"-80\" width=\"130\" height=\"8\" rx=\"4\" fill=\"#3e2e50\" opacity=\"0.6\"/>\n  <path d=\"M-260 100 Q-220 180 -140 260\" fill=\"none\" stroke=\"#2a1e34\" stroke-width=\"2\" opacity=\"0.3\"/>\n  <path d=\"M-240 60 Q-200 150 -120 240\" fill=\"none\" stroke=\"#2a1e34\" stroke-width=\"1.5\" opacity=\"0.25\"/>\n</g>\n\n<g class=\"right-wall\">\n  <path d=\"M150 -80 L280 -80 L280 200 Q260 300 80 350 L0 350 Z\" fill=\"url(#groove-wall-r)\"/>\n  <path d=\"M150 -80 L280 -80 L280 200 Q260 300 80 350 L0 350 Z\" fill=\"url(#shadeX)\" opacity=\"0.4\"/>\n  <path d=\"M150 -80 L0 350\" fill=\"none\" stroke=\"#483658\" stroke-width=\"3\" opacity=\"0.5\"/>\n  <path d=\"M148 -76 L2 346\" fill=\"none\" stroke=\"#564468\" stroke-width=\"1.5\" opacity=\"0.4\"/>\n  <path d=\"M150 -80 H280\" fill=\"none\" stroke=\"#544264\" stroke-width=\"2.5\" opacity=\"0.5\"/>\n  <rect x=\"150\" y=\"-80\" width=\"130\" height=\"8\" rx=\"4\" fill=\"#3c2c4c\" opacity=\"0.6\"/>\n  <path d=\"M260 100 Q220 180 140 260\" fill=\"none\" stroke=\"#281c32\" stroke-width=\"2\" opacity=\"0.3\"/>\n  <path d=\"M240 60 Q200 150 120 240\" fill=\"none\" stroke=\"#281c32\" stroke-width=\"1.5\" opacity=\"0.25\"/>\n</g>\n\n<g class=\"stylus\" transform=\"translate(0 200)\">\n  <g class=\"cantilever\">\n    <rect x=\"-7\" y=\"-280\" width=\"14\" height=\"220\" rx=\"7\" fill=\"url(#cant-grad)\"/>\n    <rect x=\"-7\" y=\"-280\" width=\"14\" height=\"220\" rx=\"7\" fill=\"url(#cant-sheen)\"/>\n    <rect x=\"-9\" y=\"-280\" width=\"18\" height=\"14\" rx=\"6\" fill=\"#5a7890\"/>\n    <rect x=\"-9\" y=\"-280\" width=\"18\" height=\"14\" rx=\"6\" fill=\"url(#tube)\" opacity=\"0.8\"/>\n    <rect x=\"-5\" y=\"-270\" width=\"4\" height=\"200\" rx=\"2\" fill=\"#ffffff\" opacity=\"0.2\"/>\n    <circle cx=\"0\" cy=\"-274\" r=\"4\" fill=\"#2a3a48\"/>\n    <circle cx=\"0\" cy=\"-274\" r=\"4\" fill=\"url(#ball)\" opacity=\"0.6\"/>\n  </g>\n  <g class=\"diamond-tip\">\n    <path d=\"M-38 -50 L0 -60 L38 -50 L24 60 L0 70 L-24 60 Z\" fill=\"url(#diamond-grad)\"/>\n    <path d=\"M-38 -50 L0 -60 L38 -50 L24 60 L0 70 L-24 60 Z\" fill=\"url(#diamond-glint)\"/>\n    <path d=\"M-38 -50 L-24 60 L0 70 L0 -60 Z\" fill=\"#000000\" opacity=\"0.12\"/>\n    <path d=\"M38 -50 L24 60 L0 70 L0 -60 Z\" fill=\"#ffffff\" opacity=\"0.08\"/>\n    <path d=\"M-38 -50 L0 -60 L38 -50 L24 60 L0 70 L-24 60 Z\" fill=\"none\" stroke=\"#ffe8b0\" stroke-width=\"1.5\" opacity=\"0.4\"/>\n    <path d=\"M-20 -55 L-12 50 L0 58\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\" opacity=\"0.25\"/>\n    <path d=\"M20 -55 L12 50 L0 58\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\" opacity=\"0.15\"/>\n    <circle cx=\"-10\" cy=\"-40\" r=\"5\" fill=\"#ffffff\" opacity=\"0.6\"/>\n    <circle cx=\"-6\" cy=\"-44\" r=\"2.5\" fill=\"#ffffff\" opacity=\"0.8\"/>\n    <path d=\"M-5 62 L0 70 L5 62\" fill=\"none\" stroke=\"#ffd060\" stroke-width=\"2\" opacity=\"0.7\"/>\n    <circle cx=\"0\" cy=\"68\" r=\"3\" fill=\"#fff8e0\" opacity=\"0.5\"/>\n  </g>\n</g>\n\n<g class=\"surface-detail\">\n  <circle cx=\"-350\" cy=\"-40\" r=\"2\" fill=\"#4a3a58\" opacity=\"0.4\"/>\n  <circle cx=\"420\" cy=\"-55\" r=\"1.5\" fill=\"#4a3a58\" opacity=\"0.35\"/>\n  <circle cx=\"-480\" cy=\"-20\" r=\"1.8\" fill=\"#3e3050\" opacity=\"0.3\"/>\n  <circle cx=\"520\" cy=\"-70\" r=\"2.2\" fill=\"#4a3a58\" opacity=\"0.25\"/>\n  <rect x=\"-500\" y=\"-75\" width=\"40\" height=\"1.5\" rx=\"0.75\" fill=\"#5a4868\" opacity=\"0.2\"/>\n  <rect x=\"300\" y=\"-45\" width=\"30\" height=\"1\" rx=\"0.5\" fill=\"#5a4868\" opacity=\"0.18\"/>\n  <rect x=\"-420\" y=\"-50\" width=\"25\" height=\"1.2\" rx=\"0.6\" fill=\"#5a4868\" opacity=\"0.15\"/>\n</g><circle class=\"tip-glow\" cx=\"0\" cy=\"270\" r=\"22\" fill=\"#FFD060\" opacity=\"0\" filter=\"url(#glow)\"/>",
+  "inside": true,
+  "rig": "walls: (v, t, run) => {\n  const ramp = Math.min(1, run * 2.5);\n  const phase = Math.sin(t * 2.2);\n  const leftBow = Math.max(0, phase) * v * ramp * 7.5;\n  const rightBow = Math.max(0, -phase) * v * ramp * 7.5;\n  P.turn('.left-wall', -leftBow, 0, 350);\n  P.turn('.right-wall', rightBow, 0, 350);\n},\nstylus: (v, t, run, all) => {\n  const dy = -260 * (1 - v);\n  const ramp = Math.min(1, run * 3);\n  const amp = 8 * v * all.walls * ramp;\n  const vib_x = amp * Math.sin(t * 50);\n  const cant_angle = 3 * v * all.walls * ramp * Math.sin(t * 50);\n  P.move('.stylus', vib_x, dy);\n  P.turn('.cantilever', cant_angle, vib_x, 140 + dy);\n  P.move('.tip-glow', vib_x, dy);\n  P.fade('.tip-glow', (amp / 8) * 0.55);\n},",
+  "moments": [
+   {
+    "at": {
+     "walls": 0.0,
+     "stylus": 0.0
+    },
+    "box": [
+     -620,
+     -820,
+     620,
+     1320
+    ],
+    "parts": {
+     "vinyl-body": [
+      -620,
+      -820,
+      620,
+      1320
+     ],
+     "groove-void": [
+      -150,
+      -80,
+      150,
+      350
+     ],
+     "left-wall": [
+      -280,
+      -80,
+      0,
+      350
+     ],
+     "right-wall": [
+      0,
+      -80,
+      280,
+      350
+     ],
+     "stylus": [
+      -38,
+      -340,
+      38,
+      11
+     ],
+     "cantilever": [
+      -9,
+      -340,
+      9,
+      -120
+     ],
+     "diamond-tip": [
+      -38,
+      -120,
+      38,
+      11
+     ],
+     "surface-detail": [
+      -500,
+      -75,
+      522,
+      -18
+     ],
+     "tip-glow": [
+      -22,
+      -12,
+      22,
+      32
+     ]
+    }
+   },
+   {
+    "at": {
+     "walls": 1.0,
+     "stylus": 0.0
+    },
+    "box": [
+     -620,
+     -820,
+     620,
+     1320
+    ],
+    "parts": {
+     "vinyl-body": [
+      -620,
+      -820,
+      620,
+      1320
+     ],
+     "groove-void": [
+      -150,
+      -80,
+      150,
+      350
+     ],
+     "left-wall": [
+      -332,
+      -77,
+      0,
+      385
+     ],
+     "right-wall": [
+      0,
+      -80,
+      280,
+      350
+     ],
+     "stylus": [
+      -38,
+      -340,
+      38,
+      11
+     ],
+     "cantilever": [
+      -9,
+      -340,
+      9,
+      -120
+     ],
+     "diamond-tip": [
+      -38,
+      -120,
+      38,
+      11
+     ],
+     "surface-detail": [
+      -500,
+      -75,
+      522,
+      -18
+     ],
+     "tip-glow": [
+      -22,
+      -12,
+      22,
+      32
+     ]
+    }
+   },
+   {
+    "at": {
+     "walls": 1.0,
+     "stylus": 1.0
+    },
+    "box": [
+     -620,
+     -820,
+     620,
+     1320
+    ],
+    "parts": {
+     "vinyl-body": [
+      -620,
+      -820,
+      620,
+      1320
+     ],
+     "groove-void": [
+      -150,
+      -80,
+      150,
+      350
+     ],
+     "left-wall": [
+      -332,
+      -77,
+      0,
+      385
+     ],
+     "right-wall": [
+      0,
+      -80,
+      280,
+      350
+     ],
+     "stylus": [
+      -46,
+      -81,
+      30,
+      271
+     ],
+     "cantilever": [
+      -28,
+      -81,
+      1,
+      140
+     ],
+     "diamond-tip": [
+      -46,
+      140,
+      30,
+      271
+     ],
+     "surface-detail": [
+      -500,
+      -75,
+      522,
+      -18
+     ],
+     "tip-glow": [
+      -30,
+      248,
+      14,
+      292
+     ]
+    }
+   }
+  ]
+ }
+}

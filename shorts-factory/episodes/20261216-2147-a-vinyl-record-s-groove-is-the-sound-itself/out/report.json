@@ -1,0 +1,151 @@
+{
+ "film": "a-vinyl-record-s-groove-is-the-sound-itself.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 38.53,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.25,
+  "peak": -1.24,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 4,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "partly",
+    "wrong": "The record disc is missing from the background; the needle appears to be vibrating in a void rather than inside a groove."
+   },
+   {
+    "shot": 8,
+    "shows": "partly",
+    "wrong": "The visual metaphor is confusing; it shows a candle flame reacting to a generic sine wave rather than the specific groove or the needle shaking."
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 10,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The record disc changes color from white/silver (shots 1-6) to black (shots 6-10).",
+   "The tonearm and cartridge assembly changes design between the white disc and the black disc."
+  ],
+  "score": 8.0,
+  "would_leave": "I would stay. The opening hook is strong and the visual style is consistent enough to keep watching.",
+  "ending": "A satisfying tactile payoff that connects the abstract physics back to a physical sensation.",
+  "redo": [
+   {
+    "shot": 7,
+    "why": "The record is missing, making the needle look like it is floating in space.",
+    "do": "Show the black vinyl record underneath the needle so the viewer sees it riding the groove."
+   },
+   {
+    "shot": 8,
+    "why": "The candle metaphor is disconnected from the previous shot's mechanism.",
+    "do": "Show a close-up of the needle shaking violently inside the groove to visualize the 'trapped music'."
+   },
+   {
+    "shot": 6,
+    "why": "The record changes from white to black mid-shot without explanation.",
+    "do": "Keep the disc white/silver to represent the metal stamper, or clearly show the black vinyl being pressed onto it."
+   }
+  ],
+  "false": []
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 5.0,
+   "seen": "A camera zooms into a silver disc where a needle draws a yellow line, then the view zooms in further on the line."
+  },
+  {
+   "shot": 2,
+   "score": 8.0,
+   "seen": "A speaker box pulses a beam of light at a candle, causing the flame to turn blue and lean away."
+  },
+  {
+   "shot": 3,
+   "score": 8.0,
+   "seen": "A machine head moves across a silver disc, carving a jagged black and yellow line into the surface."
+  },
+  {
+   "shot": 4,
+   "score": 5.0,
+   "seen": "A machine head moves across a silver disc, following a yellow line, and then lifts up to reveal a spiral pattern."
+  },
+  {
+   "shot": 5,
+   "score": 2.0,
+   "seen": "A record spins, stops, and then a large grooved circle pops up on top of it."
+  },
+  {
+   "shot": 6,
+   "score": 3.0,
+   "seen": "A silver record turns black as a white shape moves across it."
+  },
+  {
+   "shot": 7,
+   "score": 5.0,
+   "seen": "A stylus drops into a glowing V-shaped groove and then wiggles left and right between the rigid walls."
+  },
+  {
+   "shot": 8,
+   "score": 6.0,
+   "seen": "a candle flame bends to the right as a cyan zigzag line passes through it"
+  },
+  {
+   "shot": 9,
+   "score": 8.0,
+   "seen": "A speaker on the left emits a cyan pulse that travels to the right and blows a candle flame sideways."
+  },
+  {
+   "shot": 10,
+   "score": 3.0,
+   "seen": "A record spins, a finger hovers near it, and then the record floats up into the air."
+  }
+ ],
+ "minutes": 33.2,
+ "model": "qwen3.8-flash-next-abliterated-basalt",
+ "model_calls": 247,
+ "usd_at_list_price": 0.0
+}

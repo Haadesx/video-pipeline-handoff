@@ -1,0 +1,87 @@
+{
+ "film": "the-flame-keeps-its-own-gas-valve-open.mp4",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 42.07,
+  "sound_minus_picture": 0.033,
+  "lufs": -14.28,
+  "peak": -1.25,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "score": 8,
+  "would_leave": "I would stay",
+  "ending": "The last shot leaves me with a clear, practical takeaway: the pilot flame is visibly missing the thermocouple tip, explaining why the valve keeps clicking off.",
+  "redo": [
+   {
+    "shot": 7,
+    "why": "The picture is confusing: it shows a flame, a coil, and white squiggly lines, but nothing that clearly represents 'no brain watching the fire' or 'it feels the heat.' The coil and flame are also shown in an odd combined view that does not match the words.",
+    "do": "Draw the thermocouple tip sitting in the pilot flame with a simple glowing heat path from the flame into the tip, and show the valve/coil separately or faded out to indicate there is no controller watching."
+   },
+   {
+    "shot": 9,
+    "why": "The valve is shown clicking shut in the first frame, but the next frames show the coil and valve in a different, less clear state; the 'not right away' delay is not visually obvious, and the coil changes from glowing cyan to plain gray without a clear cooling cue.",
+    "do": "Show the coil glowing hot and the valve still open, then gradually fade the glow and show the valve closing only after the glow is gone, with a visible cooling transition."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 7.0,
+   "seen": "A pilot flame leans right onto a thermocouple tip that glows orange, then an aqua thread runs down the rod to the brass valve body and lights its seam."
+  },
+  {
+   "shot": 2,
+   "score": 7.0,
+   "seen": "A flame moves from the left side of a copper-and-silver joint across its top, and the joint glows orange while the two metal colours stay distinct below."
+  },
+  {
+   "shot": 3,
+   "score": 7.0,
+   "seen": "A flame arches over the top of two vertical metal strips, heats their joint from orange to bright yellow-white, and a glowing aqua bead swells at the seam with a thin thread trailing down it."
+  },
+  {
+   "shot": 4,
+   "score": 7.0,
+   "seen": "A glowing two-metal joint with a flame above it sends a small aqua bead down the right-hand silver strip, leaving a thin aqua line that thickens as the bead reaches the bottom edge."
+  },
+  {
+   "shot": 5,
+   "score": 7.0,
+   "seen": "A cutaway gas valve with two wires feeding a coil whose turns light up cyan, then the valve opens and gas flows through the bottom passage."
+  },
+  {
+   "shot": 6,
+   "score": 5.0,
+   "seen": "A coil glows aqua, a disc lifts to meet it, and a white gas stream surges up through the port and out the left outlet."
+  },
+  {
+   "shot": 7,
+   "score": 6.0,
+   "seen": "A cutaway valve with a flame on top, a glowing aqua coil, and a white gas stream leaving the left port, with a brief zoom into the coil before pulling back to the whole stack."
+  },
+  {
+   "shot": 8,
+   "score": 6.0,
+   "seen": "A flame on a metal joint is blown out by a puff from the left, the joint's glow fades from white to orange to dull red, and an aqua bead and thread on the silver strip shrink and grey out."
+  },
+  {
+   "shot": 9,
+   "score": 6.0,
+   "seen": "A coil glows aqua and fades, then a disc drops onto a port and the gas stream stops and curls up under the seat."
+  },
+  {
+   "shot": 10,
+   "score": 6.0,
+   "seen": "A pilot flame burns at the hood, flickers and goes out, a ring flashes at the valve seam, and the pilot is left dead with the thermocouple tip grey."
+  }
+ ],
+ "minutes": 32.0,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 109,
+ "usd_at_list_price": 0.452
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "fact": "No tire or wheel is perfectly uniform in weight distribution after manufacturing.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Since tires and hubs can't achieve perfectly uniform mass distribution during manufacturing, uneven mass creates centrifugal force when wheels rotate."
+   },
+   {
+    "source": "S3",
+    "quote": "These inconspicuous components are necessary because no tire or wheel is perfectly uniform in weight distribution after manufacturing and mounting."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "When the wheel spins, the heavy spot is pulled outward by centrifugal force.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "When the wheel spins, this concentrated mass is continuously pulled outward by centrifugal force, a force that increases exponentially with the wheel’s rotational speed."
+   },
+   {
+    "source": "S4",
+    "quote": "Force is directed out away from center of wheel during rotation"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The outward pull from the heavy spot becomes stronger as the wheel spins faster.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "At lower speeds, the effect of these imbalances is often negligible, but as the vehicle accelerates, the centrifugal force rapidly increases."
+   },
+   {
+    "source": "S6",
+    "quote": "These small variations in mass are harmless at walking speed but, as the wheel spins faster, they become a centrifugal force that tugs the assembly left and right."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "A small imbalance at rest can produce a large oscillating force at highway speed.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "A small amount of imbalance when a wheel is at rest can amount to a great deal of impact force when the wheel is spinning at highway speeds."
+   },
+   {
+    "source": "S5",
+    "quote": "Even a weight difference of just 10 grams (0.35 oz) results in a force of 2.5 kg (5.51 lbs) at 100 km/h (ca. 62 mph)."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The imbalance shows up as vibration that the driver can feel.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "This repeated, high-frequency force causes the noticeable steering wheel shake and seat vibration that alerts a driver to an unbalanced condition."
+   },
+   {
+    "source": "S5",
+    "quote": "Vibrations in the steering wheel, especially at speeds between 80 and 120 km/h (or 50 to 70 mph), are often caused by unbalanced tires with uneven weight distribution."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "A balancing machine spins the wheel to find the location and size of the imbalance.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The process, known as wheel balancing, involves mounting the wheel on a specialized machine that spins it to measure the exact location and magnitude of the imbalance."
+   },
+   {
+    "source": "S6",
+    "quote": "A wheel balancer mounts the wheel and tyre assembly, spins it to speed, and measures the resulting force with precision sensors."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The small weight is placed opposite the heavy spot.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "The weight is positioned exactly 180 degrees opposite the heavy spot, creating an equal and opposite centrifugal force."
+   },
+   {
+    "source": "S5",
+    "quote": "The heavier side will lean lower to the ground than the lighter side; once identified, the mechanic will place a small weight measuring fractions of an ounce 180 degrees across the plane of the tire, onto the flange of the wheel rim, until the balance is restored."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "The added weight creates a counter-force that cancels the pull of the heavy spot.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Wheel weights counteract this force by adding precisely calculated mass at specific wheel positions."
+   },
+   {
+    "source": "S3",
+    "quote": "This counter-force effectively shifts the entire wheel assembly’s center of gravity back onto the axis of rotation, eliminating the oscillating force."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The weights are often placed on both the inner and outer sides of the wheel.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "The small weights – either clip-on or adhesive weights – are added to both the inner and outer sides of the wheel rim, to provide the highest precision and balance."
+   },
+   {
+    "source": "S6",
+    "quote": "This is why a technician places weights in two locations, not just one."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "Balanced wheels reduce vibration and give a smoother ride.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "You'll notice reduced steering wheel vibration, less road noise, and prevention of premature suspension and tire wear."
+   },
+   {
+    "source": "S3",
+    "quote": "A correctly balanced wheel provides immediate benefits, including the elimination of steering wheel vibration and a smoother overall ride quality."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "Unbalanced wheels can wear the tires unevenly.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "Static imbalance causes tire wear that creates a gouging effect which results in a cupping or scalloped pattern on the tire tread."
+   },
+   {
+    "source": "S5",
+    "quote": "Uneven tire wear is a symptom of unbalanced tires, often appearing as excessive wear on one side or in specific areas ."
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "Unbalanced wheels can also wear suspension and steering parts prematurely.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "By reducing the cyclical stress transmitted through the suspension, balanced wheels also help prolong the lifespan of components like shock absorbers, bearings, and steering linkages."
+   },
+   {
+    "source": "S5",
+    "quote": "It also results in premature wear of suspension and steering components, rotating parts, and tires."
+   }
+  ],
+  "id": "F12"
+ }
+]

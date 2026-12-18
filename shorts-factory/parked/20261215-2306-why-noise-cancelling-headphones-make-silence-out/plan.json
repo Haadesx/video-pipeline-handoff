@@ -1,0 +1,143 @@
+{
+ "world": "dusk",
+ "look_of_the_invisible": "Sound is one glowing pale-gold jagged ribbon with rounded peaks and troughs, same thickness and colour in every shot. A copy is the same ribbon; flipping it turns its peaks downward. When a peak lands in a trough, the two ribbons flatten into a single thin straight gold line. The ribbon flows like a ribbon, can be copied, flipped, blocked, or leak as a thin wiggle.",
+ "props": [
+  {
+   "name": "headphones",
+   "what": "Classic over-ear headphones, whole, upright from the front: padded headband arch, two oval earcups with thick soft cushions, dark charcoal outer shells, and a tiny microphone dot on the outer edge of the right cup. Same outline and colours as the cut-open earcup.",
+   "known_by": "Padded arch headband, two big oval ear cushions, small microphone dot on one cup.",
+   "parts": "Headband, left earcup, right earcup, right cushion, right microphone dot"
+  },
+  {
+   "name": "earcup-open",
+   "what": "The same right earcup cut in half from the side, upright, same outline and colours: outer shell on the left, thick ear cushion on the right. Inside from left to right: tiny microphone on the outer shell at top-left, dark green circuit board in the centre with a square chip, small round speaker facing right just inside the cushion, small battery at the bottom. Thin gold trace runs from microphone to board and board to speaker.",
+   "known_by": "Same right earcup, cut open: microphone on outside shell, chip board in middle, speaker facing cushion, battery low inside.",
+   "parts": "Microphone, circuit board chip, speaker cone, battery glow, cushion"
+  },
+  {
+   "name": "chip-board",
+   "what": "Large close-up of the circuit board from inside the earcup, upright: dark green rounded rectangular board, square chip in the centre with gold pins on its sides, input trace entering from top-left, output trace leaving to the right. The board is drawn alone, filling the frame.",
+   "known_by": "Square chip with gold pins on a green board, one trace in and one trace out.",
+   "parts": "Chip surface, input trace, output trace"
+  },
+  {
+   "name": "eardrum",
+   "what": "Close-up of the ear canal and eardrum, upright: short wide canal enters from the left and ends at a tall oval eardrum membrane on the right. Canal walls are warm pink-brown, membrane is pale translucent peach with a thin rim. The membrane stands vertical and fills the right half.",
+   "known_by": "Tall oval eardrum at the end of a short ear canal.",
+   "parts": "Eardrum membrane"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole headphones upright from the front, huge and centred, filling the tall frame. Dusk-purple background.",
+   "start": "The headphones sit whole and still. A thick pale-gold jagged hum ribbon enters from the left and reaches the right earcup. A second identical gold ribbon, flipped top-to-bottom, slides out from behind the right ear cushion.",
+   "action": "The two ribbons meet at the right earcup. The flipped ribbon's peak lands exactly in the hum ribbon's trough; both ribbons flatten into one thin straight gold line.",
+   "end": "The headphones are unchanged, with a calm straight gold line lying across the right earcup.",
+   "props": [
+    "headphones"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Back of a simple head-and-shoulders silhouette, large, with the headphones above the ears and the right earcup near the centre of the frame.",
+   "start": "The headphones hang just above the silhouette's ears. A low gold hum ribbon reaches the right ear from the left.",
+   "action": "The headphones slide down over the ears; the right cushion settles around the ear and compresses slightly. The gold hum ribbon thins as it passes the cushion.",
+   "end": "The headphones sit seated on the head. Only a thin gold hum ribbon remains at the right cushion.",
+   "props": [
+    "headphones"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Earcup-open fills the frame, same orientation as before: outer shell left, cushion right, microphone top-left, chip board centre, speaker right.",
+   "start": "A gold hum ribbon presses against the outside of the left shell. The tiny microphone on the shell is still.",
+   "action": "The microphone trembles. A copy of the hum ribbon peels off the mic and slides down the thin gold trace into the cup, reaching the chip board.",
+   "end": "The copied ribbon sits at the chip input; the microphone still trembles outside.",
+   "props": [
+    "earcup-open"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Chip-board close-up, square chip centred and huge, input trace from top-left, output trace to the right.",
+   "start": "The copied gold ribbon arrives at the chip input, peaks pointing up.",
+   "action": "The chip surface pulses once. The ribbon turns upside down about its horizontal centre line: its peaks now point down. It leaves the chip on the output trace to the right.",
+   "end": "The inverted gold ribbon travels right on the output trace, peaks downward.",
+   "props": [
+    "chip-board"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Earcup-open again, same orientation: outer shell left, cushion right, speaker facing right.",
+   "start": "The inverted gold ribbon is at the speaker. The original hum ribbon enters from the far left.",
+   "action": "The speaker cone pumps outward. The flipped gold ribbon is pushed right through the cushion; the original hum ribbon comes in from the left. The two ribbons approach each other at the right edge.",
+   "end": "The original hum and the flipped ribbon are about to meet just past the cushion.",
+   "props": [
+    "earcup-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Eardrum close-up: canal from the left, tall oval membrane on the right, filling the frame.",
+   "start": "The original gold hum ribbon and the inverted flipped ribbon arrive from the left, one above the other, both heading for the membrane.",
+   "action": "The flipped ribbon's downward peak lands in the hum ribbon's upward hollow. The two lines flatten together into one thin straight gold line against the eardrum.",
+   "end": "A single straight gold line rests at the eardrum; the membrane is calm.",
+   "props": [
+    "eardrum"
+   ],
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Earcup-open fills the frame, same orientation: microphone outside left, chip centre, speaker right, cushion at right edge.",
+   "start": "Outside the cup, the gold hum ribbon wavers and deepens, with larger, slower zigzags. A flat straight gold line rests at the cushion.",
+   "action": "The microphone trembles faster and follows the changing hum. A copy slides in to the chip; the chip pulses; the speaker pumps a newly flipped ribbon to the cushion. The new pair meets and flattens again.",
+   "end": "The flat gold line still holds at the cushion while the outside hum remains deeper and wavy.",
+   "props": [
+    "earcup-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Eardrum close-up: canal from left, membrane on right.",
+   "start": "A very sharp, narrow, high gold spike shoots in from the left. A small inverted gold wiggle trails from the speaker side but is much smaller and later.",
+   "action": "The sharp spike passes the small wiggle, reaches the eardrum and jabs into the membrane. The membrane dents inward.",
+   "end": "The spike is stuck against the dented eardrum; the small anti-noise wiggle has failed to meet it.",
+   "props": [
+    "eardrum"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Eardrum close-up, same view: canal from left, membrane on right.",
+   "start": "The flat straight gold line lies at the membrane. A thin leftover gold wiggle runs beside it.",
+   "action": "The thin wiggle slips past the flattened line, touches the eardrum and makes the membrane shiver slightly.",
+   "end": "The tiny gold wiggle remains on the membrane, and the membrane gives one small shiver.",
+   "props": [
+    "eardrum"
+   ],
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Whole headphones from the front, same composition as the first shot, but the right earcup is cut open in place, showing the earcup-open interior: battery at the bottom, chip centre, speaker right.",
+   "start": "A small battery inside the cup runs down; the speaker stops pushing the flipped wave, and the engine rumble rolls back into the ear.",
+   "action": "A small battery inside the cup runs down; the speaker stops pushing the flipped wave, and the engine rumble rolls back into the ear.",
+   "end": "the result of that action is clearly visible",
+   "props": [
+    "headphones",
+    "earcup-open"
+   ],
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

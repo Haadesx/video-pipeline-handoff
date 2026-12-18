@@ -1,0 +1,13 @@
+{
+ "title": "Noise-cancelling headphones add a second noise",
+ "belief": "They block sound with thick padding or silence the speaker.",
+ "mechanism": "A tiny microphone samples the incoming sound and the cup speaker plays the same wave upside down, so its peaks fill the original troughs and cancel at your ear.",
+ "last_line": "Silence is made by adding a copy of the noise, not by blocking it.",
+ "object": "headphone-cup-open",
+ "searches": [
+  "active noise cancellation inverted wave microphone speaker",
+  "how noise cancelling headphones cancel sound phase",
+  "anti-noise wave peaks troughs cancel ear"
+ ],
+ "slug": "20261216-1635-noise-cancelling-headphones-add-a-second-noise"
+}

@@ -1,0 +1,184 @@
+[
+ {
+  "fact": "A touch lamp works by measuring changes in capacitance.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "When you plug the lamp in, the electronic device uses its fluctuating charge to determine how easy it is to add or subtract charge from the lamp's surfaces."
+   },
+   {
+    "source": "S3",
+    "quote": "A touch lamp has a capacitive sensor in its base or stem. Your finger increases the capacitance the sensor measures"
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "A touch lamp has no mechanical switch to press.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "a small circuit reads that change as a tap to switch or dim the light, so there is no mechanical switch to press"
+   },
+   {
+    "source": "S6",
+    "quote": "activated by human touch rather than a flip, push-button, or other mechanical switch"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The touch sensor is located in the base or stem of the lamp.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "A touch lamp has a capacitive sensor in its base or stem."
+   },
+   {
+    "source": "S2",
+    "quote": "A touch lamp switches on and off when you touch a metal part of the lamp, usually the base or the stand."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The human body has a high capacitance.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "Humans have a surprisingly high capacitance and give off a lot of electricity."
+   },
+   {
+    "source": "S6",
+    "quote": "The switch works using body capacitance, a property of the human body that gives it great electrical characteristics."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The sensor keeps charging and discharging the lamp's metal surface to detect changes in capacitance.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "The switch keeps charging and discharging its metal exterior to detect changes in capacitance."
+   },
+   {
+    "source": "S1",
+    "quote": "This added current causes the lamp's surfaces to take on a small fluctuating electric charge—first positive, then negative, then positive, over and over again."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "When you touch the lamp, your body increases its capacitance.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "When a person touches it, their body increases the capacitance and triggers the switch."
+   },
+   {
+    "source": "S3",
+    "quote": "Your finger increases the capacitance the sensor measures, and a small circuit reads that change as a tap to switch or dim the light"
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "A touch lamp can detect your touch through insulating paint on its metal surfaces.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "a touch lamp can have insulating paint on its metal surfaces yet still detect your touch"
+   },
+   {
+    "source": "S5",
+    "quote": "The sensor reads the electric field, so it can work through paint"
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "A touch lamp can respond to your hand being close to its surface, not only to direct contact.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "When you touch the lamp, or even come close to its surfaces, your body effectively adds to the lamp's surface and its capacitance increases significantly."
+   },
+   {
+    "source": "S5",
+    "quote": "Close can be enough. The sensor reads the electric field, so it can work through paint"
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "A touch lamp can switch between multiple brightness levels with repeated taps.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "Touch-sensitive lamp switches may be dimmable, allowing the brightness of the lamp to be adjusted by multiple touches."
+   },
+   {
+    "source": "S4",
+    "quote": "you have to tap the base multiple times to cycle through dim, normal, and bright lights before turning it off again"
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "A touch lamp often requires a special dimmable bulb, and the wrong bulb can cause problems.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "An unsuitable bulb may flicker, buzz or not light up at all, and an incandescent bulb can burn out the unit."
+   },
+   {
+    "source": "S4",
+    "quote": "the wrong bulb can cause shorts and other issues"
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "A plug-in module can turn a regular corded lamp into a touch lamp.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "A corded lamp can become a touch lamp with a plug-in touch module that turns the lamp's metal into the sensor"
+   },
+   {
+    "source": "S1",
+    "quote": "You can also buy touch lamp modules that plug into the wall and turn the lamp that's connected to them into a touch lamp."
+   }
+  ],
+  "id": "F11"
+ },
+ {
+  "fact": "Some touch lamp modules are so sensitive that touching the lamp cord triggers them.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "These modules are so sensitive to capacitance changes in the lamp that you can trigger them just by touching the lamp cord."
+   },
+   {
+    "source": "S5",
+    "quote": "Some are so sensitive that touching the cord sets them off"
+   }
+  ],
+  "id": "F12"
+ },
+ {
+  "fact": "Nearby metal objects or electrical interference can cause a touch lamp to switch on by itself.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "on some lamps a nearby metal bed frame, a pet brushing past or electrical interference can trigger them"
+   },
+   {
+    "source": "S2",
+    "quote": "This is often an older unit reacting badly to interference on the electrical network, especially since smart meters (Linky in France) were installed."
+   }
+  ],
+  "id": "F13"
+ }
+]

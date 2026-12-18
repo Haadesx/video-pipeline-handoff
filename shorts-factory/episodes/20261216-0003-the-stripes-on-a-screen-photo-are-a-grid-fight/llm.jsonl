@@ -1,0 +1,3 @@
+{"stage": "facts", "seconds": 20.1, "fresh": 6109, "cached": 0, "out": 2014, "usd": 0.002125}
+{"stage": "facts", "seconds": 15.2, "fresh": 118, "cached": 6016, "out": 1565, "usd": 0.000975}
+{"stage": "facts-check", "seconds": 3.2, "fresh": 3798, "cached": 0, "out": 228, "usd": 0.000706}

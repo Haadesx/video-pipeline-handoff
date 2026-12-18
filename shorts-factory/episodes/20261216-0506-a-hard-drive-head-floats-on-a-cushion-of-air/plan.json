@@ -1,0 +1,146 @@
+{
+ "world": "reef",
+ "look_of_the_invisible": "Air: bright aqua-cyan light, white-cyan core (#9CFFF4) with a softer teal glow edge (#2FD6C6) and a faint halo. It behaves like stuff: thin curling streaks that lie on the platter and ride with the spin, curling strands that bend down over an edge, and a bright compressible film that bunches into a wedge and squeezes flatter and whiter the harder it is pressed. Where it is loose it is thin translucent streaks; where it is trapped it is a dense bright band with a white core; squeezed to nothing it is a single glowing thread. It sticks to the moving platter surface and never passes through metal. In every side close-up it flows left to right under the head, entering at the chamfered leading edge on the left; in every front view it moves clockwise with the platter. It only ever reflects in the mirror-bright platter as a cyan glint.",
+ "props": [
+  {
+   "name": "hard-drive",
+   "what": "A 3.5-inch hard drive closed, standing upright and seen straight from the front, filling the frame width: a flat brushed silver-grey aluminium slab with rounded corners, slightly taller than wide in the frame. Its lid is a shallow recessed plate of the same silver with four dark Torx screws, one near each corner. A plain white label with a faint dark grey rectangle and one small teal dot sits on the lid just left of centre (no text, no logo). Along the bottom edge runs a black connector strip with a row of small gold pins.",
+   "known_by": "silver slab case, four screws on a flat lid, white label, black connector strip with gold pins along one edge",
+   "parts": "the lid (the same silver plate with four screws can be drawn lifting off, leaving empty screw holes and the bare tray rim); the whole case can shiver and tilt a hair"
+  },
+  {
+   "name": "hard-drive-open",
+   "what": "The same drive, same outline, colours and upright front view, with the lid off (shelf prop): dark teal-grey aluminium tray, one big mirror-bright platter filling most of the tray with a teal-silver sheen, a round spindle hub at the centre with a ring of small screws, and the actuator arm from a pivot boss at the lower right: a slim silver arm reaching up-left across the platter, a copper coil and small steel magnet block at the back of the pivot, and at the tip a tiny dark head block hovering over the platter. Empty screw holes and the bare tray rim where the lid was. The mirror platter reflects the arm and the head straight beneath them.",
+   "known_by": "mirror-bright disc, centre spindle, arm from a copper-coil pivot reaching over the disc",
+   "parts": "the platter (spins, can be drawn blurred into concentric rings), the actuator arm (pivots about the lower-right pivot), the head block at the tip (floats over the platter, with its reflection directly under it and the gap between them); the removed lid can be drawn as in the hard-drive prop"
+  },
+  {
+   "name": "head-slider",
+   "what": "Huge side close-up of the read head at the arm's tip, seen edge-on: the platter's mirror-bright surface runs as a flat horizontal band across the bottom of the frame, teal-silver with a bright top edge. Above it the head is a flat dark slate-grey ceramic slab about a fifth of the frame tall, running off both the left and right edges, its bottom face flat and parallel to the platter band. Its left bottom corner is chamfered up into a tapered leading edge (the air intake); near the right edge a tiny notch holds a copper-gold read element. A thin silver suspension flexure leaves the top of the slab and runs off the upper right corner to the arm. The gap between the slab and the platter band is the sliver; the whole slab can rise, sink and tilt a hair, so the gap height animates.",
+   "known_by": "the flat metal slider with the chamfered leading edge and thin flexure, skimming a mirror-bright band",
+   "parts": "the slab (rises, sinks and tilts slightly), the flexure, the copper read element notch; the gap between slab bottom and platter band"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Whole object from outside: the closed hard drive upright, filling the frame width, lid, four screws, label and connector strip all in view",
+   "start": "The drive stands upright and still, lid closed, case dark, with one thin faint cyan line already glowing in the seam under the lid's lower edge",
+   "action": "The drive starts up: the whole case shivers, the cyan light in the lid seam swells brighter all along the edge, and a curl of glowing cyan air squeezes out of the seam at the upper right corner, slips over the lid and lifts away",
+   "end": "The case trembling, cyan light leaking all along the lid seam, a wisp of bright cyan air curling up and off the top corner",
+   "props": [
+    "hard-drive"
+   ],
+   "kind": "opening",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "The open drive, whole, upright and straight on, filling the frame width, same outline as shot 0",
+   "start": "The silver lid is already lifted a hand's width above the tray, tilted, its four screws gone; through the lifting gap the platter is a bright blurred disc of spin",
+   "action": "The lid rises up and out of the top of the frame; underneath, the mirror platter is already spinning fast, blurred into concentric rings with cyan air streaks whipping round it, while the actuator arm rests at the outer rim",
+   "end": "Lid gone: tray fully open, platter a spinning blur, cyan streaks circling it, arm parked at the lower right with the head at the platter's outer edge",
+   "props": [
+    "hard-drive-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Closer on the open drive's upper half: the arm's pivot at the lower right, the mirror platter filling the rest; the head and its reflection are the hero",
+   "start": "Arm at rest at the outer rim, the head at the upper left edge of the platter, its reflection directly beneath it in the mirror surface with a hairline of cyan light between them",
+   "action": "The arm pivots at the lower right and sweeps the head in an arc inward across the spinning platter; the head rides at the same tiny height, its reflection sliding beneath it, the bright cyan sliver between head and reflection never closing",
+   "end": "Head now over the middle of the platter, reflection mirrored under it, the glowing cyan gap still open between them",
+   "props": [
+    "hard-drive-open"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Closer still on the platter: the mirror disc fills the frame, spindle at the centre, the arm just at the right edge, tray rim at the corners",
+   "start": "The platter spins clockwise, surface clean and mirror-bright, no air visible yet",
+   "action": "Cyan air streaks peel up from the spinning surface and are dragged clockwise round with it, stretching into long curved ribbons that lengthen and brighten, bunching toward the rim",
+   "end": "Rings of bright cyan streaks racing clockwise around the platter, thickest near the rim and spiralling outward",
+   "props": [
+    "hard-drive-open"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up, side on, zoomed into the head: the flat slab spans the frame running off left and right, chamfered leading edge at the left, the platter's mirror band along the bottom, the gap a hairline between",
+   "start": "Head low over the platter band with a hair-thin gap; cyan streaks sliding left to right along the platter surface toward the chamfered leading edge",
+   "action": "The streaks reach the head, curl down over the tapered left leading edge and slip into the gap underneath",
+   "end": "A thin cyan film now running left to right under the head, brightening at the leading edge; the head still at its low height",
+   "props": [
+    "head-slider"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Same side close-up, tight on the gap and the head's leading edge, slab running off both sides, platter band along the bottom",
+   "start": "Thin cyan film under the head, more air arriving from the left",
+   "action": "Air keeps coming in and piles up under the flat face: the film bunches into a bright compressed wedge, thick at the left and tapering right, its core going white-cyan; the swelling wedge pushes the head up on its flexure and the gap opens",
+   "end": "The slab riding visibly higher, the bright wedge of air holding it clear of the platter",
+   "props": [
+    "head-slider"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Cutaway close-up of the same head-and-platter gap: slab above, platter band below, the space under the slab opened out and filled by the squashed glowing air layer",
+   "start": "The head settling onto the bright film, the wedge thick and bright at the left leading edge",
+   "action": "The air squashes flat into a bright even cushioning layer that spreads under the whole bottom face and takes the weight: the slab bobs once and is held up, clear of the platter, riding on the glowing layer",
+   "end": "Head riding steadily on a bright squashed layer of air, metal clearly not touching the platter",
+   "props": [
+    "head-slider"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up of the sliver itself: the slab's bottom edge fills the top third and runs off both edges, the platter's mirror surface the bottom third, the gap a bright line across the middle; small pale label 'flying height' at lower right",
+   "start": "The head riding on the bright layer, a ripple passing through the air under it",
+   "action": "The head levels itself flat while the ripple runs through the air film from the leading edge to the trailing edge, and the bright film straightens into one perfectly even hairline across the frame",
+   "end": "A clean, even, glowing hairline of air between two flat metal surfaces, the head held dead level",
+   "props": [
+    "head-slider"
+   ],
+   "kind": "flow",
+   "label": "flying height",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same extreme close-up, a touch tighter: the gap sits in the middle of the frame, slab running off the top edges, platter band below; small pale label '5 nm' at lower right",
+   "start": "The gap an even glowing hairline as before",
+   "action": "The head sinks lower and lower: the gap narrows steadily, the bright air film squeezed thinner and thinner from a band to a thread, whiter and brighter as it compresses, the two mirror surfaces nearly meeting",
+   "end": "A single thread of white-cyan light is all that is left between the head and the platter, the head almost touching but still held clear",
+   "props": [
+    "head-slider"
+   ],
+   "kind": "flow",
+   "label": "5 nm",
+   "enter": "cut"
+  },
+  {
+   "framing": "Back out to the whole open drive, upright and straight on, filling the frame width as in shot 1; the head at the arm's tip and its reflection are the hero",
+   "start": "The drive running: cyan air sweeping round the platter in rings, the head low at the arm's tip over the mirror disc, its reflection close beneath it",
+   "action": "The platter keeps dragging rings of cyan air clockwise; the streaks sweep under the arm's head and bunch there into a bright wedge, and the wedge lifts the head a notch up while its reflection drops away beneath it",
+   "end": "The head floating high above its own reflection on a bright cyan cushion, rings of air circling the platter, the whole drive lit from the glowing gap under the head",
+   "props": [
+    "hard-drive-open"
+   ],
+   "kind": "closing",
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

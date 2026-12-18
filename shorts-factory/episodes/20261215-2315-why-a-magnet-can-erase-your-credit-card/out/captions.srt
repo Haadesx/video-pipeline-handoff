@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:00,700
+Your card's
+
+2
+00:00:00,700 --> 00:00:02,000
+stripe isn't ink.
+
+3
+00:00:02,000 --> 00:00:02,830
+It's a thin skin
+
+4
+00:00:02,830 --> 00:00:04,019
+of iron dust.
+
+5
+00:00:04,260 --> 00:00:05,080
+Swipe the card,
+
+6
+00:00:05,080 --> 00:00:06,230
+and a small scanner
+
+7
+00:00:06,230 --> 00:00:07,456
+reads the pattern as
+
+8
+00:00:07,456 --> 00:00:09,375
+the stripe slides past.
+
+9
+00:00:09,613 --> 00:00:10,833
+But every speck in it
+
+10
+00:00:10,833 --> 00:00:12,493
+is its own tiny magnet,
+
+11
+00:00:12,493 --> 00:00:13,253
+with a north
+
+12
+00:00:13,253 --> 00:00:14,232
+and south end.
+
+13
+00:00:14,490 --> 00:00:15,820
+Your account number is
+
+14
+00:00:15,820 --> 00:00:17,311
+written in how they point.
+
+15
+00:00:17,547 --> 00:00:18,377
+Now bring a strong
+
+16
+00:00:18,377 --> 00:00:19,907
+enough magnet close.
+
+17
+00:00:19,907 --> 00:00:20,877
+Its field shoves the
+
+18
+00:00:20,877 --> 00:00:22,299
+specks and flips some.
+
+19
+00:00:22,827 --> 00:00:23,827
+Flip enough of them,
+
+20
+00:00:23,827 --> 00:00:24,807
+and the reader
+
+21
+00:00:24,807 --> 00:00:26,171
+loses the pattern.
+
+22
+00:00:26,443 --> 00:00:28,493
+Some stripes fight back harder.
+
+23
+00:00:28,493 --> 00:00:29,263
+The rusty ones
+
+24
+00:00:29,263 --> 00:00:30,416
+give up first.
+
+25
+00:00:30,927 --> 00:00:32,887
+The card isn't broken.
+
+26
+00:00:32,887 --> 00:00:34,361
+Its tiny magnets have
+
+27
+00:00:34,361 --> 00:00:35,747
+just been turned around.

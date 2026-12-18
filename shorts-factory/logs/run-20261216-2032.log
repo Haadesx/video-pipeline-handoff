@@ -1,0 +1,44 @@
+20:49:47 trouble: Traceback (most recent call last):
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 353, in make
+    result = produce(topic, EPISODES / slug)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 221, in produce
+    cast = step(folder / "cast.json", build)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 47, in step
+    value = save(path, make())
+                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 220, in build
+    return {n: f.result() for n, f in rigged.items()}
+               ^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 219, in <lambda>
+    rigged[name] = pool.submit(lambda p: kept(folder / f"props/{p['name']}-rigged.json", lambda: art.rig(p, plan, folder / "props", log)), cast[name])
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 206, in <lambda>
+    kept = lambda path, make: load(path) or save(path, make())  # a run that is killed here keeps every drawing and every handle it paid for
+                                                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 219, in <lambda>
+    rigged[name] = pool.submit(lambda p: kept(folder / f"props/{p['name']}-rigged.json", lambda: art.rig(p, plan, folder / "props", log)), cast[name])
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 437, in rig
+    llm.serious(e)
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 178, in serious
+    raise error
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 430, in rig
+    v = ask_json("rig-judge", f"""This drawing, {item['what']}, is a puppet with handles. The photographs show it at {len(moments)} moments of a film; the letter is above each. What must be seen:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 254, in ask_json
+    reply = ask(stage, prompt + "\n\nReply with JSON only." + note, **kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 229, in ask
+    raise ModelError(f"{stage}: {error}")
+factory.llm.ModelError: rig-judge: HTTP 400: {"error": {"type": "invalid_request_error", "message": "this server was started without image input (--vision), so it cannot read images"}}
+

@@ -1,0 +1,12 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "Sit on your bike and the bottom spokes of your wheel relax.",
+ "other_titles": [],
+ "description": "Sit on your bike and the bottom spokes of your wheel relax.\n\nSources:\n- Spoke Tension Measurement and Adjustment | Park Tool (parktool.com): https://www.parktool.com/en-us/blog/repair-help/wheel-tension-measurement\n- Hubs hang from the rim! (harvard.edu): https://hea-www.harvard.edu/~fine/opinions/bikewheel.html\n- The Spoke(n) Truth - Bicycling Australia (bicyclingaustralia.com.au): https://bicyclingaustralia.com.au/news/the-spoken-truth/\n- Why a bicycle wheel stands on its bottom spokes, not the top · Fermi News (fermi.ai): https://news.fermi.ai/academic-success/bicycle-wheel-stands-on-bottom-spokes\n- How bicycle spokes transmit torque (sheldonbrown.com): https://www.sheldonbrown.com/torque-spoking.html\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "bicycle wheel"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

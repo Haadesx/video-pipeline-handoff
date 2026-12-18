@@ -1,0 +1,3327 @@
+{
+ "name": "fridge-open",
+ "what": "the kitchen fridge sliced from front to back, seen from the side: food in the freezer and on the shelves, the cold plate on the back wall, the compressor in the bottom back corner and the warm coil running up the outside of the back",
+ "parts": "feet: two feet at 0,375; body: cabinet shell, centre 0,-10; insulation: foam speckles; freezer-light and fridge-light: cold air glow of each room, centres -46,-263 and -46,39 (fade or tint); lamp: -50,-140; cold-plate: frosty cooling plate at 88,-263 and 88,-34; frost: ice on the freezer plate 70,-270; freezer-food: -90,-230; shelves: -66,-36 and -66,66; milk: -162,-85; cheese: -73,-66; eggs: 22,-60; pot: -133,25; juice: -22,15; cake: 37,35; vegetables: -60,163; drawer: -65,174; suction-pipe: cold pipe back to compressor 112,180; hot-coil: warm coil at the back 192,-100; hot-coil-fins: wires holding the coil 192,-95; capillary: thin copper tube feeding the cold plate 130,-310; compressor: black pump pot 71,288 (shake it gently when running). Artist: It is a side section inside the closed fridge's front outline, so a straight cross-fade loses the door handles and note. The salad drawer is slightly pale.",
+ "box": [
+  -255,
+  -390,
+  255,
+  396
+ ],
+ "score": 9,
+ "svg": "<g class=\"feet\">\n<rect x=\"-212\" y=\"352\" width=\"60\" height=\"42\" rx=\"14\" fill=\"#3a4254\"/>\n<rect x=\"-220\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"#59637a\"/><rect x=\"-220\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"url(#sheen)\" opacity=\".6\"/><rect x=\"-220\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"url(#shade)\" opacity=\"1\"/>\n<rect x=\"152\" y=\"352\" width=\"60\" height=\"42\" rx=\"14\" fill=\"#3a4254\"/>\n<rect x=\"144\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"#59637a\"/><rect x=\"144\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"url(#sheen)\" opacity=\".6\"/><rect x=\"144\" y=\"378\" width=\"76\" height=\"18\" rx=\"8\" fill=\"url(#shade)\" opacity=\"1\"/>\n</g>\n<g class=\"body\">\n<rect x=\"-255\" y=\"-390\" width=\"510\" height=\"760\" rx=\"46\" fill=\"var(--body2)\"/><rect x=\"-255\" y=\"-390\" width=\"510\" height=\"760\" rx=\"46\" fill=\"url(#shadeX)\" opacity=\"1\"/><rect x=\"-255\" y=\"-390\" width=\"510\" height=\"760\" rx=\"46\" fill=\"url(#shade)\" opacity=\"1\"/>\n<rect x=\"-249\" y=\"-384\" width=\"498\" height=\"748\" rx=\"41\" fill=\"var(--body)\"/><rect x=\"-249\" y=\"-384\" width=\"498\" height=\"748\" rx=\"41\" fill=\"url(#sheen)\" opacity=\".6\"/><rect x=\"-249\" y=\"-384\" width=\"498\" height=\"748\" rx=\"41\" fill=\"url(#shadeX)\" opacity=\".8\"/><rect x=\"-249\" y=\"-384\" width=\"498\" height=\"748\" rx=\"41\" fill=\"url(#shade)\" opacity=\"1\"/>\n<rect x=\"-232\" y=\"-367\" width=\"464\" height=\"714\" rx=\"28\" fill=\"#f2d58e\"/><rect x=\"-232\" y=\"-367\" width=\"464\" height=\"714\" rx=\"28\" fill=\"url(#shadeX)\" opacity=\".5\"/><rect x=\"-232\" y=\"-367\" width=\"464\" height=\"714\" rx=\"28\" fill=\"url(#shade)\" opacity=\".5\"/>\n</g>\n<g class=\"insulation\">\n<ellipse cx=\"-195\" cy=\"297\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-87\" cy=\"-352\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-213\" cy=\"316\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-109\" cy=\"-169\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"135\" cy=\"93\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-40\" cy=\"281\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"135\" cy=\"-133\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"23\" cy=\"-351\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-214\" cy=\"256\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"132\" cy=\"-45\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-136\" cy=\"294\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-108\" cy=\"283\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"17\" cy=\"-357\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"123\" cy=\"-215\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"137\" cy=\"-303\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-136\" cy=\"277\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-56\" cy=\"260\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-2\" cy=\"-174\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"142\" cy=\"-66\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"130\" cy=\"-279\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-219\" cy=\"73\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-57\" cy=\"306\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-226\" cy=\"-260\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-23\" cy=\"-174\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"141\" cy=\"34\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-166\" cy=\"-350\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-110\" cy=\"-358\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-66\" cy=\"255\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-61\" cy=\"305\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"26\" cy=\"-164\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-53\" cy=\"290\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-225\" cy=\"72\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-214\" cy=\"-250\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"45\" cy=\"-350\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"71\" cy=\"-162\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-97\" cy=\"295\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"124\" cy=\"-76\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-159\" cy=\"296\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-217\" cy=\"220\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-225\" cy=\"-216\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-124\" cy=\"307\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-117\" cy=\"-356\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-160\" cy=\"260\" rx=\"2.5\" ry=\"2.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-114\" cy=\"268\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"43\" cy=\"-351\" rx=\"3.5\" ry=\"3.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n<ellipse cx=\"-217\" cy=\"265\" rx=\"4.5\" ry=\"4.5\" fill=\"#c99a45\" opacity=\"0.45\"/>\n</g>\n<path d=\"M156 -345 H216 Q228 -345 228 -333 V332 Q228 344 216 344 H14 Q0 344 0 330 V262 Q0 246 16 246 H140 Q156 246 156 230 V-331 Q156 -345 170 -345Z\" fill=\"#b8bfca\"/>\n<path d=\"M166 -337 H212 Q220 -337 220 -329 V328 Q220 336 212 336 H18 Q8 336 8 326 V264 Q8 254 18 254 H156 Q164 254 164 246 V-329 Q164 -337 166 -337Z\" fill=\"var(--ink)\"/>\n<rect x=\"-208\" y=\"-346\" width=\"324\" height=\"166\" rx=\"20\" fill=\"#dfe9f2\"/>\n<rect x=\"-200\" y=\"-338\" width=\"308\" height=\"150\" rx=\"14\" fill=\"var(--ink)\"/>\n<g class=\"freezer-light\"><rect x=\"-200\" y=\"-338\" width=\"308\" height=\"150\" rx=\"14\" fill=\"#8fd0f5\" opacity=\"0.22\"/>\n<rect x=\"-200\" y=\"-338\" width=\"308\" height=\"46\" rx=\"14\" fill=\"#e4f6ff\" opacity=\"0.28\"/>\n</g>\n<rect x=\"-208\" y=\"-154\" width=\"324\" height=\"386\" rx=\"20\" fill=\"#dfe9f2\"/>\n<rect x=\"-200\" y=\"-146\" width=\"308\" height=\"370\" rx=\"14\" fill=\"var(--ink)\"/>\n<g class=\"fridge-light\"><rect x=\"-200\" y=\"-146\" width=\"308\" height=\"370\" rx=\"14\" fill=\"#8fd0f5\" opacity=\"0.22\"/>\n<rect x=\"-200\" y=\"-146\" width=\"308\" height=\"46\" rx=\"14\" fill=\"#e4f6ff\" opacity=\"0.28\"/>\n</g>\n<g class=\"lamp\">\n<rect x=\"-92\" y=\"-148\" width=\"84\" height=\"16\" rx=\"8\" fill=\"#fff3c8\"/>\n<path d=\"M-84 -132 H-16 L40 -44 H-140Z\" fill=\"#fff3c8\" opacity=\"0.13\"/>\n</g>\n<g class=\"cold-plate\">\n<rect x=\"72\" y=\"-330\" width=\"32\" height=\"134\" rx=\"8\" fill=\"#cfe9f7\"/><rect x=\"72\" y=\"-330\" width=\"32\" height=\"134\" rx=\"8\" fill=\"url(#tube)\" opacity=\".8\"/>\n<ellipse cx=\"88\" cy=\"-314.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-314.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-280.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-280.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-246.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-246.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-212.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-212.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<rect x=\"72\" y=\"-134\" width=\"32\" height=\"200\" rx=\"8\" fill=\"#cfe9f7\"/><rect x=\"72\" y=\"-134\" width=\"32\" height=\"200\" rx=\"8\" fill=\"url(#tube)\" opacity=\".8\"/>\n<ellipse cx=\"88\" cy=\"-118.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-118.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-84.4\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-84.4\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-50.8\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-50.8\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"-17.200000000000003\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"-17.200000000000003\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"16.400000000000006\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"16.400000000000006\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"88\" cy=\"50.0\" rx=\"10\" ry=\"10\" fill=\"#4fb4ea\"/><ellipse cx=\"88\" cy=\"50.0\" rx=\"10\" ry=\"10\" fill=\"url(#ball)\" opacity=\"1\"/>\n<path d=\"M88 -200 V-130\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4fb4ea\" stroke-width=\"12\"/><path d=\"M88 -200 V-130\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"4.1\" transform=\"translate(2.6 3.0)\"/><path d=\"M88 -200 V-130\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#fff\" stroke-opacity=\"0.45\" stroke-width=\"3.1\" transform=\"translate(-2.2 -2.4)\"/>\n</g>\n<g class=\"frost\">\n<ellipse cx=\"70\" cy=\"-322\" rx=\"8\" ry=\"8\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-306\" rx=\"11\" ry=\"11\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-288\" rx=\"8\" ry=\"8\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-270\" rx=\"10\" ry=\"10\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-250\" rx=\"8\" ry=\"8\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-232\" rx=\"11\" ry=\"11\" fill=\"#fff\" opacity=\"0.92\"/>\n<ellipse cx=\"70\" cy=\"-216\" rx=\"7\" ry=\"7\" fill=\"#fff\" opacity=\"0.92\"/>\n</g>\n<g class=\"freezer-food\">\n<path d=\"M-188 -268 H-104 L-112 -192 H-180Z\" fill=\"#f7a8bd\"/><path d=\"M-188 -268 H-104 L-112 -192 H-180Z\" fill=\"url(#tube)\" opacity=\".8\"/>\n<rect x=\"-194\" y=\"-284\" width=\"96\" height=\"20\" rx=\"9\" fill=\"#fff4e6\"/><rect x=\"-194\" y=\"-284\" width=\"96\" height=\"20\" rx=\"9\" fill=\"url(#shade)\" opacity=\".6\"/>\n<ellipse cx=\"-146\" cy=\"-226\" rx=\"17\" ry=\"17\" fill=\"#fff4e6\"/>\n<ellipse cx=\"-146\" cy=\"-226\" rx=\"9\" ry=\"9\" fill=\"#d94f5c\"/>\n<path d=\"M-88 -258 Q-80 -268 -70 -262 L-18 -268 Q-6 -268 -6 -256 L-2 -206 Q-2 -192 -16 -192 H-76 Q-90 -192 -90 -206Z\" fill=\"#4fae62\"/><path d=\"M-88 -258 Q-80 -268 -70 -262 L-18 -268 Q-6 -268 -6 -256 L-2 -206 Q-2 -192 -16 -192 H-76 Q-90 -192 -90 -206Z\" fill=\"url(#sheen)\" opacity=\".8\"/><path d=\"M-88 -258 Q-80 -268 -70 -262 L-18 -268 Q-6 -268 -6 -256 L-2 -206 Q-2 -192 -16 -192 H-76 Q-90 -192 -90 -206Z\" fill=\"url(#shade)\" opacity=\"1\"/>\n<ellipse cx=\"-66\" cy=\"-226\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-66\" cy=\"-226\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<ellipse cx=\"-50\" cy=\"-236\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-50\" cy=\"-236\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<ellipse cx=\"-34\" cy=\"-224\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-34\" cy=\"-224\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<ellipse cx=\"-56\" cy=\"-212\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-56\" cy=\"-212\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<ellipse cx=\"-40\" cy=\"-210\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-40\" cy=\"-210\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<ellipse cx=\"-24\" cy=\"-236\" rx=\"8\" ry=\"8\" fill=\"#b9ee8c\"/><ellipse cx=\"-24\" cy=\"-236\" rx=\"8\" ry=\"8\" fill=\"url(#ball)\" opacity=\".7\"/>\n<rect x=\"8\" y=\"-216\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#bfe8fb\"/><rect x=\"8\" y=\"-216\" width=\"24\" height=\"24\" rx=\"6\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<rect x=\"36\" y=\"-216\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#bfe8fb\"/><rect x=\"36\" y=\"-216\" width=\"24\" height=\"24\" rx=\"6\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<rect x=\"22\" y=\"-242\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#bfe8fb\"/><rect x=\"22\" y=\"-242\" width=\"24\" height=\"24\" rx=\"6\" fill=\"url(#sheen)\" opacity=\"1\"/>\n</g>\n<g class=\"shelves\">\n<rect x=\"-204\" y=\"-40\" width=\"276\" height=\"9\" rx=\"4\" fill=\"#cfeaf7\" opacity=\"0.95\"/>\n<rect x=\"-204\" y=\"-40\" width=\"276\" height=\"3\" rx=\"1.5\" fill=\"#fff\"/>\n<rect x=\"-204\" y=\"62\" width=\"276\" height=\"9\" rx=\"4\" fill=\"#cfeaf7\" opacity=\"0.95\"/>\n<rect x=\"-204\" y=\"62\" width=\"276\" height=\"3\" rx=\"1.5\" fill=\"#fff\"/>\n</g>\n<g class=\"milk\">\n<path d=\"M-190 -100 L-178 -126 H-146 L-134 -100 V-40 H-190Z\" fill=\"#fbfdff\"/><path d=\"M-190 -100 L-178 -126 H-146 L-134 -100 V-40 H-190Z\" fill=\"url(#shadeX)\" opacity=\"1\"/>\n<rect x=\"-184\" y=\"-134\" width=\"44\" height=\"10\" rx=\"3\" fill=\"#e4ecf4\"/>\n<rect x=\"-190\" y=\"-84\" width=\"56\" height=\"26\" rx=\"0\" fill=\"var(--b)\"/>\n<path d=\"M-134 -100 L-146 -126 H-178 L-190 -100Z\" fill=\"#d3e0ec\" opacity=\"0.8\"/>\n</g>\n<g class=\"cheese\">\n<path d=\"M-118 -42 V-72 L-36 -94 Q-28 -94 -28 -84 V-42 Q-28 -40 -32 -40 H-116Z\" fill=\"#ffc93f\"/><path d=\"M-118 -42 V-72 L-36 -94 Q-28 -94 -28 -84 V-42 Q-28 -40 -32 -40 H-116Z\" fill=\"url(#sheen)\" opacity=\".7\"/><path d=\"M-118 -42 V-72 L-36 -94 Q-28 -94 -28 -84 V-42 Q-28 -40 -32 -40 H-116Z\" fill=\"url(#shade)\" opacity=\"1\"/>\n<ellipse cx=\"-92\" cy=\"-58\" rx=\"7\" ry=\"7\" fill=\"#d89a1c\"/>\n<ellipse cx=\"-62\" cy=\"-68\" rx=\"9\" ry=\"9\" fill=\"#d89a1c\"/>\n<ellipse cx=\"-46\" cy=\"-51\" rx=\"6\" ry=\"6\" fill=\"#d89a1c\"/>\n</g>\n<g class=\"eggs\">\n<ellipse cx=\"-4\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"#f6d9bb\"/><ellipse cx=\"-4\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"22\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"#f6d9bb\"/><ellipse cx=\"22\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"48\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"#f6d9bb\"/><ellipse cx=\"48\" cy=\"-61\" rx=\"12\" ry=\"16\" fill=\"url(#ball)\" opacity=\"1\"/>\n<rect x=\"-20\" y=\"-56\" width=\"84\" height=\"16\" rx=\"6\" fill=\"#8b93a6\"/><rect x=\"-20\" y=\"-56\" width=\"84\" height=\"16\" rx=\"6\" fill=\"url(#sheen)\" opacity=\".6\"/>\n</g>\n<g class=\"pot\">\n<rect x=\"-182\" y=\"0\" width=\"108\" height=\"62\" rx=\"14\" fill=\"#e5533d\"/><rect x=\"-182\" y=\"0\" width=\"108\" height=\"62\" rx=\"14\" fill=\"url(#sheen)\" opacity=\".8\"/><rect x=\"-182\" y=\"0\" width=\"108\" height=\"62\" rx=\"14\" fill=\"url(#shadeX)\" opacity=\"1\"/>\n<rect x=\"-196\" y=\"14\" width=\"18\" height=\"14\" rx=\"6\" fill=\"#2b2f3a\"/>\n<rect x=\"-78\" y=\"14\" width=\"18\" height=\"14\" rx=\"6\" fill=\"#2b2f3a\"/>\n<rect x=\"-186\" y=\"-8\" width=\"116\" height=\"13\" rx=\"6\" fill=\"#f07a62\"/><rect x=\"-186\" y=\"-8\" width=\"116\" height=\"13\" rx=\"6\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<rect x=\"-139\" y=\"-22\" width=\"22\" height=\"15\" rx=\"7\" fill=\"#2b2f3a\"/><rect x=\"-139\" y=\"-22\" width=\"22\" height=\"15\" rx=\"7\" fill=\"url(#sheen)\" opacity=\".6\"/>\n</g>\n<g class=\"juice\">\n<path d=\"M-40 0 Q-40 -10 -34 -14 V-26 H-10 V-14 Q-4 -10 -4 0 V54 Q-4 62 -12 62 H-32 Q-40 62 -40 54Z\" fill=\"#ff9f2e\"/><path d=\"M-40 0 Q-40 -10 -34 -14 V-26 H-10 V-14 Q-4 -10 -4 0 V54 Q-4 62 -12 62 H-32 Q-40 62 -40 54Z\" fill=\"url(#tube)\" opacity=\"1\"/>\n<rect x=\"-37\" y=\"-34\" width=\"30\" height=\"12\" rx=\"4\" fill=\"#fff\"/><rect x=\"-37\" y=\"-34\" width=\"30\" height=\"12\" rx=\"4\" fill=\"url(#shade)\" opacity=\"1\"/>\n<rect x=\"-40\" y=\"14\" width=\"36\" height=\"24\" rx=\"0\" fill=\"#fff3d6\"/>\n</g>\n<g class=\"cake\">\n<path d=\"M12 62 V30 Q12 18 24 18 H50 Q62 18 62 30 V62Z\" fill=\"#f7c9a0\"/><path d=\"M12 62 V30 Q12 18 24 18 H50 Q62 18 62 30 V62Z\" fill=\"url(#shadeX)\" opacity=\"1\"/>\n<rect x=\"12\" y=\"38\" width=\"50\" height=\"8\" rx=\"0\" fill=\"#fff\"/>\n<path d=\"M12 32 Q12 14 26 14 H50 Q62 14 62 32 Q56 40 50 32 Q44 40 37 32 Q30 40 24 32 Q18 40 12 32Z\" fill=\"#fff6ee\"/>\n<ellipse cx=\"37\" cy=\"9\" rx=\"9\" ry=\"9\" fill=\"#d8343f\"/><ellipse cx=\"37\" cy=\"9\" rx=\"9\" ry=\"9\" fill=\"url(#ball)\" opacity=\"1\"/>\n</g>\n<g class=\"vegetables\">\n<g transform=\"translate(0 18)\"><ellipse cx=\"-150\" cy=\"146\" rx=\"42\" ry=\"36\" fill=\"#58b04d\"/><ellipse cx=\"-150\" cy=\"146\" rx=\"42\" ry=\"36\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"-172\" cy=\"132\" rx=\"20\" ry=\"20\" fill=\"#8fd665\"/><ellipse cx=\"-172\" cy=\"132\" rx=\"20\" ry=\"20\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"-134\" cy=\"128\" rx=\"24\" ry=\"19\" fill=\"#7ccb5a\"/><ellipse cx=\"-134\" cy=\"128\" rx=\"24\" ry=\"19\" fill=\"url(#ball)\" opacity=\"1\"/>\n<path d=\"M-96 128 Q-84 116 -72 126 Q-62 160 -58 194 Q-84 168 -96 128Z\" fill=\"#ff8a2b\"/><path d=\"M-96 128 Q-84 116 -72 126 Q-62 160 -58 194 Q-84 168 -96 128Z\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<path d=\"M-64 122 Q-50 112 -38 124 Q-36 160 -42 196 Q-60 160 -64 122Z\" fill=\"#ff7a1c\"/><path d=\"M-64 122 Q-50 112 -38 124 Q-36 160 -42 196 Q-60 160 -64 122Z\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<path d=\"M-84 122 Q-100 100 -92 92 Q-82 98 -80 112 Q-78 92 -68 94 Q-66 108 -76 122Z\" fill=\"#5cbb4f\"/>\n<path d=\"M-52 118 Q-64 100 -54 90 Q-46 96 -46 108 Q-40 94 -32 98 Q-34 112 -46 120Z\" fill=\"#5cbb4f\"/>\n<ellipse cx=\"-4\" cy=\"152\" rx=\"28\" ry=\"28\" fill=\"#e5402f\"/><ellipse cx=\"-4\" cy=\"152\" rx=\"28\" ry=\"28\" fill=\"url(#ball)\" opacity=\"1\"/>\n<ellipse cx=\"42\" cy=\"158\" rx=\"26\" ry=\"26\" fill=\"#e5402f\"/><ellipse cx=\"42\" cy=\"158\" rx=\"26\" ry=\"26\" fill=\"url(#ball)\" opacity=\"1\"/>\n<path d=\"M-16 128 Q-4 120 8 128 L-2 132Z\" fill=\"#3c9a41\"/>\n<path d=\"M31 135 Q42 128 53 135 L44 139Z\" fill=\"#3c9a41\"/>\n</g></g>\n<g class=\"drawer\">\n<rect x=\"-198\" y=\"132\" width=\"266\" height=\"84\" rx=\"14\" fill=\"#cfeaf7\" opacity=\"0.2\"/>\n<rect x=\"-198\" y=\"130\" width=\"266\" height=\"12\" rx=\"6\" fill=\"#e9f7ff\" opacity=\"0.85\"/>\n<rect x=\"-104\" y=\"127\" width=\"78\" height=\"18\" rx=\"9\" fill=\"#fff\"/><rect x=\"-104\" y=\"127\" width=\"78\" height=\"18\" rx=\"9\" fill=\"url(#shade)\" opacity=\"1\"/>\n</g>\n<g class=\"suction-pipe\">\n<path d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4fb4ea\" stroke-width=\"12\"/><path d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"4.1\" transform=\"translate(2.6 3.0)\"/><path d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#fff\" stroke-opacity=\"0.45\" stroke-width=\"3.1\" transform=\"translate(-2.2 -2.4)\"/>\n</g>\n<g class=\"hot-coil-fins\">\n<rect x=\"178\" y=\"-330\" width=\"5\" height=\"470\" rx=\"2\" fill=\"#7b8496\" opacity=\"0.8\"/>\n<rect x=\"192\" y=\"-330\" width=\"5\" height=\"470\" rx=\"2\" fill=\"#7b8496\" opacity=\"0.8\"/>\n<rect x=\"206\" y=\"-330\" width=\"5\" height=\"470\" rx=\"2\" fill=\"#7b8496\" opacity=\"0.8\"/>\n</g>\n<g class=\"hot-coil\">\n<path d=\"M176 -318 H208 Q218 -318 218 -308 V-288 Q218 -278 208 -278 H176 Q166 -278 166 -268 V-248 Q166 -238 176 -238 H208 Q218 -238 218 -228 V-208 Q218 -198 208 -198 H176 Q166 -198 166 -188 V-168 Q166 -158 176 -158 H208 Q218 -158 218 -148 V-128 Q218 -118 208 -118 H176 Q166 -118 166 -108 V-88 Q166 -78 176 -78 H208 Q218 -78 218 -68 V-48 Q218 -38 208 -38 H176 Q166 -38 166 -28 V-8 Q166 2 176 2 H208 Q218 2 218 12 V32 Q218 42 208 42 H176 Q166 42 166 52 V72 Q166 82 176 82 H208 Q218 82 218 92 V112 Q218 122 208 122 H176 Q166 122 166 132 V290 Q166 302 154 302 H118\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#ff7a3c\" stroke-width=\"13\"/><path d=\"M176 -318 H208 Q218 -318 218 -308 V-288 Q218 -278 208 -278 H176 Q166 -278 166 -268 V-248 Q166 -238 176 -238 H208 Q218 -238 218 -228 V-208 Q218 -198 208 -198 H176 Q166 -198 166 -188 V-168 Q166 -158 176 -158 H208 Q218 -158 218 -148 V-128 Q218 -118 208 -118 H176 Q166 -118 166 -108 V-88 Q166 -78 176 -78 H208 Q218 -78 218 -68 V-48 Q218 -38 208 -38 H176 Q166 -38 166 -28 V-8 Q166 2 176 2 H208 Q218 2 218 12 V32 Q218 42 208 42 H176 Q166 42 166 52 V72 Q166 82 176 82 H208 Q218 82 218 92 V112 Q218 122 208 122 H176 Q166 122 166 132 V290 Q166 302 154 302 H118\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"4.4\" transform=\"translate(2.9 3.2)\"/><path d=\"M176 -318 H208 Q218 -318 218 -308 V-288 Q218 -278 208 -278 H176 Q166 -278 166 -268 V-248 Q166 -238 176 -238 H208 Q218 -238 218 -228 V-208 Q218 -198 208 -198 H176 Q166 -198 166 -188 V-168 Q166 -158 176 -158 H208 Q218 -158 218 -148 V-128 Q218 -118 208 -118 H176 Q166 -118 166 -108 V-88 Q166 -78 176 -78 H208 Q218 -78 218 -68 V-48 Q218 -38 208 -38 H176 Q166 -38 166 -28 V-8 Q166 2 176 2 H208 Q218 2 218 12 V32 Q218 42 208 42 H176 Q166 42 166 52 V72 Q166 82 176 82 H208 Q218 82 218 92 V112 Q218 122 208 122 H176 Q166 122 166 132 V290 Q166 302 154 302 H118\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#fff\" stroke-opacity=\"0.45\" stroke-width=\"3.4\" transform=\"translate(-2.3 -2.6)\"/>\n</g>\n<g class=\"capillary\">\n<path d=\"M176 -318 H140 Q128 -318 128 -306 V-300 H98\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#d9803f\" stroke-width=\"6\"/><path d=\"M176 -318 H140 Q128 -318 128 -306 V-300 H98\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"2.0\" transform=\"translate(1.3 1.5)\"/><path d=\"M176 -318 H140 Q128 -318 128 -306 V-300 H98\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#fff\" stroke-opacity=\"0.45\" stroke-width=\"1.6\" transform=\"translate(-1.1 -1.2)\"/>\n</g>\n<g class=\"compressor\">\n<rect x=\"24\" y=\"322\" width=\"96\" height=\"10\" rx=\"4\" fill=\"#59606f\"/>\n<rect x=\"34\" y=\"314\" width=\"16\" height=\"12\" rx=\"4\" fill=\"#2b2f3a\"/>\n<rect x=\"94\" y=\"314\" width=\"16\" height=\"12\" rx=\"4\" fill=\"#2b2f3a\"/>\n<path d=\"M18 292 C18 254 40 250 71 250 C102 250 124 254 124 292 C124 314 108 320 71 320 C34 320 18 314 18 292Z\" fill=\"#3b4254\"/><path d=\"M18 292 C18 254 40 250 71 250 C102 250 124 254 124 292 C124 314 108 320 71 320 C34 320 18 314 18 292Z\" fill=\"url(#ball)\" opacity=\"1\"/>\n<rect x=\"15\" y=\"284\" width=\"112\" height=\"10\" rx=\"5\" fill=\"#596277\"/><rect x=\"15\" y=\"284\" width=\"112\" height=\"10\" rx=\"5\" fill=\"url(#sheen)\" opacity=\"1\"/>\n<rect x=\"12\" y=\"296\" width=\"24\" height=\"20\" rx=\"5\" fill=\"#1d212c\"/><rect x=\"12\" y=\"296\" width=\"24\" height=\"20\" rx=\"5\" fill=\"url(#sheen)\" opacity=\".5\"/>\n<ellipse cx=\"46\" cy=\"268\" rx=\"16\" ry=\"7\" fill=\"#fff\" opacity=\"0.35\"/>\n</g>\n<g class=\"heatblob\">\n  <ellipse cx=\"-162\" cy=\"-82\" rx=\"52\" ry=\"52\" fill=\"#FF5A1F\" opacity=\".38\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-70\" cy=\"-66\" rx=\"72\" ry=\"34\" fill=\"#FF5A1F\" opacity=\".32\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"22\" cy=\"-60\" rx=\"42\" ry=\"28\" fill=\"#FF5A1F\" opacity=\".30\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-132\" cy=\"26\" rx=\"66\" ry=\"44\" fill=\"#FF5A1F\" opacity=\".34\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-20\" cy=\"16\" rx=\"54\" ry=\"46\" fill=\"#FF5A1F\" opacity=\".32\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"40\" cy=\"36\" rx=\"40\" ry=\"40\" fill=\"#FF5A1F\" opacity=\".30\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-58\" cy=\"158\" rx=\"88\" ry=\"46\" fill=\"#FF5A1F\" opacity=\".34\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-162\" cy=\"-82\" rx=\"32\" ry=\"32\" fill=\"#FFB347\" opacity=\".34\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-132\" cy=\"26\" rx=\"42\" ry=\"28\" fill=\"#FFB347\" opacity=\".30\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-20\" cy=\"16\" rx=\"34\" ry=\"30\" fill=\"#FFB347\" opacity=\".30\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-58\" cy=\"158\" rx=\"58\" ry=\"32\" fill=\"#FFB347\" opacity=\".30\" filter=\"url(#blur)\"/>\n</g>\n<g class=\"food-glow\">\n  <ellipse cx=\"-162\" cy=\"-86\" rx=\"40\" ry=\"38\" fill=\"#FFB347\" opacity=\".45\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-72\" cy=\"-66\" rx=\"52\" ry=\"24\" fill=\"#FFB347\" opacity=\".40\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"24\" cy=\"-60\" rx=\"34\" ry=\"22\" fill=\"#FFB347\" opacity=\".38\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-132\" cy=\"26\" rx=\"46\" ry=\"32\" fill=\"#FFB347\" opacity=\".42\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-20\" cy=\"16\" rx=\"34\" ry=\"32\" fill=\"#FFB347\" opacity=\".38\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"38\" cy=\"35\" rx=\"28\" ry=\"30\" fill=\"#FFB347\" opacity=\".38\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-60\" cy=\"160\" rx=\"58\" ry=\"30\" fill=\"#FFB347\" opacity=\".40\" filter=\"url(#blur)\"/>\n</g>\n<g class=\"food-pale\" opacity=\"0\">\n  <ellipse cx=\"-162\" cy=\"-86\" rx=\"42\" ry=\"40\" fill=\"#E6F3FF\" opacity=\".40\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-72\" cy=\"-66\" rx=\"54\" ry=\"26\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"24\" cy=\"-60\" rx=\"36\" ry=\"24\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-132\" cy=\"26\" rx=\"48\" ry=\"34\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-20\" cy=\"16\" rx=\"36\" ry=\"34\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"38\" cy=\"35\" rx=\"30\" ry=\"32\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n  <ellipse cx=\"-60\" cy=\"160\" rx=\"60\" ry=\"32\" fill=\"#E6F3FF\" opacity=\".35\" filter=\"url(#blur)\"/>\n</g>\n<g class=\"phase-liquid\">\n  <circle cx=\"88\" cy=\"78\" r=\"5\" fill=\"#D9F4FF\" opacity=\".85\"/>\n  <circle cx=\"112\" cy=\"104\" r=\"5\" fill=\"#D9F4FF\" opacity=\".85\"/>\n  <circle cx=\"136\" cy=\"170\" r=\"5\" fill=\"#D9F4FF\" opacity=\".85\"/>\n  <circle cx=\"136\" cy=\"238\" r=\"5\" fill=\"#D9F4FF\" opacity=\".85\"/>\n  <circle cx=\"122\" cy=\"280\" r=\"5\" fill=\"#D9F4FF\" opacity=\".85\"/>\n  <path d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".45\"/>\n</g>\n<path class=\"phase-gas\" d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke=\"#D9F4FF\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#blur)\"/>\n<path class=\"phase-flow\" d=\"M88 60 V92 Q88 104 100 104 H124 Q136 104 136 116 V268 Q136 280 124 280 H112\" fill=\"none\" stroke=\"none\"/>\n<g class=\"compressor-extra\">\n  <rect x=\"32\" y=\"264\" width=\"86\" height=\"42\" rx=\"10\" fill=\"#10161F\"/>\n  <rect class=\"comp-gas\" x=\"38\" y=\"270\" width=\"74\" height=\"30\" rx=\"8\" fill=\"#4F8FE0\"/>\n  <rect class=\"comp-hot\" x=\"38\" y=\"270\" width=\"74\" height=\"30\" rx=\"8\" fill=\"#FF4326\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <rect x=\"110\" y=\"264\" width=\"10\" height=\"42\" rx=\"3\" fill=\"#596277\"/>\n  <rect class=\"comp-piston\" x=\"30\" y=\"264\" width=\"8\" height=\"42\" rx=\"3\" fill=\"#C8D0DE\"/>\n</g>\n<g class=\"shimmer\" opacity=\"0\" filter=\"url(#blur)\">\n  <path class=\"shimmer-line\" d=\"M230 80 C246 20 224 -40 242 -100 C260 -160 228 -220 244 -280 C260 -330 236 -360 246 -386\" fill=\"none\" stroke=\"#E8F6FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"18 26\"/>\n  <path class=\"shimmer-line\" d=\"M250 66 C266 6 244 -54 262 -114 C280 -174 248 -234 266 -294 C282 -344 256 -372 266 -388\" fill=\"none\" stroke=\"#E8F6FF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"16 28\"/>\n  <path class=\"shimmer-line\" d=\"M212 -300 C196 -324 220 -344 204 -368\" fill=\"none\" stroke=\"#E8F6FF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"12 22\"/>\n  <path class=\"shimmer-line\" d=\"M190 -326 C174 -346 198 -364 182 -386\" fill=\"none\" stroke=\"#E8F6FF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"12 22\"/>\n</g>\n<g class=\"coil-glow\" opacity=\"0\">\n  <path d=\"M176 -318 H208 Q218 -318 218 -308 V-288 Q218 -278 208 -278 H176 Q166 -278 166 -268 V-248 Q166 -238 176 -238 H208 Q218 -238 218 -228 V-208 Q218 -198 208 -198 H176 Q166 -198 166 -188 V-168 Q166 -158 176 -158 H208 Q218 -158 218 -148 V-128 Q218 -118 208 -118 H176 Q166 -118 166 -108 V-88 Q166 -78 176 -78 H208 Q218 -78 218 -68 V-48 Q218 -38 208 -38 H176 Q166 -38 166 -28 V-8 Q166 2 176 2 H208 Q218 2 218 12 V32 Q218 42 208 42 H176 Q166 42 166 52 V72 Q166 82 176 82 H208 Q218 82 218 92 V112 Q218 122 208 122 H176 Q166 122 166 132 V290 Q166 302 154 302 H118\" fill=\"none\" stroke=\"#FF3A1F\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#glow)\"/>\n  <path d=\"M176 -318 H208 Q218 -318 218 -308 V-288 Q218 -278 208 -278 H176 Q166 -278 166 -268 V-248 Q166 -238 176 -238 H208 Q218 -238 218 -228 V-208 Q218 -198 208 -198 H176 Q166 -198 166 -188 V-168 Q166 -158 176 -158 H208 Q218 -158 218 -148 V-128 Q218 -118 208 -118 H176 Q166 -118 166 -108 V-88 Q166 -78 176 -78 H208 Q218 -78 218 -68 V-48 Q218 -38 208 -38 H176 Q166 -38 166 -28 V-8 Q166 2 176 2 H208 Q218 2 218 12 V32 Q218 42 208 42 H176 Q166 42 166 52 V72 Q166 82 176 82 H208 Q218 82 218 92 V112 Q218 122 208 122 H176 Q166 122 166 132 V290 Q166 302 154 302 H118\" fill=\"none\" stroke=\"#FFD08A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/>\n</g>\n<g class=\"plume\" opacity=\"0\" filter=\"url(#blur)\">\n  <path d=\"M214 96 C246 38 234 -42 262 -102 C286 -162 250 -232 268 -302 C282 -346 258 -370 270 -388\" fill=\"none\" stroke=\"#FF5A1F\" stroke-width=\"30\" stroke-linecap=\"round\" opacity=\".55\"/>\n  <path d=\"M228 74 C258 16 246 -64 274 -124 C298 -184 262 -254 280 -324 C294 -360 272 -378 282 -390\" fill=\"none\" stroke=\"#FF9A3C\" stroke-width=\"16\" stroke-linecap=\"round\" opacity=\".60\"/>\n  <ellipse cx=\"262\" cy=\"-350\" rx=\"30\" ry=\"42\" fill=\"#FF6A2E\" opacity=\".42\"/>\n  <ellipse cx=\"244\" cy=\"-270\" rx=\"24\" ry=\"38\" fill=\"#FF6A2E\" opacity=\".38\"/>\n  <ellipse cx=\"276\" cy=\"-180\" rx=\"20\" ry=\"34\" fill=\"#FF6A2E\" opacity=\".34\"/>\n</g>\n<path class=\"plume-flow\" d=\"M214 96 C246 38 234 -42 262 -102 C286 -162 250 -232 268 -302 C282 -346 258 -370 270 -388\" fill=\"none\" stroke=\"none\"/>\n<g class=\"valve\">\n  <rect x=\"108\" y=\"-312\" width=\"20\" height=\"24\" rx=\"5\" fill=\"#4A5568\" stroke=\"#2B3444\" stroke-width=\"1\"/>\n  <rect class=\"valve-open-blue\" x=\"114\" y=\"-306\" width=\"8\" height=\"12\" rx=\"3\" fill=\"#BFEFFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <g class=\"valve-bead\">\n    <rect x=\"118\" y=\"-307\" width=\"3\" height=\"14\" rx=\"1.5\" fill=\"#FFB347\"/>\n    <circle cx=\"118\" cy=\"-300\" r=\"5\" fill=\"#FFD28A\" stroke=\"#FF8A2B\" stroke-width=\"1.5\"/>\n  </g>\n  <rect class=\"valve-plunger\" x=\"123\" y=\"-307\" width=\"4\" height=\"14\" rx=\"2\" fill=\"#CBD5E1\"/>\n</g>\n<g class=\"valve-burst\" opacity=\"0\">\n  <circle cx=\"104\" cy=\"-304\" r=\"2.8\" fill=\"#D9F7FF\" filter=\"url(#glow)\"/>\n  <circle cx=\"132\" cy=\"-296\" r=\"2.8\" fill=\"#D9F7FF\" filter=\"url(#glow)\"/>\n  <circle cx=\"110\" cy=\"-288\" r=\"2.2\" fill=\"#D9F7FF\" filter=\"url(#glow)\"/>\n  <circle cx=\"126\" cy=\"-310\" r=\"2.2\" fill=\"#D9F7FF\" filter=\"url(#glow)\"/>\n  <path d=\"M118 -300 L100 -308 M118 -300 L136 -290\" fill=\"none\" stroke=\"#D9F7FF\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".7\" filter=\"url(#glow)\"/>\n</g>\n<g class=\"valve-frost\" opacity=\"0\">\n  <circle cx=\"104\" cy=\"-300\" r=\"3.5\" fill=\"#E6FBFF\" filter=\"url(#glow)\"/>\n  <circle cx=\"97\" cy=\"-286\" r=\"3\" fill=\"#E6FBFF\" filter=\"url(#glow)\"/>\n  <circle cx=\"91\" cy=\"-270\" r=\"3.5\" fill=\"#E6FBFF\" filter=\"url(#glow)\"/>\n  <circle cx=\"96\" cy=\"-254\" r=\"3\" fill=\"#E6FBFF\" filter=\"url(#glow)\"/>\n  <circle cx=\"88\" cy=\"-238\" r=\"3.5\" fill=\"#E6FBFF\" filter=\"url(#glow)\"/>\n  <path d=\"M96 -304 L96 -292 M90 -304 L102 -292 M92 -290 L100 -282 M86 -274 L96 -266\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".8\"/>\n</g>\n<path class=\"valve-frost-flow\" d=\"M110 -300 H100 Q92 -300 92 -292 V-220\" fill=\"none\" stroke=\"none\"/>\n<g class=\"cold-wisps\" opacity=\"0\" filter=\"url(#blur)\">\n  <path d=\"M-216 -94 C-196 -140 -150 -142 -130 -100 C-114 -68 -136 -44 -166 -50\" fill=\"none\" stroke=\"#AEEBFF\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".62\"/>\n  <path d=\"M-202 -62 C-182 -30 -150 -40 -140 -76\" fill=\"none\" stroke=\"#DFF8FF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/>\n  <path d=\"M70 -92 C44 -72 44 -20 70 0 C96 20 116 -10 106 -46\" fill=\"none\" stroke=\"#AEEBFF\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".62\"/>\n  <path d=\"M58 -22 C34 10 44 56 80 62 C106 66 122 36 108 6\" fill=\"none\" stroke=\"#AEEBFF\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".60\"/>\n  <path d=\"M84 -70 C66 -52 68 -24 88 -10 C104 2 112 -18 102 -38\" fill=\"none\" stroke=\"#DFF8FF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/>\n</g>\n<g class=\"cold-sparkle\" opacity=\"0\" filter=\"url(#glow)\">\n  <path d=\"M88 -116 L90 -110 L96 -108 L90 -106 L88 -100 L86 -106 L80 -108 L86 -110Z\" fill=\"#E8FBFF\"/>\n  <path d=\"M80 -82 L81.5 -78 L86 -76.5 L81.5 -75 L80 -71 L78.5 -75 L74 -76.5 L78.5 -78Z\" fill=\"#E8FBFF\"/>\n  <path d=\"M96 -52 L97.5 -48 L102 -46.5 L97.5 -45 L96 -41 L94.5 -45 L90 -46.5 L94.5 -48Z\" fill=\"#E8FBFF\"/>\n  <path d=\"M84 -22 L85.5 -18 L90 -16.5 L85.5 -15 L84 -11 L82.5 -15 L78 -16.5 L82.5 -18Z\" fill=\"#E8FBFF\"/>\n  <path d=\"M92 12 L93.5 16 L98 17.5 L93.5 19 L92 23 L90.5 19 L86 17.5 L90.5 16Z\" fill=\"#E8FBFF\"/>\n</g>",
+ "rig": "pull: (v, t) => {\n  P.move('.heatblob', 460 * v + 2.5 * Math.sin(t * 3), -10 * v + 2 * Math.cos(t * 4));\n  P.fade('.heatblob', 0.85 + 0.15 * Math.sin(t * 5));\n  P.fade('.food-glow', (1 - v) * (0.82 + 0.18 * Math.sin(t * 6)));\n  P.fade('.food-pale', v * (0.55 + 0.1 * Math.sin(t * 4)));\n},\nphase: (v, t, run) => {\n  P.fade('.phase-liquid', 1 - v);\n  P.fade('.phase-gas', v * (0.52 + 0.14 * Math.sin(t * 7)));\n  P.flow('.phase-flow', v, run, { n: 14, r: 6, color: '#D9F4FF', speed: 0.65 });\n},\nsqueeze: (v, t) => {\n  const dx = 2.5 * v * Math.sin(t * 42);\n  const dy = 1.8 * v * Math.cos(t * 35);\n  P.move('.compressor', dx, dy);\n  P.move('.compressor-extra', dx, dy);\n  P.move('.comp-piston', 44 * v, 0);\n  const k = (74 - 44 * v) / 74;\n  P.grow('.comp-gas', k, 1, 112, 285);\n  P.grow('.comp-hot', k, 1, 112, 285);\n  P.set('.comp-gas', 'fill', `rgb(${Math.round(79 + 176 * v)},${Math.round(143 - 76 * v)},${Math.round(224 - 186 * v)})`);\n  P.fade('.comp-hot', v * (0.75 + 0.25 * Math.sin(t * 12)));\n},\nshimmer: (v, t, run) => {\n  P.fade('.shimmer', v * (0.55 + 0.2 * Math.sin(t * 5)));\n  P.set('.shimmer-line', 'stroke-dashoffset', -run * 55);\n  P.move('.shimmer', 2.5 * v * Math.sin(t * 3.5), 0);\n},\nglow: (v, t, run) => {\n  P.fade('.coil-glow', v * (0.78 + 0.18 * Math.sin(t * 9)));\n  P.fade('.plume', v * (0.65 + 0.18 * Math.sin(t * 3.1)));\n  P.move('.plume', 2.5 * v * Math.sin(t * 2.6), 2 * v * Math.cos(t * 2.9));\n  P.flow('.plume-flow', v, run, { n: 9, r: 20, color: '#FF6A2E', speed: 0.35, soft: true });\n},\nvalve: (v, t, run) => {\n  P.move('.valve-plunger', 7 * v, 0);\n  P.fade('.valve-bead', (1 - v) * (0.85 + 0.15 * Math.sin(t * 6)));\n  P.fade('.valve-open-blue', v * (0.8 + 0.15 * Math.sin(t * 8)));\n  P.fade('.valve-burst', v * (0.7 + 0.2 * Math.sin(t * 11)));\n  P.fade('.valve-frost', v * (0.75 + 0.2 * Math.sin(t * 9)));\n  P.flow('.valve-frost-flow', v, run, { n: 12, r: 4, color: '#D8F6FF', speed: 0.8 });\n},\ncold: (v, t) => {\n  P.fade('.cold-wisps', v * (0.65 + 0.2 * Math.sin(t * 3.2)));\n  P.move('.cold-wisps', 3 * v * Math.sin(t * 2.4), 2 * v * Math.cos(t * 2.8));\n  P.fade('.cold-sparkle', v * (0.55 + 0.45 * Math.sin(t * 9)));\n},",
+ "moments": [
+  {
+   "at": {
+    "pull": 0.0,
+    "phase": 0.0,
+    "squeeze": 0.0,
+    "shimmer": 0.0,
+    "glow": 0.0,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -390,
+    255,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     250,
+     127,
+     332
+    ],
+    "heatblob": [
+     -212,
+     -135,
+     82,
+     203
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     30,
+     264,
+     120,
+     306
+    ],
+    "comp-gas": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-hot": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-piston": [
+     30,
+     264,
+     38,
+     306
+    ],
+    "shimmer": [
+     182,
+     -388,
+     271,
+     80
+    ],
+    "shimmer-line": [
+     182,
+     -388,
+     271,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     214,
+     -392,
+     296,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 0.0,
+    "squeeze": 0.0,
+    "shimmer": 0.0,
+    "glow": 0.0,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -390,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     250,
+     127,
+     332
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     30,
+     264,
+     120,
+     306
+    ],
+    "comp-gas": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-hot": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-piston": [
+     30,
+     264,
+     38,
+     306
+    ],
+    "shimmer": [
+     182,
+     -388,
+     271,
+     80
+    ],
+    "shimmer-line": [
+     182,
+     -388,
+     271,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     214,
+     -392,
+     296,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 0.0,
+    "squeeze": 0.0,
+    "shimmer": 1.0,
+    "glow": 0.0,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -390,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     250,
+     127,
+     332
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     30,
+     264,
+     120,
+     306
+    ],
+    "comp-gas": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-hot": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-piston": [
+     30,
+     264,
+     38,
+     306
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     214,
+     -392,
+     296,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 0.0,
+    "shimmer": 1.0,
+    "glow": 0.0,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -390,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     250,
+     127,
+     332
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     30,
+     264,
+     120,
+     306
+    ],
+    "comp-gas": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-hot": [
+     38,
+     270,
+     112,
+     300
+    ],
+    "comp-piston": [
+     30,
+     264,
+     38,
+     306
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     214,
+     -392,
+     296,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 0.6,
+    "shimmer": 1.0,
+    "glow": 0.0,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -390,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     57,
+     263,
+     65,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     214,
+     -392,
+     296,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 0.6,
+    "shimmer": 1.0,
+    "glow": 0.6,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -392,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     57,
+     263,
+     65,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     215,
+     -392,
+     297,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 0.0,
+    "squeeze": 0.6,
+    "shimmer": 1.0,
+    "glow": 0.6,
+    "valve": 0.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -392,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     57,
+     263,
+     65,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     215,
+     -392,
+     297,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     128,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     123,
+     -307,
+     127,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 0.0,
+    "squeeze": 0.6,
+    "shimmer": 1.0,
+    "glow": 0.6,
+    "valve": 1.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -392,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     57,
+     263,
+     65,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     215,
+     -392,
+     297,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     134,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     130,
+     -307,
+     134,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 0.6,
+    "shimmer": 1.0,
+    "glow": 0.6,
+    "valve": 1.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -392,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     65,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     57,
+     263,
+     65,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     215,
+     -392,
+     297,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     134,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     130,
+     -307,
+     134,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 1.0,
+    "shimmer": 1.0,
+    "glow": 1.0,
+    "valve": 1.0,
+    "cold": 0.0
+   },
+   "box": [
+    -255,
+    -408,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     82,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     82,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     74,
+     263,
+     82,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     216,
+     -392,
+     298,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     134,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     130,
+     -307,
+     134,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -216,
+     -130,
+     113,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  },
+  {
+   "at": {
+    "pull": 1.0,
+    "phase": 1.0,
+    "squeeze": 1.0,
+    "shimmer": 1.0,
+    "glow": 1.0,
+    "valve": 1.0,
+    "cold": 1.0
+   },
+   "box": [
+    -255,
+    -408,
+    542,
+    396
+   ],
+   "parts": {
+    "feet": [
+     -220,
+     352,
+     220,
+     396
+    ],
+    "body": [
+     -255,
+     -390,
+     255,
+     370
+    ],
+    "insulation": [
+     -229,
+     -361,
+     146,
+     321
+    ],
+    "freezer-light": [
+     -200,
+     -338,
+     108,
+     -188
+    ],
+    "fridge-light": [
+     -200,
+     -146,
+     108,
+     224
+    ],
+    "lamp": [
+     -140,
+     -148,
+     40,
+     -44
+    ],
+    "cold-plate": [
+     72,
+     -330,
+     104,
+     66
+    ],
+    "frost": [
+     59,
+     -330,
+     81,
+     -209
+    ],
+    "freezer-food": [
+     -194,
+     -284,
+     60,
+     -192
+    ],
+    "shelves": [
+     -204,
+     -40,
+     72,
+     71
+    ],
+    "milk": [
+     -190,
+     -134,
+     -134,
+     -40
+    ],
+    "cheese": [
+     -118,
+     -94,
+     -28,
+     -40
+    ],
+    "eggs": [
+     -20,
+     -77,
+     64,
+     -40
+    ],
+    "pot": [
+     -196,
+     -22,
+     -60,
+     62
+    ],
+    "juice": [
+     -40,
+     -34,
+     -4,
+     62
+    ],
+    "cake": [
+     12,
+     0,
+     62,
+     62
+    ],
+    "vegetables": [
+     -192,
+     108,
+     68,
+     214
+    ],
+    "drawer": [
+     -198,
+     127,
+     68,
+     216
+    ],
+    "suction-pipe": [
+     86,
+     58,
+     139,
+     283
+    ],
+    "hot-coil-fins": [
+     178,
+     -330,
+     211,
+     140
+    ],
+    "hot-coil": [
+     116,
+     -321,
+     221,
+     305
+    ],
+    "capillary": [
+     97,
+     -319,
+     177,
+     -298
+    ],
+    "compressor": [
+     12,
+     249,
+     127,
+     331
+    ],
+    "heatblob": [
+     248,
+     -145,
+     542,
+     193
+    ],
+    "food-glow": [
+     -202,
+     -124,
+     66,
+     190
+    ],
+    "food-pale": [
+     -204,
+     -126,
+     68,
+     192
+    ],
+    "phase-liquid": [
+     83,
+     60,
+     141,
+     285
+    ],
+    "phase-gas": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "phase-flow": [
+     88,
+     60,
+     136,
+     280
+    ],
+    "compressor-extra": [
+     32,
+     263,
+     120,
+     305
+    ],
+    "comp-gas": [
+     82,
+     269,
+     112,
+     299
+    ],
+    "comp-hot": [
+     82,
+     269,
+     112,
+     299
+    ],
+    "comp-piston": [
+     74,
+     263,
+     82,
+     305
+    ],
+    "shimmer": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "shimmer-line": [
+     184,
+     -388,
+     274,
+     80
+    ],
+    "coil-glow": [
+     118,
+     -318,
+     218,
+     302
+    ],
+    "plume": [
+     216,
+     -392,
+     298,
+     96
+    ],
+    "plume-flow": [
+     214,
+     -388,
+     273,
+     96
+    ],
+    "valve": [
+     108,
+     -312,
+     134,
+     -288
+    ],
+    "valve-open-blue": [
+     114,
+     -306,
+     122,
+     -294
+    ],
+    "valve-bead": [
+     113,
+     -307,
+     123,
+     -293
+    ],
+    "valve-plunger": [
+     130,
+     -307,
+     134,
+     -293
+    ],
+    "valve-burst": [
+     100,
+     -312,
+     136,
+     -286
+    ],
+    "valve-frost": [
+     85,
+     -304,
+     108,
+     -234
+    ],
+    "valve-frost-flow": [
+     92,
+     -300,
+     110,
+     -220
+    ],
+    "cold-wisps": [
+     -213,
+     -130,
+     116,
+     62
+    ],
+    "cold-sparkle": [
+     74,
+     -116,
+     102,
+     23
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "Your Card's Stripe Is Tiny Iron-Based Particles",
+ "other_titles": [
+  "How a Magnet Erases a Card Stripe",
+  "The Stripe on Your Card Is Not Ink"
+ ],
+ "description": "The dark stripe on a card is made of particles too small to see, and each one has two poles. Bring the right magnet close and watch what the pattern does.\n\nSources:\n- Compsee - Educational Resources - Technology - AIDC Basics - Mag Stripe FAQ (compsee.com): https://compsee.com/libraries/educate/technology/ertechnologymagstripefaq\n- Explaining the Physics Behind Magstripes/ Experimental Conclusions | Lasers, Technology, and Teleportation with Prof. Magnes (vassar.edu): https://pages.vassar.edu/ltt/?p=965\n- CARDSource News and Updates - Blog (cardsource.com): https://www.cardsource.com/news/archive/2014/04\n- Magnetic Strips: How Do Magnetic Strips On Credit Cards Work? » ScienceABC (scienceabc.com): https://www.scienceabc.com/innovation/how-magnetic-strips-stripes-tape-on-credit-room-key-cards-work\n- Magnetic Strips - How They Work (capitalmds.com): https://www.capitalmds.com/magnetic-strips-how-they-work/\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "magnetic stripe",
+  "how magnetic stripes work",
+  "card stripe magnet",
+  "magnetic stripe erasure",
+  "iron oxide stripe",
+  "coercivity magnetic stripe",
+  "why cards demagnetize",
+  "magnetic particles",
+  "credit card magnet",
+  "magnetic stripe reader",
+  "card stripe explained"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

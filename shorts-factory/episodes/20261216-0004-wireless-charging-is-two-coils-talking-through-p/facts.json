@@ -1,0 +1,72 @@
+[
+ {
+  "fact": "A wireless charger uses a coil in the pad and a second coil in the phone.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "You need two coils, a transmitter coil and a receiver coil."
+   },
+   {
+    "source": "S4",
+    "quote": "Inside the charging pad is a coil of wire. Inside the phone is another coil."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "Alternating current in the pad coil creates a changing magnetic field.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "An alternating current in the transmitter coil generates a magnetic field which induces a voltage in the receiver coil."
+   },
+   {
+    "source": "S4",
+    "quote": "When alternating current moves through the pad coil, the magnetic field around it grows, shrinks, and flips direction many times each second."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The changing magnetic field reaches the coil inside the phone.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "That changing field reaches the phone coil and pushes charges in that wire."
+   },
+   {
+    "source": "S2",
+    "quote": "A changing transmitter current produces magnetic flux that partly links the receiver winding."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The changing magnetic field induces a voltage in the phone coil.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "An alternating current in the transmitter coil generates a magnetic field which induces a voltage in the receiver coil."
+   },
+   {
+    "source": "S4",
+    "quote": "The changing magnetic field induces voltage in the phone coil."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The induced voltage can be used to charge the phone battery.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "This voltage can be used to power a mobile device or charge a battery."
+   },
+   {
+    "source": "S4",
+    "quote": "The phone uses that electricity to charge its battery, with some energy lost as heat."
+   }
+  ],
+  "id": "F5"
+ }
+]

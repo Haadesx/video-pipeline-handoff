@@ -1,0 +1,51 @@
+{
+ "svg": "<g class=\"world\">\n  <g id=\"beads\" fill=\"#2B2F3A\" opacity=\"0\">\n    <ellipse cx=\"700\" cy=\"846\" rx=\"15\" ry=\"9\"/>\n    <ellipse cx=\"726\" cy=\"872\" rx=\"17\" ry=\"10\"/>\n    <ellipse cx=\"702\" cy=\"900\" rx=\"18\" ry=\"11\"/>\n    <ellipse cx=\"724\" cy=\"930\" rx=\"16\" ry=\"10\"/>\n    <ellipse cx=\"700\" cy=\"962\" rx=\"19\" ry=\"11\"/>\n    <ellipse cx=\"726\" cy=\"992\" rx=\"15\" ry=\"9\"/>\n    <ellipse cx=\"704\" cy=\"1020\" rx=\"16\" ry=\"10\"/>\n  </g>\n  <g id=\"beads-sheen\" fill=\"url(#sheen)\" opacity=\"0\">\n    <ellipse cx=\"700\" cy=\"846\" rx=\"15\" ry=\"9\"/>\n    <ellipse cx=\"726\" cy=\"872\" rx=\"17\" ry=\"10\"/>\n    <ellipse cx=\"702\" cy=\"900\" rx=\"18\" ry=\"11\"/>\n    <ellipse cx=\"724\" cy=\"930\" rx=\"16\" ry=\"10\"/>\n    <ellipse cx=\"700\" cy=\"962\" rx=\"19\" ry=\"11\"/>\n    <ellipse cx=\"726\" cy=\"992\" rx=\"15\" ry=\"9\"/>\n    <ellipse cx=\"704\" cy=\"1020\" rx=\"16\" ry=\"10\"/>\n  </g>\n  <g id=\"drops\" fill=\"#232733\" opacity=\"0\">\n    <ellipse cx=\"706\" cy=\"884\" rx=\"19\" ry=\"12\"/>\n    <ellipse cx=\"720\" cy=\"948\" rx=\"17\" ry=\"11\"/>\n    <ellipse cx=\"708\" cy=\"1012\" rx=\"16\" ry=\"10\"/>\n  </g>\n  <g id=\"drops-sheen\" fill=\"url(#sheen)\" opacity=\"0\">\n    <ellipse cx=\"706\" cy=\"884\" rx=\"19\" ry=\"12\"/>\n    <ellipse cx=\"720\" cy=\"948\" rx=\"17\" ry=\"11\"/>\n    <ellipse cx=\"708\" cy=\"1012\" rx=\"16\" ry=\"10\"/>\n  </g>\n  <g id=\"bubbles\" fill=\"none\" stroke=\"#FFF2D8\" stroke-width=\"3\" opacity=\"0\" filter=\"url(#soft)\">\n    <circle cx=\"694\" cy=\"820\" r=\"6\"/>\n    <circle cx=\"716\" cy=\"856\" r=\"7\"/>\n    <circle cx=\"698\" cy=\"890\" r=\"5\"/>\n    <circle cx=\"722\" cy=\"922\" r=\"6\"/>\n    <circle cx=\"700\" cy=\"956\" r=\"7\"/>\n    <circle cx=\"718\" cy=\"990\" r=\"5\"/>\n    <circle cx=\"702\" cy=\"1028\" r=\"6\"/>\n    <circle cx=\"710\" cy=\"1060\" r=\"5\"/>\n  </g>\n</g>",
+ "js": "const cool = S.at('cools'), fluid = S.at('fluid'), turn = S.at('turns');\n// the pipe is framed from the first frame, droplets in the middle\nS.look('.hot-coil', 0.74, 0, 0);\nS.cam({ z: 1.62 }, 0.4, 3.4, 'sine.inOut');             // slow push, the picture never sits still\n\n// the red glow drains out of the pipe as the fluid cools\nS.pose({ glow: 0.2 }, cool, 1.1);\nS.pose({ shimmer: 0.35 }, cool + 0.1, 1.2);\n\n// the gas thickens: bubbles rise and fade, beads gather on the wall\nconst bub = S.val(0), form = S.val(0), merge = S.val(0), slide = S.val(0);\nS.tl.to(bub, { v: 1, duration: 1.4, ease: 'none' }, 0.5)\n    .to(form, { v: 1, duration: 1.1, ease: 'sine.out' }, 0.9)\n    .to(merge, { v: 1, duration: 0.6, ease: 'sine.in' }, turn - 0.15)\n    .to(slide, { v: 1, duration: 1.0, ease: 'power1.in' }, fluid + 0.05);\n\nS.to('#bubbles', { opacity: 0.7, duration: 0.5 }, 0.6)\n .to('#bubbles', { opacity: 0, duration: 0.6 }, 2.3);\nS.to('#beads', { opacity: 1, duration: 0.4 }, 0.95)\n .to('#beads-sheen', { opacity: 1, duration: 0.4 }, 0.95);\nS.to('#drops', { opacity: 1, duration: 0.35 }, turn + 0.05)\n .to('#drops-sheen', { opacity: 1, duration: 0.35 }, turn + 0.05);\n\nS.frame(t => {\n  // bubbles drifting up the pipe and popping\n  S.$$('#bubbles circle').forEach((c, i) => {\n    const k = (bub.v * 1.6 + S.rand(i) * 0.9 + t * 0.12) % 1;\n    c.setAttribute('cy', 1070 - 290 * k);\n    c.setAttribute('r', 3 + 5 * Math.sin(k * Math.PI));\n  });\n  // beads swell on the wall, the middle ones fatten and pull together\n  S.$$('#beads ellipse').forEach((e, i) => {\n    const g = S.clamp(form.v * (0.7 + 0.5 * S.rand(i)) * (1 - 0.5 * merge.v * (i > 1 && i < 5 ? 1 : 0)));\n    const base = 8 + 6 * S.rand(i + 11);\n    e.setAttribute('rx', base * g);\n    e.setAttribute('ry', (base * 0.6 + 2) * g);\n    e.setAttribute('cx', (+e.getAttribute('cx') || 700) + 0);\n  });\n  S.$$('#beads-sheen ellipse').forEach((e, i) => {\n    const g = S.clamp(form.v * (0.7 + 0.5 * S.rand(i)) * (1 - 0.5 * merge.v * (i > 1 && i < 5 ? 1 : 0)));\n    const base = 8 + 6 * S.rand(i + 11);\n    e.setAttribute('rx', base * g);\n    e.setAttribute('ry', (base * 0.6 + 2) * g);\n    e.setAttribute('cx', (+e.getAttribute('cx') || 700) + 0);\n  });\n  // the joined drops slide down the pipe, wobbling as they go\n  S.$$('#drops ellipse').forEach((e, i) => {\n    const s = S.clamp(slide.v * (0.8 + 0.3 * S.rand(i + 3)));\n    const y = 884 + 120 * i + s * (150 + 60 * S.rand(i + 7));\n    const wob = 1 + 0.12 * Math.sin(t * 9 + i * 2);\n    e.setAttribute('cy', y);\n    e.setAttribute('rx', (19 - 2 * i) * wob);\n    e.setAttribute('ry', (12 - i) / wob);\n  });\n  S.$$('#drops-sheen ellipse').forEach((e, i) => {\n    const s = S.clamp(slide.v * (0.8 + 0.3 * S.rand(i + 3)));\n    const y = 884 + 120 * i + s * (150 + 60 * S.rand(i + 7));\n    const wob = 1 + 0.12 * Math.sin(t * 9 + i * 2);\n    e.setAttribute('cy', y);\n    e.setAttribute('rx', (19 - 2 * i) * wob);\n    e.setAttribute('ry', (12 - i) / wob);\n  });\n});\n\nS.sfx('whoosh', 0.3, 0.5).sfx('tick', turn);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/take3/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [
+  "phase goes from 1 to 0 in this shot and you never move it: S.pose({phase: 0}, S.at('word'), 0.4) (at 0, 0.56, 1.12 s)"
+ ],
+ "lost": 0,
+ "broken": false,
+ "n": 3,
+ "score": 5.0,
+ "seen": "A fridge with a red-hot coil on its back; a few dark drops appear in the lower pipe and fall to the floor while the coil stays red the whole time.",
+ "keep": "The dark beads forming inside the lower pipe and dropping to the floor read clearly and are well placed.",
+ "fixes": [
+  {
+   "kind": "WRONG",
+   "when": "2.2s",
+   "what": "The back coil is still bright red-orange at 3.4s, so the cooling the narration describes never happens; the picture shows the opposite of 'as it cools'.",
+   "do": "Fade the coil from red-orange to dull amber between 1.1s and 2.2s, and cut the red glow in the kitchen air at the same time, so the beads form on a cooling pipe."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "2.2s",
+   "what": "The dark beads are tiny and sit on a dark navy pipe, so with the words hidden they read as specks rather than liquid.",
+   "do": "Make the beads larger and give them a light rim or highlight so they read as liquid inside the pipe."
+  },
+  {
+   "kind": "LATE",
+   "when": "0.0s",
+   "what": "Nothing changes between 0.0s and 1.1s; the first second is a still frame.",
+   "do": "Start the coil cooling and the first beads forming by 0.6s so the shot is moving from the start."
+  },
+  {
+   "kind": "WEAK",
+   "when": "3.4s",
+   "what": "The falling drops are small dark dots on a dark floor and are easy to miss.",
+   "do": "Give the drops a highlight and a slight splash or ripple where they land."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot06/review9.jpg",
+ "look": "Only partly. Beads do appear and drops do fall, but the coil never stops glowing red, so the 'as it cools' half of the narration never happens on screen; the red coil is identical at 0.0s and 3.4s. The beads sit inside the pipe wall and the drops leave the pipe mouth, so the contact is correct; the drops fall about 0.05 of the frame width to the floor, which is fine for gravity."
+}

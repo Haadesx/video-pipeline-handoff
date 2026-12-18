@@ -1,0 +1,552 @@
+[
+ {
+  "world": "dusk",
+  "look_of_the_invisible": "A pulsing amber-gold glow, like warm honey light. It flows along whatever path the signal takes — the groove line, a wire — brightening where oscillation is sharpest and dimming where it spreads. It pulses rhythmically, breathing in and out, and behaves like a slow luminous fluid that pools in bends and streams along straight runs.",
+  "place": "A dark walnut shelf lit by warm purple light from a window behind. A turntable sits at the centre; a wooden loudspeaker box stands to the right. A ceramic coffee cup and a stack of kraft-paper record sleeves sit quietly in the background.",
+  "needs": "Sound (air pressure) → diaphragm oscillates → cutting needle moves → groove wiggles → groove shape IS the stored signal. Groove wiggles → stylus vibrates → electrical signal flows → amplified → speaker cone moves → sound plays. Each link needs the one before it; if the disc stops, the stylus stops reading; if the stylus stops, the signal dies; if the signal dies, the cone stops.",
+  "props": [
+   {
+    "name": "record-open",
+    "what": "A vinyl record seen from directly above, filling the frame width. When surface=0 the disc is bare silver aluminium lacquer reflecting cool white light; when surface=1 it is finished black vinyl, matte and deep. Fine concentric groove lines spiral from edge to centre hole. A small rectangular cross-section cutaway window at the lower-left edge reveals the V-groove trench in side profile. At the outer edge sits the cutting head: a small steel housing with a flexible diaphragm and a tiny diamond needle pointing down at the disc surface. A playback stylus sits in one of the grooves on the right side, connected to a thin tonearm entering from the right edge. The centre has a pale label circle with a small hole.",
+    "known_by": "black circular disc (or silver when being cut), concentric groove rings, centre hole, tonearm from the side",
+    "parts": "disc (spins), diaphragm (flexes), cutting needle (moves laterally), groove lines (wiggle), playback stylus (vibrates), glow in grooves (lights up), surface (silver or black)",
+    "inside": false
+   },
+   {
+    "name": "groove-cross",
+    "what": "Extreme magnification of the groove cross-section seen from the side. A flat black plastic surface runs across the top of the frame. Cut into it is a narrow V-shaped trench, its two walls angled inward to a sharp point at the bottom. A tiny diamond stylus (a small pointed crystal on a cantilever) rides in the V, its tip touching both walls. Enough flat black plastic extends left and right beyond the V that a stranger recognises it as a record surface. The walls can bow independently outward.",
+    "known_by": "black plastic surface with a narrow V-shaped cut and a tiny diamond tip riding inside it",
+    "parts": "left wall (bows outward), right wall (bows outward), stylus (drops in and vibrates)",
+    "inside": true
+   },
+   {
+    "name": "loudspeaker-open",
+    "what": "The same wooden loudspeaker cut in half and seen from the side, its front facing right: big cone with rubber edge, copper coil sitting in the gap of a red ring magnet, round cap, springy yellow spider, small tweeter above, soft wool on the walls. A thin wire enters from the left carrying the amber glow.",
+    "known_by": "wooden box, big dark cone with round cap, small tweeter above",
+    "parts": "cone (pushes forward), coil (glows amber when signal flows), wire (carries glow)",
+    "inside": false
+   },
+   {
+    "name": "hand-grip",
+    "what": "A fist closed around something upright, seen from outside, sleeve to the right. The record's edge passes behind the fingers.",
+    "known_by": "closed fist gripping a vertical object",
+    "parts": "fist (holds and tilts)",
+    "inside": false
+   }
+  ],
+  "handles": [
+   {
+    "name": "spin",
+    "prop": "record-open",
+    "zero": "the disc is still, groove lines frozen in one position",
+    "one": "the disc rotates steadily, groove lines blur into a continuous ring"
+   },
+   {
+    "name": "surface",
+    "prop": "record-open",
+    "zero": "the disc is bare silver aluminium lacquer, its surface reflecting cool white light with no colour",
+    "one": "the disc is finished black vinyl, matte and deep, absorbing light"
+   },
+   {
+    "name": "diaphragm",
+    "prop": "record-open",
+    "zero": "the cutting-head diaphragm is flat and the diamond needle sits centred in its housing",
+    "one": "the diaphragm is flexed inward and the needle is pushed to one side, oscillating rhythmically"
+   },
+   {
+    "name": "cut",
+    "prop": "record-open",
+    "zero": "the groove lines are smooth invisible concentric circles, indistinguishable from the flat surface",
+    "one": "the groove lines visibly wiggle left and right in a wavy spiral pattern"
+   },
+   {
+    "name": "glow",
+    "prop": "record-open",
+    "zero": "the groove lines are dark, no light in them",
+    "one": "the groove lines pulse with amber-gold light, brightening at each wiggle crest"
+   },
+   {
+    "name": "walls",
+    "prop": "groove-cross",
+    "zero": "both walls of the V are perfectly straight and symmetrical",
+    "one": "the left wall bows outward while the right stays straight, then they swap — each waving independently"
+   },
+   {
+    "name": "stylus",
+    "prop": "groove-cross",
+    "zero": "the diamond stylus hovers just above the groove opening, not touching either wall",
+    "one": "the stylus tip sits in the V touching both walls, vibrating left-right rapidly"
+   },
+   {
+    "name": "signal",
+    "prop": "loudspeaker-open",
+    "zero": "the wire is dark, the cone is at rest flush with its rubber surround",
+    "one": "amber glow streams along the wire into the copper coil which lights up, the cone is shoved forward past its rest position"
+   }
+  ],
+  "shots": [
+   {
+    "view": "record-open seen from above, the circular face toward the camera; the hand tilts it so a band of light sweeps across",
+    "framing": "record-open, the disc face fills 85% of the picture width; the cross-section window is hidden (cut=1, grooves visible as fine rings)",
+    "start": "The record hangs close to camera, its black surface filling the frame; a faint amber shimmer glows in the barely-visible wiggling groove rings",
+    "action": "The hand tilts the record a few degrees; the amber shimmer slides off the grooves and vanishes, leaving the surface flat and dark; the grooves remain as ordinary fine concentric rings",
+    "end": "The record surface is matte black, apparently empty; the hand is visible at the bottom edge",
+    "props": [
+     "hand-grip",
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      0.0
+     ],
+     "spin": [
+      0.0,
+      0.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "record-open from above; the disc is silver lacquer spinning clockwise; the cutting head moves from the outer edge inward",
+    "framing": "record-open, the cutting head and its needle at the outer groove fill 45% of the width; the spinning silver disc fills the rest",
+    "start": "The silver lacquer disc is still; the cutting head hovers at the outer edge, needle above the surface",
+    "action": "The disc begins to spin; the cutting head lowers its needle onto the silver surface and drags inward, peeling a thin curl of metal shavings that spirals away; a faint groove line appears behind the needle",
+    "end": "The disc spins steadily; the cutting head has moved inward leaving a visible thin line on the silver surface; the curl trails off-frame",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "spin": [
+      0.0,
+      1.0
+     ],
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "diaphragm": [
+      0.0,
+      0.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "record-open zoomed into the cutting-head region, seen from the side (the diaphragm mechanism in cross-section); the diaphragm flexes left-right",
+    "framing": "record-open, the cutting-head housing fills 70% of the width; the diaphragm and needle are at centre",
+    "start": "The diaphragm is flat, the needle centred, the housing still",
+    "action": "The diaphragm flexes inward (left), shoving the needle to the right; it springs back and flexes the other way, shoving the needle left; it oscillates rhythmically",
+    "end": "The diaphragm oscillates steadily, needle dancing left-right in its housing",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "diaphragm": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "record-open from above at closer range; the needle's lateral motion carves the wiggly groove visible beneath it",
+    "framing": "record-open, the needle tip and the freshly-cut wiggling groove fill 55% of the width",
+    "start": "The needle is already oscillating (diaphragm at 1); the groove behind it is still a smooth line (cut at 0)",
+    "action": "As the needle dances left-right, the groove behind it transforms from a smooth circle into a wiggling wave that mirrors the needle's path exactly",
+    "end": "The groove visibly wiggles in a continuous wave matching the needle's oscillation",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "cut": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      0.0,
+      0.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "record-open from above, extreme close-up on the wiggling groove; the camera pushes in until the groove fills the frame; the disc is now black vinyl",
+    "framing": "record-open, the wiggling groove line fills the full width edge to edge",
+    "start": "The groove wiggles are visible at moderate magnification, dark against the black vinyl surface",
+    "action": "The groove lines ignite with amber-gold glow, each wiggle crest flaring bright; the glow pulses in rhythm with the wiggles, flowing along the spiral like liquid light",
+    "end": "The entire visible groove segment pulses amber, its wiggles unmistakably the shape of a waveform",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "glow": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "groove-cross from the side, the V-trench cross-section filling the frame; the surface of the record is a horizontal line across the top",
+    "framing": "groove-cross, the V-trench fills 80% of the width; the diamond stylus is absent (stylus=0)",
+    "start": "The V-trench is empty, both walls straight and symmetrical, sharp point at the bottom",
+    "action": "The view holds steady; the V-shape is revealed as a precise geometric cut — narrow, deep, symmetrical — in the black plastic",
+    "end": "The V-trench is clearly visible, empty, waiting",
+    "props": [
+     "groove-cross"
+    ],
+    "states": {
+     "walls": [
+      0.0,
+      0.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "groove-cross from the side, same V-trench; walls flex independently",
+    "framing": "groove-cross, the V-trench fills 80% of the width",
+    "start": "Both walls are straight and symmetrical",
+    "action": "The left wall bows outward smoothly while the right stays rigid; then they swap — the right bows outward while the left straightens; each wall waves independently, carrying its own signal",
+    "end": "Both walls wave in different patterns, one bulging left while the other bulges right at different moments",
+    "props": [
+     "groove-cross"
+    ],
+    "states": {
+     "walls": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "stylus": [
+      0.0,
+      0.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "groove-cross from the side, the V-trench; the stylus drops in from above",
+    "framing": "groove-cross, the V-trench and the descending stylus fill 80% of the width",
+    "start": "The stylus hovers above the groove opening, not touching either wall",
+    "action": "The diamond stylus drops down into the V; its tip contacts both walls simultaneously; it begins to vibrate violently left-right, riding both walls at once, driven by their independent waves",
+    "end": "The stylus sits in the groove, vibrating rapidly, touching both wavy walls",
+    "props": [
+     "groove-cross"
+    ],
+    "states": {
+     "stylus": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "signal": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "loudspeaker-open from the side, front facing right; the wire enters from the left carrying the glow",
+    "framing": "loudspeaker-open, the copper coil and cone fill 70% of the width; the wire enters from the left edge",
+    "start": "The wire is dark; the cone sits at rest",
+    "action": "Amber glow streams along the wire from the left into the copper coil which lights up; the coil's glow pulses the cone forward, shoving it out past its rest position, then it springs back — the cone pumps rhythmically",
+    "end": "The cone is thrust forward, rubber surround stretched, amber glow pulsing through the coil",
+    "props": [
+     "loudspeaker-open"
+    ],
+    "states": {
+     "signal": [
+      0.0,
+      1.0
+     ],
+     "spin": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ],
+     "stylus": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "record-open from above, pulling back to reveal the full disc; the glowing spiral is visible edge to centre",
+    "framing": "record-open, the full disc fills the width; the glowing spiral groove runs from outer edge to centre hole",
+    "start": "The disc spins with the groove glowing amber, one continuous lit spiral on this face",
+    "action": "The disc slows and stops; the amber glow remains in the now-still groove revealing one unbroken glowing line from outer edge to centre hole",
+    "end": "The record lies still; one amber-glowing spiral runs from the outer edge to the centre hole — one groove, edge to centre",
+    "props": [
+     "record-open"
+    ],
+    "states": {
+     "spin": [
+      1.0,
+      0.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "diaphragm": [
+      1.0,
+      1.0
+     ],
+     "cut": [
+      1.0,
+      1.0
+     ],
+     "walls": [
+      1.0,
+      1.0
+     ],
+     "stylus": [
+      1.0,
+      1.0
+     ],
+     "surface": [
+      1.0,
+      1.0
+     ],
+     "signal": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "ONE GROOVE",
+    "enter": "cut"
+   }
+  ]
+ },
+ 2
+]

@@ -1,0 +1,397 @@
+[
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n  <ellipse id=\"rim\" cx=\"540\" cy=\"790\" rx=\"120\" ry=\"28\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"flicker\" cx=\"540\" cy=\"930\" rx=\"150\" ry=\"50\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#soft)\"/>\n</g>",
+  "js": "const glass = S.at('glass'), finger = S.at('finger'), elec = S.at('electricity');\n\n// Start close on the glass edge and the descending fingertip; slow push throughout\nS.look('.cover-glass, .sense-electrodes', 0.6, 0, 0);\nS.cam({ z: 1.4 }, 0.8, 3.0, 'sine.inOut');\n\n// Fingertip presses down onto the glass\nS.touch('#fingertip', '.cover-glass', 0.2, 3.6);\n\n// Cyan glow drains from crossings into the skin — a faint rim inside the fingertip\nS.to('#rim', { opacity: 0.55, duration: 0.5 }, finger);\n\n// Crossings under the pad flicker as charge moves into the finger\nS.to('#flicker', { opacity: 0.45, duration: 0.3 }, finger + 0.05);\nS.to('#flicker', { opacity: 0.12, duration: 0.7 }, finger + 0.45);\n\n// Gentle living pulse on the rim glow during the hold\nS.frame(t => {\n  if (t > finger + 0.3) {\n    S.$('#rim').setAttribute('opacity', 0.45 + 0.1 * Math.sin(t * 5));\n    S.$('#flicker').setAttribute('opacity', 0.1 + 0.04 * Math.sin(t * 7 + 1));\n  }\n});\n\nS.sfx('tick', 0.5).sfx('chime', finger);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/take3/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "touch goes from 0 to 1 in this shot and you never move it: S.pose({touch: 1}, S.at('word'), 0.4) (at 0, 0.71, 1.42 s)",
+   "press goes from 0 to 1 in this shot and you never move it: S.pose({press: 1}, S.at('word'), 0.4) (at 0, 0.71, 1.42 s)",
+   "the main object covers only 16% of the picture: go closer with S.look (at 0 s)",
+   "the main object covers only 18% of the picture: go closer with S.look (at 0.71 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 3,
+  "score": 6.0,
+  "seen": "A finger touches a glass screen, causing a blue light to appear and spread through the internal grid.",
+  "keep": "The visual clarity of the cyan glow spreading along the electrode traces in Take A.",
+  "fixes": [
+   {
+    "kind": "WEAK",
+    "when": "0.0s - 1.4s",
+    "what": "The finger in Take A is a simple, untextured shape that looks like a sausage or a blob rather than a realistic fingertip.",
+    "do": "Refine the finger shape to include a nail, skin texture, and more realistic proportions."
+   },
+   {
+    "kind": "WEAK",
+    "when": "2.8s",
+    "what": "The cyan glow effect is a flat, blurry blue blob that lacks intensity or detail at the point of contact.",
+    "do": "Add a brighter, more concentrated core to the glow at the contact point to simulate the 'spark' or 'charge' more effectively."
+   },
+   {
+    "kind": "WEAK",
+    "when": "4.3s",
+    "what": "The internal layers (electrodes) look like flat 2D lines and rectangles rather than a layered stack.",
+    "do": "Add slight shadows or highlights to the layers to give them more depth and separation."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot01/review32.jpg",
+  "look": "In Take A, the finger approaches, touches the glass, and a cyan glow appears at the contact point, spreading along the electrode traces. In Take B, the finger is already touching, and the glow is present from the start. In Take A, the finger descends and makes contact with the glass surface around 2.8s. In Take B, the finger is already in contact at the start of the shot."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <ellipse id=\"grid-glow\" cx=\"540\" cy=\"930\" rx=\"480\" ry=\"60\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(0.45)\"></g>\n</g>",
+  "js": "const under = S.at('Under'), glass = S.at('glass'), grid = S.at('grid'), wires = S.at('wires'), crossing = S.at('crossing');\n\n// Start with full layer stack visible, cover glass transparent showing faint wires beneath\nS.look('#touch-glass', 0.92, 0, 0);\n\n// Fingertip descends from above and lands on cover glass surface at \"glass\"\nS.touch('#fingertip', '.cover-glass', glass, 5.0);\n\n// Cover glass lifts upward out of frame, revealing the grid beneath\nS.pose({ cover: 1 }, glass + 0.15, 0.8, 'power2.out');\n\n// Camera stays wide or gently widens to maintain full layer stack context\nS.look('#touch-glass', 0.96, glass + 0.5, 1.2, 'sine.inOut');\n\n// Grid glow fades in on \"clear\" to reveal the hair-thin crossing wires\nS.to('#grid-glow', { opacity: 0.28, duration: 0.6 }, S.at('clear'));\n\n// Subtle emphasis pulse on \"crossing\" to highlight the pattern\nS.to('#grid-glow', { opacity: 0.35, duration: 0.3, ease: 'sine.inOut' }, crossing).to('#grid-glow', { opacity: 0.28, duration: 0.4 }, crossing + 0.3);\n\n// Gentle alive pulse during the hold\nS.frame(t => {\n  if (t > S.at('clear') + 0.8) {\n    const base = 0.28 + 0.03 * Math.sin(t * 2.8);\n    S.$('#grid-glow').setAttribute('opacity', base);\n  }\n});\n\nS.sfx('whoosh', glass + 0.1, 0.5);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/take30/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "press goes from 1 to 0 in this shot and you never move it: S.pose({press: 0}, S.at('word'), 0.4) (at 0, 1.05, 2.1 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 30,
+  "score": 7.0,
+  "seen": "A cross-section of a touchscreen where the top glass layer lifts off to reveal a wire grid and colored pixel layer underneath, with glowing cyan lines connecting the components.",
+  "keep": "The clear, distinct color coding of the different layers (pixels vs wires) makes the stack easy to read.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "2.1s - 6.3s",
+    "what": "The fingertip remains floating in the air above the exposed grid after the glass lifts, which contradicts the instruction that it is 'lifted away above' (implying removal) and looks physically odd.",
+    "do": "Remove the fingertip entirely once the glass lifts, or animate it moving further up and out of frame."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The 'grid of hair-thin clear wires' is depicted as thick, opaque yellow arches rather than a dense, hair-thin transparent mesh.",
+    "do": "Make the wire traces thinner and more transparent to match the 'hair-thin clear wires' description."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "2.1s",
+    "what": "The cyan signal lines appear abruptly and float somewhat ambiguously between the layers.",
+    "do": "Ensure the cyan lines clearly originate from the specific wire crossings and route cleanly along the traces to the controller."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot02/review33.jpg",
+  "look": "The cover glass lifts upward out of frame, revealing the grid of wires beneath it. The cyan signal traces light up and route to the controller. The fingertip remains visible floating above the exposed grid. The fingertip is in contact with the cover glass at 0.0s. The cyan traces connect the grid crossings to the controller chip. The layers are stacked flush against each other."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"shafts\" opacity=\"0\">\n    <rect x=\"100\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"234\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#51CF66\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"368\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#5C7CFA\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"502\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"636\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#51CF66\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"770\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#5C7CFA\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n    <rect x=\"904\" y=\"850\" width=\"16\" height=\"280\" rx=\"8\" fill=\"#FF6B6B\" opacity=\"0.6\" filter=\"url(#glow)\"/>\n  </g>\n</g>",
+  "js": "const clear = S.at('clear'), picture = S.at('picture');\n\n// Camera frames the cover glass and pixel layer together — the \"top sheet\" and \"picture\"\nS.look('.cover-glass, .pixel', 0.9, 0.1, 0.9);\n\n// Cover glass descends back into place (handle cover: 1 → 0)\nS.pose({ cover: 0 }, 0.2, 0.7, 'power2.inOut');\n\n// At \"clear\": shafts of colour rise upward through the transparent electrode wires\nS.to('#shafts', { opacity: 1, duration: 0.5, ease: 'power2.out' }, clear);\n\n// Slow push toward the centre while shafts rise — the picture \"reaches\"\nS.cam({ z: 1.3 }, clear + 0.2, 2.0, 'sine.inOut');\n\n// Shaft height animates upward through the frame\nconst rise = S.val(0);\nS.tl.to(rise, { v: 1, duration: 2.2, ease: 'power1.out' }, clear);\nS.frame(t => {\n  const h = rise.v;\n  S.$$('#shafts rect').forEach((r, i) => {\n    const baseY = 850, maxH = 280 + 120 * h;\n    const wobble = 4 * Math.sin(t * 3.5 + i * 1.2) * h;\n    r.setAttribute('y', baseY - maxH + wobble);\n    r.setAttribute('height', maxH);\n  });\n});\n\nS.sfx('chime', clear);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/take3/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 3,
+  "score": 8.0,
+  "seen": "A cross-section of a touchscreen display showing colored light beams projecting vertically upward through the internal electrode layers and the clear top glass.",
+  "keep": "The vertical light shafts in take C are distinct, bright, and clearly demonstrate the concept of the picture 'reaching' through the layers, matching the narration perfectly.",
+  "fixes": [
+   {
+    "kind": "WEAK",
+    "when": "0.0s - 1.3s",
+    "what": "The initial state lacks the 'bright sunset colour field' or strong light source described in the shot requirements; the pixel layer is visible but not emitting the strong field seen later.",
+    "do": "Increase the brightness or saturation of the pixel layer (colored bars) at the start of the shot to establish the 'bright display' before the shafts appear."
+   },
+   {
+    "kind": "WEAK",
+    "when": "2.6s - 3.9s",
+    "what": "The camera zoom/pan in the later frames crops the screen assembly slightly at the edges, making the composition feel a bit tight.",
+    "do": "Adjust the camera framing to keep the full width of the screen assembly visible with a small margin, ensuring the controller and edges are not cut off."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot03/review8.jpg",
+  "look": "Yes, the event happens. The shot shows the screen assembly with light shafts projecting upward through the layers. The narration 'The top sheet's clear, so the picture still reaches you' corresponds to the visual of the light beams passing through the transparent top layer. The cyan signal lines (electrode traces) are visually connected to the controller chip at the bottom right. The vertical light shafts originate from the pixel layer and pass through the electrode layer without visual obstruction or breakage."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <ellipse id=\"bead-glow\" cx=\"600\" cy=\"930\" rx=\"60\" ry=\"30\" fill=\"#7DFEFC\" opacity=\"0.3\" filter=\"url(#blur)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(0.35)\"></g>\n</g>",
+  "js": "const zoom = S.at('in'), cross = S.at('cross'), tiny = S.at('tiny'), charge = S.at('charge'), skin = S.at('skin');\nconst tk = S.val(0), tremble = S.val(0);\n\n// Start already framed tight on one crossing — bead is immediately visible\nS.look('.sense-5, .drive-electrode, .bead', 0.55, 0, 0);\n\n// Hard zoom: crossing scales up 200%+ over the shot, \"tiny charge\" becomes dominant\nS.cam({ z: 5.8 }, 0.08, 1.6, 'power2.in');\n\n// Drift upward toward cover glass surface during the pause\nS.cam({ y: 820 }, 2.0, 1.2, 'sine.inOut');\n\n// Fingertip descends, timed to \"tiny charge\"\nS.touch('#fingertip', '.cover-glass', tiny + 0.15, 2.8);\n\n// Bead anticipation ramps up from \"charge\" onward\nS.tl.to(tk, { v: 1, duration: 2.4, ease: 'power1.in' }, charge);\n\n// Tremble intensity ramps with finger proximity — rapid jitter from \"waits\" onward\nS.tl.to(tremble, { v: 1, duration: 1.8, ease: 'power2.in' }, S.at('waits') - 0.3);\n\n// Continuous frame loop: bead trembles, glow pulses, field breathes\nS.frame(t => {\n  const k = tk.v, tr = tremble.v;\n  if (k > 0.01) {\n    // Rapid oscillation grows as finger approaches — clearly visible jitter\n    const speed = 10 + 18 * tr;\n    const amp = 3 + 7 * tr;\n    const dx = amp * Math.sin(t * speed);\n    const dy = amp * 0.5 * Math.cos(t * speed * 1.4);\n    S.$('.bead').setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');\n    \n    // Brightness pulses — bead visibly throbs\n    const bright = 0.65 + 0.35 * Math.sin(t * speed * 0.7);\n    S.$('.bead').setAttribute('opacity', bright);\n    \n    // Glow ellipse follows bead with matching tremor\n    const glow = S.$('#bead-glow');\n    glow.setAttribute('transform', 'translate(' + (dx * 0.8) + ' ' + (dy * 0.6) + ')');\n    glow.setAttribute('opacity', 0.2 + 0.25 * k + 0.1 * Math.sin(t * 5));\n  }\n  \n  // Field lines breathe continuously — never dead picture\n  const fieldOp = 0.7 + 0.2 * Math.sin(t * 4) + 0.1 * k;\n  S.$('.field').setAttribute('opacity', fieldOp);\n  \n  // After skin word: field lines thicken and pulse faster in anticipation\n  if (t > skin - 0.5) {\n    const ramp = S.clamp((t - (skin - 0.5)) / 0.8, 0, 1);\n    const hotOp = 0.4 + 0.5 * ramp + 0.1 * Math.sin(t * 8);\n    S.$('.field-hot').setAttribute('opacity', hotOp);\n  }\n});\n\nS.sfx('tick', tiny).sfx('hum', charge + 0.3).sfx('riser', skin);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/take31/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the main object covers only 14% of the picture: go closer with S.look (at 0 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 31,
+  "score": 6.0,
+  "seen": "A camera zooms into a grid of wires with glowing nodes, and a finger hovers above the surface.",
+  "keep": "The visual clarity of the wire crossing structure and the cyan charge beads.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "4.4s - 6.6s",
+    "what": "The cyan beads remain static while the finger hovers, missing the 'trembles in anticipation' instruction.",
+    "do": "Add a subtle vibration or pulsing effect to the cyan beads at the junctions when the finger enters the frame."
+   },
+   {
+    "kind": "WEAK",
+    "when": "2.2s",
+    "what": "The zoom transition reveals a complex, somewhat messy layer structure that differs from the clean grid implied.",
+    "do": "Simplify the background layers during the zoom to maintain a cleaner 'grid' aesthetic consistent with the 'wires cross' description."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0s",
+    "what": "The initial shot is too wide to clearly see the 'wires cross' or the 'tiny charge' before the zoom.",
+    "do": "Start the shot slightly closer or add a highlight/indicator on the specific crossing point before zooming."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot04/review102.jpg",
+  "look": "The camera zooms in on the wire crossings. The fingertip enters and hovers. The cyan beads are present but do not visibly tremble or react to the finger's proximity as described. The fingertip hovers above the screen surface in A 4.4s and A 6.6s. There is a clear gap between the skin and the glass, consistent with the narration 'stops just short'."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+  "js": "const press = S.at('Press'), shift = S.at('shifts'), chip = S.at('chip');\n\n// Establish the contact area — three crossings under the incoming pad, controller trace visible below\nS.look('.contact, .drive-electrode', 0.85, 0, 0.35);\n\n// Fingertip presses down on the cover glass\nS.touch('#fingertip', '.cover-glass', press, 5.5);\n\n// Charge shifts: crossings under the pad flatten and brighten, cyan leaves along traces\nS.pose({ touch: 1 }, press + 0.3, 1.0);\n\n// Camera follows the signal path downward from the contact patch to the controller chip\nS.look('.drive-electrode, .controller', 0.6, shift - 0.5, 0.85);\n\n// Controller chip reads the shift and glows cyan at its pins\nS.pose({ read: 1 }, chip, 0.45, 'power2.out');\n\n// Gentle alive pulse on the controller glow during the hold\nS.frame(t => {\n  if (t > chip + 0.5) {\n    S.$('.chip-glow').setAttribute('opacity', 0.85 + 0.15 * Math.sin(t * 6));\n  }\n});\n\nS.sfx('tick', press).sfx('chime', chip);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/take4/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "press goes from 0 to 1 in this shot and you never move it: S.pose({press: 1}, S.at('word'), 0.4) (at 0, 1.09, 2.18 s)",
+   "the main object covers only 17% of the picture: go closer with S.look (at 3.27 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 4,
+  "score": 6.0,
+  "seen": "A finger presses a touchscreen, causing a glowing blue signal to travel along wires to a chip at the bottom, which lights up.",
+  "keep": "The clear progression of the signal traveling from the touch point to the controller chip and lighting it up.",
+  "fixes": [
+   {
+    "kind": "WEAK",
+    "when": "4.4s - 6.5s",
+    "what": "The camera zooms in drastically, cutting off the finger and the touch point, making it hard to see the cause of the signal.",
+    "do": "Keep a wider shot or use a picture-in-picture so the finger and the chip are visible in the same frame, or ensure the signal path clearly originates from the touch point."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "2.2s",
+    "what": "The 'crowding' of the crossings is represented by a blurry blue blob rather than distinct flattened shapes.",
+    "do": "Animate the individual cyan dots to flatten and brighten distinctly rather than just adding a large glow effect."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The resting state beads are very small and dim, making the grid hard to read.",
+    "do": "Increase the base size or brightness of the resting beads slightly so the grid structure is clearer before the touch."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot05/review32.jpg",
+  "look": "The event happens: the finger presses, the charge shifts (indicated by the glowing cyan area and moving dots), and the signal travels to the chip which lights up. The fingertip makes contact with the cover glass at 2.2s. The cyan signal travels along the traces to the controller chip, reaching it by 4.4s."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"bezel\" opacity=\"0\">\n    <rect x=\"30\" y=\"700\" width=\"1020\" height=\"580\" rx=\"28\" fill=\"none\" stroke=\"#1a2540\" stroke-width=\"18\"/>\n    <rect x=\"38\" y=\"708\" width=\"1004\" height=\"564\" rx=\"22\" fill=\"none\" stroke=\"#0d1525\" stroke-width=\"4\"/>\n  </g>\n  <path id=\"rim\" d=\"M468 748 Q468 700 540 688 Q612 700 612 748 Q612 768 604 778 Q576 792 540 795 Q504 792 476 778 Q468 768 468 748Z\" fill=\"none\" stroke=\"#7DFEFC\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"skin-glow\" cx=\"540\" cy=\"738\" rx=\"80\" ry=\"42\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#soft)\"/>\n  <g id=\"particles\" fill=\"#7DFEFC\" opacity=\"0\">\n    <circle r=\"4\"/><circle r=\"3\"/><circle r=\"5\"/><circle r=\"3.5\"/><circle r=\"4.5\"/><circle r=\"3\"/><circle r=\"4\"/><circle r=\"3.5\"/>\n  </g>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+  "js": "const skin = S.at('skin'), elec = S.at('electricity'), too = S.at('too');\nconst gridW = S.at('grid'), notice = S.at('notice'), you = S.at('you');\n\n// Open tight on the contact: cover glass, bright crossings, fingertip pad pressing\nS.look('.cover-glass, .contact', 0.85, 0, 0);\n\n// Ground the screen layers with a subtle device bezel\nS.to('#bezel', { opacity: 0.6, duration: 0.5 }, 0.15);\n\n// Cyan particles crawl from the crossings up through the glass into the skin\nconst crawl = S.val(0);\nS.tl.to(crawl, { v: 1, duration: 2.8, ease: 'power1.in' }, skin - 0.1);\n\nS.frame(t => {\n  const p = crawl.v;\n  if (p <= 0) return;\n  // Particle positions: they rise from the glass surface (y ~780) into the finger (y ~700)\n  const dots = S.$$('#particles circle');\n  dots.forEach((c, i) => {\n    const phase = (t * 2.2 + i * 0.9) % 1;\n    const x = 490 + i * 14 + 8 * Math.sin(t * 3 + i * 1.7);\n    const y = 785 - phase * 95 * p;\n    const op = p * (1 - phase * 0.6) * (0.6 + 0.4 * Math.sin(t * 5 + i));\n    c.setAttribute('cx', x);\n    c.setAttribute('cy', y);\n    c.setAttribute('opacity', op);\n    c.setAttribute('r', 3 + 2 * (1 - phase));\n  });\n  S.$('#particles').setAttribute('opacity', 1);\n});\n\n// Faint cyan rim crawls inside the fingertip edge on \"skin\"\nS.to('#rim', { opacity: 0.7, duration: 0.8, ease: 'power1.in' }, skin + 0.1);\nS.to('#skin-glow', { opacity: 0.25, duration: 0.9 }, skin + 0.3);\n\n// Electricity: glow climbs higher into the finger, outline brightens\nS.to('#rim', { opacity: 1, strokeWidth: 18, duration: 0.7, ease: 'power2.out' }, elec);\nS.to('#skin-glow', { opacity: 0.45, ry: 55, duration: 0.6 }, elec + 0.2);\n\n// Hold through \"too\"\n// Widen slightly to show both finger rim and electrode grid together\nS.look('.cover-glass, .contact, .sense-electrodes', 0.82, gridW - 0.5, 0.75);\n\n// \"Grid\": crossings pulse in rhythm with the finger rim, making the link visible\nS.frame(t => {\n  if (t > gridW - 0.3) {\n    const p = 0.85 + 0.15 * Math.sin(t * 6);\n    S.$('#rim').setAttribute('opacity', p);\n    S.$('#skin-glow').setAttribute('opacity', 0.4 + 0.12 * Math.sin(t * 6 + 0.5));\n  }\n});\n\n// \"Notice you\": final bright hold, cause and effect together\nS.to('#rim', { opacity: 1, strokeWidth: 20, duration: 0.3 }, you - 0.15);\nS.to('#skin-glow', { opacity: 0.55, duration: 0.25 }, you - 0.1);\n\nS.sfx('hum', skin).sfx('chime', you);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/take11/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 11,
+  "score": 6.0,
+  "seen": "A finger touches a screen, causing a grid of lights to illuminate and send a signal to a chip.",
+  "keep": "The clear visualization of the signal traveling along the traces from the touch point to the controller chip.",
+  "fixes": [
+   {
+    "kind": "WEAK",
+    "when": "0.0s - 6.1s",
+    "what": "The fingertip outline does not light up faintly cyan as requested in the description, making the 'skin carries electricity' aspect less visually explicit.",
+    "do": "Add a faint cyan rim light or glow to the outline of the fingertip to visually connect it to the electrical event."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The cyan glow is already active at the start of the shot, rather than starting from a resting state.",
+    "do": "Start with dim resting glows at the crossings and animate the brightening and signal propagation after the press."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0s - 6.1s",
+    "what": "The 'pixel layer' or display content is not clearly distinct or described as a continuous bright photo, appearing more like abstract layers.",
+    "do": "Clarify the display layer visuals to represent a continuous image or photo as per the 'split' instruction."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot06/review30.jpg",
+  "look": "The event happens: the fingertip presses the glass, the crossings light up cyan, and the glow travels along the traces to the controller chip, indicating the signal is received. The fingertip is in continuous contact with the glass surface throughout the shot. The cyan glow connects the crossings to the traces and the controller chip."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"mesh-overlay\" fill=\"#5EF4F0\" opacity=\"0.6\">\n    <rect x=\"60\" y=\"910\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"930\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"950\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"60\" y=\"970\" width=\"960\" height=\"4\" rx=\"2\" />\n    <rect x=\"180\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"280\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"380\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"480\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"580\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"680\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"780\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n    <rect x=\"880\" y=\"900\" width=\"4\" height=\"100\" rx=\"2\" />\n  </g>\n  <g id=\"race-streaks\">\n    <rect id=\"streak-r1\" x=\"60\" y=\"910\" width=\"140\" height=\"4\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-r2\" x=\"60\" y=\"950\" width=\"140\" height=\"4\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-c1\" x=\"280\" y=\"900\" width=\"4\" height=\"140\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n    <rect id=\"streak-c2\" x=\"580\" y=\"900\" width=\"4\" height=\"140\" rx=\"2\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#glow)\"/>\n  </g>\n  <ellipse id=\"chip-glow\" cx=\"917\" cy=\"1201\" rx=\"120\" ry=\"60\" fill=\"#5EF4F0\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <circle id=\"pin-lit-1\" cx=\"880\" cy=\"1190\" r=\"8\" fill=\"#FFFFFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n  <circle id=\"pin-lit-2\" cx=\"950\" cy=\"1190\" r=\"8\" fill=\"#FFFFFF\" filter=\"url(#glow)\" opacity=\"0\"/>\n</g>",
+  "js": "const chip = S.at('chip'), scans = S.at('scans'), grid = S.at('grid');\nconst many = S.at('many'), finds = S.at('finds'), touch = S.at('touch');\n\nS.look('.sense-electrodes, .controller', 0.88, 0, 0);\n\n// \"chip\" — camera focuses on controller\nS.to('#chip-glow', { opacity: 0.5, duration: 0.25 }, chip);\nS.cam({ z: 1.05 }, chip - 0.1, 0.4, 'sine.in');\n\n// \"grid\" — wide shot of the dense mesh\nS.look('.sense-electrodes, .pixel, .controller', 0.9, chip + 0.3, 0.6, 'sine.inOut');\nS.to('#chip-glow', { opacity: 0.25, duration: 0.4 }, grid);\n\n// Dense mesh and scan pulses activate\nS.to('#mesh-overlay', { opacity: 0.6, duration: 0.2 }, scans);\nS.pose({ scan: 1 }, scans - 0.05, 0.12);\n\n// \"many times a second\" — horizontal streaks race quickly\nS.cam({ z: 1.02 }, many, 1.0, 'sine.inOut');\nS.fromTo('#streak-r1', { x: 0, opacity: 1 }, { x: 820, opacity: 0, duration: 0.3, repeat: 4 }, scans + 0.1);\nS.fromTo('#streak-r2', { x: 0, opacity: 1 }, { x: 820, opacity: 0, duration: 0.4, repeat: 3 }, scans + 0.3);\n\n// Vertical streaks race downwards\nS.fromTo('#streak-c1', { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.35, repeat: 3 }, many);\nS.fromTo('#streak-c2', { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.45, repeat: 2 }, many + 0.2);\n\n// \"finds your touch\" — mark handle locks two intersections bright\nS.pose({ mark: 1 }, finds, 0.3);\nS.to('#chip-glow', { opacity: 0.45, duration: 0.3 }, finds + 0.1);\n\n// \"touch\" — camera zooms into the chip, two distinct pins light up\nS.look('.controller', 0.6, touch - 0.2, 0.5);\nS.to('#pin-lit-1', { opacity: 1, duration: 0.15 }, touch);\nS.to('#pin-lit-2', { opacity: 1, duration: 0.15 }, touch + 0.1);\n\nS.frame(t => {\n  if (t > finds) {\n    S.$('#chip-glow').setAttribute('opacity', 0.4 + 0.07 * Math.sin(t * 6));\n    S.$('#pin-lit-1').setAttribute('r', 8 + 1.5 * Math.sin(t * 8));\n    S.$('#pin-lit-2').setAttribute('r', 8 + 1.5 * Math.sin(t * 8 + 1));\n  }\n});\n\nS.sfx('tick', scans).sfx('chime', finds);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/take21/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 21,
+  "score": 8.0,
+  "seen": "A cross-section of a touchscreen shows cyan signal pulses traveling from a touch point along the electrode grid to a controller chip, which lights up two pins to register the touch.",
+  "keep": "The zoom-in on the controller chip at the end clearly showing the two separate pin lights corresponding to the marked crossings.",
+  "fixes": [
+   {
+    "kind": "WEAK",
+    "when": "0.0s - 1.6s",
+    "what": "The initial state of the grid is not sufficiently dim; the traces and crossings are quite bright, making the 'resting' state less distinct from the active scan.",
+    "do": "Darken the resting grid crossings and traces at the start so the cyan scan pulses stand out more clearly when they activate."
+   },
+   {
+    "kind": "WEAK",
+    "when": "1.6s - 3.3s",
+    "what": "The cyan pulses look like a static chain of beads rather than racing pulses, making the 'many times a second' scanning feel slow.",
+    "do": "Animate the pulses as fast-moving streaks or multiple sequential bursts along the traces to convey speed."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot07/review24.jpg",
+  "look": "Yes, the event happens. The scan pulses travel along the grid traces to the controller, and the specific touch coordinates are marked and read by the chip. The cyan pulses travel continuously along the traces and connect directly to the chip's pins at the end of the path."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"hand-point\" data-cast=\"hand-point\" transform=\"scale(1.2)\"></g>\n  <g id=\"hand-point2\" data-cast=\"hand-point\" transform=\"scale(1.2)\"></g>\n  <ellipse id=\"flare-l\" cx=\"380\" cy=\"770\" rx=\"72\" ry=\"72\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"flare-r\" cx=\"700\" cy=\"770\" rx=\"72\" ry=\"72\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <g id=\"pixel-zoom\" opacity=\"0\">\n    <rect x=\"60\" y=\"1058\" width=\"960\" height=\"120\" rx=\"6\" fill=\"#4AE\" opacity=\"0.7\"/>\n    <rect x=\"80\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"120\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"160\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"200\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"240\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"280\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"320\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"360\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"400\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"440\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"480\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"520\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"560\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"600\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"640\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"680\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"720\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"760\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"800\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"840\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n    <rect x=\"880\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#55E\"/>\n    <rect x=\"920\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#E55\"/>\n    <rect x=\"960\" y=\"1065\" width=\"30\" height=\"100\" rx=\"4\" fill=\"#5E5\"/>\n  </g>\n</g>",
+  "js": "const land = S.at('land'), pts = S.at('points'), knows = S.at('knows'), both = S.at('both');\nconst splitV = S.val(0);\n\n// Start wide: scanning grid, continuous pixel image visible\nS.look('.cover-glass, .pixel, .sense-electrodes', 0.88, 0, 0);\n\n// Camera pushes in to the contact zone before \"Two fingertips\"\nS.cam({ z: 1.5 }, 0.18, 0.85, 'sine.in');\n\n// First finger already on glass from previous shot; second finger joins\nS.touch('#hand-point', '.cover-glass', 0.34, 3.2);\nS.touch('#hand-point2', '.cover-glass', 0.44, 3.1);\n\n// Both land simultaneously at \"land\" — two distinct cyan flares\nS.to('#flare-l', { opacity: 0.9, duration: 0.12, ease: 'power2.out' }, land);\nS.to('#flare-r', { opacity: 0.9, duration: 0.12, ease: 'power2.out' }, land + 0.02);\n\n// \"two points\" — split handle fires, pixel layer zooms in place\nS.pose({ split: 1 }, pts - 0.1, 0.4);\n\n// Zoom the pixel layer in place around the touch zone — no blocks floating away\nS.to('#pixel-zoom', { opacity: 1, duration: 0.2 }, pts);\nconst zoomK = S.val(1);\nS.tl.to(zoomK, { v: 1.35, duration: 0.8, ease: 'power2.out' }, pts + 0.1);\nS.frame(t => {\n  const z = zoomK.v;\n  S.$('#pixel-zoom').setAttribute('transform',\n    `translate(${540 * (1 - z)} ${1118 * (1 - z)}) scale(${z})`);\n});\n\n// Camera drifts toward the controller chip on \"knows\"\nS.look('.controller, .pixel', 0.7, knows - 0.5, 0.8);\n\n// Pull back to show the full resolved state on \"both\"\nS.look('#touch-glass', 0.92, both + 0.1, 0.8, 'sine.inOut');\n\n// Gentle breathing on flares after landing\nS.frame(t => {\n  if (t > land + 0.15) {\n    const b = 0.9 + 0.08 * Math.sin(t * 4.5);\n    S.$('#flare-l').setAttribute('opacity', b);\n    S.$('#flare-r').setAttribute('opacity', b);\n  }\n});\n\nS.sfx('pop', land).sfx('chime', pts).sfx('tick', knows);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/take15/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the main object covers only 20% of the picture: go closer with S.look (at 4.29 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 15,
+  "score": 6.0,
+  "seen": "A finger touches a diagram of a touchscreen, causing cyan lights to appear on the internal grid and travel along wires to a chip.",
+  "keep": "The visual clarity of the electrode grid and the cyan signal traces traveling to the controller chip.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "1.7s",
+    "what": "The narration says 'Two fingertips land', but the visual shows a single finger with a thumb.",
+    "do": "Animate two distinct fingertips (e.g., index and middle finger) landing on the screen simultaneously."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "3.4s",
+    "what": "The narration says the image layer 'splits along the two touch points and zooms apart', but the pixel layer (colored bars) remains static and does not split or zoom.",
+    "do": "Animate the pixel layer to visually separate or magnify around the two touch points to demonstrate the phone 'knowing both' positions."
+   },
+   {
+    "kind": "WEAK",
+    "when": "5.2s",
+    "what": "The final frame shows the screen assembly floating in the center with a disconnected pixel layer below, which looks like a layout error rather than a deliberate state.",
+    "do": "Keep the screen assembly anchored or show the 'enlarged around both' state clearly connected to the main view."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot08/review31.jpg",
+  "look": "The finger touches the screen, causing cyan glows to appear on the sensor grid and signals to travel to the controller. However, the pixel layer below does not visibly 'split along the two touch points and zoom apart' as described in the shot requirements; it remains a static row of colored bars. The finger touches the top glass layer in A 1.7s and A 3.4s. The cyan glow appears directly beneath the contact point on the electrode grid."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <ellipse id=\"bare-rim\" cx=\"540\" cy=\"738\" rx=\"60\" ry=\"18\" fill=\"#7DFEFC\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"scale(1.2)\"></g>\n</g>",
+  "js": "const phone = S.at('phone'), glove = S.at('glove'), charge = S.at('charge'), grid = S.at('grid');\n\n// Start tight on the glass surface and electrode cluster — fills ~85% of width\nS.look('.cover-glass, .sense-electrodes', 0.85, 0, 0);\nS.cam({ z: 1.15 }, 0.5, 3.5, 'sine.in');\n\n// Gloved finger descends and presses flat on the glass — clear contact by 2.0s\nS.pose({ press: 1 }, 1.3, 0.7);\nS.touch('#fingertip', '.cover-glass', 1.5, 5.8);\n\n// Hold 2.0–4.3: glove pressed, nothing happens — insulation is visible, grid stays dark\n\n// Glove peels off; bare skin remains flattened on the glass\nS.pose({ glove: 0 }, glove - 0.1, 0.45);\n\n// Camera widens to include controller trace area\nS.look('.cover-glass, .controller', 0.75, glove + 0.2, 0.55);\n\n// Charge floods the contact patch; one crossing held bright\nS.pose({ touch: 1 }, charge - 0.15, 0.6);\nS.to('#bare-rim', { opacity: 0.75, duration: 0.35 }, charge);\nS.pose({ mark: 1 }, charge + 0.25, 0.35);\n\n// Pixel layer splits and zooms hard around the touch point\nS.pose({ split: 1 }, grid - 0.15, 0.5);\n\n// Controller chip lights cyan at its pins\nS.pose({ read: 1 }, grid + 0.15, 0.4);\n\n// Pull back to the whole object for the final hold\nS.look('#touch-glass', 0.92, grid + 0.5, 1.3, 'sine.inOut');\n\n// Keep the picture alive during hold\nS.frame(t => {\n  if (t > grid + 0.4) {\n    S.$('#bare-rim').setAttribute('opacity', 0.55 + 0.2 * Math.sin(t * 6));\n  }\n});\n\nS.sfx('thud', 2.0).sfx('chime', charge).sfx('pop', grid + 0.15);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/take10/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 10,
+  "score": 4.0,
+  "seen": "A grey blob presses a screen, then a skin-colored blob presses the same screen, which glows cyan.",
+  "keep": "The cross-section view of the screen layers and the cyan signal path.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "0.0s",
+    "what": "The screen is already glowing cyan before any finger or glove touches it.",
+    "do": "Make the crossings dim and unlit at 0.0s."
+   },
+   {
+    "kind": "WRONG",
+    "when": "2.6s",
+    "what": "The grey glove is pressing the screen, but the screen is still glowing cyan, which should only happen with bare skin.",
+    "do": "Keep the crossings dim while the grey glove is pressing."
+   },
+   {
+    "kind": "WRONG",
+    "when": "5.3s",
+    "what": "The glove is replaced by bare skin, but the skin is already glowing cyan before it fully settles or the transition is unclear.",
+    "do": "Show the glove pulling away and bare skin pressing down, then trigger the cyan glow."
+   },
+   {
+    "kind": "LATE",
+    "when": "7.9s",
+    "what": "The controller chip at the bottom right does not visibly light up cyan at the end.",
+    "do": "Add a cyan glow to the controller chip pins at 7.9s."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261217-0206-how-touch-displays-work/shots/shot09/review29.jpg",
+  "look": "The event sequence is broken. The glove appears at 2.6s, but the screen is already glowing cyan at 0.0s. The glove is then replaced by bare skin at 5.3s, which also glows cyan. The controller chip does not visibly light up at the end. At 2.6s, the grey glove shape overlaps the screen stack. At 5.3s, the skin-colored shape overlaps the screen stack. At 7.9s, the skin-colored shape overlaps the screen stack."
+ }
+]

@@ -1,0 +1,84 @@
+{
+ "title": "Why your key lifts pins instead of proving anything",
+ "shots": [
+  {
+   "say": "Your key isn't a password. It just lifts pins to one line.",
+   "tone": "hook",
+   "show": "Cutaway of a lock. A key slides into the plug, and the row of pins above it rises, each to a different height. Close on one pin stack.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "Pull out the key. Springs shove the top pins down across the seam and lock the plug.",
+   "tone": "normal",
+   "show": "The key slides out. Each spring pushes its pair of pins down until the top pin straddles the seam between plug and body. The plug strains and stays still.",
+   "facts": [
+    "F1",
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "say": "Slide it in, and each cut pushes its pin up a different amount.",
+   "tone": "normal",
+   "show": "Key slides back in. Each notch on the key pushes a pin upward, and the pins stop at uneven heights, low and high along the key.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "The goal isn't the heights. It's the gap between each pair of pins.",
+   "tone": "reveal",
+   "show": "Zoom in on one pin stack: the lower pin rides the key, the upper pin sits on it. A narrow gap opens between the two pins as the key lifts.",
+   "facts": [
+    "F2",
+    "F6"
+   ]
+  },
+  {
+   "say": "Watch the seam, where the plug meets the fixed body. Every gap has to land on it.",
+   "tone": "normal",
+   "show": "The seam glows as a bright line circling the plug. One by one, the gaps between pin pairs slide up and stop exactly on that line.",
+   "facts": [
+    "F4",
+    "F6"
+   ]
+  },
+  {
+   "say": "A wrong key leaves one stack too low, so its top pin still crosses the seam. The plug won't budge.",
+   "tone": "normal",
+   "show": "A wrong key: one stack sits too low, its upper driver pin still crossing the seam. The key twists hard, the plug doesn't move.",
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "say": "Line up every gap, and nothing bridges plug and body. The plug turns, leaving the top pins behind.",
+   "tone": "reveal",
+   "show": "All gaps sit on the seam. The plug rotates smoothly, leaving the upper driver pins behind in the body, and the tailpiece swings the latch back.",
+   "facts": [
+    "F7",
+    "F10"
+   ]
+  },
+  {
+   "say": "That's why a pick works with one light twist: it lifts each gap home, one at a time.",
+   "tone": "normal",
+   "show": "A thin pick slides in beside a light twist of the plug. One stack lifts until its gap slides onto the seam; then the next, down the row.",
+   "facts": [
+    "F13"
+   ]
+  },
+  {
+   "say": "Some locks use shaped pins that catch on the seam, so the plug feels open but isn't.",
+   "tone": "normal",
+   "show": "A shaped pin with a notch catches on the edge of the seam. The plug twists partway and stops.",
+   "facts": [
+    "F14"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+1
+00:00:00,000 --> 00:00:01,690
+Your key isn't a password.
+
+2
+00:00:01,690 --> 00:00:02,510
+It just lifts pins
+
+3
+00:00:02,510 --> 00:00:03,500
+to one line.
+
+4
+00:00:03,700 --> 00:00:04,850
+Pull out the key.
+
+5
+00:00:04,850 --> 00:00:06,040
+Springs shove the top
+
+6
+00:00:06,040 --> 00:00:07,700
+pins down across the seam
+
+7
+00:00:07,700 --> 00:00:08,700
+and lock the plug.
+
+8
+00:00:08,880 --> 00:00:09,490
+Slide it in,
+
+9
+00:00:09,490 --> 00:00:10,990
+and each cut pushes its
+
+10
+00:00:10,990 --> 00:00:12,200
+pin up a different amount.
+
+11
+00:00:12,600 --> 00:00:14,760
+The goal isn't the heights.
+
+12
+00:00:14,760 --> 00:00:15,826
+It's the gap between
+
+13
+00:00:15,826 --> 00:00:16,267
+each pair of pins.
+
+14
+00:00:16,407 --> 00:00:17,167
+Watch the seam,
+
+15
+00:00:17,167 --> 00:00:18,287
+where the plug meets
+
+16
+00:00:18,287 --> 00:00:19,477
+the fixed body.
+
+17
+00:00:19,477 --> 00:00:20,487
+Every gap has to
+
+18
+00:00:20,487 --> 00:00:21,067
+land on it.
+
+19
+00:00:21,187 --> 00:00:22,157
+A wrong key leaves
+
+20
+00:00:22,157 --> 00:00:23,317
+one stack too low,
+
+21
+00:00:23,317 --> 00:00:24,137
+so its top pin
+
+22
+00:00:24,137 --> 00:00:25,857
+still crosses the seam.
+
+23
+00:00:25,857 --> 00:00:27,100
+The plug won't budge.
+
+24
+00:00:27,500 --> 00:00:28,310
+Line up every gap,
+
+25
+00:00:28,310 --> 00:00:29,590
+and nothing bridges
+
+26
+00:00:29,590 --> 00:00:31,023
+plug and body.
+
+27
+00:00:31,023 --> 00:00:31,780
+The plug turns,
+
+28
+00:00:31,780 --> 00:00:32,560
+leaving the
+
+29
+00:00:32,560 --> 00:00:33,867
+top pins behind.
+
+30
+00:00:34,017 --> 00:00:34,767
+That's why a pick
+
+31
+00:00:34,767 --> 00:00:36,517
+works with one light twist:
+
+32
+00:00:36,517 --> 00:00:38,287
+it lifts each gap home,
+
+33
+00:00:38,287 --> 00:00:39,133
+one at a time.
+
+34
+00:00:39,363 --> 00:00:40,673
+Some locks use shaped pins
+
+35
+00:00:40,673 --> 00:00:42,253
+that catch on the seam,
+
+36
+00:00:42,253 --> 00:00:43,263
+so the plug feels
+
+37
+00:00:43,263 --> 00:00:44,268
+open but isn't.

@@ -1,0 +1,496 @@
+[
+ {
+  "start": 0.0,
+  "dur": 5.0333,
+  "end_of_speech": 4.715,
+  "words": [
+   {
+    "text": "This",
+    "start": 0.06
+   },
+   {
+    "text": "lamp's",
+    "start": 0.28
+   },
+   {
+    "text": "metal",
+    "start": 0.7
+   },
+   {
+    "text": "charges,",
+    "start": 1.05
+   },
+   {
+    "text": "dumps,",
+    "start": 1.75
+   },
+   {
+    "text": "charges",
+    "start": 2.28
+   },
+   {
+    "text": "again.",
+    "start": 2.67
+   },
+   {
+    "text": "Nothing's",
+    "start": 3.5
+   },
+   {
+    "text": "touching",
+    "start": 3.84
+   },
+   {
+    "text": "it.",
+    "start": 4.32
+   }
+  ]
+ },
+ {
+  "start": 5.0333,
+  "dur": 3.3,
+  "end_of_speech": 2.994,
+  "words": [
+   {
+    "text": "You",
+    "start": 0.18
+   },
+   {
+    "text": "hunt",
+    "start": 0.23
+   },
+   {
+    "text": "for",
+    "start": 0.55
+   },
+   {
+    "text": "a",
+    "start": 0.76
+   },
+   {
+    "text": "switch,",
+    "start": 0.83
+   },
+   {
+    "text": "but",
+    "start": 1.52
+   },
+   {
+    "text": "the",
+    "start": 1.67
+   },
+   {
+    "text": "stem",
+    "start": 1.9
+   },
+   {
+    "text": "is",
+    "start": 2.22
+   },
+   {
+    "text": "just",
+    "start": 2.45
+   },
+   {
+    "text": "smooth.",
+    "start": 2.65
+   }
+  ]
+ },
+ {
+  "start": 8.3333,
+  "dur": 3.9667,
+  "end_of_speech": 3.642,
+  "words": [
+   {
+    "text": "Inside,",
+    "start": 0.18
+   },
+   {
+    "text": "that",
+    "start": 0.6
+   },
+   {
+    "text": "metal",
+    "start": 0.9
+   },
+   {
+    "text": "keeps",
+    "start": 1.28
+   },
+   {
+    "text": "cycling,",
+    "start": 1.66
+   },
+   {
+    "text": "waiting",
+    "start": 2.378
+   },
+   {
+    "text": "for",
+    "start": 2.832
+   },
+   {
+    "text": "a",
+    "start": 3.084
+   },
+   {
+    "text": "difference.",
+    "start": 3.16
+   }
+  ]
+ },
+ {
+  "start": 12.3,
+  "dur": 3.5,
+  "end_of_speech": 3.197,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.18
+   },
+   {
+    "text": "hand",
+    "start": 0.32
+   },
+   {
+    "text": "stops",
+    "start": 0.64
+   },
+   {
+    "text": "near",
+    "start": 1.04
+   },
+   {
+    "text": "it,",
+    "start": 1.37
+   },
+   {
+    "text": "and",
+    "start": 1.77
+   },
+   {
+    "text": "the",
+    "start": 1.93
+   },
+   {
+    "text": "light",
+    "start": 2.17
+   },
+   {
+    "text": "rises",
+    "start": 2.58
+   },
+   {
+    "text": "first.",
+    "start": 2.99
+   }
+  ]
+ },
+ {
+  "start": 15.8,
+  "dur": 3.6,
+  "end_of_speech": 3.288,
+  "words": [
+   {
+    "text": "Paint",
+    "start": 0.18
+   },
+   {
+    "text": "covers",
+    "start": 0.37
+   },
+   {
+    "text": "the",
+    "start": 0.82
+   },
+   {
+    "text": "metal,",
+    "start": 1.04
+   },
+   {
+    "text": "but",
+    "start": 1.661
+   },
+   {
+    "text": "the",
+    "start": 1.82
+   },
+   {
+    "text": "change",
+    "start": 2.01
+   },
+   {
+    "text": "still",
+    "start": 2.45
+   },
+   {
+    "text": "comes",
+    "start": 2.779
+   },
+   {
+    "text": "through.",
+    "start": 3.092
+   }
+  ]
+ },
+ {
+  "start": 19.4,
+  "dur": 5.7333,
+  "end_of_speech": 5.433,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.46
+   },
+   {
+    "text": "body",
+    "start": 0.508
+   },
+   {
+    "text": "holds",
+    "start": 0.807
+   },
+   {
+    "text": "a",
+    "start": 1.23
+   },
+   {
+    "text": "lot",
+    "start": 1.32
+   },
+   {
+    "text": "of",
+    "start": 1.6
+   },
+   {
+    "text": "charge.",
+    "start": 1.85
+   },
+   {
+    "text": "Near",
+    "start": 2.81
+   },
+   {
+    "text": "the",
+    "start": 3.02
+   },
+   {
+    "text": "metal,",
+    "start": 3.3
+   },
+   {
+    "text": "you",
+    "start": 3.953
+   },
+   {
+    "text": "change",
+    "start": 4.193
+   },
+   {
+    "text": "what",
+    "start": 4.578
+   },
+   {
+    "text": "a",
+    "start": 4.866
+   },
+   {
+    "text": "lamp",
+    "start": 5.01
+   },
+   {
+    "text": "feels.",
+    "start": 5.299
+   }
+  ]
+ },
+ {
+  "start": 25.1333,
+  "dur": 4.4667,
+  "end_of_speech": 4.16,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.46
+   },
+   {
+    "text": "lamp",
+    "start": 0.49
+   },
+   {
+    "text": "reads",
+    "start": 0.775
+   },
+   {
+    "text": "that",
+    "start": 1.14
+   },
+   {
+    "text": "extra",
+    "start": 1.57
+   },
+   {
+    "text": "charge-holding",
+    "start": 2.0
+   },
+   {
+    "text": "and",
+    "start": 3.125
+   },
+   {
+    "text": "calls",
+    "start": 3.382
+   },
+   {
+    "text": "it",
+    "start": 3.742
+   },
+   {
+    "text": "a",
+    "start": 3.87
+   },
+   {
+    "text": "tap.",
+    "start": 3.967
+   }
+  ]
+ },
+ {
+  "start": 29.6,
+  "dur": 3.4,
+  "end_of_speech": 3.089,
+  "words": [
+   {
+    "text": "Tap",
+    "start": 0.18
+   },
+   {
+    "text": "again,",
+    "start": 0.22
+   },
+   {
+    "text": "and",
+    "start": 0.7
+   },
+   {
+    "text": "the",
+    "start": 1.07
+   },
+   {
+    "text": "lamp",
+    "start": 1.12
+   },
+   {
+    "text": "can",
+    "start": 1.4
+   },
+   {
+    "text": "climb",
+    "start": 1.63
+   },
+   {
+    "text": "brightness",
+    "start": 1.96
+   },
+   {
+    "text": "levels.",
+    "start": 2.66
+   }
+  ]
+ },
+ {
+  "start": 33.0,
+  "dur": 4.1667,
+  "end_of_speech": 3.84,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.16
+   },
+   {
+    "text": "wrong",
+    "start": 0.19
+   },
+   {
+    "text": "bulb",
+    "start": 0.46
+   },
+   {
+    "text": "can",
+    "start": 0.77
+   },
+   {
+    "text": "misbehave.",
+    "start": 1.0
+   },
+   {
+    "text": "Some",
+    "start": 2.17
+   },
+   {
+    "text": "lamps",
+    "start": 2.29
+   },
+   {
+    "text": "need",
+    "start": 2.62
+   },
+   {
+    "text": "a",
+    "start": 2.93
+   },
+   {
+    "text": "dimmable",
+    "start": 3.0
+   },
+   {
+    "text": "one.",
+    "start": 3.61
+   }
+  ]
+ },
+ {
+  "start": 37.1667,
+  "dur": 3.8667,
+  "end_of_speech": 2.655,
+  "words": [
+   {
+    "text": "Or",
+    "start": 0.16
+   },
+   {
+    "text": "you",
+    "start": 0.2
+   },
+   {
+    "text": "grab",
+    "start": 0.38
+   },
+   {
+    "text": "the",
+    "start": 0.69
+   },
+   {
+    "text": "cord,",
+    "start": 0.92
+   },
+   {
+    "text": "and",
+    "start": 1.57
+   },
+   {
+    "text": "some",
+    "start": 1.61
+   },
+   {
+    "text": "lamps",
+    "start": 1.92
+   },
+   {
+    "text": "flare.",
+    "start": 2.31
+   }
+  ]
+ }
+]

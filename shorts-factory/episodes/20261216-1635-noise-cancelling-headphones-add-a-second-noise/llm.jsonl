@@ -1,0 +1,5 @@
+{"stage": "disputed", "seconds": 1.2, "fresh": 6799, "cached": 0, "out": 16, "usd": 0.001029}
+{"stage": "facts", "seconds": 7.6, "fresh": 6890, "cached": 0, "out": 1486, "usd": 0.001925}
+{"stage": "facts-check", "seconds": 1.6, "fresh": 4825, "cached": 0, "out": 243, "usd": 0.00087}
+{"stage": "facts", "seconds": 6.8, "fresh": 6933, "cached": 0, "out": 1582, "usd": 0.001989}
+{"stage": "facts-check", "seconds": 1.7, "fresh": 3413, "cached": 0, "out": 153, "usd": 0.000604}

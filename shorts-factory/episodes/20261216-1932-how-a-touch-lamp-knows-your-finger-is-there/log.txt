@@ -1,0 +1,64 @@
+19:32:24 === How a touch lamp knows your finger is there
+19:32:34 read 6 independent pages: howeverythingworks.org, c-creation.fr, warmshelf.com, homegrail.com, trufairs.com, wikipedia.org
+19:32:37 15 facts proposed, 14 quoted correctly by two publishers, 1 confirmed
+19:32:39 14 facts proposed, 13 quoted correctly by two publishers, 12 confirmed
+19:33:12 picked script 2: It's the only one that opens on an action a stranger can't explain (metal flashing with no hand near it) and pays it off with the hand beat ('The light climbs b
+19:33:42 line 5 clumsy: Your body can hold a lot of charge. Near the metal, yours lifts that a ("yours lifts that amount" makes no sense on one hearing; the listener can't tell what "yours" is or what it li)
+19:33:42 line 9 clumsy: Then your hand grabs the cord, and some lamps flare. ("Then" sends the story backwards, after the brightness steps, as if pulling a cord came next in the same seque)
+19:33:42 line 4 clumsy: Paint blocks your skin, not the change it makes. ("the change it makes" has no clear thing it refers to, so the line lands as noise.)
+19:33:42 line 8 clumsy: Wrong bulb can misbehave, because some need a dimmable one. (Telegraphic aside with no article; nobody says "Wrong bulb can misbehave" across a table.)
+19:33:51 every line checked against the facts after 1 repairs
+19:34:09 spoken: 41.0 s
+19:36:43 the plan has 3 holes; shot 10: The line names a flare of the lamp, but the bulb is already at full blazing brightness when the hand reaches the cord and the shot ends at th; in shots [1, 2, 3] no handle moves: let the viewer see each step begin in the shot that speaks of it, and something happen in the very first; shot 2 shows something false: The picture has the fingertip slide up the stem and rest flat on the base while the lamp stays dark and unchanged, but F
+19:37:19 the plan has 1 holes; in shots [1] no handle moves: let the viewer see each step begin in the shot that speaks of it, and something happen in the very first
+19:37:44 staging of shot 2 went beyond the facts (The picture shows a finger pressing, sliding and resting on the stem while the lamp stays dark and '); back to the checked picture
+19:37:44 world midnight; props touch-lamp-open, hand-point, fingertip, hand-grip; handles cover, charge, paint, light, level, bulb
+19:37:44 prop hand-point: from the shelf
+19:37:44 prop fingertip: from the shelf
+19:37:44 prop hand-grip: from the shelf
+19:40:20 prop touch-lamp-open: 6/10, a stranger called it "light bulb on a stand"
+19:40:31 handles of touch-lamp-open: 15 of 15 moments are as planned
+19:40:37 the place: Set A is the best choice because it most accurately depicts the 'single closed hardcover book' described in the prompt. Sets B and C depict 
+19:40:56 shot 2: 5/10, A cutaway view of a lamp shows its internal circuitry, then a hand appears and touches the base area, but noth
+19:40:57 shot 8: 4/10, A lamp sits on a desk and its bulb gradually glows brighter and brighter without anyone touching it.
+19:40:59 shot 6: 5/10, A lamp with its internals exposed; a hand approaches and cyan circles appear to float up the stem toward the t
+19:41:00 shot 3: 4/10, A cutaway lamp with blue dots moving up the stem while the rest of the lamp remains static.
+19:41:01 shot 4: 6/10, A hand approaches a lamp, a cyan glow travels up the stem, and the bulb lights up warmly.
+19:41:01 shot 5: 5/10, A finger hovers over a lamp stem; a cyan glow appears on the touch plate, travels up a wire, and the bulb ligh
+19:41:02 shot 1: 5/10, A cutaway view of a lamp base shows cyan energy beads traveling up a wire to a sensor plate, which glows brief
+19:41:03 shot 9: 5/10, A lamp is shown with a clear bulb, then a hand swaps it for an LED bulb which glows steadily.
+19:41:03 shot 7: 5/10, A cutaway lamp shows a glowing blue plate in its stem, which then fades as the bulb above it brightens to full
+19:41:04 shot 10: 6/10, A hand reaches in and grabs near a lamp cord, then the lamp bulb flares from dim to very bright while cyan lig
+19:41:19 shot 1: 5 to 6/10, A cutaway lamp base shows a cyan light traveling up a wire to flash a metal plate, which then returns to a dul
+19:41:19 shot 3: 4 to 6/10, A cutaway view of a lamp base shows cyan dots moving up a wire towards the bulb, while a red light on the circ
+19:41:22 shot 8: 4 to 4/10, A hand appears over a lamp, then disappears, leaving the lamp lit at a constant brightness.
+19:41:25 shot 10: 6 to 7/10, A hand grabs the cord of a lamp, and the light turns on brightly.
+19:41:26 shot 9: 5 to 6/10, A lamp with a clear bulb is shown, then a hand swaps it for a milky LED bulb that glows steadily without flick
+19:41:27 shot 6: 5 to 6/10, A cutaway lamp with a hand hovering near its stem; cyan dots travel up a wire and glow on a plate while the bu
+19:41:27 shot 5: 5 to 5/10, A finger hovers above a lamp base while a cyan light travels up a wire and the bulb turns on.
+19:41:28 shot 4: 6 to 7/10, A hand approaches a lamp, a glowing blue light travels up the stem, and the bulb turns on.
+19:41:29 shot 7: 5 to 5/10, A cutaway lamp glows cyan on the base plate, then the bulb turns on bright while the plate stays glowing.
+19:41:30 shot 2: 5 to 6/10, A hand slides up and down the stem and base of a lamp that has its internals exposed, searching for a switch t
+19:41:48 shot 8: 4 to 4/10, A hand hovers over a lamp, then disappears, leaving the lamp glowing at increasing brightness levels.
+19:41:49 shot 5: 5 to 7/10, A finger presses the side of a lamp, causing the painted surface to turn transparent and reveal a glowing cyan
+19:41:50 shot 1: 6 to 6/10, A cutaway diagram of a lamp shows a pulse of light traveling up a wire to illuminate a metal plate, then fadin
+19:41:52 shot 3: 6 to 5/10, A cutaway view of a lamp base showing a stream of blue dots moving up the stem towards the bulb, while the red
+19:41:53 shot 7: 5 to 5/10, A lamp with its base cut away shows a bulb gradually brightening from dim to full while a glowing element in t
+19:41:53 shot 10: 7 to 7/10, A hand grabs a lamp cord, a cyan light pulse travels up into the lamp base, and the bulb flares brightly.
+19:41:55 shot 2: 6 to 6/10, A viewer would see a hand sliding over the smooth stem and base of a lamp that has its internals exposed, but 
+19:41:55 shot 6: 6 to 5/10, A hand hovers over a cut-open lamp, and cyan beads travel along the internal circuit board while the lamp glow
+19:41:56 shot 4: 7 to 5/10, A hand approaches a lamp, a blue light travels up the stem, the bulb turns on, and then the hand vanishes.
+19:41:57 shot 9: 6 to 6/10, A lamp with a clear bulb is shown, then a hand removes it, and a white LED bulb is installed which glows stead
+19:42:14 shot 4: 5 to 6/10, A hand approaches a lamp, a cyan glow appears on the lamp's stem, and the bulb lights up with warm white light
+19:42:15 shot 8: 4 to 4/10, A finger taps a lamp, then disappears, and the lamp turns on but stays at the same brightness level for the re
+19:42:16 shot 7: 5 to 6/10, A cutaway lamp with a glowing blue touch plate turns its bulb from dim to bright.
+19:42:17 shot 1: 6 to 5/10, A cutaway lamp with cyan light beads traveling along its internal copper trace and power cord, then returning 
+19:42:19 shot 5: 7 to 7/10, A finger touches the stem of a lamp, causing a blue light to travel up the wire and turn on the bulb at the to
+19:42:20 shot 10: 7 to 7/10, A hand grabs the power cord of a lamp, causing a cyan light to travel up the cord and into the base, making th
+19:42:21 shot 2: 6 to 5/10, A viewer with sound off would see a lamp with its base cut away showing internals, then a hand sliding up and 
+19:42:21 shot 6: 5 to 6/10, A cutaway lamp with visible circuitry; a hand approaches and hovers near the stem without touching, and the to
+19:42:22 shot 3: 5 to 5/10, A cutaway view of a lamp base shows a stream of blue dots traveling up a wire from the circuit board to a sens
+19:42:22 shot 9: 6 to 5/10, A lamp with a clear bulb is shown, then a hand swaps it for a milky LED bulb that glows steadily.
+19:42:25 a stranger watched it: 8/10. I would stay
+19:42:33 filming every frame
+19:43:30 READY in 11 min, $0.00 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1932-how-a-touch-lamp-knows-your-finger-is-there/out/how-a-touch-lamp-knows-your-finger-is-there.mp4

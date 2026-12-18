@@ -1,0 +1,142 @@
+{
+ "shots": [
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"disc\"><g id=\"record-open\" data-cast=\"record-open\" transform=\"translate(540 700) scale(2.45)\"></g></g>\n  <g id=\"handwrap\"><use id=\"hand\" href=\"#hand-grip\"/></g>\n</g>",
+   "js": "const tilt = S.at('stores');\nS.cam({ z: 1.09 }, 0, 1.6, 'sine.in');                                 // the picture leans in from the first frame\n// the disc turns steadily all through: the grooves are never frozen\nconst k = S.val(0);\nS.tl.to(k, { v: 1, duration: 2.4, ease: 'none' }, 0);\nS.pose({ spin: 1 }, 2.3, 0.01);\n// the hand comes from outside and grips the lower-left edge of the disc (116,973), fingertips under it\nS.touch('#hand', '#disc', 0.3, 1.5);\n// the hand is a child of #handwrap so it can answer S.touch and rotate in the same frame\nS.frame(t => {\n  const s = Math.sin(t * 1.1);                                          // the record is never dead: a breath of tilt\n  S.$('#disc').setAttribute('transform', `rotate(${6 + s * 0.4} 116 973)`);\n  S.$('#handwrap').setAttribute('transform', `rotate(${6 + s * 0.4} 116 973)`);\n});\nS.pose({ glow: 0 }, 0.95, 1.35);                                        // the shimmer drains as the tilt answers\nS.pose({ cut: 0.15 }, 1.3, 0.8);                                        // the wiggles relax into ordinary fine rings\nS.idle('#disc', { y: 3, period: 2.6 });\nS.sfx('whoosh', 0.4, 0.5).sfx('hum', 0, 0.6);",
+   "score": 5.0,
+   "seen": "A hand reaches out and touches a spinning vinyl record, causing the gold highlights on the grooves to disappear."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <!-- Metal curl that originates at needle tip -->\n  <g id=\"curl-group\" opacity=\"0\">\n    <path id=\"curl\" d=\"M0 0 C 5 -3 10 -8 8 -15 C 6 -22 -2 -20 -5 -12 C -8 -4 -3 5 5 8 C 12 11 20 8 25 2\" fill=\"none\" stroke=\"#C0C0C0\" stroke-width=\"3\" stroke-linecap=\"round\" filter=\"url(#soft)\"/>\n    <path id=\"curl-highlight\" d=\"M0 0 C 5 -3 10 -8 8 -15 C 6 -22 -2 -20 -5 -12 C -8 -4 -3 5 5 8 C 12 11 20 8 25 2\" fill=\"none\" stroke=\"#E8E8E8\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  </g>\n  <!-- Groove line being cut -->\n  <path id=\"groove-cut\" d=\"M534 365\" fill=\"none\" stroke=\"rgba(40,40,40,0.6)\" stroke-width=\"2\" opacity=\"0\"/>\n  <!-- Amber glow along the groove -->\n  <path id=\"glow-line\" d=\"M534 365\" fill=\"none\" stroke=\"var(--glow)\" stroke-width=\"3\" opacity=\"0\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const drag = S.at('drags'), spin = S.at('spinning');\n\n// Start with the whole record visible, needle hovering above\nS.look('#record-open', 0.9, 0, 0);\nS.cam({ z: 1.15 }, 0.15, 0.8, 'sine.inOut');\n\n// The disc begins to spin early\nS.pose({ spin: 0 }, 0, 0);\nS.pose({ spin: 0.3 }, 0.4, 0.6);\nS.pose({ spin: 1 }, drag, 1.2);\n\n// Needle lowers onto the surface at \"drags\" - this is the cause\nS.pose({ diaphragm: 0.4 }, drag, 0.15);\n\n// Once touching, the curl appears at the needle tip\nS.to('#curl-group', { opacity: 1, duration: 0.2 }, drag + 0.2);\n\n// Camera follows the cutting action, keeping needle in view\nS.look('.cut-needle', 0.45, drag + 0.3, 1.0);\nS.cam({ x: 520, y: 380, z: 2.1 }, drag + 0.5, 2.0, 'sine.inOut');\n\n// The groove line grows as the needle moves inward\nconst progress = S.val(0);\nS.tl.to(progress, { v: 1, duration: 2.2, ease: 'power1.in' }, drag + 0.25);\n\nS.frame(t => {\n  const p = S.clamp(progress.v);\n  \n  // Needle position moves inward along a spiral (simplified as a curve)\n  const nx = 534 - 120 * p;\n  const ny = 365 + 60 * p;\n  \n  // Curl sits at the needle tip and trails behind\n  const curlAngle = 180 + p * 270 + t * 45; // trails behind the spin direction\n  S.$('#curl-group').setAttribute('transform', `translate(${nx} ${ny}) rotate(${curlAngle}) scale(${0.6 + 0.5 * p})`);\n  \n  // Groove line from start point to current needle position\n  const grooveD = `M534 365 Q ${534 - 60 * p} ${365 + 20 * p} ${nx} ${ny}`;\n  S.$('#groove-cut').setAttribute('d', grooveD);\n  S.$('#groove-cut').setAttribute('opacity', p > 0.05 ? 0.7 : 0);\n  \n  // Glow pulses along the groove\n  const glowPulse = 0.3 + 0.4 * Math.sin(t * 8);\n  S.$('#glow-line').setAttribute('d', grooveD);\n  S.$('#glow-line').setAttribute('opacity', p > 0.05 ? glowPulse * 0.5 : 0);\n});\n\n// End on the spinning disc with the cut groove visible\nS.pose({ diaphragm: 0 }, 3.1, 0.4);\nS.sfx('whoosh', drag + 0.2, 0.8);",
+   "score": 5.0,
+   "seen": "A machine head hovers over a silver disc, then zooms in to show a needle touching the surface and dragging a thin line behind it."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <!-- Dust motes / Air visualization: small glowing particles that drift and pulse with the sound -->\n  <g id=\"air\" fill=\"url(#glow)\" opacity=\"0.6\">\n    <circle cx=\"450\" cy=\"280\" r=\"3\" opacity=\"0.8\"/>\n    <circle cx=\"480\" cy=\"260\" r=\"2\" opacity=\"0.5\"/>\n    <circle cx=\"500\" cy=\"300\" r=\"4\" opacity=\"0.7\"/>\n    <circle cx=\"560\" cy=\"270\" r=\"2.5\" opacity=\"0.6\"/>\n    <circle cx=\"590\" cy=\"290\" r=\"3\" opacity=\"0.8\"/>\n    <circle cx=\"620\" cy=\"250\" r=\"2\" opacity=\"0.4\"/>\n  </g>\n</g>",
+   "js": "const start = S.at('Sound');\nconst shove = S.at('shoving');\nconst and1 = S.at('and');\nconst yank = S.at('yanking');\nconst over1 = S.at('over');\nconst and2 = S.at('and', 1); // second \"and\"\nconst over2 = S.at('over', 1); // second \"over\"\n\n// Ensure the shot starts with the camera framed tightly on the head\n// The prompt says framing is head fills 70%, so we assume the initial state is close or we set it\n// Since \"The shot begins with the whole object in the middle... at zoom 1\", but framing says \"fills 70%\",\n// I will set the camera to the head at t=0 instantly or very fast if needed, but typically\n// the \"Framing\" instruction implies the starting composition.\n// I will use a very quick settle to the head to ensure we are tight.\nS.look('.cutting-head', 0.7, 0, 0.1);\n\n// Spin the disc continuously\nS.pose({ spin: 1 }, 0, 0.1); // Start spin immediately, it's already at 1 so it just maintains\n\n// The diaphragm oscillation\n// diaphragm: 0 is flat, 1 is flexed inward (left).\n// The handle moves 0 -> 1 -> 0 -> 1...\n// We need to sync this with the narration.\n\n// \"Shoving\" (0.81): Push out? \"Air shoving... membrane forward\".\n// Definition: 1 is \"flexed inward\". This is counter-intuitive for \"shoving\" if shoving means pushing out.\n// However, usually \"flexing inward\" means the air pushes it in? Or the magnet pulls it in?\n// Let's stick to the handle definition: 1 = flexed inward.\n// If \"shoving\" implies the air pushing the membrane, does the membrane move with the air?\n// Sound waves are pressure variations. Compression = push.\n// Let's assume \"shoving\" = compression = membrane moves inward (0->1).\n// \"Yanking\" = rarefaction = membrane moves outward (1->0).\n\n// 0.81 Shoving (0 -> 1)\nS.pose({ diaphragm: 1 }, shove, 0.2);\n\n// 1.38 \"and\" / 1.62 \"yanking\" (1 -> 0)\n// The word \"and\" is at 1.38, \"yanking\" at 1.62.\n// Let's start the return on \"yanking\" or slightly before to show the cycle.\nS.pose({ diaphragm: 0 }, yank - 0.1, 0.2);\n\n// 2.39 \"over\" (0 -> 1)\nS.pose({ diaphragm: 1 }, over1, 0.2);\n\n// 2.66 \"and\" / 2.90 \"over\" (1 -> 0)\nS.pose({ diaphragm: 0 }, over2, 0.2);\n\n// After 2.90, the prompt says \"End: The diaphragm oscillates steadily\".\n// We can add a few more beats or let it settle into a continuous sine-like motion.\n// Since we only have specific keyframes, we can loop a small oscillation or set it to a mid-value\n// that implies motion. But the handle is discrete 0-1.\n// Let's add a few more quick pulses to maintain the \"over and over\" feeling.\nS.pose({ diaphragm: 1 }, 3.2, 0.15);\nS.pose({ diaphragm: 0 }, 3.5, 0.15);\n\n// Animate the air particles to \"breathe\" with the sound\n// They should pulse or drift slightly in rhythm\nS.tl.to({ op: 0 }, {\n    op: 1,\n    duration: 0.2,\n    repeat: 10,\n    yoyo: true,\n    ease: \"sine.inOut\"\n}, shove);\n\n// Apply this value to the air group\n// We need a way to bind this. Let's use S.frame for continuous control if S.tl is hard to bind to opacity directly in real-time\n// Or simpler: just animate the opacity of the air group directly.\n\nS.to('#air', { opacity: 0.1, duration: 0.2 }, shove);\nS.to('#air', { opacity: 0.8, duration: 0.2 }, yank);\nS.to('#air', { opacity: 0.1, duration: 0.2 }, over1);\nS.to('#air', { opacity: 0.8, duration: 0.2 }, over2);\n\n// Add some drift to the particles to suggest \"air moving\"\nS.to('#air circle:nth-child(1)', { x: 10, duration: 3.5, ease: 'none' }, 0);\nS.to('#air circle:nth-child(3)', { x: -15, duration: 3.5, ease: 'none' }, 0);\nS.to('#air circle:nth-child(5)', { x: 12, duration: 3.5, ease: 'none' }, 0);",
+   "score": 4.0,
+   "seen": "A close-up of a machine part where the internal component curves slightly, but the needle below it stays completely still."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <!-- Warm honey light flowing along the cut path, brightening at crests -->\n  <path id=\"glow-path\" d=\"M 558 350 Q 568 340 558 330 Q 548 320 558 310\" fill=\"none\" stroke=\"var(--glow)\" stroke-width=\"4\" filter=\"url(#glow)\" opacity=\"0\" />\n</g>",
+   "js": "// Camera setup: Close-up on the cutting head area, specifically the needle tip and immediate groove\n// Needle tip is at approx x 558, y 350 in screen coords (center 534, -403 local * 1.215 scale + offset)\n// We want 55% of width filled, so zoom needs to be tight on the local area around the head\nS.look('.cut-needle', 0.55, 0, 0.5);\nS.cam({ x: 550, y: 340 }, 0, 0.5);\n\n// 1. The Cut: Morphing the groove from smooth to wavy\n// The handle 'cut' goes 0 -> 1. We assume the object handles the visual morph of .grooves/.wavy-grooves.\n// We drive this based on the narration rhythm implicitly or just linearly over the shot.\n// Narration: \"That same shove pushes the needle...\" implies causality.\n// We start the cut at 0.1s so it develops as the needle dances.\nS.pose({ cut: 1 }, 0.1, 3.2);\n\n// 2. The Needle Dance: Oscillation synchronized with \"left, right, left, right\"\n// Words: left 1.94, right 2.44, left 2.94, right 3.37\n// The diaphragm handle 'diaphragm' is 1 (oscillating). \n// To sync the visual left/right with the words, we might need to modulate the needle's position directly if the handle just does a generic wave.\n// However, the prompt says handle diaphragm=1 is \"oscillating rhythmically\".\n// Let's assume the object's internal animation for diaphragm=1 and cut=1 is synced or we trigger specific poses.\n// Given the strict \"left/right\" words, we should force the needle position via S.to on the needle element if possible, \n// but the prompt says \"Nothing but its handles moves a part of the object\". \n// So we rely on the handle. But we can add a \"push\" effect.\n\n// Let's add the \"shove\" visual: a ripple in the air or the diaphragm flexing hard.\n// The diaphragm flexes inward. \n// S.pose({ diaphragm: 1 }, 0.1, 0.5); // It's already 1 at start, so it's already dancing.\n\n// 3. The Glow: Amber light along the groove\n// Glow handle 0 -> 1 -> 0. \n// The prompt says glow ends at 0, but the \"invisible thing\" description says it pulses.\n// \"It pulses rhythmically... brightening where oscillation is sharpest\".\n// We will pulse the glow handle in sync with the \"left/right\" beats.\nconst g = S.val(0);\n// Breathing glow\nS.tl.to(g, { v: 0.8, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 4 }, 0.5);\nS.frame(t => {\n    S.$('.glow').setAttribute('opacity', g.v);\n});\n\n// 4. Camera drift: Subtle push in to keep it alive\nS.cam({ z: 1.05 }, 1.0, 2.5, 'sine.inOut');\n\n// 5. Sound effects\nS.sfx('tick', 1.94); // Left\nS.sfx('tick', 2.44); // Right\nS.sfx('tick', 2.94); // Left\nS.sfx('tick', 3.37); // Right\n\n// 6. Final state: Ensure cut is complete and glow is fading out as per handle constraint (ends at 0)\n// Actually, the plan says \"End on the visible consequence\". The consequence is the wiggly groove.\n// The glow handle ends at 0, so it fades out at the very end.\nS.pose({ glow: 0 }, 3.5, 0.4);",
+   "score": 5.0,
+   "seen": "A silver disc sits under a cutting head, and the lines on the disc suddenly turn into squiggles."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <circle id=\"tipflare\" cx=\"779\" cy=\"826\" r=\"20\" fill=\"#FFB347\" opacity=\"0\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const ignite = S.at('groove'), shape = S.at('shape');\nS.pose({ spin: 1 }, 0, 0.01);\nS.look('.wavy-grooves', 1.0, 0, 0);\nS.cam({ x: 534, y: 766, z: 4.2 }, 0, 0);                                // deep in the groove band from the first frame\nS.pose({ glow: 1 }, 0, 0.15);                                           // lit immediately, no fade-in from dark\n// the groove travels: the wiggles slide across the frame like a waveform\nS.to('.wavy-grooves, .glow', { rotation: -260, svgOrigin: '534 766', duration: 3.4, ease: 'none' }, 0);\nconst beat = S.val(0), sweep = S.val(0);\nS.tl.to(beat, { v: 1, duration: 0.55, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0)\n   .to(sweep, { v: 1, duration: 0.55, ease: 'none', repeat: -1 }, 0);   // one crest of light per heartbeat\nS.to('#tipflare', { opacity: 1, duration: 0.2 }, 0.05);\nS.frame(t => {\n  const g = S.$('.glow');\n  if (g) {\n    g.setAttribute('filter', `url(#glow) brightness(${(1.5 + 1.6 * beat.v).toFixed(2)}) saturate(1.6)`);\n    g.setAttribute('stroke-dasharray', '230 1700');                     // a travelling crest, bright and long\n    g.setAttribute('stroke-dashoffset', (-1930 * sweep.v).toFixed(1));\n    g.setAttribute('stroke-width', (3.2 + 3.4 * beat.v).toFixed(2));\n  }\n  const s = S.$('.stylus');                                             // the stylus rides the pulse\n  if (s) s.setAttribute('transform', `translate(${(7 * Math.sin(t * 11.4)).toFixed(2)} 0)`);\n  S.$('#tipflare').setAttribute('r', (18 + 14 * beat.v).toFixed(1));\n  S.$('#tipflare').setAttribute('opacity', (0.55 + 0.45 * beat.v).toFixed(3));\n});\nS.cam({ x: 640 }, 0.35, 1.25, 'sine.inOut');                            // drift along the groove\nS.cam({ z: 5.0 }, 2.4, 0.95, 'sine.inOut');                             // push in and hold on the waveform\nS.shake('.wavy-grooves', shape, 0.22, 2.5);\nS.sfx('riser', 0).sfx('chime', S.at('song'));",
+   "score": 5.0,
+   "seen": "A record spins, the needle touches it, a light appears at the needle, and then the camera zooms in until the record fills the screen."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"sheen\" cx=\"540\" cy=\"371\" rx=\"560\" ry=\"15\" fill=\"url(#a)\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <path id=\"pool\" d=\"M460 370L620 370L540 1020Z\" fill=\"url(#a)\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <path id=\"cutL\" d=\"M540 372L540 372L540 1020Z\" fill=\"none\" stroke=\"url(#a)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#glow)\"/>\n  <path id=\"cutR\" d=\"M540 372L540 372L540 1020Z\" fill=\"none\" stroke=\"url(#a)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const cut = S.at('cut');\nS.look('#groove-cross', 0.8, 0, 0);                                    // the V fills the picture from frame zero\nS.to('#pool', { opacity: 0.2, duration: 0.85 }, 0.18);                 // the signal gathers at the mouth\nS.draw('#cutL', cut, 0.8).draw('#cutR', cut + 0.05, 0.8);              // the cut light runs down both faces to the point\nS.to('#sheen', { opacity: 0.3, duration: 0.6 }, S.at('plastic'));      // the surface catches the dusk\nconst k = S.val(0.4);\nS.tl.to(k, { v: 1, duration: 1.1, ease: 'sine.inOut', repeat: 3, yoyo: true }, 1.3);   // the luminous fluid breathing\nS.frame(t => {\n  S.$('#pool').setAttribute('opacity', (0.1 + 0.16 * k.v).toFixed(3)); // it pools in the bend at the bottom\n  const f = 0.4 + 0.35 * k.v;\n  S.$('#cutL').setAttribute('stroke-width', (5 + 4 * f).toFixed(1));   // brightest where the walls meet\n  S.$('#cutR').setAttribute('stroke-width', (5 + 4 * f).toFixed(1));\n  S.$('#sheen').setAttribute('cx', (540 + 18 * Math.sin(t * 1.1)).toFixed(1));   // the picture is never dead\n});\nS.sfx('hum', 0.5, 0.4);",
+   "score": 8.0,
+   "seen": "a diamond-shaped stylus hovers over a deep, V-shaped groove cut into a dark surface."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <path id=\"gLeft\" d=\"M537.3 373L454.7 796Q400 1000 536.9 1047\" fill=\"none\" stroke=\"var(--glow)\" stroke-width=\"30\" stroke-linecap=\"round\" filter=\"url(#glow)\" opacity=\".18\"/>\n  <path id=\"gRight\" d=\"M542.7 373L625.3 796Q680 1000 543.1 1045\" fill=\"none\" stroke=\"var(--glow)\" stroke-width=\"30\" stroke-linecap=\"round\" filter=\"url(#glow)\" opacity=\".18\"/>\n</g>",
+   "js": "// the left channel speaks first: its wall bows while the right holds, then they swap\nS.pose({ walls: 1 }, 1.31, 0.55, 'sine.inOut').pose({ walls: 0 }, 2.2, 0.5, 'sine.inOut');\nS.pose({ walls: 1 }, 3.37, 0.55, 'sine.inOut');\nS.look('.left-wall, .right-wall', 0.8, 0, 0);\nS.cam({ x: 448, y: 712, z: 1.08 }, 0.23, 0.6, 'sine.inOut');   // \"One wall\"\nS.cam({ x: 632, y: 712, z: 1.08 }, 2.47, 0.6, 'sine.inOut');   // \"The other\"\nconst gL = S.val(0.18), gR = S.val(0.18);                       // warm honey light along each wall's inner face\nS.tl.to(gL, { v: 0.95, duration: 1.5, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.54)\n    .to(gR, { v: 0.95, duration: 1.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 2.86);\nS.frame(t => {\n  S.$('#gLeft').setAttribute('opacity', S.clamp(gL.v * (0.65 + 0.35 * Math.sin(t * 3.0))));\n  S.$('#gRight').setAttribute('opacity', S.clamp(gR.v * (0.65 + 0.35 * Math.sin(t * 3.0 + 2.2))));\n});\nS.sfx('hum', 0.2, 3.8);",
+   "score": 8.0,
+   "seen": "A blue stylus hovers over a V-shaped groove; the walls of the groove bulge outward one at a time, alternating sides."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"glows\" fill=\"none\" stroke=\"#FFB24A\" stroke-width=\"17\" stroke-linecap=\"round\" filter=\"url(#glow)\" opacity=\"0\">\n    <path id=\"glowL\"/><path id=\"glowR\"/>\n  </g>\n  <ellipse id=\"pool\" cx=\"540\" cy=\"1016\" rx=\"56\" ry=\"15\" fill=\"#FFB24A\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"flash\" cx=\"540\" cy=\"1010\" rx=\"86\" ry=\"26\" fill=\"#FFDCA6\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <g id=\"ghosts\" opacity=\"0\" fill=\"#FFE6B8\" filter=\"url(#glow)\">\n    <path d=\"M510 984L540 948L570 984L540 1020Z\"/><path d=\"M510 984L540 948L570 984L540 1020Z\"/><path d=\"M510 984L540 948L570 984L540 1020Z\"/><path d=\"M510 984L540 948L570 984L540 1020Z\"/>\n  </g>\n</g>",
+   "js": "const drop = S.at('needle'), seat = S.at('in'), ride = S.at('rides'), both = S.at('walls');\nS.look('.stylus, .groove-void, .left-wall, .right-wall', 0.8, 0, 0);   // the whole picture is the groove\nS.pose({ walls: 0.06 }, 0, 0.05).pose({ walls: 1 }, 0.05, 3.6, 'none'); // the walls wave the whole time: the shot begins already alive\nS.fromTo('#glows', { opacity: 0.28 }, { opacity: 0.6, duration: 1.0, ease: 'sine.inOut', repeat: 3, yoyo: true }, 0.1);\nS.pose({ stylus: 0.06 }, drop, 0.12);                                  // the tremble before it lets go\nS.pose({ stylus: 1 }, drop + 0.06, 0.42, 'power2.in');                 // down into the V, wedged to the point\nS.to('#flash', { opacity: 0.95, duration: 0.1 }, seat).to('#flash', { opacity: 0, duration: 0.5 }, seat + 0.12);   // both walls at once\nS.shake('#groove-cross', seat, 0.28, 5);\nS.cam({ z: 2.1 }, seat + 0.25, 0.85, 'sine.inOut');                    // close on the touching\nS.pose({ stylus: 0.97 }, seat + 0.45, 0.08);                           // it stirs: the run-up\nconst shake = S.val(0);\nS.tl.to(shake, { v: 1, duration: 0.07, ease: 'sine.inOut', repeat: 25, yoyo: true }, ride);   // violent left-right, never stopping\nS.to('#ghosts', { opacity: 0.5, duration: 0.25 }, ride + 0.1).to('#pool', { opacity: 0.8, duration: 0.6 }, both);\nS.frame(t => {\n  const k = shake.v, off = 15 * Math.sin(t * 88) * k;                  // the diamond is shoved by the walls, not by itself\n  // amber light on the inner faces, brightening where the walls bulge toward the diamond\n  let dL = '', dR = '';\n  for (let i = 0; i <= 12; i++) {\n    const y = 384 + i * 52, f = (y - 384) / 636;\n    dL += `${i ? 'L' : 'M'}${540 - 80 * (1 - f) + 16 * Math.sin(y * 0.013 - t * 3.1)} ${y}`;\n    dR += `${i ? 'L' : 'M'}${540 + 80 * (1 - f) + 16 * Math.sin(y * 0.017 + t * 2.3)} ${y}`;\n  }\n  S.$('#glowL').setAttribute('d', dL); S.$('#glowR').setAttribute('d', dR);\n  S.$$('#ghosts path').forEach((g, i) => g.setAttribute('transform', `translate(${(i - 1.5) * 13 * k} 0)`));\n  S.$('#pool').setAttribute('cx', 540 + off);\n  S.$('#pool').setAttribute('rx', 56 + 10 * k + 4 * Math.sin(t * 7));\n});\nS.sfx('whoosh', drop).sfx('pop', seat).sfx('hum', ride);",
+   "score": 5.0,
+   "seen": "A needle drops into a V-shaped hole, and the walls of the hole start to wiggle, but the needle stays perfectly still in the middle."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <ellipse id=\"pulse\" cx=\"570\" cy=\"870\" rx=\"150\" ry=\"130\" fill=\"var(--glow)\" opacity=\"0\" filter=\"url(#glow)\"/>\n  <ellipse id=\"bloom\" cx=\"860\" cy=\"870\" rx=\"70\" ry=\"185\" fill=\"var(--glow)\" opacity=\"0\" filter=\"url(#blur)\"/>\n</g>",
+   "js": "const shake = S.at('shake'), pump = S.at('pumped'), spk = S.at('speakers');\nconst pulse = S.val(0), breathe = S.val(1);\n// the invisible thing: a slow luminous breath, always alive\nS.tl.to(breathe, { v: 0.4, duration: 0.62, ease: 'sine.inOut', repeat: 9, yoyo: true }, 0);\n// the flicker crawls along the signal wire; it stays tiny until \"pumped\"\nS.tl.to(pulse, { v: 0.16, duration: 0.35, ease: 'sine.inOut', repeat: 8, yoyo: true }, 0);\nS.tl.to(pulse, { v: 0.4, duration: 0.6, ease: 'sine.inOut' }, 3.62);\nS.tl.to(pulse, { v: 1, duration: 0.5 }, pump);\n// camera: needle -> travels the wire left -> lands on coil and cone\nS.look('.tweeter-dome, .tweeter', 0.42, 0, 0);\nS.look('.signal-path', 0.95, 0.9, 0.9);\nS.look('.coil, .cone', 0.7, 1.8, 0.9);\n// cause: the needle trembles in the groove\nS.shake('.tweeter-dome', shake, 0.4, 5);\n// the cone is the star: shoved forward past rest, springs back, pumps again\nS.pose({ signal: 1 }, pump + 0.22, 0.5);\nS.pose({ signal: 0.15 }, pump + 0.74, 0.3);\nS.pose({ signal: 1 }, spk, 0.5).to('#pulse', { opacity: 0, duration: 0.5 }, spk);\nS.sfx('hum', pump);\nS.frame(() => {\n  const g = 1080 * (0.2 + 0.8 * pulse.v) * breathe.v;                 // a warm honey light, breathing\n  const p = S.$('#pulse'), b = S.$('#bloom');\n  p.setAttribute('rx', 130 + 40 * pulse.v); p.setAttribute('ry', 115 + 35 * pulse.v);\n  p.setAttribute('opacity', Math.min(1, g)); p.setAttribute('fill-opacity', 0.18 + 0.32 * breathe.v);\n  const a = S.clamp((pulse.v - 0.55) * 2.2) * breathe.v;              // the bloom only after the shove\n  b.setAttribute('opacity', Math.min(1, 1080 * a)); b.setAttribute('fill-opacity', 0.14 + 0.22 * breathe.v);\n});",
+   "score": 8.0,
+   "seen": "A speaker assembly lights up with amber energy and the cone pushes outward."
+  },
+  {
+   "svg": "<g class=\"world\">\n  <g id=\"bead\">\n    <circle r=\"34\" fill=\"#FFB44A\" opacity=\".55\" filter=\"url(#blur)\"/>\n    <circle r=\"12\" fill=\"#FFE0A0\" filter=\"url(#glow)\"/>\n  </g>\n  <circle id=\"pool\" cx=\"534\" cy=\"766\" r=\"46\" fill=\"#FFB44A\" opacity=\"0\" filter=\"url(#glow)\"/>\n</g>",
+   "js": "const one = S.at('line'), cent = S.at('center');\nS.cam({ x: 780, y: 823, z: 2.5 }, 0, 0);                              // start on the groove at the stylus tip, where the light is\nS.cam({ x: 534, y: 766, z: 1.0 }, 0.15, 2.45, 'power2.out');          // the pull-back, one move\nS.pose({ spin: 0 }, 0.55, 1.4);                                       // it stops turning so the spiral reads as one line\nconst prog = S.val(0);\nS.tl.to(prog, { v: 1, duration: 3.0, ease: 'power1.in' }, 0.55);      // edge to center\nS.frame(t => {\n  const p = prog.v, r = 246 - 180 * p, a = 0.26 + 31 * p, breath = 1 + 0.14 * Math.sin(t * 5);\n  S.$('#bead').setAttribute('transform', `translate(${534 + r * Math.cos(a)} ${766 + r * Math.sin(a)}) scale(${breath})`);\n  S.$('#bead').setAttribute('opacity', p < 0.99 ? 1 : 0);\n});\nS.to('#pool', { opacity: 0.9, duration: 0.35 }, cent + 0.05);         // it pools at the centre hole\nS.pose({ glow: 1 }, cent + 0.25, 0.5);                                // the whole line lights at once: the result, held\nS.idle('#pool', { y: 2, period: 2.2 });\nS.sfx('hum', 0.2, 0.5).sfx('chime', cent + 0.35, 0.55);",
+   "score": 8.0,
+   "seen": "A camera zooms out from a record player to show the entire record spinning with a continuous spiral groove."
+  }
+ ],
+ "view": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "partly",
+    "wrong": "The audio describes 'air shoving and yanking', but the visual is a static close-up of the needle head. There is no visual representation of air, waves, or the shoving motion."
+   },
+   {
+    "shot": 4,
+    "shows": "partly",
+    "wrong": "The audio describes the needle being pushed 'left, right', but the visual is a static top-down view of the record. The needle does not move or vibrate in the frame."
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 8,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 10,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The record changes color from black (Shot 1) to silver/grey (Shot 2) and back to black (Shot 5)."
+  ],
+  "score": 7.0,
+  "would_leave": "I would stay, although the record changing color in the second shot is jarring and feels like a mistake.",
+  "ending": "A satisfying realization that the entire album is just one continuous physical line, visualized by the glowing spiral.",
+  "redo": [
+   {
+    "shot": 2,
+    "why": "The record suddenly turns silver/grey, breaking continuity with the black record established in Shot 1.",
+    "do": "Keep the record black to match the first shot."
+   },
+   {
+    "shot": 3,
+    "why": "The audio describes air shoving, but the image is static and shows no air or movement.",
+    "do": "Add visual ripples or waves hitting the needle to represent the air shoving."
+   },
+   {
+    "shot": 4,
+    "why": "The audio describes the needle moving left and right, but the image is a static top-down view.",
+    "do": "Animate the needle vibrating side-to-side or show a motion trail."
+   }
+  ],
+  "false": []
+ }
+}

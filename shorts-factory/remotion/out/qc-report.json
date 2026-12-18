@@ -1,0 +1,420 @@
+{
+  "tool": "remotion/qc.py",
+  "version": "1.0",
+  "generated": "2026-12-17T21:55:07+00:00",
+  "standards": [
+    "docs/ANIMATION-GUIDELINES.md \u00a78 (critic's checklist; section map kept per the superseded banner)",
+    "docs/ANIMATION-STANDARDS.md \u00a73/\u00a74/\u00a77 + research A-D (citations)"
+  ],
+  "checklist_coverage": {
+    "automated_by_this_tool": {
+      "1 stillness": "stillness",
+      "2 no-linear-tweens": "uneased_tweens",
+      "6 squash-on-contact": "silhouette_motion",
+      "11 caption-timing": "caption_timing",
+      "7 pacing/beats (\u00a77)": "beat_count"
+    },
+    "not_automated_here": {
+      "3 anticipation / 4 settle / 5 overlap / 8 one-lead / 9 depth / 10 light": "source review + vision pass (see anatomy-check.ts for \u00a72/7 anatomy)",
+      "12 appeal": "human (owner is the final judge)"
+    }
+  },
+  "video": {
+    "path": "/Volumes/Auxilary/Hermes/shorts-factory/remotion/out/world-touch-proof.mp4",
+    "bytes": 14665432,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "nb_frames": "300",
+    "duration_s": 10.0,
+    "frames_decoded": 300,
+    "duration_measured_s": 10.0
+  },
+  "shot_source": "/Volumes/Auxilary/Hermes/shorts-factory/remotion/src/shots/TouchHeroV2.tsx",
+  "timeline_parsed": true,
+  "checks": {
+    "stillness": {
+      "status": "FAIL",
+      "cite": "GUIDELINES \u00a78.1; STANDARDS \u00a74 (C \u00a74.1-3)",
+      "rule": "longest window with <0.5% pixel change \u2264 0.5 s (pixel = |\u0394luma| > 16)",
+      "longest_still_window_s": 0.533,
+      "limit_s": 0.5,
+      "still_pairs": 54,
+      "pairs_total": 299,
+      "sensitivity": {
+        "8": 0.367,
+        "16": 0.533,
+        "24": 0.967,
+        "32": 1.433
+      },
+      "notes": []
+    },
+    "beat_count": {
+      "cite": "GUIDELINES \u00a77-\u00a78 [project]; STANDARDS \u00a74 (C \u00a74.1-3)",
+      "rule": "\u22658 beats per 5 s (required 16 for 10.0 s) and no gap \u22650.6 s between beats except the final hold",
+      "required_beats": 16,
+      "pixel_onsets": [
+        154,
+        219
+      ],
+      "pixel_peaks": [],
+      "energy_baseline": {
+        "median": 0.0351,
+        "mad": 0.0322,
+        "floor": 0.0141
+      },
+      "declared_beats": [
+        0,
+        8,
+        38,
+        41,
+        46,
+        52,
+        58,
+        62,
+        68,
+        72,
+        80,
+        84,
+        130
+      ],
+      "verified_beats": [
+        8,
+        38,
+        41,
+        46,
+        52,
+        58,
+        62,
+        68,
+        130
+      ],
+      "beat_evidence": {
+        "0": 0.0,
+        "8": 0.0154,
+        "38": 0.0189,
+        "41": 0.0212,
+        "46": 0.0245,
+        "52": 0.0254,
+        "58": 0.0239,
+        "62": 0.0213,
+        "68": 0.0169,
+        "72": 0.0138,
+        "80": 0.0079,
+        "84": 0.0052,
+        "130": 0.0655
+      },
+      "beat_source": "shot TIMELINE verified against rendered pixel energy",
+      "beats_counted": 9,
+      "max_quiet_gap_s": 1.5,
+      "max_quiet_gap_at_frame": 114,
+      "final_hold_s": 5.633,
+      "status": "FAIL",
+      "fails_detail": [
+        "only 9 beats detected/counted, 16 required",
+        "quiet gap 1.5 s \u2265 0.6 s at f114"
+      ]
+    },
+    "uneased_tweens": {
+      "status": "WARN",
+      "cite": "GUIDELINES \u00a78.2, \u00a71.6, \u00a79; STANDARDS \u00a73 (B C1: linear reads mechanical)",
+      "rule": "every tween in the shot's source closure eased or spring-driven; explicit `linear` fails; default-linear motion tweens fail; default-linear [0,1] intensity ramps warn",
+      "scope": "shot import closure",
+      "files_scanned": [
+        "src/kit/Camera.tsx",
+        "src/kit/Caption.tsx",
+        "src/kit/Finger.tsx",
+        "src/kit/Glass.tsx",
+        "src/kit/Glow.tsx",
+        "src/kit/Grid.tsx",
+        "src/kit/KitDefs.tsx",
+        "src/kit/Particles.tsx",
+        "src/kit/Ripple.tsx",
+        "src/kit/Stage.tsx",
+        "src/kit/fingerGeometry.ts",
+        "src/kit/motion.ts",
+        "src/kit/theme.ts",
+        "src/shots/TouchHeroV2.tsx"
+      ],
+      "files_out_of_scope_informational": [
+        "src/Root.tsx",
+        "src/index.ts",
+        "src/kit/Callout.tsx",
+        "src/kit/Chip.tsx",
+        "src/kit/GridSweep.tsx",
+        "src/kit/SyncCaption.tsx",
+        "src/qc/anatomy-check.ts",
+        "src/shots/AnatomySheet.tsx",
+        "src/shots/AnimatedFilm.tsx",
+        "src/shots/Film.tsx",
+        "src/shots/IllustratedFilm.tsx",
+        "src/shots/WorldFilm.tsx",
+        "src/shots/filmData.ts"
+      ],
+      "interpolate_calls": 11,
+      "eased_or_eased_input": 9,
+      "springs": 9,
+      "fails": [],
+      "warns": [
+        {
+          "where": "src/kit/Caption.tsx:37",
+          "snippet": "interpolate(frame, [landedAt, landedAt + 10], [0, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "accentPulse",
+          "usage": "ramp",
+          "kind": "default-linear-ramp",
+          "detail": "[0,1] intensity/opacity ramp without ease \u2014 \u00a71.6 targets motion tweens; confirm linear is intended here"
+        },
+        {
+          "where": "src/shots/TouchHeroV2.tsx:125",
+          "snippet": "interpolate( frame, [TIMELINE.specStart, TIMELINE.specStart + 6, TIMELINE.specEnd - 6, TIMELINE.specEnd], [0, ",
+          "var": "specOpacity",
+          "usage": "ramp",
+          "kind": "default-linear-ramp",
+          "detail": "[0,1] intensity/opacity ramp without ease \u2014 \u00a71.6 targets motion tweens; confirm linear is intended here"
+        }
+      ],
+      "notes": [
+        {
+          "where": "src/kit/Glass.tsx:28",
+          "snippet": "interpolate(specT, [0, 1], [slab.x - 300, slab.x + slab.w + 120], { extrapolateLeft: \"clamp\", extrapolateRight",
+          "kind": "eased-input",
+          "detail": "linear remap of pre-eased `specT` \u2014 composite is eased"
+        }
+      ],
+      "out_of_scope_findings": [
+        {
+          "where": "src/kit/Callout.tsx:31",
+          "snippet": "interpolate(frame, [0, 5], [0, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "fade",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/kit/SyncCaption.tsx:68",
+          "snippet": "interpolate(frame, [landed, landed + 10], [0, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\", })",
+          "var": "accentPulse",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/AnimatedFilm.tsx:26",
+          "snippet": "interpolate(frame, [iF, land, hold, out], [0, 1, 1, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\",",
+          "var": "opacity",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:100",
+          "snippet": "interpolate(l, [44, 110], [0.25, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "rim",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:112",
+          "snippet": "interpolate(l, [40, 48, 112, 124], [0, 0.4, 0.4, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "specOpacity",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:165",
+          "snippet": "interpolate(l, [6, 16, 52, 66], [0, 0.45, 0.45, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "specOpacity",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:205",
+          "snippet": "interpolate(l, [0, 14], [0, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "wireOp",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:254",
+          "snippet": "interpolate(l, [30, 40, 92, 104], [0, 0.5, 0.5, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "specOpacity",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:353",
+          "snippet": "interpolate(l, [chipAt - 16, chipAt - 8, chipAt + 26, chipAt + 40], [0, 0.8, 0.8, 0], { extrapolateLeft: \"clam",
+          "var": "traceOp",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:421",
+          "snippet": "interpolate(l, [22, 130], [0, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "crawl",
+          "usage": "motion",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/Film.tsx:426",
+          "snippet": "interpolate(l, [30, 130], [0.35, 1], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })",
+          "var": "rim",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/IllustratedFilm.tsx:31",
+          "snippet": "interpolate(EASE_OUT_CUBIC(p), [0, 1], [1.05, 1.16])",
+          "var": "scale",
+          "usage": "motion",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/IllustratedFilm.tsx:32",
+          "snippet": "interpolate(p, [0, 1], [18 * dir, -18 * dir])",
+          "var": "x",
+          "usage": "motion",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/IllustratedFilm.tsx:33",
+          "snippet": "interpolate(p, [0, 1], [14, -14])",
+          "var": "y",
+          "usage": "motion",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/IllustratedFilm.tsx:56",
+          "snippet": "interpolate(frame, [iF, land, hold, out], [0, 1, 1, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\",",
+          "var": "opacity",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        },
+        {
+          "where": "src/shots/WorldFilm.tsx:69",
+          "snippet": "interpolate(frame, [c.to - 6, c.to], [1, 0], { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\", })",
+          "var": "outP",
+          "usage": "ramp",
+          "kind": "default-linear-out-of-scope",
+          "detail": "un-eased tween outside this shot's import closure"
+        }
+      ]
+    },
+    "caption_timing": {
+      "status": "WARN",
+      "cite": "GUIDELINES \u00a78.11, \u00a76; STANDARDS \u00a77 [project] caption preset; C \u00a74.1-4 (reading hold)",
+      "rule": "lands \u22651.0 s before the end, \u226572px, \u22642 lines, \u226418 chars/line, one highlight",
+      "video": {
+        "onset_frame": null,
+        "onset_s": null,
+        "landed_frame": null,
+        "landed_s": null,
+        "landed_frame_gated": 76,
+        "margin_before_end_s": 7.467,
+        "persists_to_end": true,
+        "plateau_bright_px": 6357.0
+      },
+      "source": {
+        "parsed": true,
+        "font_px": 76,
+        "words": [
+          "Press",
+          "there.",
+          "charge",
+          "shifts."
+        ],
+        "lines": 2,
+        "chars_per_line": [
+          12,
+          14
+        ],
+        "highlights": 1,
+        "caption_start_frame": 58,
+        "word_stagger_f": 1.6,
+        "rise_f": 13,
+        "landed_frame_source": 76
+      },
+      "fails_detail": [],
+      "warns_detail": [
+        "no caption detected in the bottom band \u2014 timing not measurable (shot may be captionless)"
+      ]
+    },
+    "silhouette_motion": {
+      "cite": "GUIDELINES \u00a78.6, \u00a71.1, \u00a73; STANDARDS \u00a73 (B C3 land-soft); [project D \u00a76]",
+      "rule": "sprite present and moving, decelerates into contact (late/early speed \u22640.6), squashes on contact (bbox aspect \u22653.0% change or tip-cap width \u2265+3.0%)",
+      "frames_with_sprite": 300,
+      "detection_fraction": 1.0,
+      "centroid_motion_px": 243.5,
+      "max_silhouette_area_halfres_px": 50450,
+      "contact_frame": 38,
+      "contact_source": "shot TIMELINE.contact",
+      "deceleration_ratio_late_over_early": 3.226,
+      "squash": {
+        "pass": true,
+        "via": "cap_width",
+        "cite": "GUIDELINES \u00a78.6 (bbox aspect \u22653%), \u00a71.1 (pad flattens ~4-8%, volume preserved)",
+        "windows": {
+          "pre": [
+            30,
+            37
+          ],
+          "press": [
+            42,
+            50
+          ]
+        },
+        "bbox_aspect_change_pct": 0.05,
+        "cap_width_change_pct": 13.38,
+        "silhouette_height_change_pct": 0.53,
+        "tip_sink_px": 7.3,
+        "pre": {
+          "w": 657.8,
+          "h": 1395.0,
+          "aspect": 0.5,
+          "cap_w": 100.2,
+          "y1": 1394.0
+        },
+        "press": {
+          "w": 661.6,
+          "h": 1402.3,
+          "aspect": 0.5,
+          "cap_w": 113.7,
+          "y1": 1401.3
+        }
+      },
+      "fails_detail": [],
+      "warns_detail": [
+        "tip does not decelerate into contact (ratio 3.226 > 0.6) \u2014 land-soft rule, B C3 \u00a77.2-1",
+        "literal \u00a78.6 bbox-aspect metric is 0.05% (<3%) \u2014 diluted by tip sink + top-of-frame clipping; the pad widening (+13.38% cap width) evidences the squash (\u00a71.1 volume preservation)"
+      ],
+      "status": "WARN"
+    }
+  },
+  "summary": {
+    "verdict": "FAIL",
+    "fail": [
+      "stillness",
+      "beat_count"
+    ],
+    "warn": [
+      "uneased_tweens",
+      "caption_timing",
+      "silhouette_motion"
+    ],
+    "pass": [],
+    "skip": []
+  }
+}

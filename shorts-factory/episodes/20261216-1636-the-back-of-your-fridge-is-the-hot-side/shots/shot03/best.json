@@ -1,0 +1,39 @@
+{
+ "svg": "<g class=\"world\">\n  <ellipse id=\"milk-halo\" cx=\"322\" cy=\"588\" rx=\"118\" ry=\"128\" fill=\"#FF7A2E\" opacity=\"0.55\" filter=\"url(#blur)\"/>\n  <g id=\"heat-thread\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0\">\n    <path id=\"ht-edge\" stroke=\"#C8320A\" stroke-width=\"26\" filter=\"url(#soft)\"/>\n    <path id=\"ht-outer\" stroke=\"#FF5A1E\" stroke-width=\"14\"/>\n    <path id=\"ht-core\" stroke=\"#FFE08A\" stroke-width=\"5\"/>\n  </g>\n  <g id=\"contact\" opacity=\"0\">\n    <circle id=\"contact-ring\" cx=\"690\" cy=\"900\" r=\"26\" fill=\"none\" stroke=\"#FFB45A\" stroke-width=\"7\" filter=\"url(#soft)\"/>\n  </g>\n</g>",
+ "js": "const boil = S.at('boils'), steal = S.at('steals'), food = S.at('food');\nS.look('.milk, .phase-liquid', 0.52, 0, 0);                 // start close: pipe ~half the width\nS.cam({ z: 1.06 }, 0.2, 1.2, 'sine.inOut');                  // gentle drift while the liquid is still\nconst grow = S.val(0), reach = S.val(0), absorb = S.val(0);\nS.tl.to(grow, { v: 1, duration: 0.55, ease: 'sine.out' }, S.at('in') + 0.25)\n    .to(reach, { v: 1, duration: 0.85, ease: 'sine.inOut' }, S.at('in') + 0.75)\n    .to(absorb, { v: 1, duration: 0.9, ease: 'sine.inOut' }, steal + 0.45);\nS.frame(t => {\n  const g = grow.v, r = reach.v, ab = absorb.v;\n  // thin wavering thread: grows out of the milk top (322,540), tip travels to the pipe wall (690,900)\n  const tipX = 322 + (690 - 322) * r + 22 * ab, tipY = 540 + (900 - 540) * r;\n  const pts = [];\n  for (let k = 0; k <= 16; k++) {\n    const u = k / 16;\n    const wob = (5 + 9 * u) * Math.sin(u * 9 - t * 5.5);\n    const x = 322 + (tipX - 322) * u + wob * 0.5;\n    const y = 540 + (tipY - 540) * u - 46 * Math.sin(Math.PI * u) * (0.35 + 0.65 * g) + 6 * Math.sin(u * 12 + t * 4);\n    pts.push(`${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`);\n  }\n  const d = pts.join(' ');\n  S.$('#ht-edge').setAttribute('d', d);\n  S.$('#ht-outer').setAttribute('d', d);\n  S.$('#ht-core').setAttribute('d', d);\n  const vis = g * (1 - 0.9 * ab);\n  S.$('#heat-thread').setAttribute('opacity', vis.toFixed(3));\n  const taper = 0.45 + 0.55 * g;\n  S.$('#ht-edge').setAttribute('stroke-width', (26 * taper).toFixed(1));\n  S.$('#ht-outer').setAttribute('stroke-width', (14 * taper).toFixed(1));\n  S.$('#ht-core').setAttribute('stroke-width', (5 * taper).toFixed(1));\n  // contact ring pulses where the thread meets the pipe wall\n  const c = S.clamp((r - 0.78) * 4) * (1 - ab);\n  S.$('#contact').setAttribute('opacity', (0.9 * c).toFixed(3));\n  S.$('#contact-ring').setAttribute('r', (24 + 9 * Math.sin(t * 9)).toFixed(1));\n  // warm halo on the milk dims as its heat is stolen\n  S.$('#milk-halo').setAttribute('opacity', (0.55 - 0.43 * ab).toFixed(3));\n  S.$('#milk-halo').setAttribute('rx', (118 + 4 * Math.sin(t * 3)).toFixed(1));\n});\nS.pose({ phase: 1 }, boil, 1.1);                             // bubbles form only once the thread arrives\nS.to('.milk', { filter: 'saturate(0.72)', duration: 1.4 }, steal);   // the milk visibly pales\nS.cam({ z: 1.9 }, food - 0.2, 0.9, 'sine.inOut');\nS.to('#heat-thread', { opacity: 0, duration: 0.4 }, S.at('your') + 0.1);\nS.to('#contact', { opacity: 0, duration: 0.3 }, S.at('your') + 0.1);\nS.sfx('whoosh', S.at('in'), 0.5).sfx('pop', boil, 0.6);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/take11/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [
+  "\".milk\" is a part of the object, and only its handles move it, so that nothing comes loose: use S.pose (at 0, 0.84, 1.67 s)"
+ ],
+ "lost": 0,
+ "broken": false,
+ "n": 11,
+ "score": 7.0,
+ "seen": "an orange streak of warmth lifts off a glowing milk bottle and slides across the fridge into a pipe whose beads start bubbling",
+ "keep": "the orange heat thread's path from the milk to the pipe is clear and readable in B, with the glow on the milk at the start and gone at the end",
+ "fixes": [
+  {
+   "kind": "UNCLEAR",
+   "when": "3.3s",
+   "what": "the heat thread is a straight diagonal streak that crosses the shelf and the cake bottle, so it reads a bit like a scratch or a stray line rather than a curl of heat",
+   "do": "give the thread a slight wavy, tapering shape and route it above the shelf items so it does not overlap the cake and bottle"
+  },
+  {
+   "kind": "WEAK",
+   "when": "5.0s",
+   "what": "the final close-up crops the fridge so the pipe's top and the compressor are cut at the frame edges, and the bubbling gas is only a change in bead shape",
+   "do": "pull the close-up back slightly to keep the whole pipe in frame and add a few small rising bubble circles inside the pipe to make the boiling unmistakable"
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot03/review14.jpg",
+ "look": "yes in B: the still liquid beads turn to bubbling pale gas and the orange heat thread visibly leaves the milk and enters the pipe; the milk loses its glow by the end the heat thread starts on the milk bottle (left of the middle shelf) and ends at the pipe on the right; at 3.3s its tip is touching the pipe, about 0.35 of the frame width from the milk"
+}

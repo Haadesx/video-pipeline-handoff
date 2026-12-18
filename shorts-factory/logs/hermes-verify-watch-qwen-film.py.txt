@@ -1,0 +1,92 @@
+"""Ad-hoc verification of watch_qwen_film.py after the report.json contract fix (2026-12-16).
+
+No canonical suite exists for this scratch watcher. Proves against the file's current state:
+(0) importing it does not block; (1) the DONE branch fires on the REAL finished episode's
+report.json with the real verdict fields — the exact contract the watcher previously got
+wrong (result.json); (2) a report.json without a viewer key degrades to score=None without
+crashing; (3) state() counts rows/last-stage; (4) STALLED->2 and (5) EXITED->1 fixtures,
+each the other's negative control. Ad-hoc verification, not a standing test suite.
+Left in place after the run on purpose: this scratch path self-prunes, and deleting it
+right after the run leaves no on-disk evidence tied to the changed paths.
+"""
+import importlib.util, json, os, sys, tempfile, time
+from pathlib import Path
+
+SRC = Path("/Users/vareshpatel/.hermes/cache/scratch/watch_qwen_film.py")
+SF = Path("/Volumes/Auxilary/Hermes/shorts-factory")
+EP = SF / "episodes/20261216-1932-how-a-touch-lamp-knows-your-finger-is-there"
+failures = []
+
+def check(name, ok, detail=""):
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f" — {detail}" if detail else ""))
+    if not ok:
+        failures.append(name)
+
+def load_watch():
+    spec = importlib.util.spec_from_file_location("watchfilm", SRC)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+tmp = Path(tempfile.mkdtemp(prefix="hermes-verify-watchfilm-"))
+
+# 0. import does not block (top-level loop stays removed); completion file is report.json
+t0 = time.time()
+mod = load_watch()
+check("import does not block", time.time() - t0 < 5.0)
+check("completion file is report.json", mod.RESULT.name == "report.json", str(mod.RESULT))
+
+# 1. DONE branch against the REAL finished episode's report.json
+mod.EP, mod.LEDGER = EP, EP / "llm.jsonl"
+mod.RESULT = EP / "out/report.json"
+mod.WATCH_LOG, mod.POLL, mod.PID = tmp / "w1.log", 1, os.getpid()
+code = mod.main()
+w1 = (tmp / "w1.log").read_text()
+check("DONE fires on the real report.json with real fields",
+      code == 0
+      and "verdict=ready" in w1 and "score=8.0" in w1
+      and "usd=0.0" in w1
+      and "film=how-a-touch-lamp-knows-your-finger-is-there.mp4" in w1,
+      f"code={code} | {w1.strip().splitlines()[-1] if w1.strip() else ''}")
+
+# 2. report.json without a viewer key -> score=None, no crash (negative control for 1)
+fx = tmp / "fx"; (fx / "out").mkdir(parents=True)
+(fx / "llm.jsonl").write_text("")
+(fx / "out/report.json").write_text(json.dumps(
+    {"verdict": "ready", "minutes": 1, "usd_at_list_price": 0.0, "model_calls": 1, "film": "x.mp4"}))
+mod2 = load_watch()
+mod2.EP, mod2.LEDGER, mod2.RESULT, mod2.WATCH_LOG = fx, fx / "llm.jsonl", fx / "out/report.json", tmp / "w2.log"
+mod2.PID, mod2.POLL = os.getpid(), 1
+code = mod2.main()
+check("missing viewer key degrades to score=None without crashing",
+      code == 0 and "score=None" in (tmp / "w2.log").read_text(), f"code={code}")
+
+# 3. state() unit against a synthetic ledger
+fx2 = tmp / "fx2"; fx2.mkdir()
+(fx2 / "llm.jsonl").write_text('{"stage":"write","seconds":1.0,"out":10}\n{"stage":"verify","seconds":2.0,"out":20}\n')
+mod3 = load_watch()
+mod3.EP, mod3.LEDGER = fx2, fx2 / "llm.jsonl"
+n, stage, newest = mod3.state()
+check("state() counts rows and last stage", (n, stage) == (2, "verify") and newest > 0, f"{n},{stage}")
+
+# 4. STALLED branch: alive, zero movement -> exit 2
+fx3 = tmp / "fx3"; fx3.mkdir()
+(fx3 / "llm.jsonl").write_text('{"stage":"plan","seconds":1.0,"out":10}\n')
+mod4 = load_watch()
+mod4.EP, mod4.LEDGER, mod4.RESULT, mod4.WATCH_LOG = fx3, fx3 / "llm.jsonl", fx3 / "out/report.json", tmp / "w4.log"
+mod4.PID, mod4.POLL, mod4.STALL_AFTER, mod4.DEADLINE = os.getpid(), 1, 2, time.time() + 30
+code = mod4.main()
+check("STALLED branch returns 2", code == 2 and "STALLED" in (tmp / "w4.log").read_text(), f"code={code}")
+
+# 5. EXITED branch: dead pid, no result -> exit 1
+fx4 = tmp / "fx4"; fx4.mkdir()
+(fx4 / "llm.jsonl").write_text("")
+mod5 = load_watch()
+mod5.EP, mod5.LEDGER, mod5.RESULT, mod5.WATCH_LOG = fx4, fx4 / "llm.jsonl", fx4 / "out/report.json", tmp / "w5.log"
+mod5.PID, mod5.POLL, mod5.DEADLINE = 999999, 1, time.time() + 30
+code = mod5.main()
+check("EXITED branch returns 1", code == 1 and "PROCESS EXITED" in (tmp / "w5.log").read_text(), f"code={code}")
+
+print()
+print("RESULT:", "ALL PASS" if not failures else f"FAILURES: {failures}")
+sys.exit(1 if failures else 0)

@@ -1,0 +1,95 @@
+{
+ "film": "a-bicycle-wheel-hangs-from-its-top-spokes.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 38.93,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.33,
+  "peak": -1.17,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "objects": "bicycle wheel, spokes, rim, hub, finger, hand, spring scale, blue sleeve",
+  "score": 7.0,
+  "would_leave": "I would stay through the wheel demonstration, but I would swipe away around shot 2 if the spring-scale close-up feels like a detour, and again around shot 8 if the blue-sleeved hand and orange floor rays look like a different film.",
+  "ending": "The last shot leaves me with a plucked bottom spoke that is visibly less tight but still taut, which is a small, concrete payoff rather than a repeat of the opening.",
+  "redo": [
+   {
+    "shot": 2,
+    "why": "The spring scale and rim close-up changes the visual world from the clean wheel-and-hand demonstration and is hard to read as the same film.",
+    "do": "Show the same bicycle wheel and rim in the established style, with a simple tension indicator or highlighted spoke tension instead of a separate spring-scale apparatus."
+   },
+   {
+    "shot": 8,
+    "why": "The blue sleeve, oversized hand, and orange floor rays introduce a different look and make the cause-and-effect picture confusing.",
+    "do": "Use the same hand and wheel style as the other shots, with a clear downward load on the hub and the bottom spokes visibly relaxing while the top spokes stay unchanged."
+   },
+   {
+    "shot": 9,
+    "why": "The whole wheel is flooded with orange spokes, which is visually noisy and does not clearly show that only the bottom spokes change the most.",
+    "do": "Keep the wheel neutral and highlight only the bottom three or four spokes, with a subtle comparison to the unchanged top spokes."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 7.0,
+   "seen": "A fingertip comes down onto the hub of a bicycle wheel and the bottom spokes fade from amber to pale grey while the top spokes stay bright."
+  },
+  {
+   "shot": 2,
+   "score": 7.0,
+   "seen": "A wrench turns a brass nipple on a spoke at the rim, and the spoke's amber sleeve brightens and thins as the nipple seats."
+  },
+  {
+   "shot": 3,
+   "score": 6.0,
+   "seen": "A fingertip presses down on the hub of a wheel, the hub sinks slightly toward the road, and the amber spokes at the bottom fade to a dimmer orange."
+  },
+  {
+   "shot": 4,
+   "score": 6.0,
+   "seen": "A fingertip presses down on the hub of a round wheel resting on the road, the hub sinks slightly, and the rim stays perfectly round."
+  },
+  {
+   "shot": 5,
+   "score": 7.0,
+   "seen": "A wheel's hub is pushed down by an orange arrow while three spokes below it glow amber and then fade to pale, still straight spokes."
+  },
+  {
+   "shot": 6,
+   "score": 5.0,
+   "seen": "A fingertip flicks the bottom spoke of a wheel, which wobbles slightly and settles straight again."
+  },
+  {
+   "shot": 7,
+   "score": 6.0,
+   "seen": "A fingertip flicks the top of a spoked wheel, one spoke flashes amber and then the wheel settles with the hub pressed down."
+  },
+  {
+   "shot": 8,
+   "score": 5.0,
+   "seen": "A finger presses the centre of a spoked wheel and the wheel sinks slightly, with the lower spokes dimming while the upper ones stay bright."
+  },
+  {
+   "shot": 9,
+   "score": 5.0,
+   "seen": "A spoked wheel with a glowing amber lower half sits on a table while its hub sinks slightly and the bottom spokes stay straight and dim a little."
+  },
+  {
+   "shot": 10,
+   "score": 6.0,
+   "seen": "A wheel with a fingertip on its hub sits still while a second fingertip briefly touches a bottom-left spoke, which wobbles and dims before straightening again."
+  }
+ ],
+ "minutes": 29.9,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 158,
+ "usd_at_list_price": 0.454
+}

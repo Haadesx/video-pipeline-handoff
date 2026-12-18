@@ -1,0 +1,72 @@
+[
+ {
+  "fact": "A moiré pattern appears when two regular grids overlap at slightly different spacing or angles.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The physical nature of moiré lies in the interference between two or more regular structures with different spatial frequencies."
+   },
+   {
+    "source": "S3",
+    "quote": "Moiré is a visual interference pattern that appears when two regular grids overlap at slightly different frequencies or angles."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "A screen is built from a regular grid of tiny red, green and blue elements.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "the screen is built from a repeating grid of tiny red, green and blue subpixels"
+   },
+   {
+    "source": "S5",
+    "quote": "A screen is made of a regular grid of tiny red, green and blue elements."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The moiré pattern is not in either grid but is created by their interaction.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "The moiré pattern is not in either grid, it is created by their interaction"
+   },
+   {
+    "source": "S3",
+    "quote": "they create wavy, rainbow-like, or shimmering patterns that are not actually on the display — they only exist in your footage."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "Slight defocus blurs the screen's pixel grid just enough that it no longer clashes with the sensor.",
+  "support": [
+   {
+    "source": "S5",
+    "quote": "Very slight defocus works for the same reason: the lens blurs the screen's pixel grid just enough that it no longer clashes with the sensor."
+   },
+   {
+    "source": "S3",
+    "quote": "you create a gentle blur that acts as an optical low-pass filter, removing the grid information before it reaches the sensor."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The moiré effect tends to be worst with the sharpest lenses.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "It tends to be worst with the sharpest lenses."
+   },
+   {
+    "source": "S3",
+    "quote": "maximum sharpness also maximizes the high-frequency detail that causes moiré."
+   }
+  ],
+  "id": "F5"
+ }
+]

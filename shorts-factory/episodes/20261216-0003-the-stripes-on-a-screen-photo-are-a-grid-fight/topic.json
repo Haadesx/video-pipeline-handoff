@@ -1,0 +1,13 @@
+{
+ "title": "The stripes on a screen photo are a grid fight",
+ "belief": "The camera is broken or the screen is flickering.",
+ "mechanism": "The camera's pixel grid and the screen's pixel grid overlap, making wide bands where lines line up and cancel.",
+ "last_line": "The stripes are not on the screen; they exist only in the gap between two grids.",
+ "object": "camera",
+ "searches": [
+  "moiré pattern camera screen pixel grid",
+  "why photos of screens have stripes",
+  "moire interference two grids animation"
+ ],
+ "slug": "20261216-0003-the-stripes-on-a-screen-photo-are-a-grid-fight"
+}

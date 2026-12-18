@@ -1,0 +1,67 @@
+20:32:27 === a vinyl record's groove is the sound itself
+20:32:37 read 6 independent pages: bbc.co.uk, djlearn.de, yamaha.com, whathifi.com, analogapp.co, music.org
+20:32:50 16 facts proposed, 16 quoted correctly by two publishers, 12 confirmed
+20:34:09 picked script 1: Strongest hook (contrarian, creates a curiosity gap), contains the stereo fact which is the most repeatable 'did you know' moment, and ends on a mind-blowing fa
+20:34:50 line 1 clumsy: A cutting lathe drags a needle across a spinning record. ("Cutting lathe" is jargon a bright listener won't know; it's introduced cold with no setup.)
+20:34:50 line 6 clumsy: One wall carries the left channel. The other carries the right. ("Channel" is jargon; two sentences crammed into one line feel like an aside that interrupts the main thread.)
+20:34:50 line 8 clumsy: The walls shake the needle. The signal that comes out is tiny. ("Signal" is jargon a listener won't know; the line also dangles a problem (tiny output) that never gets resolv)
+20:35:15 line 0 wrong: Your record doesn't store sound. (F3 states 'That is the sound itself: the wavy line from above sits in the vinyl as a wiggling line' — the reco)
+20:35:23 every line checked against the facts after 2 repairs
+20:35:39 spoken: 38.4 s
+20:38:39 the plan has 1 holes; shot 10 shows something false: F6 says 'one single groove per side' and 'Each side of a record has one groove.' An album has multiple sides, so the wh
+20:40:00 the plan has 2 holes; the beginning of shot 1: The grooves are described as invisible and indistinguishable from the flat surface (cut=0), yet they pulse with amber-gold li; shot 2 shows something false: The picture shows the lathe cutting black plastic (vinyl), but F2 states the lathe cuts into an aluminum disc; the vinyl
+20:40:47 staging of shot 10 went beyond the facts (F6 states 'one single groove per side' and 'each side of a record has one groove,' meaning an album ); back to the checked picture
+20:40:47 world dusk; props record-open, groove-cross, loudspeaker-open, hand-grip; handles spin, surface, diaphragm, cut, glow, walls, stylus, signal
+20:40:47 prop loudspeaker-open: from the shelf
+20:40:47 prop hand-grip: from the shelf
+20:43:46 prop record-open: 5/10, a stranger called it "nobody looked at it"
+20:48:06 prop groove-cross: 5/10, a stranger called it "nobody looked at it"
+20:49:02 handles of record-open: 9 of 9 moments are as planned
+20:49:47 handles of groove-cross: 3 of 3 moments are as planned
+20:49:47 trouble: Traceback (most recent call last):
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 353, in make
+    result = produce(topic, EPISODES / slug)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 221, in produce
+    cast = step(folder / "cast.json", build)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 47, in step
+    value = save(path, make())
+                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 220, in build
+    return {n: f.result() for n, f in rigged.items()}
+               ^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 219, in <lambda>
+    rigged[name] = pool.submit(lambda p: kept(folder / f"props/{p['name']}-rigged.json", lambda: art.rig(p, plan, folder / "props", log)), cast[name])
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 206, in <lambda>
+    kept = lambda path, make: load(path) or save(path, make())  # a run that is killed here keeps every drawing and every handle it paid for
+                                                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 219, in <lambda>
+    rigged[name] = pool.submit(lambda p: kept(folder / f"props/{p['name']}-rigged.json", lambda: art.rig(p, plan, folder / "props", log)), cast[name])
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 437, in rig
+    llm.serious(e)
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 178, in serious
+    raise error
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 430, in rig
+    v = ask_json("rig-judge", f"""This drawing, {item['what']}, is a puppet with handles. The photographs show it at {len(moments)} moments of a film; the letter is above each. What must be seen:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 254, in ask_json
+    reply = ask(stage, prompt + "\n\nReply with JSON only." + note, **kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 229, in ask
+    raise ModelError(f"{stage}: {error}")
+factory.llm.ModelError: rig-judge: HTTP 400: {"error": {"type": "invalid_request_error", "message": "this server was started without image input (--vision), so it cannot read images"}}
+
+20:50:17 === a vinyl record's groove is the sound itself
+20:51:39 handles of loudspeaker-open: 2 of 2 moments are as planned
+20:53:12 the place: nobody compared them

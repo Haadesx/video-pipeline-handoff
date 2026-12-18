@@ -1,0 +1,20 @@
+23:16:35 === Your rice cooker waits for the water to vanish
+23:16:42 read 6 independent pages: curiousaboutmachines.com, google.com, fermi.ai, movingequations.com, thingsunpacked.com, slmmagnet.com
+23:17:04 16 facts proposed, 16 quoted correctly by two publishers, 11 confirmed
+23:19:17 picked script 1: Script 1 has the fastest premise, a clear cause-and-effect chain, and a sound-based payoff people can repeat: the click means the water is gone, not that a time
+23:22:30 line 1 clumsy: Press the switch. A magnet locks the contacts shut against a spring. (“contacts” is an electrical term the listener won’t know.)
+23:22:30 line 2 clumsy: The heater blasts the pot. The water won't let it pass boiling. (“pass boiling” is awkward, and “it” is unclear.)
+23:22:30 line 3 clumsy: Steam leaks out. The rice drinks some, the rest boils off. (“some” has no clear noun; the rice drinks water while steam leaks.)
+23:22:30 line 7 clumsy: The magnet loses its grip. A spring snaps it away. (“snaps it away” leaves unclear what moves.)
+23:24:06 every line checked against the facts after 1 repairs
+23:24:20 spoken: 45.8 s
+23:27:56 world paper; props rice-cooker, hand-point, rice-cooker-pot, rice-cooker-mechanism; the invisible: Heat: a soft orange-red glow with a pale yellow halo that lives inside metal. Heater coils
+23:27:56 prop rice-cooker: from the shelf
+23:27:56 prop hand-point: from the shelf
+23:34:14 prop rice-cooker-pot: 7/10, a stranger called it "Pot on a hot stove"
+23:34:34 prop rice-cooker-mechanism: 7/10, a stranger called it "A machine with a red ball"
+23:37:20 shot 1: 6/10, A white rice cooker sits closed on a counter while a pale clock face above its lid fades away, leaving the coo
+23:38:53 shot 4: 7/10, A pot of rice on a hot plate starts full of water, the water level drops as the grains swell, and white steam 
+23:40:01 shot 7: 5/10, A dark-grey disc under a pot heats up and glows, and the yellow magnet bar beneath it tilts and starts to slip
+23:40:06 shot 3: 7/10, A silver pot of water sits on a dark heater coil, which turns red-orange and heats the pot to dull orange whil
+23:40:29 shot 9: 6/10, A wall-mounted switch box with a glowing orange heater bar and a red ball; the two contact arms swing apart an

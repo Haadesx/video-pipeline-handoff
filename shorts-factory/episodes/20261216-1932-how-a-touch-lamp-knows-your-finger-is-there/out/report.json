@@ -1,0 +1,134 @@
+{
+ "film": "how-a-touch-lamp-knows-your-finger-is-there.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 41.03,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.32,
+  "peak": -1.12,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 4,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 5,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 6,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 7,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 8,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 9,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 10,
+    "shows": "yes",
+    "wrong": ""
+   }
+  ],
+  "changed": [
+   "The lamp stem changes from a dark blue solid color in shots 1-4 to a translucent glass-like material in shots 5-10, revealing the internal components."
+  ],
+  "score": 8.0,
+  "would_leave": "I would stay",
+  "ending": "The last shot leaves you with a clear visual of how touching the power cord introduces a different type of interference that causes the lamp to flare.",
+  "redo": [],
+  "false": []
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 5.0,
+   "seen": "A cutaway lamp with cyan light beads traveling along its internal copper trace and power cord, then returning to normal; the bulb stays dark throughout."
+  },
+  {
+   "shot": 2,
+   "score": 5.0,
+   "seen": "A viewer with sound off would see a lamp with its base cut away showing internals, then a hand sliding up and down the stem and base, but it's unclear what they're searching for or what the result is."
+  },
+  {
+   "shot": 3,
+   "score": 5.0,
+   "seen": "A cutaway view of a lamp base shows a stream of blue dots traveling up a wire from the circuit board to a sensor plate."
+  },
+  {
+   "shot": 4,
+   "score": 6.0,
+   "seen": "A hand approaches a lamp, a cyan glow appears on the lamp's stem, and the bulb lights up with warm white light."
+  },
+  {
+   "shot": 5,
+   "score": 7.0,
+   "seen": "A finger touches the stem of a lamp, causing a blue light to travel up the wire and turn on the bulb at the top."
+  },
+  {
+   "shot": 6,
+   "score": 6.0,
+   "seen": "A cutaway lamp with visible circuitry; a hand approaches and hovers near the stem without touching, and the touch plate glows cyan while the bulb brightens."
+  },
+  {
+   "shot": 7,
+   "score": 6.0,
+   "seen": "A cutaway lamp with a glowing blue touch plate turns its bulb from dim to bright."
+  },
+  {
+   "shot": 8,
+   "score": 4.0,
+   "seen": "A finger taps a lamp, then disappears, and the lamp turns on but stays at the same brightness level for the rest of the clip."
+  },
+  {
+   "shot": 9,
+   "score": 5.0,
+   "seen": "A lamp with a clear bulb is shown, then a hand swaps it for a milky LED bulb that glows steadily."
+  },
+  {
+   "shot": 10,
+   "score": 7.0,
+   "seen": "A hand grabs the power cord of a lamp, causing a cyan light to travel up the cord and into the base, making the bulb shine brightly."
+  }
+ ],
+ "minutes": 10.9,
+ "model": "qwen4-35b-uncensored-basalt",
+ "model_calls": 190,
+ "usd_at_list_price": 0.0
+}

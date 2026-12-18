@@ -1,0 +1,25 @@
+23:06:52 === Why noise-cancelling headphones make silence out of sound
+23:07:01 read 6 independent pages: sciencefocus.com, wikipedia.org, ieee.org, libretexts.org, nytimes.com, interestingengineering.com
+23:07:21 16 facts proposed, 15 quoted correctly by two publishers, 15 confirmed
+23:09:15 picked script 2: It opens with the sharpest paradox hook, keeps each beat concrete, and ends with a dog bark and dead-battery payoff a viewer can retell.
+23:10:31 line 7 unsupported: A dog barks too fast for the chip to copy. A spike punches through. (F12 says cancellation is less effective on high or sudden sounds such as a dog's bark, but it does not say the)
+23:12:44 line 3 clumsy: A chip inside flips that copy upside down, peak for trough. (“that copy” is undefined, and “peak for trough” is compressed jargon the listener may not parse in one hearing)
+23:12:44 line 5 clumsy: Peak meets trough, and both waves flatten at your eardrum. (“trough” and “flatten” make a technical, slightly odd sentence; a storyteller would say the waves cancel.)
+23:12:44 line 9 clumsy: Without battery power, they're just padding again. (“just padding again” is an odd phrase, and “again” points back to something the story never established.)
+23:14:08 every line checked against the facts after 2 repairs
+23:14:20 spoken: 38.6 s
+23:17:57 staging of shot 10 went beyond the facts (F15 supports that active cancellation needs power, but F14 says the headphones also provide passive ); back to the checked picture
+23:17:57 world dusk; props headphones, earcup-open, chip-board, eardrum; the invisible: Sound is one glowing pale-gold jagged ribbon with rounded peaks and troughs, same thicknes
+23:21:53 prop headphones: 8/10, a stranger called it "black headphones"
+23:25:27 prop chip-board: 8/10, a stranger called it "Green board with black chip"
+23:26:45 prop eardrum: 7/10, a stranger called it "A drum and a round lid"
+23:28:56 prop earcup-open: 4/10, a stranger called it "A robot head with a green chip"
+23:33:34 shot 3: 7/10, A gold wavy hum ribbon sits outside a dark shell beside a small mic, then a copy of the wave travels down a th
+23:33:39 shot 4: 7/10, A glowing gold wave travels down a trace into a black chip, the chip flashes, and the wave comes out the other
+23:33:43 shot 6: 7/10, Two gold waves travel from the left toward an eardrum, overlap into a braided pattern, then collapse into a si
+23:33:46 shot 1: 6/10, A gold zigzag wave runs into the right earcup of a pair of headphones, a second wave appears and the two cance
+23:34:14 shot 5: 6/10, A cutaway of a headphone speaker with a circuit board and cone, where a gold zigzag wave grows from the left a
+23:34:55 shot 10: 5/10, A headphone cup with a circuit board and a glowing battery is shown; in take A the battery light fades and a y
+23:36:06 shot 2: 7/10, A dark silhouette's headphones slide down over its ears while a gold hum ribbon crossing its face thins to a s
+23:36:30 shot 9: 6/10, A gold wiggle travels from a dark box across a straight gold line to a pale oval membrane, which shivers sligh
+23:37:21 shot 7: 5/10, A gold hum ribbon wavers outside a dark cup, a wavy gold line appears on the green chip, then a wavy gold ribb

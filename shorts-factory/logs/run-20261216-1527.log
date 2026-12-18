@@ -1,0 +1,46 @@
+15:57:03 trouble: Traceback (most recent call last):
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 323, in make
+    result = produce(topic, EPISODES / slug)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 179, in produce
+    plan = step(folder / "plan.json", lambda: art.plan(script, topic, facts, recent, log))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 62, in step
+    value = save(path, make())
+                       ^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/run.py", line 179, in <lambda>
+    plan = step(folder / "plan.json", lambda: art.plan(script, topic, facts, recent, log))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 147, in plan
+    for bad in untrue(v) if notes else ():
+               ^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/art.py", line 125, in untrue
+    return story.inspect(dict(shots=[dict(say=w["say"], show=f"{s['start']} {s['action']} {s['end']}" + (f" The words on screen: {s['label']}" if s["label"] else ""))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/story.py", line 161, in inspect
+    rows = [r for few in pool.map(judge, [only[i:i + 3] for i in range(0, len(only), 3)]) for r in few]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/story.py", line 136, in judge
+    return ask_json("verify", f"""You are the fact checker of a science channel. A wrong film is worse than no film. Confirmed facts, each with the passages that prove it:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 239, in ask_json
+    reply = ask(stage, prompt + "\n\nReply with JSON only." + note, **kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Auxilary/Hermes/shorts-factory/factory/llm.py", line 214, in ask
+    raise ModelError(f"{stage}: {error}")
+factory.llm.ModelError: verify: HTTP 503: {"error":{"type":"server_error","message":"Account authentication is unavailable"}}
+

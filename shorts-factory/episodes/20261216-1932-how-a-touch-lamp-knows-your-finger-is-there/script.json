@@ -1,0 +1,90 @@
+{
+ "title": "Why does a touch lamp respond to your hand?",
+ "shots": [
+  {
+   "say": "This lamp's metal charges, dumps, charges again. Nothing's touching it.",
+   "tone": "hook",
+   "show": "Close-up cutaway inside the lamp base. A bare metal strip on the stem flashes bright, fades dark, then flashes again while no hand touches the lamp.",
+   "facts": [
+    "F5",
+    "F3"
+   ]
+  },
+  {
+   "say": "You hunt for a switch, but the stem is just smooth.",
+   "tone": "normal",
+   "show": "Fingers slide up the lamp stem and across the base, searching for a button. The painted metal stays unbroken, with nothing moving under the fingertips.",
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "say": "Inside, that metal keeps cycling, waiting for a difference.",
+   "tone": "normal",
+   "show": "Macro shot inside the base. The metal strip flashes on a steady beat, while a tiny indicator blinks with each flash and sits still between them.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "Your hand stops near it, and the light rises first.",
+   "tone": "normal",
+   "show": "A hand hovers beside the lamp stem without touching it. The bulb swells brighter before the skin reaches the surface.",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "say": "Paint covers the metal, but the change still comes through.",
+   "tone": "normal",
+   "show": "A fingertip presses flat on the painted lamp stem. The glow crosses the paint layer, and the bulb brightens without bare metal being touched.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "Your body holds a lot of charge. Near the metal, you change what a lamp feels.",
+   "tone": "reveal",
+   "show": "A palm hovers over the lamp stem. The metal strip's glow swells past its old peak and holds there, even though the skin never lands.",
+   "facts": [
+    "F4",
+    "F8"
+   ]
+  },
+  {
+   "say": "The lamp reads that extra charge-holding and calls it a tap.",
+   "tone": "reveal",
+   "show": "The metal strip's steady flashing breaks out of rhythm. The bulb jumps from dim to bright, as if the lamp accepted the near touch as a command.",
+   "facts": [
+    "F1",
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "Tap again, and the lamp can climb brightness levels.",
+   "tone": "normal",
+   "show": "A knuckle taps the lamp base twice. The bulb steps brighter once, then brighter again, moving through separate brightness levels.",
+   "facts": [
+    "F9"
+   ]
+  },
+  {
+   "say": "A wrong bulb can misbehave. Some lamps need a dimmable one.",
+   "tone": "normal",
+   "show": "A regular bulb flickers and stutters in the lamp. A special dimmable bulb glows smoothly when the lamp is tapped.",
+   "facts": [
+    "F10"
+   ]
+  },
+  {
+   "say": "Or you grab the cord, and some lamps flare.",
+   "tone": "normal",
+   "show": "A hand reaches behind the desk and grips the lamp cord. The lamp suddenly flares on while the plug stays in the wall.",
+   "facts": [
+    "F12"
+   ]
+  }
+ ]
+}

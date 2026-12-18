@@ -1,0 +1,26 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "Your Clock Counts by Stopping",
+ "other_titles": [
+  "The Tiny Stone That Brakes Your Clock",
+  "Why a Clock Tick Is a Brake, Not Time",
+  "Your clock counts by stopping",
+  "The stone that holds the gears back"
+ ],
+ "description": "A clock's tick sounds like time moving forward. Inside, something is being held back, and then let go.\n\nSources:\n- The basics – how a timekeeper works - Antiquarian Horological Society | The story of time (ahsoc.org): https://www.ahsoc.org/blog/the-basics-how-a-timekeeper-works/\n- Watch 101 — Escapement - Hodinkee (hodinkee.com): https://www.hodinkee.com/watch101/escapement\n- How a Swiss Lever Escapement Works: Why Your Watch Ticks – Calibre Project (calibreproject.com): https://www.calibreproject.com/blogs/news/how-a-swiss-lever-escapement-works\n- Distribution Mechanism (Swiss Lever Escapement) | Horopedia – Watchmaking Encyclopedia (horopedia.org): https://horopedia.org/distribution-mechanism-swiss-lever-escapement/\n- Escapements explained: from the verge to the detached lever — Horology Academy | Horology Atlas (watchmuseum.org): https://atlas.watchmuseum.org/academy/escapements-explained\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "how a clock works",
+  "clock escapement",
+  "balance wheel",
+  "escape wheel",
+  "pallet stone",
+  "mechanical clock",
+  "clock tick explained",
+  "watch escapement",
+  "clock mechanism",
+  "horology basics"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

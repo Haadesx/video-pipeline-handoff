@@ -1,0 +1,592 @@
+[
+ {
+  "start": 0.0,
+  "dur": 2.8333,
+  "end_of_speech": 2.684,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.06
+   },
+   {
+    "text": "kettle",
+    "start": 0.24
+   },
+   {
+    "text": "switches",
+    "start": 0.57
+   },
+   {
+    "text": "off",
+    "start": 1.05
+   },
+   {
+    "text": "without",
+    "start": 1.39
+   },
+   {
+    "text": "ever",
+    "start": 1.67
+   },
+   {
+    "text": "touching",
+    "start": 1.86
+   },
+   {
+    "text": "the",
+    "start": 2.33
+   },
+   {
+    "text": "water.",
+    "start": 2.5
+   }
+  ]
+ },
+ {
+  "start": 2.8333,
+  "dur": 2.8333,
+  "end_of_speech": 2.69,
+  "words": [
+   {
+    "text": "Press",
+    "start": 0.18
+   },
+   {
+    "text": "it,",
+    "start": 0.33
+   },
+   {
+    "text": "and",
+    "start": 0.72
+   },
+   {
+    "text": "the",
+    "start": 0.79
+   },
+   {
+    "text": "metal",
+    "start": 0.99
+   },
+   {
+    "text": "under",
+    "start": 1.32
+   },
+   {
+    "text": "the",
+    "start": 1.65
+   },
+   {
+    "text": "water",
+    "start": 1.84
+   },
+   {
+    "text": "starts",
+    "start": 2.18
+   },
+   {
+    "text": "to",
+    "start": 2.61
+   },
+   {
+    "text": "heat.",
+    "start": 2.64
+   }
+  ]
+ },
+ {
+  "start": 5.6667,
+  "dur": 4.7,
+  "end_of_speech": 4.528,
+  "words": [
+   {
+    "text": "When",
+    "start": 0.14
+   },
+   {
+    "text": "the",
+    "start": 0.27
+   },
+   {
+    "text": "water",
+    "start": 0.48
+   },
+   {
+    "text": "boils,",
+    "start": 0.81
+   },
+   {
+    "text": "steam",
+    "start": 1.4
+   },
+   {
+    "text": "gathers",
+    "start": 1.62
+   },
+   {
+    "text": "at",
+    "start": 2.09
+   },
+   {
+    "text": "the",
+    "start": 2.23
+   },
+   {
+    "text": "top",
+    "start": 2.43
+   },
+   {
+    "text": "and",
+    "start": 2.81
+   },
+   {
+    "text": "is",
+    "start": 2.9
+   },
+   {
+    "text": "carried",
+    "start": 3.05
+   },
+   {
+    "text": "down",
+    "start": 3.46
+   },
+   {
+    "text": "a",
+    "start": 3.71
+   },
+   {
+    "text": "narrow",
+    "start": 3.77
+   },
+   {
+    "text": "channel.",
+    "start": 4.14
+   }
+  ]
+ },
+ {
+  "start": 10.3667,
+  "dur": 3.6,
+  "end_of_speech": 3.458,
+  "words": [
+   {
+    "text": "At",
+    "start": 0.13
+   },
+   {
+    "text": "the",
+    "start": 0.16
+   },
+   {
+    "text": "far",
+    "start": 0.38
+   },
+   {
+    "text": "end",
+    "start": 0.53
+   },
+   {
+    "text": "sits",
+    "start": 0.73
+   },
+   {
+    "text": "a",
+    "start": 1.0
+   },
+   {
+    "text": "strip",
+    "start": 1.06
+   },
+   {
+    "text": "of",
+    "start": 1.45
+   },
+   {
+    "text": "two",
+    "start": 1.53
+   },
+   {
+    "text": "metals,",
+    "start": 1.73
+   },
+   {
+    "text": "stuck",
+    "start": 2.33
+   },
+   {
+    "text": "face",
+    "start": 2.64
+   },
+   {
+    "text": "to",
+    "start": 2.91
+   },
+   {
+    "text": "face.",
+    "start": 3.07
+   }
+  ]
+ },
+ {
+  "start": 13.9667,
+  "dur": 4.0,
+  "end_of_speech": 3.828,
+  "words": [
+   {
+    "text": "Warm",
+    "start": 0.14
+   },
+   {
+    "text": "it,",
+    "start": 0.25
+   },
+   {
+    "text": "and",
+    "start": 0.48
+   },
+   {
+    "text": "one",
+    "start": 0.76
+   },
+   {
+    "text": "metal",
+    "start": 0.87
+   },
+   {
+    "text": "swells",
+    "start": 1.18
+   },
+   {
+    "text": "more",
+    "start": 1.54
+   },
+   {
+    "text": "than",
+    "start": 1.8
+   },
+   {
+    "text": "the",
+    "start": 2.05
+   },
+   {
+    "text": "other.",
+    "start": 2.24
+   },
+   {
+    "text": "The",
+    "start": 2.92
+   },
+   {
+    "text": "strip",
+    "start": 3.02
+   },
+   {
+    "text": "curls.",
+    "start": 3.39
+   }
+  ]
+ },
+ {
+  "start": 17.9667,
+  "dur": 3.0333,
+  "end_of_speech": 2.879,
+  "words": [
+   {
+    "text": "That",
+    "start": 0.16
+   },
+   {
+    "text": "bend",
+    "start": 0.35
+   },
+   {
+    "text": "flips",
+    "start": 0.73
+   },
+   {
+    "text": "the",
+    "start": 1.07
+   },
+   {
+    "text": "switch,",
+    "start": 1.38
+   },
+   {
+    "text": "and",
+    "start": 1.97
+   },
+   {
+    "text": "the",
+    "start": 2.24
+   },
+   {
+    "text": "kettle",
+    "start": 2.47
+   },
+   {
+    "text": "clicks",
+    "start": 2.619
+   },
+   {
+    "text": "off.",
+    "start": 2.767
+   }
+  ]
+ },
+ {
+  "start": 21.0,
+  "dur": 4.2,
+  "end_of_speech": 4.041,
+  "words": [
+   {
+    "text": "It",
+    "start": 0.4
+   },
+   {
+    "text": "never",
+    "start": 0.43
+   },
+   {
+    "text": "measured",
+    "start": 0.57
+   },
+   {
+    "text": "the",
+    "start": 1.24
+   },
+   {
+    "text": "water.",
+    "start": 1.46
+   },
+   {
+    "text": "It",
+    "start": 2.11
+   },
+   {
+    "text": "only",
+    "start": 2.27
+   },
+   {
+    "text": "waited",
+    "start": 2.59
+   },
+   {
+    "text": "for",
+    "start": 3.09
+   },
+   {
+    "text": "steam",
+    "start": 3.34
+   },
+   {
+    "text": "to",
+    "start": 3.73
+   },
+   {
+    "text": "arrive.",
+    "start": 3.87
+   }
+  ]
+ },
+ {
+  "start": 25.2,
+  "dur": 5.1333,
+  "end_of_speech": 4.989,
+  "words": [
+   {
+    "text": "No",
+    "start": 0.14
+   },
+   {
+    "text": "chip.",
+    "start": 0.17
+   },
+   {
+    "text": "No",
+    "start": 0.85
+   },
+   {
+    "text": "thermometer.",
+    "start": 0.89
+   },
+   {
+    "text": "Just",
+    "start": 2.09
+   },
+   {
+    "text": "a",
+    "start": 2.37
+   },
+   {
+    "text": "simple",
+    "start": 2.46
+   },
+   {
+    "text": "mechanical",
+    "start": 2.97
+   },
+   {
+    "text": "strip",
+    "start": 4.05
+   },
+   {
+    "text": "bending",
+    "start": 4.23
+   },
+   {
+    "text": "in",
+    "start": 4.8
+   },
+   {
+    "text": "the",
+    "start": 4.844
+   },
+   {
+    "text": "steam.",
+    "start": 4.9
+   }
+  ]
+ },
+ {
+  "start": 30.3333,
+  "dur": 3.9667,
+  "end_of_speech": 3.82,
+  "words": [
+   {
+    "text": "Let",
+    "start": 0.14
+   },
+   {
+    "text": "it",
+    "start": 0.18
+   },
+   {
+    "text": "cool,",
+    "start": 0.3
+   },
+   {
+    "text": "and",
+    "start": 0.64
+   },
+   {
+    "text": "the",
+    "start": 0.93
+   },
+   {
+    "text": "strip",
+    "start": 1.01
+   },
+   {
+    "text": "straightens",
+    "start": 1.35
+   },
+   {
+    "text": "back.",
+    "start": 1.95
+   },
+   {
+    "text": "You",
+    "start": 2.54
+   },
+   {
+    "text": "may",
+    "start": 2.57
+   },
+   {
+    "text": "hear",
+    "start": 2.74
+   },
+   {
+    "text": "a",
+    "start": 2.97
+   },
+   {
+    "text": "click",
+    "start": 3.02
+   },
+   {
+    "text": "later.",
+    "start": 3.36
+   }
+  ]
+ },
+ {
+  "start": 34.3,
+  "dur": 6.4333,
+  "end_of_speech": 5.391,
+  "words": [
+   {
+    "text": "Leave",
+    "start": 0.4
+   },
+   {
+    "text": "the",
+    "start": 0.43
+   },
+   {
+    "text": "lid",
+    "start": 0.57
+   },
+   {
+    "text": "off,",
+    "start": 0.78
+   },
+   {
+    "text": "and",
+    "start": 1.34
+   },
+   {
+    "text": "steam",
+    "start": 1.37
+   },
+   {
+    "text": "can",
+    "start": 1.7
+   },
+   {
+    "text": "escape.",
+    "start": 1.91
+   },
+   {
+    "text": "The",
+    "start": 2.78
+   },
+   {
+    "text": "strip",
+    "start": 2.83
+   },
+   {
+    "text": "may",
+    "start": 3.22
+   },
+   {
+    "text": "stay",
+    "start": 3.45
+   },
+   {
+    "text": "flat,",
+    "start": 3.76
+   },
+   {
+    "text": "and",
+    "start": 4.29
+   },
+   {
+    "text": "it",
+    "start": 4.45
+   },
+   {
+    "text": "may",
+    "start": 4.62
+   },
+   {
+    "text": "keep",
+    "start": 4.89
+   },
+   {
+    "text": "boiling.",
+    "start": 5.13
+   }
+  ]
+ }
+]

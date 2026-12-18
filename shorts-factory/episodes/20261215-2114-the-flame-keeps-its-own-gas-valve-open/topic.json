@@ -1,0 +1,13 @@
+{
+ "title": "The flame keeps its own gas valve open",
+ "belief": "The boiler uses an electronic flame sensor to decide when to shut the gas.",
+ "mechanism": "A thermocouple heated by the pilot flame makes a tiny current that holds the gas valve open; no flame means no current and the valve springs shut.",
+ "last_line": "The fire is the only thing holding its own fuel supply open.",
+ "object": "thermocouple probe in a pilot flame",
+ "searches": [
+  "thermocouple gas valve hold open flame",
+  "how thermocouple safety valve works boiler",
+  "pilot flame thermocouple millivolt gas valve"
+ ],
+ "slug": "20261215-2114-the-flame-keeps-its-own-gas-valve-open"
+}

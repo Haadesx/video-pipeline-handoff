@@ -1,0 +1,552 @@
+[
+ {
+  "start": 0.0,
+  "dur": 4.3667,
+  "end_of_speech": 4.048,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.06
+   },
+   {
+    "text": "rice",
+    "start": 0.29
+   },
+   {
+    "text": "cooker",
+    "start": 0.58
+   },
+   {
+    "text": "has",
+    "start": 1.02
+   },
+   {
+    "text": "no",
+    "start": 1.24
+   },
+   {
+    "text": "timer.",
+    "start": 1.38
+   },
+   {
+    "text": "It's",
+    "start": 2.184
+   },
+   {
+    "text": "waiting",
+    "start": 2.24
+   },
+   {
+    "text": "for",
+    "start": 2.67
+   },
+   {
+    "text": "the",
+    "start": 2.85
+   },
+   {
+    "text": "water",
+    "start": 3.03
+   },
+   {
+    "text": "to",
+    "start": 3.33
+   },
+   {
+    "text": "run",
+    "start": 3.45
+   },
+   {
+    "text": "out.",
+    "start": 3.63
+   }
+  ]
+ },
+ {
+  "start": 4.3667,
+  "dur": 4.0333,
+  "end_of_speech": 3.731,
+  "words": [
+   {
+    "text": "Press",
+    "start": 0.18
+   },
+   {
+    "text": "the",
+    "start": 0.42
+   },
+   {
+    "text": "switch.",
+    "start": 0.67
+   },
+   {
+    "text": "A",
+    "start": 1.556
+   },
+   {
+    "text": "magnet",
+    "start": 1.586
+   },
+   {
+    "text": "holds",
+    "start": 1.99
+   },
+   {
+    "text": "it",
+    "start": 2.39
+   },
+   {
+    "text": "shut",
+    "start": 2.57
+   },
+   {
+    "text": "against",
+    "start": 2.86
+   },
+   {
+    "text": "a",
+    "start": 3.4
+   },
+   {
+    "text": "spring.",
+    "start": 3.49
+   }
+  ]
+ },
+ {
+  "start": 8.4,
+  "dur": 4.2667,
+  "end_of_speech": 3.96,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.18
+   },
+   {
+    "text": "heater",
+    "start": 0.21
+   },
+   {
+    "text": "blasts",
+    "start": 0.63
+   },
+   {
+    "text": "the",
+    "start": 1.03
+   },
+   {
+    "text": "pot.",
+    "start": 1.26
+   },
+   {
+    "text": "The",
+    "start": 2.029
+   },
+   {
+    "text": "water",
+    "start": 2.06
+   },
+   {
+    "text": "keeps",
+    "start": 2.294
+   },
+   {
+    "text": "the",
+    "start": 2.594
+   },
+   {
+    "text": "pot",
+    "start": 2.83
+   },
+   {
+    "text": "near",
+    "start": 3.023
+   },
+   {
+    "text": "boiling.",
+    "start": 3.29
+   }
+  ]
+ },
+ {
+  "start": 12.6667,
+  "dur": 5.0,
+  "end_of_speech": 4.686,
+  "words": [
+   {
+    "text": "Steam",
+    "start": 0.19
+   },
+   {
+    "text": "leaks",
+    "start": 0.4
+   },
+   {
+    "text": "out.",
+    "start": 0.8
+   },
+   {
+    "text": "The",
+    "start": 1.611
+   },
+   {
+    "text": "rice",
+    "start": 1.641
+   },
+   {
+    "text": "absorbs",
+    "start": 1.954
+   },
+   {
+    "text": "water,",
+    "start": 2.44
+   },
+   {
+    "text": "and",
+    "start": 2.96
+   },
+   {
+    "text": "the",
+    "start": 3.35
+   },
+   {
+    "text": "rest",
+    "start": 3.44
+   },
+   {
+    "text": "boils",
+    "start": 3.75
+   },
+   {
+    "text": "off.",
+    "start": 4.16
+   }
+  ]
+ },
+ {
+  "start": 17.6667,
+  "dur": 3.6,
+  "end_of_speech": 3.294,
+  "words": [
+   {
+    "text": "It",
+    "start": 0.16
+   },
+   {
+    "text": "stays",
+    "start": 0.19
+   },
+   {
+    "text": "stuck",
+    "start": 0.53
+   },
+   {
+    "text": "at",
+    "start": 0.91
+   },
+   {
+    "text": "boiling",
+    "start": 1.06
+   },
+   {
+    "text": "until",
+    "start": 1.78
+   },
+   {
+    "text": "the",
+    "start": 1.98
+   },
+   {
+    "text": "last",
+    "start": 2.2
+   },
+   {
+    "text": "puddle",
+    "start": 2.5
+   },
+   {
+    "text": "is",
+    "start": 2.95
+   },
+   {
+    "text": "gone.",
+    "start": 3.09
+   }
+  ]
+ },
+ {
+  "start": 21.2667,
+  "dur": 3.7333,
+  "end_of_speech": 3.406,
+  "words": [
+   {
+    "text": "Then",
+    "start": 0.18
+   },
+   {
+    "text": "the",
+    "start": 0.31
+   },
+   {
+    "text": "bottom",
+    "start": 0.54
+   },
+   {
+    "text": "goes",
+    "start": 1.0
+   },
+   {
+    "text": "dry.",
+    "start": 1.31
+   },
+   {
+    "text": "The",
+    "start": 1.98
+   },
+   {
+    "text": "temperature",
+    "start": 2.03
+   },
+   {
+    "text": "shoots",
+    "start": 2.89
+   },
+   {
+    "text": "up.",
+    "start": 3.33
+   }
+  ]
+ },
+ {
+  "start": 25.0,
+  "dur": 5.3667,
+  "end_of_speech": 5.049,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.46
+   },
+   {
+    "text": "small",
+    "start": 0.49
+   },
+   {
+    "text": "disc",
+    "start": 0.721
+   },
+   {
+    "text": "sits",
+    "start": 1.028
+   },
+   {
+    "text": "under",
+    "start": 1.334
+   },
+   {
+    "text": "the",
+    "start": 1.79
+   },
+   {
+    "text": "pot.",
+    "start": 2.06
+   },
+   {
+    "text": "Hot",
+    "start": 2.86
+   },
+   {
+    "text": "enough,",
+    "start": 2.96
+   },
+   {
+    "text": "it",
+    "start": 3.54
+   },
+   {
+    "text": "stops",
+    "start": 3.62
+   },
+   {
+    "text": "being",
+    "start": 3.88
+   },
+   {
+    "text": "magnetic.",
+    "start": 4.235
+   }
+  ]
+ },
+ {
+  "start": 30.3667,
+  "dur": 4.2333,
+  "end_of_speech": 3.926,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.22
+   },
+   {
+    "text": "magnet",
+    "start": 0.25
+   },
+   {
+    "text": "loses",
+    "start": 0.82
+   },
+   {
+    "text": "its",
+    "start": 1.19
+   },
+   {
+    "text": "grip.",
+    "start": 1.44
+   },
+   {
+    "text": "A",
+    "start": 2.221
+   },
+   {
+    "text": "spring",
+    "start": 2.251
+   },
+   {
+    "text": "snaps",
+    "start": 2.62
+   },
+   {
+    "text": "the",
+    "start": 3.05
+   },
+   {
+    "text": "switch",
+    "start": 3.31
+   },
+   {
+    "text": "free.",
+    "start": 3.8
+   }
+  ]
+ },
+ {
+  "start": 34.6,
+  "dur": 5.6,
+  "end_of_speech": 5.27,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.46
+   },
+   {
+    "text": "switch",
+    "start": 0.49
+   },
+   {
+    "text": "snaps",
+    "start": 0.97
+   },
+   {
+    "text": "open.",
+    "start": 1.51
+   },
+   {
+    "text": "The",
+    "start": 2.32
+   },
+   {
+    "text": "heater",
+    "start": 2.59
+   },
+   {
+    "text": "cuts",
+    "start": 3.23
+   },
+   {
+    "text": "out.",
+    "start": 3.434
+   },
+   {
+    "text": "That's",
+    "start": 4.228
+   },
+   {
+    "text": "the",
+    "start": 4.551
+   },
+   {
+    "text": "click",
+    "start": 4.701
+   },
+   {
+    "text": "you",
+    "start": 4.911
+   },
+   {
+    "text": "hear.",
+    "start": 5.061
+   }
+  ]
+ },
+ {
+  "start": 40.2,
+  "dur": 5.5667,
+  "end_of_speech": 4.35,
+  "words": [
+   {
+    "text": "That",
+    "start": 0.18
+   },
+   {
+    "text": "click",
+    "start": 0.32
+   },
+   {
+    "text": "isn't",
+    "start": 0.72
+   },
+   {
+    "text": "a",
+    "start": 1.12
+   },
+   {
+    "text": "timer.",
+    "start": 1.2
+   },
+   {
+    "text": "The",
+    "start": 1.92
+   },
+   {
+    "text": "water",
+    "start": 2.08
+   },
+   {
+    "text": "ran",
+    "start": 2.48
+   },
+   {
+    "text": "out,",
+    "start": 2.72
+   },
+   {
+    "text": "and",
+    "start": 3.18
+   },
+   {
+    "text": "the",
+    "start": 3.36
+   },
+   {
+    "text": "warmer",
+    "start": 3.6
+   },
+   {
+    "text": "kicks",
+    "start": 4.045
+   },
+   {
+    "text": "in.",
+    "start": 4.29
+   }
+  ]
+ }
+]

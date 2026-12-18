@@ -1,0 +1,14 @@
+{
+ "title": "A bicycle wheel hangs from its top spokes",
+ "belief": "The spokes hold the wheel up by standing on the bottom.",
+ "mechanism": "The hub hangs from the top spokes while the bottom spokes go slack and the rim is squeezed.",
+ "last_line": "The bottom of a loaded wheel is not pushed down; it is let off.",
+ "object": "bicycle wheel",
+ "searches": [
+  "bicycle wheel spokes tension bottom spokes slack",
+  "how bicycle wheel supports weight tension spokes",
+  "bicycle wheel pre-tensioned structure"
+ ],
+ "slug": "20261216-0005-a-bicycle-wheel-hangs-from-its-top-spokes",
+ "retried": true
+}

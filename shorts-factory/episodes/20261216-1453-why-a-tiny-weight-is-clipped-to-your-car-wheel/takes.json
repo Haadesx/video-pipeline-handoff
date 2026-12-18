@@ -1,0 +1,520 @@
+[
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(130 956) scale(0.34)\"></g>\n</g>",
+  "js": "const clip = S.at('clip');\nS.pose({ weight: 1 }, clip + 0.08, 0.14);\nS.shake('#car-wheel-open', clip + 0.1, 0.4, 5);\nS.to('#fingertip', { y: 40, duration: 0.5, ease: 'sine.inOut' }, 0.05);\nS.to('#fingertip', { y: 0, duration: 0.5, ease: 'sine.inOut' }, 1.15);\nS.to('#fingertip', { opacity: 0, duration: 0.3 }, 1.6);\nS.sfx('click', clip + 0.08);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/take3/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "spin goes from 0 to 0.04 in this shot and you never move it: S.pose({spin: 0.04}, S.at('word'), 0.4) (at 0, 0.51, 1.01 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 3,
+  "score": 5.0,
+  "seen": "A finger rests on a small gold clip on a wheel rim, then the finger is gone and the clip sits on the rim while the wheel stays still.",
+  "keep": "the wheel itself: large, clean, sharp spokes and rim, closed cover, good warm lighting, and the brass clip reads clearly as a small gold piece on the rim edge.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "0.0-1.0s",
+    "what": "the tap is never animated; the finger is already touching the clip at 0.0s and simply vanishes by 1.0s, so the key action is missing",
+    "do": "start the finger clearly above and to the left of the clip with a visible gap, bring it down to touch the clip around 0.5s, hold the contact for a few frames, then lift it away by 1.0s"
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0-1.0s",
+    "what": "the clip looks the same before and after the tap, so a viewer cannot tell it was loose and is now seated",
+    "do": "draw the clip at 0.0s tilted and sitting proud of the rim edge with a visible gap under its lip, then snap it flat and flush against the rim edge at the moment of contact"
+   },
+   {
+    "kind": "LATE",
+    "when": "0.5-1.0s",
+    "what": "the wheel does not rock at all after the tap; it is identical in every frame",
+    "do": "add a small rotation of the wheel (a degree or two) at the tap frame, settling to a barely perceptible residual rock by 3.0s, with the clip and spokes moving with it"
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "the fingertip is a flat peach slab with no nail, knuckle or shading, and it covers the clip completely so the hero object is hidden at the start",
+    "do": "give the finger a rounded tip, a nail and a soft shadow, and position it so the clip stays visible beside or under the tip"
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot01/review7.jpg",
+  "look": "the tap itself is not shown: the finger is already on the clip at 0.0s and the next frame has it gone, so the press is a cut, not a motion. The clip does end up seated on the rim edge and stays there, and the wheel is still, but no rocking from the tap is visible in any frame, and the clip looks identical in 1.0s, 2.0s and 3.0s so the 'not yet pressed home' to 'seated' change cannot be read. the fingertip and the clip weight: in 0.0s the finger overlaps the rim edge at the clip's position, so they are in contact (0 apart); by 1.0s the finger is gone and the clip sits alone on the rim"
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"axle-stand\">\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"var(--body2)\"/>\n    <rect x=\"252\" y=\"1176\" width=\"76\" height=\"70\" rx=\"10\" fill=\"url(#tube)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"var(--body)\"/>\n    <rect x=\"232\" y=\"1236\" width=\"116\" height=\"22\" rx=\"11\" fill=\"url(#shade)\"/>\n    <ellipse cx=\"290\" cy=\"1258\" rx=\"70\" ry=\"12\" fill=\"var(--dark)\" opacity=\"0.35\" filter=\"url(#soft)\"/>\n  </g>\n  <path id=\"heavy-patch\" d=\"M452 892 C486 900 502 950 498 996 C494 1040 470 1068 444 1066 C462 1020 466 950 452 892 Z\" fill=\"#1E1F24\" opacity=\"0.55\" filter=\"url(#soft)\"/>\n  <ellipse id=\"press-shade\" cx=\"430\" cy=\"1000\" rx=\"26\" ry=\"9\" fill=\"#3A2E22\" opacity=\"0.22\" filter=\"url(#soft)\"/>\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(470 560) scale(0.62)\"></g>\n</g>",
+  "js": "// frame the wheel large and high: the rim and the brass clip weight must read\nS.look('#car-wheel-open', 0.92, 0, 0);\nS.cam({ x: 300, y: 900, z: 1.15 }, 0.0, 0.9, 'sine.out');\n\n// the fingertip comes down onto the rim's upper-right edge and presses\nS.to('#fingertip', { x: -8, y: 12, duration: 0.45, ease: 'sine.out' }, 0.10);\nS.to('#press-shade', { opacity: 0.34, attr: { rx: 32 }, duration: 0.45, ease: 'sine.out' }, 0.10);\n\n// the wheel rocks on its axle: a small decaying wobble that dies as the finger presses\nconst rock = { v: 1 };\nS.tl.to(rock, { v: 0, duration: 1.05, ease: 'power2.out' }, 0.45);\nS.frame(t => {\n  const a = rock.v * 0.55 * Math.sin(t * 22) * Math.exp(-t * 1.2);\n  S.$('#car-wheel-open').setAttribute('transform', `translate(290 967) rotate(${a}) scale(0.665)`);\n});\n\n// slow push toward the rim and the clip weight while the narrator says \"still\"\nS.cam({ x: 330, y: 950, z: 1.18 }, 0.6, 1.1, 'sine.inOut');\n\n// the fingertip lifts away, the wheel stands true\nS.to('#fingertip', { x: 40, y: -160, duration: 0.6, ease: 'sine.in' }, 1.70);\nS.to('#press-shade', { opacity: 0, duration: 0.5 }, 1.70);\nS.cam({ x: 300, y: 960, z: 1.05 }, 2.05, 0.9, 'sine.inOut');\nS.sfx('tick', 0.12).sfx('thud', 0.5, 0.5);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/take12/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "spin goes from 0.04 to 0 in this shot and you never move it: S.pose({spin: 0}, S.at('word'), 0.4) (at 0, 0.51, 1.01 s)",
+   "the main object covers only 16% of the picture: go closer with S.look (at 0, 0.51, 3.04 s)",
+   "the main object covers only 17% of the picture: go closer with S.look (at 1.01 s)",
+   "the main object covers only 20% of the picture: go closer with S.look (at 1.52, 2.02 s)",
+   "the main object covers only 18% of the picture: go closer with S.look (at 2.53 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 12,
+  "score": 4.0,
+  "seen": "A loose wheel with a brass clip sits in a beige room while a finger hovers above it and then disappears; in B the wheel rests on a small stand.",
+  "keep": "The wheel itself is clean and readable, with a clear silver rim and a visible brass clip weight.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "0.0s",
+    "what": "The fingertip hovers above the wheel and never touches the rim, so the narrated press does not happen.",
+    "do": "Move the fingertip down so its tip visibly contacts the rim edge at 0.0s, then press and hold through the settle."
+   },
+   {
+    "kind": "BROKEN",
+    "when": "0.0s-3.0s",
+    "what": "In A and C the wheel floats above the floor with a shadow but no support; in B it sits on a small white stand that appears only in that take.",
+    "do": "Use one consistent support: either mount the wheel on a visible axle/stand in every frame or rest it on the floor, and keep it fixed."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0s-3.0s",
+    "what": "The narration names a car and a tiny residual rock, but no car body and no rock or heavy patch are visible.",
+    "do": "Add a simple car body or axle around the wheel and a small dark rock or heavy patch inside the tire at the lower right."
+   },
+   {
+    "kind": "LATE",
+    "when": "1.0s-3.0s",
+    "what": "After the finger leaves, the wheel sits still with no visible settle or dead-stop action.",
+    "do": "Show a brief wobble or rotation that damps out to a straight, still wheel by 2.0s."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s-3.0s",
+    "what": "The wheel is small and low in a large empty beige frame, with flat lighting and no depth.",
+    "do": "Enlarge the wheel to fill more of the frame, add rim thickness and a stronger key light with shadow."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot02/review15.jpg",
+  "look": "No. The fingertip never presses the rim and the wheel never settles or stands true; it simply hangs or sits still, and the wheel is not shown on a car. At 0.0s the fingertip is above the wheel, roughly 0.05 of the frame width from the rim, and never touches it; in B the wheel rests on a small white stand, while in A and C it floats above the floor with no support."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(214 858) scale(0.30)\"></g>\n  <ellipse id=\"patchlight\" cx=\"466\" cy=\"972\" rx=\"34\" ry=\"86\" fill=\"#FFF4DC\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"haze\" opacity=\"0\" fill=\"none\" stroke=\"#FF9A2E\" stroke-width=\"9\" stroke-linecap=\"round\" filter=\"url(#soft)\">\n    <path d=\"M452 1002 Q474 962 468 912\" opacity=\".6\"/>\n    <path d=\"M486 1010 Q510 964 502 906\" opacity=\".45\"/>\n  </g>\n</g>",
+  "js": "// fingertip already on the brass clip at frame zero, then pinches and pulls it clear of the rim\nconst grip = S.at('No') + 0.04, lift = S.at('born') - 0.12;\nS.to('#fingertip', { x: 190, y: 846, duration: 0.16, ease: 'power2.in' }, grip);\nS.to('#fingertip', { scale: 0.27, duration: 0.16, ease: 'power2.in' }, grip);      // pinch\nS.to('#fingertip', { x: 176, y: 800, duration: 0.34, ease: 'power2.out' }, lift);   // pulls the clip up and off\nS.to('#fingertip', { x: 60, y: 380, duration: 0.5, ease: 'power1.in' }, lift + 0.34);  // out of the top, sleeve off-frame\nS.pose({ weight: 0 }, lift + 0.1, 0.25);                                              // the clip has left the rim\nS.look('.tire-window, .cover', 0.62, 0.78, 0.8);                                      // to the cutaway before \"born\"\nS.pose({ cover: 1 }, S.at('born') + 0.2, 0.85);                                       // the cover slides out to the right edge\nS.to('#patchlight', { opacity: 0.45, duration: 0.7 }, S.at('born') + 0.35);           // light the dark patch so it reads\nS.to('#haze', { opacity: 0.55, duration: 0.6 }, S.at('perfectly'));\nS.to('#haze', { opacity: 0.4, duration: 0.55 }, S.at('balanced'));\nS.cam({ z: 1.06 }, 1.9, 0.7, 'sine.out');                                             // slow push, wheel held inside frame\nS.sfx('click', grip).sfx('pop', lift + 0.1).sfx('whoosh', S.at('born') + 0.2);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/take101/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the main object covers only 15% of the picture: go closer with S.look (at 0, 0.43 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 101,
+  "score": 6.0,
+  "seen": "A finger lifts a small brass clip off a wheel rim, a cover slides off the wheel and sits on the floor, and the open tire shows a dark patch on one side.",
+  "keep": "The brass clip is clearly visible on the rim at 0.0s and clearly gone at 1.7s, so the pluck reads without sound.",
+  "fixes": [
+   {
+    "kind": "BROKEN",
+    "when": "0.9s",
+    "what": "The cover plate has become a detached black arc standing on the floor to the right of the wheel, floating with no support and reading as a broken piece of tire.",
+    "do": "Slide the cover plate straight out past the right edge of the frame so it is fully gone by 1.7s, or fade it out as it moves; do not leave it parked in the scene."
+   },
+   {
+    "kind": "LATE",
+    "when": "0.9s",
+    "what": "The fingertip has already jumped well above the wheel with the clip, so the moment of plucking is never shown.",
+    "do": "Add an in-between at about 0.4s with the fingertip still touching the rim and the clip just lifting off, so the contact and separation are seen."
+   },
+   {
+    "kind": "WEAK",
+    "when": "1.7s",
+    "what": "The dark heavy patch inside the tire is a soft, low-contrast smudge that is easy to miss against the dark tire.",
+    "do": "Give the patch a distinct edge and a slightly lighter or warmer tone than the tire wall so it reads as a separate heavy mass off to one side."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The wheel sits small in the left third with a large empty floor and wall around it.",
+    "do": "Move the camera in so the wheel fills more of the frame height and the rim edge, clip and fingertip are larger."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot03/review104.jpg",
+  "look": "Yes. The clip is on the rim, then off it and in the lifted finger, and the cover slides away to reveal the dark patch inside the tire. The only oddity is that the cover ends up as a detached black arc standing on the floor to the right of the wheel rather than leaving the frame. At 0.0s the fingertip overlaps the rim edge and the brass clip sits on the rim, touching. At 0.9s the fingertip is about 0.15 of the picture width above the wheel and the clip is no longer on the rim, so the pluck has happened between the two frames."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"haze\" fill=\"none\" stroke=\"#FF9A2E\" stroke-linecap=\"round\" filter=\"url(#soft)\" opacity=\"0\">\n    <path d=\"M470 893 L506 884\" stroke-width=\"13\"/>\n    <path d=\"M476 925 L514 920\" stroke-width=\"15\"/>\n    <path d=\"M474 958 L512 960\" stroke-width=\"15\"/>\n    <path d=\"M470 990 L506 998\" stroke-width=\"13\"/>\n    <path d=\"M462 1018 L494 1030\" stroke-width=\"11\"/>\n  </g>\n</g>",
+  "js": "const spinAt = S.at('Spin'), pullAt = S.at('gets');\n// Frame larger and centered from the start, whole wheel visible\nS.cam({ z: 1.45, x: 290, y: 967 }, 0, 0.01, 'none');\nS.cam({ z: 1.55, x: 290, y: 967 }, 0.2, 1.1, 'sine.inOut');              // lean toward the heavy spot\n// Spin: rotate spokes/rim progressively from 0 to 3.4s, blur builds\nconst spinAngle = S.val(0), blur = S.val(0);\nS.tl.to(spinAngle, { v: 1, duration: 3.4, ease: 'power1.inOut' }, 0);\nS.tl.to(blur, { v: 1, duration: 1.7, ease: 'power1.in' }, 1.7);\nS.pose({ spin: 0.5 }, spinAt, 1.6);                                     // handle spin up halfway\n// Pull outward: patch strains toward outer edge, haze grows\nS.pose({ pull: 0.5 }, pullAt, 1.1);\nS.to('#haze', { opacity: 0.85, duration: 1.1 }, pullAt);\nconst strain = S.val(0);\nS.tl.to(strain, { v: 1, duration: 1.1, ease: 'sine.out' }, pullAt);\nS.frame(t => {\n  const k = strain.v, sa = spinAngle.v, bl = blur.v;\n  // rotate the rim/spokes: apply to .spin group (rotate about axle 0,0 in wheel coords)\n  const spinEl = S.$('.spin');\n  if (spinEl) {\n    const deg = sa * 720;\n    spinEl.setAttribute('transform', `rotate(${deg})`);\n    spinEl.setAttribute('opacity', 1 - 0.35 * bl);\n    spinEl.setAttribute('filter', bl > 0.05 ? `url(#blur)` : 'none');\n  }\n  // haze streaks pulse outward, growing from the patch\n  S.$$('#haze path').forEach((p, i) => {\n    const pulse = 0.5 + 0.5 * Math.sin(t * 9 - i * 1.1);\n    const len = 0.35 + 0.65 * k * (0.6 + 0.4 * pulse);\n    const [x0, y0, x1, y1] = [[470,893,506,884],[476,925,514,920],[474,958,512,960],[470,990,506,998],[462,1018,494,1030]][i];\n    const ax = x0 + (x1 - x0) * len, ay = y0 + (y1 - y0) * len;\n    p.setAttribute('d', `M${x0 + 3 * pulse * k} ${y0} L${ax + 4 * pulse * k} ${ay}`);\n    p.setAttribute('stroke-width', 11 + 6 * k * pulse);\n  });\n});\nS.shake('#car-wheel-open', pullAt + 0.35, 0.35, 4);\nS.shake('#car-wheel-open', pullAt + 0.95, 0.4, 3);\n// Gentle push keeping whole wheel in frame\nS.cam({ z: 1.5, x: 290, y: 967 }, pullAt + 0.6, 1.2, 'sine.inOut');\nS.sfx('whoosh', spinAt, 0.7).sfx('hum', spinAt + 0.5, 1.2).sfx('tick', pullAt + 0.4);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/take7/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 7,
+  "score": 6.0,
+  "seen": "A wheel sits still, then its spokes blur as it spins and orange streaks glow at the right edge of the tire.",
+  "keep": "The cutaway tire and dark off-center patch are clear and readable in the opening frames.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "3.4s",
+    "what": "The wheel is already fully blurred before the amber haze appears, so the outward pull is not shown as a distinct action.",
+    "do": "Keep the spokes partly readable at 3.4s and begin the amber streaks as the patch starts to shift outward, so the spin and pull read as cause and effect."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "5.2s",
+    "what": "The dark patch is hard to distinguish from the blurred tire interior in the final close-up.",
+    "do": "Keep the patch as a distinct dark mass with a visible edge and move it slightly toward the rim as the amber streaks grow."
+   },
+   {
+    "kind": "BROKEN",
+    "when": "5.2s",
+    "what": "The enlarged wheel is cut off by the left and top edges of the frame.",
+    "do": "Reframe the final close-up so the full rim and tire remain inside the frame, or crop deliberately around the patch and rim edge."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot04/review10.jpg",
+  "look": "The wheel is still at 0.0s, then the spokes blur by 3.4s and the amber streaks appear at 5.2s. The patch remains in the same right-side position rather than visibly moving outward, so the pull is implied by the haze rather than shown as motion. The dark patch sits against the inner tire wall on the right; it does not visibly separate from or press into the rim. The gap between patch and rim is about 0.02 of the picture width."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"ripples\" fill=\"none\" stroke=\"#FF9A3C\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0\" filter=\"url(#soft)\">\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n    <path d=\"M0 0\"/>\n  </g>\n</g>",
+  "js": "const spinWord = S.at('spins'), pullWord = S.at('pull');\nS.cam({ z: 1.06 }, 0, 1.3, 'sine.out');\nS.pose({ spin: 1 }, spinWord, 0.9);                                   // the wheel winds up to full speed\nS.look('.pull, .spin', 0.62, 0.22, 0.8);                              // on rim and heavy patch before \"faster\"\nS.cam({ z: 1.16 }, 1.9, 1.6, 'sine.inOut');                           // a slow push while the pull builds\nS.pose({ pull: 1 }, pullWord, 0.85);                                  // the patch strains outward, streaks pulse\nS.look('.pull-haze', 0.5, 2.05, 0.5);                                 // close on the outward streaks before \"pull\"\nS.shake('#car-wheel-open', pullWord, 0.35, 5);                        // the wheel shudders, rim stays round\nS.sfx('hum', 0.2, 2.4).sfx('whoosh', 0.8, 0.9);\nS.frame(t => {\n  const k = S.clamp((t - 0.9) / 1.6), amp = (1 + 1.6 * k) * (1 + 0.5 * Math.sin(t * 9));\n  S.$$('#ripples path').forEach((p, i) => {\n    const r = 60 + 34 * i + 18 * Math.sin(t * 6 + i * 1.7);\n    const cx = 484, cy = 960;                                          // over the heavy patch in the window\n    p.setAttribute('d', `M${cx - r} ${cy} A${r} ${r * 0.82} 0 0 1 ${cx + r} ${cy}`);\n    p.setAttribute('opacity', S.clamp((k - 0.25) * 1.4) * (0.55 + 0.25 * Math.sin(t * 11 + i)));\n    p.setAttribute('stroke-width', 5 + 3 * amp);\n  });\n  S.$('#ripples').setAttribute('opacity', S.clamp((k - 0.25) * 1.6));\n});",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/take2/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 2,
+  "score": 6.0,
+  "seen": "A tire on a stand spins up and the dark section on its side glows orange.",
+  "keep": "The cutaway tire with the dark patch and the amber glow building on it reads clearly and keeps the rim round.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "2.1s",
+    "what": "The patch stays in the same place on the tire wall from 1.1s to 3.2s; no outward pull is visible.",
+    "do": "Move the patch outward toward the rim by a few percent of the tire radius between 1.1s and 2.1s, and hold it strained outward at 3.2s."
+   },
+   {
+    "kind": "LATE",
+    "when": "2.1s",
+    "what": "The wheel does not shudder; the tire outline is identical in 2.1s and 3.2s.",
+    "do": "Add a small one-to-two pixel jitter to the whole wheel position in 2.1s and 3.2s while keeping the rim circle undistorted."
+   },
+   {
+    "kind": "WEAK",
+    "when": "2.1s",
+    "what": "The amber haze is a soft glow behind the patch rather than outward-pulsing streaks.",
+    "do": "Draw several short amber streaks radiating outward from the patch toward the rim, lengthening from 2.1s to 3.2s."
+   },
+   {
+    "kind": "BROKEN",
+    "when": "2.1s",
+    "what": "The close-up crops the wheel so the hub and most of the rim are cut off at the left edge.",
+    "do": "Pull the camera back slightly so the hub and full rim circle stay in frame while the patch remains large."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot05/review5.jpg",
+  "look": "Partly. The wheel does spin (spokes blur between 1.1s and 2.1s) and the amber haze does thicken, but the patch does not visibly pull outward toward the rim, and the wheel does not shudder; the rim stays round as required. The patch sits inside the tire wall and never touches the rim; the gap between the patch's inner edge and the rim is about 0.05 of the picture width in the close frames, and the amber streaks stay on the patch rather than reaching the rim."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <ellipse id=\"cup-ripple\" cx=\"132\" cy=\"1099\" rx=\"30\" ry=\"3.2\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"2.4\" opacity=\"0\"/>\n</g>",
+  "js": "const speed = S.at('speed'), shud = S.at('shudders');\n// first half second: the camera drifts in on the rim and the cup\nS.cam({ x: 540, y: 980, z: 1.14 }, 0.16, 1.0, 'sine.inOut');\n// the shiver turns on with the wheel: run-up tremble, then full shiver\nS.pose({ shiver: 0.18 }, speed - 0.12, 0.08);\nS.pose({ shiver: 1 }, speed + 0.04, 0.34);\nS.cam({ x: 560, y: 1000, z: 1.28 }, shud + 0.05, 0.9, 'sine.inOut');\n// coffee surface answers the shiver, a beat after the wheel\nS.to('#cup-ripple', { opacity: 0.7, duration: 0.25 }, shud + 0.02);\nS.frame(t => {\n  const on = S.clamp((t - (shud + 0.02)) / 0.3);          // ripple arrives just after the rim\n  const r = S.$('#cup-ripple');\n  r.setAttribute('ry', 3.2 + 2.4 * on * (0.6 + 0.4 * Math.sin(t * 11)));\n  r.setAttribute('rx', 30 + 6 * on * Math.sin(t * 9 + 1));\n});\nS.sfx('hum', speed + 0.05, 0.5).sfx('tick', shud + 0.02, 0.6);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/take2/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the picture stands still during 1.39 to 2.08 s",
+   "the ready-made hand-grip is not in the picture. Take out your own version of it and place the ready-made one"
+  ],
+  "lost": 1,
+  "broken": false,
+  "n": 2,
+  "score": 3.0,
+  "seen": "A steering wheel with two hands on it and a cup of coffee beside the hub slowly gets bigger, with nothing moving.",
+  "keep": "The clean, readable layout of wheel, hands and coffee cup on the bracket, with a consistent warm background.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "1.4s",
+    "what": "The shiver never starts: frames at 1.4s, 2.8s and 4.2s are identical to 0.0s apart from scale, so the key action is absent.",
+    "do": "From 1.4s onward offset the wheel, both hands and the cup bracket by a few pixels side to side on alternating frames (e.g. +6px, -6px, +4px, -4px) so the shudder is visible, and add short curved vibration lines beside the rim."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "2.8s",
+    "what": "The coffee surface is a flat brown ellipse in every frame; with the words hidden a viewer cannot tell it is rippling.",
+    "do": "From 1.4s draw concentric ripple rings and a wavy highlight on the coffee surface, changing shape each frame."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The wheel is small and low in the frame at the start, with a large empty tiled area below it.",
+    "do": "Start the wheel larger and centred higher in the frame, or crop tighter, so the wheel and cup fill the upper two-thirds from the first frame."
+   },
+   {
+    "kind": "WEAK",
+    "when": "4.2s",
+    "what": "The zoom-in is the only change across the shot, so the shot reads as a still image being scaled rather than an event.",
+    "do": "Keep the camera fixed and spend the motion budget on the shake and ripples instead of the zoom."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot06/review102.jpg",
+  "look": "No. The narration says the wheel shudders at highway speed, but the four frames show only a slow zoom-in on a static wheel, static hands and a flat coffee surface; no shake, no ripple, no motion lines. Both hands rest on the wheel rim at left and right, touching it in every frame; the cup sits on its bracket beside the hub. Nothing separates, but nothing moves either."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"amber\" filter=\"url(#glow)\" opacity=\"0\">\n    <path d=\"M500 920 L545 895 L560 915 L515 935 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M505 955 L556 950 L558 972 L506 975 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M498 990 L545 1010 L538 1032 L492 1008 Z\" fill=\"#FF9A2E\"/>\n    <path d=\"M488 895 L520 862 L535 876 L502 910 Z\" fill=\"#FF9A2E\"/>\n  </g>\n  <circle id=\"dotglow\" cx=\"376\" cy=\"955\" r=\"16\" fill=\"#fff\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"padbend\" transform=\"translate(310 967)\">\n    <rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#5A6B7A\" opacity=\"0.0\"/>\n  </g>\n</g>",
+  "js": "const spin = S.at('spins'), find = S.at('finds'), heavy = S.at('heavy');\nconst rot = S.val(0), pullV = S.val(0), bend = S.val(0), spinUp = S.val(0);\nS.cam({ z: 1.15 }, 0, 0.01);\nS.to('.cover', { x: 700, opacity: 0, duration: 0.8, ease: 'power2.in' }, 0.15);\nS.cam({ z: 1.75 }, 0.45, 0.9, 'sine.inOut');\nS.tl.to(spinUp, { v: 1, duration: 1.3, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(rot, { v: 1500, duration: 3.0, ease: 'power2.in' }, spin - 0.35);\nS.tl.to(pullV, { v: 0.5, duration: 0.9 }, spin + 0.55);\nS.look('.pull, .measure', 0.62, spin + 0.7, 0.8);\nS.to('#amber', { opacity: 0.85, duration: 0.6 }, spin + 0.6);\nS.tl.to(bend, { v: 1, duration: 0.3 }, find - 0.15);\nS.pose({ measure: 1 }, find - 0.15, 0.3);\nS.to('#dotglow', { opacity: 0.7, duration: 0.25 }, find);\nS.tl.to(pullV, { v: 0.72, duration: 0.3, yoyo: true, repeat: 3 }, heavy);\nS.shake('#car-wheel-open', heavy, 0.3, 4);\nS.look('.pull, .measure', 0.68, heavy + 0.05, 0.6);\nS.to('#dotglow', { attr: { r: 22 }, duration: 0.5, yoyo: true, repeat: 3 }, find + 0.2);\nS.frame(t => {\n  const sp = spinUp.v, pv = pullV.v, pu = 0.5 + 0.5 * Math.sin(t * 9);\n  S.$$('.spin').forEach(el => {\n    el.setAttribute('transform', `rotate(${rot.v})`);\n    el.setAttribute('opacity', 1 - 0.55 * sp);\n  });\n  S.$$('.spin-blur').forEach(el => el.setAttribute('opacity', 0.6 * sp));\n  S.$('#amber').setAttribute('opacity', S.clamp(pv * 1.6, 0, 0.9) * (0.7 + 0.3 * pu));\n  S.$('#amber').setAttribute('transform', `translate(505 955) scale(${0.85 + 0.25 * pv * (0.8 + 0.4 * pu)}) translate(-505 -955)`);\n  const b = S.clamp(bend.v * pv * 1.4, 0, 1);\n  S.$('#padbend').setAttribute('transform', `translate(310 967) scale(${1 + 0.12 * b}) rotate(${3 * b * (0.5 + 0.5 * pu)}) translate(-310 -967)`);\n  S.$('#dotglow').setAttribute('opacity', (0.45 + 0.3 * pu) * S.clamp((t - find) / 0.25, 0, 1));\n});\nS.sfx('hum', spin, 0.8).sfx('tick', find).sfx('thud', heavy, 0.5);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/take8/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "\".cover\" is a part of the object, and only its handles move it, so that nothing comes loose: use S.pose (at 0, 0.62, 1.23 s)",
+   "spin goes from 0 to 1 in this shot and you never move it: S.pose({spin: 1}, S.at('word'), 0.4) (at 0, 0.62, 1.23 s)",
+   "pull goes from 0 to 0.5 in this shot and you never move it: S.pose({pull: 0.5}, S.at('word'), 0.4) (at 0, 0.62, 1.23 s)"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 8,
+  "score": 4.0,
+  "seen": "A cutaway tire slides into close-up, orange streaks flare from a dark patch on its side, and a white dot appears on the rim.",
+  "keep": "The cutaway tire with the dark heavy patch and the amber streaks is clear and readable.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "1.2s",
+    "what": "The wheel is cut off by the left edge of the frame and floats above the shelf with no machine holding it.",
+    "do": "Keep the whole wheel in frame and add a visible spindle or machine arm gripping the hub so it is clearly being spun."
+   },
+   {
+    "kind": "LATE",
+    "when": "1.2s",
+    "what": "The wheel never spins; spokes and rim stay sharp and in the same position through 3.7s.",
+    "do": "Blur the spokes and rim into motion from about 1.2s onward and rotate the dark patch around the tire."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "2.5s",
+    "what": "The hub sensor pad looks identical to the rest frame; nothing shows it bending under the pull.",
+    "do": "Draw the pad flexing or tilting toward the dark patch at 2.5s and 3.7s, with the amber streaks reaching it."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The wheel is small and lost in a bare beige room with a large empty lower half.",
+    "do": "Start closer on the wheel or add the machine and a workbench so the subject fills more of the frame."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot07/review11.jpg",
+  "look": "The cover slides away and the wheel grows to fill the frame, but the wheel never visibly spins: the spokes stay sharp and in the same orientation at 2.5s and 3.7s. The amber streaks appear and a white dot appears on the rim, but the hub pad does not bend. The amber streaks sit on the outer edge of the dark patch and point outward, but they do not visibly reach or bend the hub pad; the pad is about 0.25 of the frame width away from the streaks and looks the same in every frame."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(150 800) scale(0.42)\"></g>\n  <g id=\"held-clip\" transform=\"translate(150 958) scale(0.665)\">\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"#D9A441\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#sheen)\"/>\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"40\" rx=\"12\" fill=\"url(#shade)\"/>\n    <rect x=\"-16\" y=\"-8\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#8A5F1E\" opacity=\".55\"/>\n  </g>\n</g>",
+  "js": "const seat = S.at('clips'), opp = S.at('opposite'), pull = S.at('pull');\nS.cam({ x: 330, y: 955, z: 2.1 }, 0.1, 0.85, 'sine.inOut');              // push to the rim edge opposite the patch\nS.to('#fingertip', { opacity: 1, duration: 0.18 }, 0.12);\nS.to('#fingertip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);   // finger comes down onto rim edge\nS.to('#held-clip', { opacity: 1, duration: 0.12 }, 0.12);\nS.to('#held-clip', { x: 0, y: 0, duration: 0.22, ease: 'power2.in' }, 0.15);\nS.pose({ weight: 1 }, seat, 0.14);                                        // clip seats on the spoken word\nS.to('#held-clip', { opacity: 0, duration: 0.1 }, seat + 0.02);\nS.shake('#car-wheel-open', seat + 0.02, 0.22, 5);\nS.to('#fingertip', { y: -1, duration: 0.3, ease: 'power2.out' }, seat + 0.2);\nS.to('#fingertip', { opacity: 0, duration: 0.25 }, seat + 0.35);\nS.look('.pull', 0.45, opp, 0.75);                                         // show the heavy spot opposite\nS.cam({ x: 300, y: 960, z: 1.55 }, pull - 0.1, 0.9, 'sine.inOut');\nS.pose({ spin: 1 }, pull, 1.1);                                           // wheel spins up, smooth\nS.look('#car-wheel-open', 0.92, S.at(\"spot's\") + 0.1, 0.75);\nS.cam({ z: 1.12 }, S.at(\"spot's\") + 0.15, 0.55, 'sine.inOut');\nS.sfx('click', seat).sfx('whoosh', pull, 0.5).sfx('hum', pull + 0.3, 0.4);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/take6/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [],
+  "lost": 0,
+  "broken": false,
+  "n": 6,
+  "score": 5.0,
+  "seen": "A fingertip brings a small brass clip to the left edge of a wheel rim, the clip sits opposite a dark patch inside the tire, and the wheel is shown close up and then small again without visibly spinning.",
+  "keep": "The brass clip is clearly seated on the rim directly opposite the dark heavy patch, and the hub sensor stays slack with no white dot.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "3.4",
+    "what": "The wheel is shown as a static close-up; the promised spin-up never appears, and the 5.2s frame is also sharp and still.",
+    "do": "At 3.4s keep the clip seated and add radial motion blur to the spokes and rim, then at 5.2s show the wheel spinning fast with blurred spokes and rim while the clip stays opposite the dark patch."
+   },
+   {
+    "kind": "BROKEN",
+    "when": "3.4",
+    "what": "The close-up wheel is cropped by the top, left and bottom edges of the frame, cutting off the tire and rim.",
+    "do": "Pull the camera back or reframe so the whole wheel, including the clip and the dark patch, fits inside the frame."
+   },
+   {
+    "kind": "WEAK",
+    "when": "5.2",
+    "what": "The wheel is small and sits in the upper-left area with a large empty beige wall and floor around it.",
+    "do": "Enlarge the wheel and center it in the frame so the clip and dark patch remain readable at the end."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0",
+    "what": "The fingertip is a large plain peach shape that covers part of the rim, and the brass clip is barely visible at its tip.",
+    "do": "Make the fingertip smaller and more finger-shaped, and show the brass clip clearly between the fingertip and the rim edge before it seats."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot08/review9.jpg",
+  "look": "The clip is placed on the rim opposite the dark patch and stays seated, but the wheel never visibly spins up: B 3.4s is a static close-up and B 5.2s shows the wheel small and sharp, with no motion blur. At B 0.0s the fingertip and brass clip are about 0.02 of the frame width apart, with the clip at the fingertip and the rim edge just below it; by B 1.7s the clip is seated on the left rim edge, directly opposite the dark patch on the right, about 0.45 of the frame width away from the patch."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"rig-hold\" transform=\"translate(760 1160) scale(0.5)\">\n    <g id=\"steering-rig\" data-cast=\"steering-rig\"></g>\n  </g>\n</g>",
+  "js": "const go = S.at('highway'), stop = S.at('shudder');\nS.look('.spin', 0.6, 0, 0.9);                                             // the wheel is the star, there from frame one\nS.cam({ z: 1.18 }, 3.6, 1.1, 'sine.inOut');                              // lean in on the spin-up\nS.pose({ spin: 1 }, go, 1.15);                                          // the wheel blurs up to highway speed\nS.pose({ pull: 0.08 }, go + 0.25, 0.5).pose({ pull: 0.04 }, go + 1.0, 0.6);  // the clip weight holds the pull down to a shadow\nS.frame(t => {                                                           // the steering rig and the hands answer to the spin\n  const k = S.clamp((t - (go + 0.4)) / 1.2);\n  S.$('#rig-hold').setAttribute('transform', `translate(${760 + 2 * k * Math.sin(t * 34)} ${1160 + 1.5 * k * Math.sin(t * 41)}) scale(0.5)`);\n});\nS.look('#car-wheel-open', 0.92, stop - 0.6, 0.9);                        // back out to the whole wheel and the steady coffee\nS.sfx('whoosh', go).sfx('hum', go + 0.5);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/take1/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the picture stands still during 1.11 to 2.21 s, 2.21 to 3.32 s",
+   "the ready-made hand-grip is not in the picture. Take out your own version of it and place the ready-made one"
+  ],
+  "lost": 1,
+  "broken": false,
+  "n": 1,
+  "score": 4.0,
+  "seen": "A tire with a brass clip and a dark patch is shown, briefly enlarged, with a steering wheel and coffee cup appearing and disappearing at the edges.",
+  "keep": "The brass clip weight and the dark heavy patch are clearly placed opposite each other on the rim in every frame.",
+  "fixes": [
+   {
+    "kind": "LATE",
+    "when": "2.2s",
+    "what": "The wheel is enlarged and completely sharp; no spin-up or motion blur has begun, and the steering wheel and coffee are cut off at the frame edge.",
+    "do": "Keep the wheel at a consistent size and add progressive rotational blur to the spokes and rim from 2.2s onward, with the clip and patch staying readable."
+   },
+   {
+    "kind": "BROKEN",
+    "when": "4.4s",
+    "what": "The steering wheel and coffee cup are mostly off the right edge, leaving only a sliver of the wheel and a hand.",
+    "do": "Keep the steering wheel and coffee cup fully inside the frame at the same position as at 0.0s and 6.6s."
+   },
+   {
+    "kind": "LATE",
+    "when": "6.6s",
+    "what": "The wheel is sharp again, so the final state does not show the fast, blurred but balanced wheel the narration ends on.",
+    "do": "Hold the motion blur on the spokes and rim through the last frame while the clip and patch remain steady."
+   },
+   {
+    "kind": "WEAK",
+    "when": "0.0s",
+    "what": "The wheel is small and pushed to the left edge, with a large empty beige area below.",
+    "do": "Frame the wheel larger and more centrally, with the steering wheel and coffee grouped beside it."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot09/review4.jpg",
+  "look": "The wheel is sharp and still at 0.0s, then at 2.2s it is enlarged and still sharp, at 4.4s it is small again with a few white streaks, and at 6.6s it is sharp again. The spin-up to highway speed and the blurring are not shown; the wheel never visibly turns. The brass clip sits on the rim edge opposite the dark patch, about 0.35 of the frame width apart at 0.0s and 0.3 at 2.2s; they are meant to be opposite, not touching, so no contact is required."
+ },
+ {
+  "svg": "<g class=\"world\">\n  <g id=\"fingertip\" data-cast=\"fingertip\" transform=\"translate(178 742) scale(0.55)\"></g>\n</g>",
+  "js": "const seat = S.at('weight'), outw = S.at('out');\nS.cam({ z: 1.12 }, 0, 1.1, 'sine.out');\nS.look('.pair', 0.42, 0.2, 0.7);\nS.to('#fingertip', { y: 760, duration: 0.5, ease: 'sine.inOut' }, 0.35);\nS.pose({ pair: 1 }, seat, 0.9);\nS.to('#fingertip', { y: 700, opacity: 0, duration: 0.55, ease: 'sine.in' }, outw + 0.1);\nS.cam({ x: 330, y: 940, z: 1.05 }, 2.3, 0.9, 'sine.inOut');\nS.cam({ z: 1.0 }, 5.2, 1.1, 'sine.inOut');\nS.sfx('click', seat + 0.8).sfx('pop', outw + 0.15);",
+  "files": [
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00000.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00001.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00002.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00003.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00004.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00005.jpg",
+   "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/take3/00006.jpg"
+  ],
+  "problems": [],
+  "faults": [
+   "the picture stands still during 3.4 to 4.53 s"
+  ],
+  "lost": 0,
+  "broken": false,
+  "n": 3,
+  "score": 4.0,
+  "seen": "A finger hovers by a wheel, a close-up shows two brass clips on the rim, then the wheel sits with two clips on one side of the rim and a dark patch on the tread.",
+  "keep": "The 2.3s close-up of the cutaway rim with the two brass clips is clear and well lit; keep that framing.",
+  "fixes": [
+   {
+    "kind": "WRONG",
+    "when": "2.3s",
+    "what": "Both clips are on the same visible rim face; the narration says one on the inner face and one on the outer face.",
+    "do": "Show the rim in cutaway with one clip on the inner lip and one on the outer lip, clearly on opposite faces, and keep that read in the 4.5s and 6.8s wide shots."
+   },
+   {
+    "kind": "LATE",
+    "when": "0.0s-2.3s",
+    "what": "The fingertip never presses the clips; in the 2.3s close-up it is cropped at the top edge, away from the clips, and the clips are already seated.",
+    "do": "Bring the fingertip down onto each clip in turn inside the close-up, touching the clip as it seats, then withdraw."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "0.0s-6.8s",
+    "what": "No bald worn patch on the tread anywhere; the tread pattern is uniform.",
+    "do": "Add a clearly visible smooth bald patch on the tread, present from 0.0s and still visible at 6.8s."
+   },
+   {
+    "kind": "UNCLEAR",
+    "when": "4.5s-6.8s",
+    "what": "No steering or suspension part with wear marks appears, though the narration names steering parts wearing early.",
+    "do": "Add a small steering or suspension component beside the wheel with visible wear marks, or cut to it briefly before the final wide shot."
+   },
+   {
+    "kind": "WEAK",
+    "when": "4.5s-6.8s",
+    "what": "The wheel is small and low in a mostly empty beige frame, and the two clips read as one blob at that size.",
+    "do": "Move the wheel larger and closer to centre, and angle the rim so both clip faces are distinguishable in the wide shot."
+   }
+  ],
+  "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1453-why-a-tiny-weight-is-clipped-to-your-car-wheel/shots/shot10/review102.jpg",
+  "look": "Partly. The two clips are present on the rim by 4.5s, but the shot never shows a finger pressing them on: the 2.3s close-up has the finger cropped away from the clips, and the clips simply appear. No inner-face weight is ever shown, and the bald wear patch and any steering wear never appear. In A 0.0s the fingertip overlaps the rim at the left edge of the wheel, touching it. In A 2.3s the fingertip is cut off by the top frame edge and does not touch either clip; the two clips sit on the rim about 0.1 of the frame width apart, both on the same face."
+ }
+]

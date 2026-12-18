@@ -1,0 +1,17 @@
+19:37:24 watcher up: pid=12767 ep=20261216-1932-how-a-touch-lamp-knows-your-finger-is-there stall_after=420s
+19:37:44 stage -> verify (ledger rows=37)
+19:38:20 watcher up: pid=12767 ep=20261216-1932-how-a-touch-lamp-knows-your-finger-is-there stall_after=420s
+19:39:40 stage -> prop (ledger rows=38)
+19:39:45 stage -> prop (ledger rows=38)
+19:40:00 stage -> prop-judge (ledger rows=42)
+19:40:05 stage -> prop-judge (ledger rows=42)
+19:40:20 stage -> prop-blind (ledger rows=49)
+19:40:40 stage -> animate (ledger rows=61)
+19:40:45 stage -> animate (ledger rows=71)
+19:41:00 stage -> critic (ledger rows=90)
+19:41:25 stage -> critic (ledger rows=120)
+19:41:45 stage -> animate (ledger rows=144)
+19:42:25 stage -> watch (ledger rows=187)
+19:42:46 stage -> truth (ledger rows=188)
+19:43:46 PROCESS EXITED without result.json (ledger rows=188, last stage=truth) — check log.txt
+19:45:10 correction: film was READY 19:43:30 — this watcher watched out/result.json but the factory writes out/report.json; verdict ready, viewer 8/10 "I would stay", 10.9 min, $0.00, 190 calls. Watcher script fixed for next run.

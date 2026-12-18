@@ -1,0 +1,91 @@
+{
+ "title": "Why does your clock keep time by stopping?",
+ "shots": [
+  {
+   "say": "Your clock's tick isn't time passing. It's a brake slamming on.",
+   "tone": "hook",
+   "show": "The second hand jumps one notch and freezes. Inside, a single wheel tooth slams into a tiny stone and the whole gear train lurches still.",
+   "facts": [
+    "F4",
+    "F7"
+   ]
+  },
+  {
+   "say": "Open the back: a tight spring, ready to let go.",
+   "tone": "normal",
+   "show": "Cutaway of the movement: a wound coil presses hard on a row of gears, and the gears strain forward but don't move.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "One tiny stone is the only thing holding all the gears back.",
+   "tone": "normal",
+   "show": "Close-up: a single tooth presses against the stone and stops dead, all the gears behind it straining forward, held.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "A tiny jewel pinned to the swinging wheel sits right beside the lever.",
+   "tone": "normal",
+   "show": "Close-up: a tiny jewel pinned to the rim of the big swinging wheel travels back and forth, its tip brushing the end of the lever.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "Swinging past, it shoves the lever and frees the trapped tooth.",
+   "tone": "normal",
+   "show": "The jewel taps the lever's arm; the lever's other end lifts off the trapped tooth and the tooth snaps forward.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "Now the tooth slips forward and kicks the lever from the other side.",
+   "tone": "normal",
+   "show": "Close-up: the freed tooth slides forward into the lever's tip, driving the lever sideways as the escape wheel turns one short step.",
+   "facts": [
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "say": "The lever nudges the jewel, a small push that keeps the swinging wheel going.",
+   "tone": "normal",
+   "show": "Close-up: the lever's tip nudges the jewel on the wheel's rim; the wheel swings wider and keeps going on its own.",
+   "facts": [
+    "F3",
+    "F6"
+   ]
+  },
+  {
+   "say": "The next tooth catches the stone. The gears freeze one short step further on.",
+   "tone": "reveal",
+   "show": "Close-up: the next tooth drops against the stone and stops dead; the escape wheel has moved one short step and the gears behind it lock still.",
+   "facts": [
+    "F2",
+    "F4",
+    "F7"
+   ]
+  },
+  {
+   "say": "Between ticks, for most of its swing, the swinging wheel stays clear of the lever.",
+   "tone": "normal",
+   "show": "The lever sits clear while the big wheel swings alone through a long arc, then the jewel comes back toward the lever's tip.",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "say": "So your clock doesn't count by moving. It counts by stopping.",
+   "tone": "reveal",
+   "show": "Close-up of the catch, over and over: tooth against stone, dead still, then released one notch, then stopped again.",
+   "facts": [
+    "F2",
+    "F7"
+   ]
+  }
+ ]
+}

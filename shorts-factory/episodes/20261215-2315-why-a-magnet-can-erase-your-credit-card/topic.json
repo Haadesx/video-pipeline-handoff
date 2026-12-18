@@ -1,0 +1,14 @@
+{
+ "title": "Why a magnet can erase your credit card",
+ "belief": "The stripe is just printed numbers, so a magnet shouldn't matter.",
+ "mechanism": "The stripe is iron-oxide particles magnetized in alternating bands; a nearby magnet flips those bands and scrambles the code.",
+ "last_line": "Your card's stripe is a row of tiny bar magnets holding your account number.",
+ "object": "credit-card",
+ "searches": [
+  "magnetic stripe iron oxide particles magnetized",
+  "why magnets erase credit card stripe",
+  "credit card magnetic stripe encoding"
+ ],
+ "slug": "20261215-2315-why-a-magnet-can-erase-your-credit-card",
+ "retried": false
+}

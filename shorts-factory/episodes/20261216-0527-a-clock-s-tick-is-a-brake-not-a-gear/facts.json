@@ -1,0 +1,114 @@
+[
+ {
+  "fact": "Without an escapement, the stored energy would be released in an uncontrolled way.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "As soon as it was wound, it would immediately unwind in an uncontrollable fashion."
+   },
+   {
+    "source": "S5",
+    "quote": "if the escapement did not exist, all the energy from the barrel would dissipate within a few seconds through the finishing train, which would then run away uncontrollably."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The escapement lets one wheel tooth pass at a time.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Like a turnstile which allows one spectator through at a time, the escapement allows one wheel tooth to pass through (or 'escape') at a time."
+   },
+   {
+    "source": "S4",
+    "quote": "every time the balance passes through the middle of its swing, the escapement lets one tooth of the gear train go"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "The escapement gives the balance wheel a small push so it keeps swinging.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "The escapement stops the train, and it gives the balance wheel a small push so it keeps swinging."
+   },
+   {
+    "source": "S5",
+    "quote": "The escapement must also sustain the oscillations of the regulating organ by transmitting a regular impulse to it."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "At rest, one escape wheel tooth is held against a pallet stone.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "At rest, one tooth of the escape wheel is pressed against the locking face of a pallet stone."
+   },
+   {
+    "source": "S6",
+    "quote": "One tooth rests on a pallet's locking face, while the balance continues through its free arc."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "A jewel on the balance wheel moves the lever to release the locked tooth.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "As it passes through the centre of its arc, the impulse jewel enters the notch at the end of the fork and knocks it sideways."
+   },
+   {
+    "source": "S6",
+    "quote": "As the balance returns, its impulse jewel enters the fork and moves the lever just far enough to unlock that tooth."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "The released tooth pushes the lever, which pushes the balance wheel.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "It rides across the angled impulse face of the pallet stone, and in doing so it pushes the fork. The fork, in turn, pushes the impulse jewel"
+   },
+   {
+    "source": "S6",
+    "quote": "This drives the lever, which pushes the balance through the same jewel."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "After the push, the escape wheel moves a short distance before the next tooth is caught.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "After impulse, the escape wheel advances a short distance before another tooth meets the opposite pallet's locking face."
+   },
+   {
+    "source": "S4",
+    "quote": "The tooth clears the stone and the wheel jumps forward, until the next tooth lands on the locking face of the other pallet stone."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "The balance wheel is free of the lever for most of its swing.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "For most of every swing the balance is entirely alone, touching nothing but its own pivots."
+   },
+   {
+    "source": "S6",
+    "quote": "Thomas Mudge's detached lever escapement, invented in the mid-1750s, separates the balance from the train for most of its swing."
+   }
+  ],
+  "id": "F8"
+ }
+]

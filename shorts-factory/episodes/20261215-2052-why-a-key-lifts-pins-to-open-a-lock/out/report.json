@@ -1,0 +1,87 @@
+{
+ "film": "why-a-key-lifts-pins-to-open-a-lock.mp4",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 45.07,
+  "sound_minus_picture": 0.033,
+  "lufs": -14.29,
+  "peak": -1.17,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "score": 6,
+  "would_leave": "Around shot 4, when the film cuts from the whole lock to a single pin stack and the geometry becomes hard to reconcile with the earlier cross-section; I might also swipe during shot 8 if the pick and twist are not shown clearly enough to follow.",
+  "ending": "The last shot leaves a single shaped pin stack tilted against the seam, which suggests the security-pin idea but does not clearly show the plug feeling open while remaining locked, so the payoff is only partial.",
+  "redo": [
+   {
+    "shot": 2,
+    "why": "The pin stack changes scale and orientation abruptly, and the spring and plug are not clearly shown as the same mechanism from shot 1; the action of top pins crossing the seam is hard to read.",
+    "do": "Keep the same lock cross-section and scale, show the key withdrawing, then animate the top pins dropping across the seam while the plug stays fixed."
+   },
+   {
+    "shot": 4,
+    "why": "The close-up introduces a large single stack with a horizontal yellow line, but the relationship between the two pins and the seam is visually ambiguous and does not clearly match the caption about the gap between each pair.",
+    "do": "Show a clear close-up of one pin pair with the gap between them highlighted, and keep the seam and plug/body boundary visible in the same orientation as the surrounding shots."
+   },
+   {
+    "shot": 8,
+    "why": "The pick is barely visible and the 'one light twist' is not clearly depicted; the stack also changes appearance between frames, making the cause and effect hard to follow.",
+    "do": "Show a distinct pick entering from the bottom, lifting one pin pair until its gap aligns with the seam, and add a small rotation cue on the plug while keeping the stack geometry consistent."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 6.0,
+   "seen": "A key slides in from the left into a lock cylinder, and the five pin stacks rise to uneven heights as it enters."
+  },
+  {
+   "shot": 2,
+   "score": 6.0,
+   "seen": "A key blade slides out of a lock chamber and a spring pushes two pins down so the upper pin sits across the seam, with the seam glow dimming."
+  },
+  {
+   "shot": 3,
+   "score": 7.0,
+   "seen": "A brass key slides right into a lock cylinder, and the five pin stacks above it rise to uneven heights as the key's cuts pass under them."
+  },
+  {
+   "shot": 4,
+   "score": 7.0,
+   "seen": "A cutaway lock cylinder shows a key pin and driver pin pressed together under a spring, then the key lifts the pins and a dark gap opens between them just below the glowing shear line."
+  },
+  {
+   "shot": 5,
+   "score": 4.0,
+   "seen": "A gold plug slides into a pale socket housing and a thin glowing line runs along the seam, but the five gaps never visibly move up onto it and the glow stays dim."
+  },
+  {
+   "shot": 6,
+   "score": 5.0,
+   "seen": "A cutaway lock cylinder with a key inserted shows a pin stack bridging the glowing seam while the key twists and the plug stays put."
+  },
+  {
+   "shot": 7,
+   "score": 7.0,
+   "seen": "A keyed plug sits in a lock body, then the plug and key rotate a quarter turn while the upper pins stay in the body and the latch pulls back."
+  },
+  {
+   "shot": 8,
+   "score": 7.0,
+   "seen": "A pick lifts a key pin inside a lock cylinder until the gap between it and the driver pin reaches a glowing seam, which brightens and holds while the pick stays in place."
+  },
+  {
+   "shot": 9,
+   "score": 6.0,
+   "seen": "A cutaway lock cylinder with a spool pin and spring twists partway and jams, with a yellow line across the seam pinching at the pin's waist."
+  }
+ ],
+ "minutes": 15.7,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 111,
+ "usd_at_list_price": 0.457
+}

@@ -1,0 +1,153 @@
+{
+ "world": "paper",
+ "look_of_the_invisible": "Heat: a soft orange-red glow with a pale yellow halo that lives inside metal. Heater coils and the pot floor glow dull orange while water boils, brighten to red when the pot goes dry, and drain to dull grey when the heater cuts out. The same glow appears on the small disc under the pot. Steam is white and translucent; water is pale blue.",
+ "props": [
+  {
+   "name": "rice-cooker",
+   "what": "The shelf's classic electric rice cooker, whole, from the front: round white enamel body, two side handles, glass lid with a knob, a lever on the front, and a small keep-warm light on the front.",
+   "known_by": "round white rice cooker with glass lid, side handles and front lever",
+   "parts": "front lever moves up and down; keep-warm light can glow"
+  },
+  {
+   "name": "hand-point",
+   "what": "The shelf's pointing hand: a hand with its index finger stretched straight down, sleeve cuff at the top, rotated to point down. Keep the sleeve end out of the frame.",
+   "known_by": "one finger pointing straight down",
+   "parts": "finger can press down"
+  },
+  {
+   "name": "rice-cooker-pot",
+   "what": "New prop: the inner pot of the same rice cooker, cut open from the front and enlarged to fill a tall frame. Upright view: silver metal pot with a dark rim, glass lid with a knob on top, and directly under the pot the heating plate with one visible coil ring. The pot bottom is bare metal. Water, white rice grains, bubbles and steam are drawn by animators; the pot, lid and heater coil are fixed.",
+   "known_by": "the same inner pot as the cutaway cooker, with glass lid and heating coil underneath",
+   "parts": "heating coil ring lights red-orange and fades grey; pot floor surface can glow red-orange; steam leaks under the lid rim"
+  },
+  {
+   "name": "rice-cooker-mechanism",
+   "what": "New prop: huge close-up of the switching chamber under the inner pot, cut open from the front. Top: a slice of the silver pot floor with a small round dark-grey temperature disc pressed to its centre. Below the disc: a round dark red-brown ferrite magnet in a brass cradle on a pivoting lever arm. Under the cradle: a steel coil spring. To the right: two copper contact arms with silver pads. On the left: a vertical lever rod that connects up to the outer lever. At the top edge: a short heater coil loop. Same positions and orientation in every shot.",
+   "known_by": "the little round magnet under the pot on a spring, with lever and two contacts",
+   "parts": "magnet moves up and down and tilts; brass cradle and lever arm pivot; spring compresses and extends; contact arms open and close; vertical lever rod moves up and down; disc and heater coil loop can glow red-orange; heater coil fades grey"
+  }
+ ],
+ "shots": [
+  {
+   "framing": "Front view, medium: the whole rice cooker sits on a cream kitchen counter, filling the width; the closed glass lid and front lever are clear, counter edge at bottom.",
+   "start": "The classic white rice cooker sits whole and closed, with no timer anywhere on it; a faint pale-grey clock face hangs just above the lid.",
+   "action": "The pale clock face fades and dissolves into nothing like mist; the cooker does not move.",
+   "end": "The clock is gone; the rice cooker stands unchanged, closed, with the lever up.",
+   "props": [
+    "rice-cooker"
+   ],
+   "kind": "opening",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Inside the cooker, close: the switching chamber fills the frame; the pot floor slice at top, the magnet and spring in the middle, two contacts at right, and the lever rod at left.",
+   "start": "The lever rod is up; the magnet hangs a little below the dark disc; the spring is relaxed; the two silver contacts are apart; a hand with one finger points down from above at the lever top.",
+   "action": "The finger presses the lever rod down; the magnet snaps up flat against the disc; the brass cradle pulls the two contacts together until their silver pads clamp shut; the spring under the cradle compresses and stays squashed.",
+   "end": "Lever down, magnet flat against the disc, contacts touching, spring compressed.",
+   "props": [
+    "rice-cooker-mechanism",
+    "hand-point"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close cutaway of the inner pot, front view: the silver pot fills the frame, water and rice at the bottom, heating coil ring under the pot, glass lid at top.",
+   "start": "Water stands above the rice; the heater coil is dark; the pot metal is silver.",
+   "action": "The heater coil lights red-orange and blasts the pot bottom; bubbles roll up through the water; the pot metal warms to dull orange but stays dull while the bubbles keep churning.",
+   "end": "Coil red-hot, water bubbling, pot dull orange.",
+   "props": [
+    "rice-cooker-pot"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same pot cutaway, slightly closer on the water line: white rice grains at the bottom, pale water above, lid rim at top with a narrow steam gap.",
+   "start": "The water line is high; rice grains are small and separate; no steam yet.",
+   "action": "Water divides: some soaks into the rice and the grains swell; the rest turns to white steam that hisses out under the lid rim; the water line drops.",
+   "end": "Rice grains are fatter; the water line is lower; steam leaks from the lid rim.",
+   "props": [
+    "rice-cooker-pot"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same pot cutaway, wider again: the whole pot and lid with the heating coil beneath; water is now a shallow pool.",
+   "start": "A shallow water pool rolls with bubbles; steam pours from the lid rim; the pot glows dull orange.",
+   "action": "The rolling boil continues; the water level creeps down until only a thin puddle is left; the pot trembles slightly but its orange glow does not change.",
+   "end": "A last thin puddle remains; steam still pours; the pot is still dull orange.",
+   "props": [
+    "rice-cooker-pot"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Extreme close-up of the pot bottom: bare silver floor fills the frame, the last puddle in the centre, heating coil just visible below.",
+   "start": "A small puddle sits on the silver floor; the coil below is red-orange.",
+   "action": "The last puddle shrinks to nothing; the bare metal floor flashes pale bright, then reddens fast to orange-red.",
+   "end": "The floor is dry and glowing bright red-orange; no water is left.",
+   "props": [
+    "rice-cooker-pot"
+   ],
+   "kind": "flow",
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "framing": "Close-up of the switching chamber: the red-hot pot floor slice at top with the dark disc pressed to it; the magnet clings just below; the compressed spring under it; contacts still closed at right.",
+   "start": "The disc is dark-grey against the red floor; the magnet is flat and clinging; the spring is compressed; the contacts are shut.",
+   "action": "As the floor and disc glow red, the magnet sags and tilts, losing its flat grip; a small gap opens and it starts to slip down.",
+   "end": "Magnet tilted and slipping, with a small gap under the disc; spring still mostly compressed.",
+   "props": [
+    "rice-cooker-mechanism"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same mechanism close-up: magnet, spring and lever rod central; contacts at right.",
+   "start": "The magnet is tilted and just slipping from the disc; the spring is compressed.",
+   "action": "The spring expands with a snap, shooting the magnet down and away from the disc; the lever arm pivots and kicks the vertical lever rod up out of its slot.",
+   "end": "Magnet far below the disc; spring extended; lever rod up.",
+   "props": [
+    "rice-cooker-mechanism"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Same mechanism close-up, tightened on the two copper contact arms and the heater coil loop at the top edge.",
+   "start": "The contacts still touch; the heater coil loop glows red-orange.",
+   "action": "The contact arms spring apart, leaving a visible gap; the heater coil loop fades from red-orange to dull grey; the lever rod jumps up a notch with the snap.",
+   "end": "Contacts open with a clear gap; heater coil grey; lever up.",
+   "props": [
+    "rice-cooker-mechanism"
+   ],
+   "kind": "linkage",
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "framing": "Front view, medium: the same whole rice cooker on the cream counter as the first shot, filling the frame; glass lid on; small keep-warm light on the front.",
+   "start": "The cooker is closed, lever up, keep-warm light dark; through the glass lid the rice sits at the bottom.",
+   "action": "The small keep-warm light glows warm orange; gentle steam rises inside the glass lid and the rice sits settled at the bottom.",
+   "end": "Keep-warm light glowing; rice settled; soft steam under the lid.",
+   "props": [
+    "rice-cooker"
+   ],
+   "kind": "closing",
+   "label": "",
+   "enter": "cut"
+  }
+ ]
+}

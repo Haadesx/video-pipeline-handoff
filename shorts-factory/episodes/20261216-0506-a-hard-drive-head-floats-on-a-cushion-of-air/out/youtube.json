@@ -1,0 +1,24 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "ready",
+ "title": "The head in your hard drive floats on air",
+ "other_titles": [
+  "How a hard drive head floats above the disk"
+ ],
+ "description": "The head inside a hard drive doesn't rest on the platter, and the gap is smaller than you'd guess. Here's what actually holds it up.\n\nSources:\n- Hard Drive Design and Operation - ACS Data Recovery (acsdata.com): https://acsdata.com/how-hard-drives-work/\n- Hard Disk Drives (tamu.edu): https://microtribodynamics.tamu.edu/tribology_intro/examples/hdd.htm\n- Your hard drive has a tiny hole in it, and you should never cover it (howtogeek.com): https://www.howtogeek.com/your-hard-drive-has-a-tiny-hole-in-it-and-you-should-never-cover-it/\n- The device and operation of the hard disk (smarthdd.com): https://smarthdd.com/hdd.htm\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "hard drive",
+  "how hard drives work",
+  "hard drive head",
+  "air bearing",
+  "flying height",
+  "HDD explained",
+  "hard disk platter",
+  "actuator arm",
+  "nanometers",
+  "computer hardware explained",
+  "storage technology"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

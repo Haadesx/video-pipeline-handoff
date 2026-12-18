@@ -1,0 +1,524 @@
+{
+ "world": "paper",
+ "look_of_the_invisible": "pull and shudder: a translucent amber-orange haze that clings to the heavy dark patch in the tire; at rest it is a faint thin outline, when spinning it swells into outward-pulsing streaks, and at high speed it breaks into concentric jittering ripples that make nearby parts shake. One colour and one behaviour throughout; it fades to nothing when the opposite clip weight cancels it.",
+ "place": "A sunny cream garage workshop floor: pale concrete with warm light, a pegboard of simple tools on the back wall, a red toolbox and a coiled air hose behind the wheel stand.",
+ "needs": "The dense heavy patch in the rubber needs nothing to exist. The outward pull needs the wheel to spin. A stronger pull needs faster spin. Shudder needs a strong enough pull. Locating the heavy spot needs the balancing machine to spin the wheel and its force sensor to read the pull. The counter-pull needs the small clip weight on the opposite side. A smooth ride needs the counter-pull to cancel the heavy spot's pull. Inner and outer weights need placing on both rim faces. Unbalanced wear on tire and steering parts needs the heavy spot left uncancelled.",
+ "props": [
+  {
+   "name": "car-wheel-open",
+   "what": "A car wheel seen upright from the side, cut open as a cutaway: black rubber tire with a window cut in the sidewall showing a dense dark grey heavy patch of rubber off to one side; polished silver alloy rim with a slice cut away showing its hollow section; a small brass clip-on weight can sit on the rim edge; a small force-sensor pad sits at the hub/spindle and can show one small white indicator dot on the rim; a cover plate can close the cutaway so the wheel looks whole. Handles: cover, spin, pull, weight, measure, pair.",
+   "known_by": "round black tire, silver alloy rim, small brass clip weight clipped to the rim edge.",
+   "parts": "cover plate, spinning wheel and spokes, heavy dark patch that strains outward, clip weight, force-sensor pad and white indicator dot, inner and outer side weights.; cover: from \"cover plate is closed, so the wheel looks whole and no cutaway is visible.\" to \"cover plate has slid out of the picture, showing the cutaway tire interior and hollow rim section.\"; spin: from \"wheel stands still, spokes and rim sharp.\" to \"wheel spins fast, spokes and rim blurred into motion.\"; pull: from \"the dark heavy patch sits quietly inside the tire, no amber haze, rim straight.\" to \"the dark patch strains outward toward the rim, the amber haze swells into outward-pulsing streaks, and the wheel shudders slightly; the rim itself stays round and straight.\"; weight: from \"no small brass clip weight on the rim edge.\" to \"small brass clip weight is clipped to the rim edge opposite the heavy patch.\"; measure: from \"force-sensor pad at the hub is slack and no white indicator dot shows on the rim.\" to \"force-sensor pad bends under the pull pulses and one small white dot shows on the rim at the heavy spot.\"; pair: from \"no side weights on the inner or outer rim faces.\" to \"two small clip weights sit on the rim, one on the inner face and one on the outer face.\"",
+   "inside": false
+  },
+  {
+   "name": "steering-rig",
+   "what": "A simple black steering wheel on a short column, seen from the driver's side, with a small cup of dark coffee in a clip-on holder fixed to the column; two hand-grip hands can rest on the rim. Handle: shiver.",
+   "known_by": "round black steering wheel, cup of coffee on the column.",
+   "parts": "steering wheel rim, column, coffee surface.; shiver: from \"steering wheel is steady and the coffee surface is flat.\" to \"steering wheel shakes, the hands on it shake, and the coffee surface ripples.\"",
+   "inside": false
+  },
+  {
+   "name": "fingertip",
+   "what": "One huge fingertip seen from the side, coming down from above, pressing with its pad; the nail is on the left. The sleeve end stays out of frame.",
+   "known_by": "big fingertip with nail on the left.",
+   "parts": "pad presses down.",
+   "inside": false
+  },
+  {
+   "name": "hand-grip",
+   "what": "A fist closed around something upright, seen from outside, sleeve to the right; used to grip the steering wheel rim. The sleeve end stays out of frame.",
+   "known_by": "closed fist gripping a rim.",
+   "parts": "fingers close around the rim.",
+   "inside": false
+  }
+ ],
+ "handles": [
+  {
+   "name": "cover",
+   "prop": "car-wheel-open",
+   "zero": "cover plate is closed, so the wheel looks whole and no cutaway is visible.",
+   "one": "cover plate has slid out of the picture, showing the cutaway tire interior and hollow rim section."
+  },
+  {
+   "name": "spin",
+   "prop": "car-wheel-open",
+   "zero": "wheel stands still, spokes and rim sharp.",
+   "one": "wheel spins fast, spokes and rim blurred into motion."
+  },
+  {
+   "name": "pull",
+   "prop": "car-wheel-open",
+   "zero": "the dark heavy patch sits quietly inside the tire, no amber haze, rim straight.",
+   "one": "the dark patch strains outward toward the rim, the amber haze swells into outward-pulsing streaks, and the wheel shudders slightly; the rim itself stays round and straight."
+  },
+  {
+   "name": "weight",
+   "prop": "car-wheel-open",
+   "zero": "no small brass clip weight on the rim edge.",
+   "one": "small brass clip weight is clipped to the rim edge opposite the heavy patch."
+  },
+  {
+   "name": "measure",
+   "prop": "car-wheel-open",
+   "zero": "force-sensor pad at the hub is slack and no white indicator dot shows on the rim.",
+   "one": "force-sensor pad bends under the pull pulses and one small white dot shows on the rim at the heavy spot."
+  },
+  {
+   "name": "pair",
+   "prop": "car-wheel-open",
+   "zero": "no side weights on the inner or outer rim faces.",
+   "one": "two small clip weights sit on the rim, one on the inner face and one on the outer face."
+  },
+  {
+   "name": "shiver",
+   "prop": "steering-rig",
+   "zero": "steering wheel is steady and the coffee surface is flat.",
+   "one": "steering wheel shakes, the hands on it shake, and the coffee surface ripples."
+  }
+ ],
+ "shots": [
+  {
+   "view": "car-wheel-open from the side, close on the rim edge; the fingertip comes down from above and taps the perched clip weight home.",
+   "framing": "car-wheel-open rim edge and clip weight in the middle; rim edge fills the width.",
+   "start": "cover closed, whole wheel still; small brass clip weight is perched on the rim edge, not yet pressed home; fingertip is already coming down toward it.",
+   "action": "fingertip taps the clip weight; the clip seats fully onto the rim edge and stays clipped; the wheel rocks a hair from the tap.",
+   "end": "fingertip lifts away; clip weight is firmly seated on the rim; wheel has only a tiny residual rock.",
+   "props": [
+    "car-wheel-open",
+    "fingertip"
+   ],
+   "states": {
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "spin": [
+     0.0,
+     0.04
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.5,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open from the side, whole wheel on its stand; fingertip rests on the rim and settles it.",
+   "framing": "whole wheel centered, filling most of the width.",
+   "start": "wheel has a tiny residual rock; clip weight is clipped on the rim; fingertip touches the rim; no amber haze.",
+   "action": "fingertip presses the rim; the wheel settles to a dead stop and stands true, with no wobble.",
+   "end": "wheel dead still and straight; no wobble, no haze.",
+   "props": [
+    "car-wheel-open",
+    "fingertip"
+   ],
+   "states": {
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "spin": [
+     0.04,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open from the side, whole wheel with the cover closed; the fingertip plucks the clip weight off, then the cover slides away to reveal the tire interior.",
+   "framing": "wheel fills the width; rim edge, clip weight and then cutaway tire interior in the middle.",
+   "start": "cover closed, whole wheel still; small brass clip weight is clipped on the rim edge; fingertip is at the rim edge; no cutaway visible.",
+   "action": "fingertip plucks the clip weight off the rim; the wheel is now unweighted; the cover then slides out of the picture and a dense dark rubber patch appears off to one side inside the tire.",
+   "end": "cutaway open and unweighted; dark heavy patch clearly visible off-center inside the tire.",
+   "props": [
+    "car-wheel-open",
+    "fingertip"
+   ],
+   "states": {
+    "cover": [
+     0.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "view": "car-wheel-open cutaway from the side; wheel turns and the heavy patch strains outward.",
+   "framing": "cutaway wheel fills the width; dark patch in the middle.",
+   "start": "cutaway open, wheel still, dark patch sits off-center.",
+   "action": "wheel spins up halfway; dark patch strains outward toward the rim and amber haze begins to swell; the rim stays round and straight.",
+   "end": "wheel turning, patch pulled outward, amber haze visible, rim still straight.",
+   "props": [
+    "car-wheel-open"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.5
+    ],
+    "pull": [
+     0.0,
+     0.5
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open cutaway from the side; faster spin makes the pull stronger and the wheel shudder, without bending the rim.",
+   "framing": "cutaway wheel fills the width; rim and heavy patch in the middle.",
+   "start": "wheel turning, patch pulled partway outward, rim straight.",
+   "action": "wheel spins to full speed; amber haze thickens into outward-pulsing streaks; the dark patch pulls harder outward and the wheel shudders slightly; the rim itself stays round and straight.",
+   "end": "motion-blurred wheel, patch streaked outward, amber haze strong, wheel shuddering slightly; rim still round and straight.",
+   "props": [
+    "car-wheel-open"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.5,
+     1.0
+    ],
+    "pull": [
+     0.5,
+     1.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "steering-rig from the driver's side; hand-grip hands on the rim; coffee cup on the column.",
+   "framing": "steering wheel and coffee cup fill the width; hands on the rim.",
+   "start": "steering wheel steady, coffee flat, hands easy.",
+   "action": "shiver turns on: steering wheel shakes, hands shake, coffee ripples.",
+   "end": "steering wheel and hands shaking; coffee surface rippled.",
+   "props": [
+    "steering-rig",
+    "hand-grip"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     1.0,
+     1.0
+    ],
+    "pull": [
+     1.0,
+     1.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     1.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open cutaway from the side on the balancing machine; the force-sensor pad sits at the hub/spindle and no marker touches the rim.",
+   "framing": "cutaway wheel fills the width; rim and hub sensor in the middle.",
+   "start": "wheel at rest, cutaway open, no white dot on rim, sensor pad slack.",
+   "action": "machine spins the wheel; the heavy patch's amber pull pulses outward; the force-sensor pad at the hub bends with the pulses and a small white indicator dot appears on the rim at the heavy spot.",
+   "end": "wheel spinning, sensor pad bent from reading the pull, one white dot showing at the heavy spot.",
+   "props": [
+    "car-wheel-open"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.5
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     1.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open cutaway from the side; fingertip presses a clip weight onto the rim opposite the dark patch, then the balanced wheel spins up.",
+   "framing": "cutaway wheel fills the width; rim edge opposite the dark patch in the middle.",
+   "start": "cutaway open, wheel at rest, no clip weight, heavy patch visible, sensor pad slack and no white dot, no amber haze.",
+   "action": "fingertip presses a small clip weight onto the rim directly opposite the dark patch; the clip seats; the sensor stays slack with no dot; the wheel then spins up while the clip cancels the pull, so the amber haze stays absent and the rim stays straight.",
+   "end": "clip weight seated opposite the patch; wheel spinning smooth; rim straight; haze gone; sensor slack and no dot.",
+   "props": [
+    "car-wheel-open",
+    "fingertip"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open cutaway and steering-rig beside it; the wheel stands still with the clip weight idle, then spins up to highway speed while the steering wheel stays steady and coffee stays flat.",
+   "framing": "cutaway wheel and steering wheel/coffee in frame; wheel fills most of the width.",
+   "start": "wheel still, clip weight on rim; sensor pad slack and no dot; steering wheel steady; coffee flat; no amber haze.",
+   "action": "wheel spins up to highway speed; the clip weight holds steady and cancels the heavy patch; the sensor stays slack with no dot; steering wheel remains steady; coffee stays flat.",
+   "end": "wheel blurring fast but balanced; sensor slack and no dot; steering wheel steady; coffee flat.",
+   "props": [
+    "car-wheel-open",
+    "steering-rig",
+    "hand-grip"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     1.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     1.0,
+     1.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     0.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "car-wheel-open cutaway from the side, cover already open; the hollow rim section and both inner and outer rim faces are visible; a pre-existing bald worn patch shows on the tire tread before the pair weights seat, and a fingertip presses the pair weights home.",
+   "framing": "cutaway wheel fills the width; rim section, heavy patch and worn tread patch in the middle.",
+   "start": "cover already open; heavy dark patch visible; small bald worn patch already on the tire tread; no inner/outer pair weights; sensor pad slack and no dot; wheel still; fingertip is at the rim.",
+   "action": "fingertip presses two small clip weights onto the rim, one on the inner face and one on the outer face, both opposite the heavy patch; the pre-existing bald patch remains on the tread; the sensor stays slack with no dot.",
+   "end": "inner and outer weights seated opposite the heavy patch; cutaway rim and both weight faces visible; bald wear patch still visible from the earlier unbalanced running; sensor slack and no dot.",
+   "props": [
+    "car-wheel-open",
+    "fingertip"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     0.0,
+     0.0
+    ],
+    "pull": [
+     0.0,
+     0.0
+    ],
+    "weight": [
+     0.0,
+     0.0
+    ],
+    "measure": [
+     0.0,
+     0.0
+    ],
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "shiver": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  }
+ ],
+ "true": [
+  "No tire or wheel is perfectly uniform in weight distribution after manufacturing.",
+  "When the wheel spins, the heavy spot is pulled outward by centrifugal force.",
+  "The outward pull from the heavy spot becomes stronger as the wheel spins faster.",
+  "A small imbalance at rest can produce a large oscillating force at highway speed.",
+  "The imbalance shows up as vibration that the driver can feel.",
+  "A balancing machine spins the wheel to find the location and size of the imbalance.",
+  "The small weight is placed opposite the heavy spot.",
+  "The added weight creates a counter-force that cancels the pull of the heavy spot.",
+  "The weights are often placed on both the inner and outer sides of the wheel.",
+  "Balanced wheels reduce vibration and give a smoother ride.",
+  "Unbalanced wheels can wear the tires unevenly.",
+  "Unbalanced wheels can also wear suspension and steering parts prematurely."
+ ]
+}

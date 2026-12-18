@@ -1,0 +1,263 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Volumes/Auxilary/Hermes/video-factory/.cache/whisper/ggml-base.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,070"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 70
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,070",
+				"to": "00:00:01,080"
+			},
+			"offsets": {
+				"from": 70,
+				"to": 1080
+			},
+			"text": " The"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,080",
+				"to": "00:00:02,820"
+			},
+			"offsets": {
+				"from": 1080,
+				"to": 2820
+			},
+			"text": " agent"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,820",
+				"to": "00:00:04,930"
+			},
+			"offsets": {
+				"from": 2820,
+				"to": 4930
+			},
+			"text": " cannot"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,930",
+				"to": "00:00:06,380"
+			},
+			"offsets": {
+				"from": 4930,
+				"to": 6380
+			},
+			"text": " tell"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,380",
+				"to": "00:00:09,080"
+			},
+			"offsets": {
+				"from": 6380,
+				"to": 9080
+			},
+			"text": " working"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,080",
+				"to": "00:00:10,210"
+			},
+			"offsets": {
+				"from": 9080,
+				"to": 10210
+			},
+			"text": " from"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,210",
+				"to": "00:00:13,030"
+			},
+			"offsets": {
+				"from": 10210,
+				"to": 13030
+			},
+			"text": " spinning"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,030",
+				"to": "00:00:14,080"
+			},
+			"offsets": {
+				"from": 13030,
+				"to": 14080
+			},
+			"text": "."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,080",
+				"to": "00:00:15,490"
+			},
+			"offsets": {
+				"from": 14080,
+				"to": 15490
+			},
+			"text": " That"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,490",
+				"to": "00:00:16,900"
+			},
+			"offsets": {
+				"from": 15490,
+				"to": 16900
+			},
+			"text": " rule"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,900",
+				"to": "00:00:17,600"
+			},
+			"offsets": {
+				"from": 16900,
+				"to": 17600
+			},
+			"text": " is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,600",
+				"to": "00:00:19,360"
+			},
+			"offsets": {
+				"from": 17600,
+				"to": 19360
+			},
+			"text": " three"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,360",
+				"to": "00:00:21,130"
+			},
+			"offsets": {
+				"from": 19360,
+				"to": 21130
+			},
+			"text": " lines"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,130",
+				"to": "00:00:21,820"
+			},
+			"offsets": {
+				"from": 21130,
+				"to": 21820
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,820",
+				"to": "00:00:23,230"
+			},
+			"offsets": {
+				"from": 21820,
+				"to": 23230
+			},
+			"text": " code"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,230",
+				"to": "00:00:24,030"
+			},
+			"offsets": {
+				"from": 23230,
+				"to": 24030
+			},
+			"text": "."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,030",
+				"to": "00:00:24,700"
+			},
+			"offsets": {
+				"from": 24030,
+				"to": 24700
+			},
+			"text": " Your"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,700",
+				"to": "00:00:24,700"
+			},
+			"offsets": {
+				"from": 24700,
+				"to": 24700
+			},
+			"text": " budget"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,700",
+				"to": "00:00:24,700"
+			},
+			"offsets": {
+				"from": 24700,
+				"to": 24700
+			},
+			"text": " can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,700",
+				"to": "00:00:30,000"
+			},
+			"offsets": {
+				"from": 24700,
+				"to": 30000
+			},
+			"text": "."
+		}
+	]
+}

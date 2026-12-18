@@ -1,0 +1,100 @@
+[
+ {
+  "fact": "A hard drive contains one or more rigid platters that spin inside the drive.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The platters, which are the rotating disks inside the hard drive, are rigid and typically manufactured from aluminum, ceramic, or glass material."
+   },
+   {
+    "source": "S4",
+    "quote": "Inside a hard drive you'll find one or more spinning platters."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "The spinning platters drag air with them as they rotate.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "The spinning of the platters generates the air bearing by dragging air across the head's air-bearing surface"
+   },
+   {
+    "source": "S5",
+    "quote": "the air dragged along by the spinning platters generates enough lift to overcome the preload of the heads"
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "That pressure lifts the head so that it floats above the platter surface.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The air pressure acting against the slider, lifts the heads and they float just above the platter surface."
+   },
+   {
+    "source": "S5",
+    "quote": "Once a critical rotational speed is reached, the air dragged along by the spinning platters generates enough lift to overcome the preload of the heads and raise them to a height of less than one micron above the platter surfaces."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The cushion of air the head rides on is called an air bearing.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "They actually float on a cushion of air, which is referred to as, an air bearing ."
+   },
+   {
+    "source": "S4",
+    "quote": "a hard drive uses drive heads, and these float on a cushion of air known as an \"air bearing.\""
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The gap between the head and the platter is called the flying height.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "this gap is also referred to as the flying height ."
+   },
+   {
+    "source": "S3",
+    "quote": "the distance between the head and disk (flying height) needs to be lower than 5 nm."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "In modern drives the flying height is typically less than five nanometers.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "In modern hard drives, the amount of space between the head and rotating platter at normal operating speed is typically less than 5 nanometers"
+   },
+   {
+    "source": "S4",
+    "quote": "in a modern hard drive the \"flying height\" of a mechanical drive head is around five nanometers"
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The head is moved across the platter by an actuator arm.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "This actuator arm moves back and forth allowing the heads to sweep across the platter surface to their required location."
+   },
+   {
+    "source": "S5",
+    "quote": "Heads are mounted on actuator arms and are moved by the positioning system between the center and the edge of the platter."
+   }
+  ],
+  "id": "F7"
+ }
+]

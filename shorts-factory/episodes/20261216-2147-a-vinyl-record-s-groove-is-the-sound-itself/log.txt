@@ -1,0 +1,77 @@
+21:47:42 === a vinyl record's groove is the sound itself
+21:47:51 read 6 independent pages: bbc.co.uk, djlearn.de, yamaha.com, whathifi.com, analogapp.co, music.org
+21:48:04 16 facts proposed, 16 quoted correctly by two publishers, 6 confirmed
+21:49:11 picked script 1: Strongest hook of the three (negative curiosity gap: 'doesn't store your music'), highest kinetic energy (slam, punch, snap, jerk), and the shortest punchy clos
+21:50:09 line 7 clumsy: The needle rattles — the groove makes it rattle. (Redundant with line 6 (already said the needle gets shoved around) and takes the story backwards by restating )
+21:50:09 line 4 clumsy: A metal stamper peels off that original disc. ('Peels off' is not how a stamper works and sounds like a sticker coming off; a listener would picture the wron)
+21:50:30 every line checked against the facts after 1 repairs
+21:50:49 spoken: 38.5 s
+21:53:09 the plan has 1 holes; in shots [1, 4, 10] no handle moves: let the viewer see each step begin in the shot that speaks of it, and something happen in the very first
+21:54:49 the plan has 1 holes; shot 1 shows something false: The picture shows the cutting needle carving into a black vinyl disc, but F2 states the cutting lathe cuts into 'an alum
+21:55:33 staging of shot 1 went beyond the facts (F5 states the grooves are 'cut in the exact shape of the original music's sound waves,' meaning the ); back to the checked picture
+21:55:33 world reef; props record-open, groove-cross, loudspeaker-open, candle; handles cone, flame, spin, surface, cutter, drop, walls
+21:55:33 prop record-open: from the shelf
+21:55:33 prop groove-cross: from the shelf
+21:55:33 prop loudspeaker-open: from the shelf
+21:55:33 prop candle: from the shelf
+21:56:20 handles of candle: 2 of 2 moments are as planned
+21:56:23 handles of loudspeaker-open: 2 of 2 moments are as planned
+21:57:44 handles of groove-cross: 2 of 2 moments are as planned
+21:59:31 handles of record-open: 4 of 5 moments are as planned; moment B: The prompt requires the diamond needle to be wobbling left-right in a rapid zigzag. The image shows 
+21:59:50 the place: Option C is the only set that includes the specific environmental props described in the prompt, such as the wooden speaker box and the crea
+22:04:09 shot 1: 4/10, A camera zooms into a grey disc where a blue diamond hovers over a yellow zigzag line.
+22:04:12 shot 4: 5/10, A machine cuts a yellow zigzag line on a spinning disc, then the camera zooms out to show the whole disc.
+22:04:15 shot 3: 7/10, A machine head moves across a spinning silver disc, drawing a wavy cyan line behind it.
+22:04:19 shot 5: 4/10, A grey circle slides over a spinning record, briefly showing white lines on it, and then disappears.
+22:04:22 shot 8: 5/10, A candle flame bends to the right and turns blue at the base, but the movement is jerky and lacks a clear rhyt
+22:04:28 shot 6: 4/10, A silver disc sits still, then turns black, while a metal block hovers motionless above it.
+22:04:31 shot 7: 2/10, A white stick floats on the right side of the screen while a dark hole on the left side changes shape.
+22:04:34 shot 10: 6/10, A record spins, a fingernail appears and touches it, and then the record glows.
+22:04:35 shot 9: 8/10, A speaker on the left emits a cyan pulse that travels to the right and blows a candle flame sideways.
+22:04:36 shot 2: 7/10, A speaker pushes out a beam of cyan light, causing a candle flame to lean to the right.
+22:06:33 shot 7: 2 to 2/10, A white stick with a blue tip hovers near a dark trench, then the camera zooms in on the tip which remains sta
+22:06:37 shot 10: 6 to 5/10, A record spins, a finger touches it to stop it, and then the record is suddenly shown at an angle with a glowi
+22:06:44 shot 2: 7 to 8/10, A speaker box pulses a beam of light at a candle, causing the flame to turn blue and lean away.
+22:06:49 shot 4: 5 to 4/10, A close-up of a machine drawing a yellow zigzag line on a disc, then the camera zooms out to show a smooth dis
+22:06:51 shot 8: 5 to 7/10, A candle flame bends to the right and then straightens back up.
+22:06:52 shot 1: 4 to 5/10, A camera zooms in on a machine head hovering over a silver disc, and yellow lines appear on the disc surface.
+22:06:52 shot 3: 7 to 6/10, A needle moves up and down while a yellow zigzag line appears next to it.
+22:08:42 shot 4: 4 to 3/10, A needle cuts a broken yellow line on a disc, then the needle detaches from the machine and floats away as the
+22:08:56 shot 7: 2 to 6/10, A glowing needle drops into a glowing V-shaped trench, and the trench walls bulge outward slightly as the need
+22:08:59 shot 6: 4 to 4/10, A silver record turns black, and a small, glowing, toothed object briefly appears in the top left corner.
+22:09:03 shot 3: 6 to 7/10, A machine head moves across a silver disc, leaving a thick black zigzag trail behind it.
+22:09:05 shot 5: 4 to 3/10, A record player is shown, then a white disc appears floating above the record without touching it.
+22:09:09 shot 1: 5 to 5/10, A camera zooms into a silver disc where a cyan needle sits on top of a yellow zigzag line.
+22:09:10 shot 8: 7 to 6/10, A candle flame bends to the right and glows blue at the base, then straightens, then bends again.
+22:09:11 shot 10: 5 to 2/10, A record spins, a beige blob floats over it, and then the record glows.
+22:11:02 shot 10: 2 to 4/10, A vinyl record sits on a turntable, a beige blob floats near it, and then the record lifts into the air.
+22:11:15 shot 5: 3 to 5/10, A transparent circle appears on the record, turns solid, and then floats up to reveal a pattern.
+22:11:26 shot 7: 6 to 4/10, A stylus drops into a V-shaped trench and hovers there without touching the sides.
+22:11:28 shot 1: 5 to 4/10, A camera zooms in on a disc, and a yellow line appears on the surface.
+22:11:36 shot 6: 4 to 6/10, A large block slides down over a silver disc, turning it black as it passes.
+22:11:38 shot 4: 3 to 4/10, A machine draws a yellow zigzag line on a grey surface, then the line vanishes, and suddenly a record appears 
+22:11:38 shot 3: 7 to 5/10, A diamond needle wobbles over a silver disc, leaving a thick black and yellow zigzag line behind it.
+22:11:40 shot 8: 6 to 8/10, A large candle flame is struck by a glowing blue sound wave, causing the flame to bend and its base to flash b
+22:14:16 shot 1: 4 to 6/10, A camera zooms into a spinning record until a stylus is seen riding along a yellow zigzag line.
+22:14:27 shot 7: 4 to 7/10, A stylus drops into a glowing V-groove and is violently shaken from left to right.
+22:14:41 shot 10: 4 to 3/10, A blurry brown shape floats near a spinning record, then the record tilts slightly.
+22:14:44 shot 5: 5 to 3/10, A record spins, then the camera zooms out to show a second record floating above it.
+22:14:54 shot 6: 6 to 5/10, A large white block slides down over a silver disc, the disc turns black, and the block slides up.
+22:15:00 shot 4: 4 to 5/10, A machine head moves across a silver disc, following a yellow line, and then lifts up to reveal a spiral patte
+22:15:03 shot 8: 8 to 6/10, A candle flame leans to the right as a cyan wave passes through it.
+22:15:39 shot 3: 5 to 6/10, A needle vibrates on a static silver disc, leaving a zigzag trail.
+22:17:52 shot 5: 3 to 2/10, A record spins, stops, and then a large grooved circle pops up on top of it.
+22:18:05 shot 10: 3 to 3/10, A record spins, a finger hovers near it, and then the record floats up into the air.
+22:18:07 shot 3: 6 to 8/10, A machine head moves across a silver disc, carving a jagged black and yellow line into the surface.
+22:18:08 shot 6: 5 to 4/10, A silver record is covered by a large white rectangle, which then disappears to reveal a black record.
+22:18:13 shot 8: 6 to 7/10, A candle flame bends to the right and turns blue at the bottom as a cyan zigzag line appears and passes throug
+22:18:15 shot 7: 7 to 5/10, A stylus drops into a glowing V-shaped groove and then wiggles left and right between the rigid walls.
+22:18:15 shot 1: 6 to 5/10, A camera zooms into a silver disc where a needle draws a yellow line, then the view zooms in further on the li
+22:18:21 a stranger watched it: 8/10. I would stay. The opening hook is strong and the visual style is consistent enough to keep scrolling.
+22:18:35 redo shot 8: The visual disconnects from the narration. The words talk about the groove, but the picture shows a candle and a floatin
+22:18:35 redo shot 6: The record changes from silver to black abruptly. It looks like a continuity error rather than a manufacturing step.
+22:19:09 shot 6: 4 to 3/10, A silver record turns black as a white shape moves across it.
+22:19:20 shot 8: 7 to 6/10, a candle flame bends to the right as a cyan zigzag line passes through it
+22:19:27 a stranger watched it: 8/10. I would stay. The opening hook is strong and the visual style is consistent enough to keep watching.
+22:19:39 filming every frame
+22:21:12 READY in 34 min, $0.00 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-2147-a-vinyl-record-s-groove-is-the-sound-itself/out/a-vinyl-record-s-groove-is-the-sound-itself.mp4

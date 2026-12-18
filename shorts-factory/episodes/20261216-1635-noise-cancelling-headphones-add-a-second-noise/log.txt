@@ -1,0 +1,4 @@
+16:35:58 === Noise-cancelling headphones add a second noise
+16:36:09 read 6 independent pages: explainthatstuff.com, wikipedia.org, ingenia.org.uk, avweb.com, allaboutcircuits.com, ubc.ca
+16:36:20 16 facts proposed, 16 quoted correctly by two publishers, 2 confirmed
+16:36:28 14 facts proposed, 10 quoted correctly by two publishers, 3 confirmed

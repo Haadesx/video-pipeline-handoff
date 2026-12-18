@@ -1,0 +1,152 @@
+{
+ "film": "why-a-tiny-weight-is-clipped-to-your-car-wheel.mp4",
+ "verdict": "weak",
+ "why": "the viewer gave it 4/10: I would swipe away during shot 3, when the wheel segment detaches and flies off with no clear cause, because the film stops showing a believable physical event and starts looking like unrelated graphics.",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 43.9,
+  "sound_minus_picture": 0.0,
+  "lufs": -14.26,
+  "peak": -1.41,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "shots": [
+   {
+    "shot": 1,
+    "shows": "partly",
+    "wrong": "The caption says 'tiny clip on your wheel', but the clip is not visible in the first frame; only a finger enters from the top. The wheel is shown, but the named clip is missing at the moment the words refer to it."
+   },
+   {
+    "shot": 2,
+    "shows": "yes",
+    "wrong": ""
+   },
+   {
+    "shot": 3,
+    "shows": "no",
+    "wrong": "The words say no wheel is born perfectly balanced, but the picture shows a finger touching the wheel and then a detached black arc flying off to the right. No imbalance or heavy spot is shown; the event is a confusing breakaway of a wheel segment."
+   },
+   {
+    "shot": 4,
+    "shows": "partly",
+    "wrong": "The heavy spot inside is not shown as a distinct object; the wheel blurs and an orange glow appears at the rim, but the 'spot' is not identifiable. The outward pull is suggested by glow and motion, not clearly shown as a physical event."
+   },
+   {
+    "shot": 5,
+    "shows": "partly",
+    "wrong": "The faster spin and harder pull are suggested by blur and orange streaks, but the heavy spot itself is not visible, so the cause is not clearly shown. A detached black arc also appears at the right in the first frame, which is unexplained."
+   },
+   {
+    "shot": 6,
+    "shows": "partly",
+    "wrong": "The steering wheel and hands are shown, but the wheel does not visibly shudder; the frames are nearly identical. The caption says 'it shudders', but no shaking motion is drawn."
+   },
+   {
+    "shot": 7,
+    "shows": "partly",
+    "wrong": "A machine is named, but no machine is shown; only the wheel and orange marks appear. The heavy spot is indicated by glow, not by a clearly identifiable heavy object."
+   },
+   {
+    "shot": 8,
+    "shows": "partly",
+    "wrong": "The tiny weight is shown clipping on, but the 'opposite side' relationship to the heavy spot is not clear because the heavy spot is not visibly marked in the same frame. The clip appears on the left while the dark heavy area is on the right, but the connection is weak."
+   },
+   {
+    "shot": 9,
+    "shows": "partly",
+    "wrong": "The clip is visible, but the claim that it does almost nothing at rest and stops the shudder at speed is not shown as a visible cause-and-effect event; the steering wheel appears without a clear shudder or its removal."
+   },
+   {
+    "shot": 10,
+    "shows": "partly",
+    "wrong": "The caption mentions a weight inside and out, but only one clip is clearly visible; the inside weight is not shown. The wear of tires and steering parts is stated but not depicted."
+   }
+  ],
+  "changed": [
+   "The wheel's black outer arc/segment appears attached in shots 1–2, then detaches and flies off in shot 3, and reappears as a separate black arc in shots 5 and 7; it is not consistently part of the wheel.",
+   "The wheel changes from a clean silver five-spoke rim in shots 1–3 to a blurred, dark-centered wheel in shot 4, then back to a silver rim in later shots; the heavy spot is never a consistent visible object.",
+   "The steering wheel appears only in shots 6 and 9, with no consistent connection to the wheel shown in the other shots.",
+   "The clip is absent in shot 1, appears as a small yellow clip in shot 2, disappears in shots 3–7, and reappears in shots 8–10; its position and visibility change without a clear continuous action."
+  ],
+  "score": 4.0,
+  "would_leave": "I would swipe away during shot 3, when the wheel segment detaches and flies off with no clear cause, because the film stops showing a believable physical event and starts looking like unrelated graphics.",
+  "ending": "The last shot leaves a wheel with a small yellow clip and a caption about wear, but the promised inside-and-out weights and the wear of tires and steering parts are not shown; it feels like an unfinished explanation rather than a payoff.",
+  "redo": [
+   {
+    "shot": 3,
+    "why": "The detached black arc flying off is confusing and does not match 'No wheel is born perfectly balanced.'",
+    "do": "Show the wheel intact with a clearly marked heavy spot or uneven mass inside, and show the imbalance as a subtle wobble or off-center weight rather than a piece breaking off."
+   },
+   {
+    "shot": 6,
+    "why": "The steering wheel does not visibly shudder, so the caption's effect is only read, not seen.",
+    "do": "Draw the steering wheel and hands shaking side to side with motion lines or vibration, and show the wheel spinning fast in the same frame or a clear inset."
+   },
+   {
+    "shot": 10,
+    "why": "The caption promises a weight inside and out and wear of tires and steering parts, but the picture shows only one clip and no wear.",
+    "do": "Show both an inner and outer weight on the wheel, then show worn tire tread or a steering component with visible wear marks."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 5.0,
+   "seen": "A finger rests on a small gold clip on a wheel rim, then the finger is gone and the clip sits on the rim while the wheel stays still."
+  },
+  {
+   "shot": 2,
+   "score": 4.0,
+   "seen": "A loose wheel with a brass clip sits in a beige room while a finger hovers above it and then disappears; in B the wheel rests on a small stand."
+  },
+  {
+   "shot": 3,
+   "score": 6.0,
+   "seen": "A finger lifts a small brass clip off a covered wheel, the cover slides away, and the open tire shows a dark heavy patch on the opposite side."
+  },
+  {
+   "shot": 4,
+   "score": 6.0,
+   "seen": "A wheel sits still, then its spokes blur as it spins and orange streaks glow at the right edge of the tire."
+  },
+  {
+   "shot": 5,
+   "score": 6.0,
+   "seen": "A tire on a stand spins up and the dark section on its side glows orange."
+  },
+  {
+   "shot": 6,
+   "score": 3.0,
+   "seen": "A driver's hands hold a steering wheel with a cup of coffee beside it while the camera slowly moves closer; nothing moves."
+  },
+  {
+   "shot": 7,
+   "score": 4.0,
+   "seen": "A cutaway tire slides into close-up, orange streaks flare from a dark patch on its side, and a white dot appears on the rim."
+  },
+  {
+   "shot": 8,
+   "score": 5.0,
+   "seen": "A fingertip brings a small brass clip to the left edge of a wheel rim, the clip sits opposite a dark patch inside the tire, and the wheel is shown close up and then small again without visibly spinning."
+  },
+  {
+   "shot": 9,
+   "score": 4.0,
+   "seen": "A tire with a brass clip and a dark patch is shown, briefly enlarged, with a steering wheel and coffee cup appearing and disappearing at the edges."
+  },
+  {
+   "shot": 10,
+   "score": 4.0,
+   "seen": "A fingertip hovers near a wheel, then the view cuts to two brass weights on the rim, and finally the wheel is shown from farther away with the weights attached."
+  }
+ ],
+ "minutes": 26.9,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 161,
+ "usd_at_list_price": 0.461
+}

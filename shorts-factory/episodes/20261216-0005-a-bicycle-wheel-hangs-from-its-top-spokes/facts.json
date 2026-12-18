@@ -1,0 +1,100 @@
+[
+ {
+  "fact": "A bicycle wheel's spokes are tightened when the wheel is built.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "Spokes are put under tension as the nipples are tightened."
+   },
+   {
+    "source": "S4",
+    "quote": "Every spoke is tightened when the wheel is built."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "Most rims have a suggested spoke tension range of 100 to 120 kilograms-force.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Most rims have suggested ranges from 100 to 120 Kilograms-force, or 980 to 1177 Newtons."
+   },
+   {
+    "source": "S4",
+    "quote": "Park Tool, a bicycle tool maker, says in its guide to spoke tension measurement that most rims have suggested ranges of 100 to 120 kgf, or 980 to 1177 N."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "When a load is applied to the hub, the tension in the spokes at the bottom of the wheel decreases.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "If you measure the tension in all the spokes, only those spokes in the bottom of the wheel change tension significantly - the tension decreases."
+   },
+   {
+    "source": "S6",
+    "quote": "Weight loading reduces the tension of spokes at the bottom of the wheel."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The spokes at the top of the wheel do not change tension significantly under load.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "In other words, the bottom spokes become more loose, all the other spokes remain unchanged."
+   },
+   {
+    "source": "S4",
+    "quote": "A few spokes near the ground take most of the load as lost tension, while the top spokes hardly change, as Brandt said."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "The weight load is distributed over three or four spokes at the bottom of the wheel.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "It also means that the weight of bike and rider stand on the bottom three or four spokes"
+   },
+   {
+    "source": "S6",
+    "quote": "Typically, the weight loading is distributed over 3 or 4 spokes at the bottom."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "The bottom spokes lose tension but remain in tension rather than going slack.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Relative to the starting (pre-tensioned) state, they have compressed, but relative to the totally slack state, the spokes are still in tension ."
+   },
+   {
+    "source": "S4",
+    "quote": "The bottom spoke still holds about 1000 − 151 ≈ 850 N, so it stays tight."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "The bottom spokes play the most dynamic role in supporting the load.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Oddly this does not contradict the following statement, that the lower spokes play the most dynamic role in supporting the load ."
+   },
+   {
+    "source": "S4",
+    "quote": "A few spokes near the ground take most of the load as lost tension, while the top spokes hardly change, as Brandt said."
+   }
+  ],
+  "id": "F7"
+ }
+]

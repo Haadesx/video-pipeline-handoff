@@ -1,0 +1,156 @@
+[
+ {
+  "fact": "A touchscreen combines a display layer that shows images with a separate sensor layer that detects where the surface is touched.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "A touchscreen is really two devices sharing one surface. One is the display, which produces the picture. The other is a sensor, which reports where something is touching or hovering near the surface."
+   },
+   {
+    "source": "S4",
+    "quote": "They combine a visual display layer with a sensing layer that reports contact position, and in more advanced implementations, contact pressure or multi-finger gestures, to an underlying software system."
+   }
+  ],
+  "id": "F1"
+ },
+ {
+  "fact": "A touchscreen can detect contact from a finger, a stylus, or another object on its surface.",
+  "support": [
+   {
+    "source": "S4",
+    "quote": "Touch sensitive screens are display devices that detect and respond to contact from a finger, stylus, or other object on their surface, allowing a user to interact directly with graphical content without a separate pointing device."
+   },
+   {
+    "source": "S3",
+    "quote": "A touchscreen is a display screen that can detect and respond to touch input from a user's finger or stylus."
+   }
+  ],
+  "id": "F2"
+ },
+ {
+  "fact": "A touchscreen typically has multiple layers, including a glass or plastic panel with a transparent conductive layer on top.",
+  "support": [
+   {
+    "source": "S3",
+    "quote": "A touchscreen typically consists of multiple layers, including a glass or plastic panel with a transparent conductive layer on top."
+   },
+   {
+    "source": "S2",
+    "quote": "A touch screen is a display with a transparent sensor in front of it, or around its edges, that detects where it is touched."
+   }
+  ],
+  "id": "F3"
+ },
+ {
+  "fact": "The sensor layer turns a touch into an electrical signal that the device can process.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The sensor turns a touch into an electrical signal."
+   },
+   {
+    "source": "S3",
+    "quote": "When you touch the screen, it detects the electrical charge at that specific location and sends the corresponding signal to the device's controller, which then translates it into a specific action."
+   }
+  ],
+  "id": "F4"
+ },
+ {
+  "fact": "Capacitive screens use a grid of tiny transparent electrodes placed under the glass surface.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "The surface of a touchscreen is blanketed with a grid of electrodes."
+   },
+   {
+    "source": "S6",
+    "quote": "A grid of tiny electrodes under the glass is scanned repeatedly."
+   }
+  ],
+  "id": "F5"
+ },
+ {
+  "fact": "When a finger touches a capacitive screen, it changes the stored electrical charge at nearby electrode crossing points.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "When a finger comes near, the stored charge at nearby crossing points changes, and the controller calculates the touch position from those changes."
+   },
+   {
+    "source": "S4",
+    "quote": "when a conductive object such as a bare finger approaches the surface, it disturbs the electrostatic field at the grid intersection, and the controller triangulates the contact position from the magnitude of capacitance changes across multiple electrodes."
+   }
+  ],
+  "id": "F6"
+ },
+ {
+  "fact": "A human finger can close an electrical circuit because the human body conducts electricity.",
+  "support": [
+   {
+    "source": "S1",
+    "quote": "Human beings are good conductors, explains Neil Gershenfeld, director of MIT's Center for Bits and Atoms, so using our fingers to close an electrical circuit makes it very easy to detect human touch with high fidelity."
+   },
+   {
+    "source": "S2",
+    "quote": "Capacitive screens respond to the electrical conductivity of skin, not its temperature."
+   }
+  ],
+  "id": "F7"
+ },
+ {
+  "fact": "A small chip called a touch controller scans the sensor many times per second and calculates the X and Y position of each touch.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "It scans the sensor, typically 100 times a second or more, filters out electrical noise, works out the position of each touch and reports it to the computer."
+   },
+   {
+    "source": "S6",
+    "quote": "A touch controller is a small chip that scans the sensor, filters out noise, decides which readings are real contacts and assigns each one an identity so it can be followed as it moves."
+   }
+  ],
+  "id": "F8"
+ },
+ {
+  "fact": "The operating system translates the touch coordinates into actions like a mouse click or a multi-finger gesture.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "The driver in the operating system then treats those coordinates like a mouse click, or as several fingers at once for gestures."
+   },
+   {
+    "source": "S6",
+    "quote": "The device's operating system then turns the stream of positions into events. When several contact points are tracked together, the software can recognize pinches, swipes and rotations, which is the subject of multi-touch gestures."
+   }
+  ],
+  "id": "F9"
+ },
+ {
+  "fact": "Ordinary thick gloves block a capacitive touchscreen because they insulate the finger from the screen's electrical field.",
+  "support": [
+   {
+    "source": "S2",
+    "quote": "Most gloves insulate the finger. A capacitive screen needs a conductive touch, so thick gloves block it unless the controller has a glove mode."
+   },
+   {
+    "source": "S3",
+    "quote": "Capacitive touchscreens typically don't work with regular gloves, but some offer specialized gloves or styluses for compatibility."
+   }
+  ],
+  "id": "F10"
+ },
+ {
+  "fact": "A resistive touchscreen works by having two conductive layers pressed together, and it responds to any object that applies pressure including a gloved finger or a plastic stick.",
+  "support": [
+   {
+    "source": "S6",
+    "quote": "Two thin, flexible conductive layers are separated by a tiny gap. When you press, the top layer bends and touches the bottom one, and the electronics measure the electrical values at the contact point to estimate its position."
+   },
+   {
+    "source": "S2",
+    "quote": "Two layers coated with a transparent conductor are held apart by tiny spacer dots. Pressing the top film makes them touch, and the controller reads the position from the voltage at that point."
+   }
+  ],
+  "id": "F11"
+ }
+]

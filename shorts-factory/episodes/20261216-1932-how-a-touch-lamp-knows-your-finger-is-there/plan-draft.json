@@ -1,0 +1,466 @@
+[
+ {
+  "world": "midnight",
+  "look_of_the_invisible": "Electric charge is one look for the whole film: a thin pale-cyan bead of light that runs along the copper trace on the board and pools on the metal touch plate, making the plate flash white-cyan and then fade back to dull grey. It never leaves the lamp except as a faint cyan trace inside the cord. When a hand comes near, the ripples slow down, thicken and swell into a steady cyan glow that holds; the paint layer does not stop it, the glow simply diffuses through the paint as a soft cyan halo. Brightness of the bulb is warm white light, never cyan.",
+  "place": "A dark bedroom desk at night: a plain dark walnut desk top, on which the lamp stands. Behind it, a deep night-blue wall with one pale off-white wall socket and a short length of white cable, and to one side a single closed hardcover book lying flat. Nothing else moves; the room stays dark so the lamp and its cyan charge read clearly.",
+  "needs": "Mains plug in the wall socket feeds power into the lamp's circuit board in the base. The board's oscillator charges the bare metal touch plate at the bottom of the stem and then dumps it, over and over, and a tiny indicator on the board blinks with each cycle. The plate's charge is what the board measures: paint over the plate does not stop the electric field, so a finger or a palm near the plate changes the measured capacitance. A changed measurement makes the board drive current to the bulb in the socket at the top of the stem, and repeated changes step the board through brightness levels. The bulb must be a dimmable type or the level steps flicker and stutter. The cord is part of the same sensor loop, so gripping it also changes the capacitance and can switch the lamp on by itself.",
+  "props": [
+   {
+    "name": "touch-lamp-open",
+    "what": "A classic bedside table lamp, seen from the side and cut open from the front, standing upright on the desk and filling the frame width in wide shots. Whole shape: a heavy round domed base, a slim straight tapered stem running up the middle, a small socket at the top of the stem and a bulb screwed into it, a braided grey fabric cord leaving the back of the base and running to the wall socket. In the cutaway (cover at 1) the base is opened to show: a green circuit board lying flat in the base with a small black sensor chip, a copper trace running from the board up the inside of the stem to a bare rectangular metal touch plate set flush into the outside wall of the stem at mid-stem height, a thick matte painted coat over that plate, a thin insulated wire running from the board up the stem to the socket, and the socket with its bulb. The bulb can be either a clear glass bulb with a visible coiled filament, or a milky white LED bulb with a row of yellow LED chips seen through the dome. A tiny red indicator lamp sits on the circuit board next to the sensor chip. The cord is drawn entering the back of the base with its plug in the wall socket behind.",
+    "known_by": "Round domed base, slim straight stem, bulb on top, fabric cord to a wall socket, no switch anywhere on it",
+    "parts": "cover (cutaway opens/closes), metal touch plate and its copper trace (flash and glow), painted coat over the plate (opaque or ghosted), tiny red indicator lamp on the board (blinks), bulb (dark, lit, brightness level, clear filament type or milky LED type), cord (carries a faint cyan pulse)",
+    "inside": false
+   },
+   {
+    "name": "hand-point",
+    "what": "A hand with the index finger stretched out, sleeve cuff at the top, rotated so the finger points sideways at the lamp stem: used for sliding up the stem, for hovering just off the surface, and for tapping the base with a knuckle. The sleeve end stays out of frame.",
+    "known_by": "One pointing index finger, cuff at the top",
+    "parts": "whole hand moves as one piece; the fingertip never touches or always touches according to the shot",
+    "inside": false
+   },
+   {
+    "name": "fingertip",
+    "what": "One huge fingertip seen from the side, coming down from above, pad pressing flat, nail on the left, cut top of the finger out of frame. Used only for the extreme close-up of a finger pressing the painted stem.",
+    "known_by": "A single finger pad with a nail",
+    "parts": "moves straight down and up as one piece",
+    "inside": false
+   },
+   {
+    "name": "hand-grip",
+    "what": "A fist closed around an upright thing, seen from outside, sleeve to the right. Used twice: gripped round the lamp bulb in the socket, and gripped round the lamp cord behind the desk. It is always drawn in front of the thing it holds, so the cord or bulb passes behind the fingers.",
+    "known_by": "A closed fist on a cord or a bulb",
+    "parts": "whole hand moves as one piece",
+    "inside": false
+   }
+  ],
+  "handles": [
+   {
+    "name": "cover",
+    "prop": "touch-lamp-open",
+    "zero": "the base is closed and smooth: painted metal, no interior visible, the lamp looks like an ordinary whole lamp",
+    "one": "the front of the base and lower stem is cut away: green circuit board, copper trace, metal touch plate, wire up to the socket and bulb all visible in place"
+   },
+   {
+    "name": "charge",
+    "prop": "touch-lamp-open",
+    "zero": "the metal touch plate is dull grey, no glow, the copper trace on the board is plain copper, the tiny red indicator on the board is dark",
+    "one": "a pale-cyan bead of light runs along the copper trace and the plate flashes white-cyan; a slower, thicker version of the same cyan glow pools on the plate and holds"
+   },
+   {
+    "name": "paint",
+    "prop": "touch-lamp-open",
+    "zero": "the matte painted coat is fully opaque and hides the metal plate completely",
+    "one": "the painted coat is ghosted translucent, the metal plate is visible beneath it, and a soft cyan halo shows through the paint"
+   },
+   {
+    "name": "light",
+    "prop": "touch-lamp-open",
+    "zero": "the bulb is dark, glass empty and grey",
+    "one": "the bulb is lit with warm white light spilling onto the stem and desk"
+   },
+   {
+    "name": "level",
+    "prop": "touch-lamp-open",
+    "zero": "the lit bulb is at its lowest brightness, a faint warm glow",
+    "one": "the lit bulb is at full brightness, blazing warm white"
+   },
+   {
+    "name": "bulb",
+    "prop": "touch-lamp-open",
+    "zero": "a clear glass bulb is in the socket, coiled filament visible through the glass",
+    "one": "a milky white LED bulb is in the socket, a row of yellow LED chips visible through the dome"
+   }
+  ],
+  "shots": [
+   {
+    "view": "Side cutaway of the lamp base, straight on, cover at 1. Nothing moves across the frame; only the plate flashes in place.",
+    "framing": "touch-lamp-open: the bare metal touch plate and the copper trace running to it fill about 70% of the picture width, centred; the circuit board edge is at the bottom of frame",
+    "start": "The cut-open base fills the frame. The metal plate is dull grey, the copper trace plain, the tiny red indicator dark. No hand anywhere.",
+    "action": "charge goes 0 to 1: a pale-cyan bead of light runs along the copper trace and the plate snaps to a white-cyan flash, then fades back to dull grey. A beat later charge goes 1 to 0 to 1 again: a second identical flash, then dark. The plate never moves, nothing touches it.",
+    "end": "The plate is dull grey again, dark, still untouched; the cutaway interior unchanged.",
+    "props": [
+     "touch-lamp-open"
+    ],
+    "states": {
+     "charge": [
+      0.0,
+      0.0
+     ],
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "paint": [
+      0.0,
+      0.0
+     ],
+     "light": [
+      0.0,
+      0.0
+     ],
+     "level": [
+      0.0,
+      0.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Side cutaway of the whole lamp, straight on, cover at 1: the base is open and the painted coat over the plate is ghosted so its flashes are seen. The fingertip travels along the outside of the lamp; the flashes keep going underneath it.",
+    "framing": "touch-lamp-open: the stem and domed base fill the full picture width, the stem dead centre, the metal touch plate under its ghosted paint centred at mid-stem and filling about 70% of the width; the bulb is cropped at the top edge",
+    "start": "The cut-open lamp stands dark on the desk, bulb dead. The frame opens already mid-cycle: the plate is caught white-cyan through the ghosted paint, the copper trace lit, the tiny red indicator lit. hand-point enters from the right, index finger extended toward the stem.",
+    "action": "The finger slides up the painted stem, then down and across the smooth curved base, hunting for a button, while charge keeps cycling on its even beat: 1 to 0 to 1 to 0, each cyan flash on the plate matched by one blink of the tiny red indicator on the open board. The flashes are exactly the same under the fingertip whether it presses, slides or waits; the surface stays perfectly smooth and unbroken, no seam, button, dimmer or lever anywhere on it.",
+    "end": "The fingertip rests flat on the smooth painted stem, the plate dull grey between flashes and the beat still running evenly; the bulb is still dark, nothing has been found to press.",
+    "props": [
+     "touch-lamp-open",
+     "hand-point"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      1.0,
+      0.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ],
+     "light": [
+      0.0,
+      0.0
+     ],
+     "level": [
+      0.0,
+      0.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Camera pushes into the open base: side cutaway, straight on, cover at 1. The plate and the board indicator flash in place, in rhythm.",
+    "framing": "touch-lamp-open: the metal touch plate fills about 60% of the width in the middle, with the tiny red indicator on the circuit board just below it, both in frame",
+    "start": "The cutaway interior, plate dull grey, red indicator dark, no hand.",
+    "action": "charge cycles on a steady beat: 0 to 1 to 0 to 1 to 0 to 1, each cyan flash on the plate matched exactly by one blink of the tiny red indicator on the board. The rhythm is even and mechanical. Nothing else moves.",
+    "end": "The plate is dull grey between flashes, the indicator dark, the beat still running evenly.",
+    "props": [
+     "touch-lamp-open"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      1.0
+     ],
+     "paint": [
+      0.0,
+      0.0
+     ],
+     "light": [
+      0.0,
+      0.0
+     ],
+     "level": [
+      0.0,
+      0.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "Whole lamp from the front, closed, cover at 0. The hand stays still, held off the surface; the plate's glow swells and the bulb rises.",
+    "framing": "touch-lamp-open: the upper stem and bulb fill about 80% of the width, centred, the pointing hand entering from the right edge",
+    "start": "The lamp, bulb dark. hand-point rotated to point sideways at the stem, its fingertip held a clear finger's width away from the painted surface, not touching.",
+    "action": "While the fingertip is still short of the paint, charge swells from its even flashing into a thick, slow cyan glow that pools on the plate; light then goes 0 to 1 and the bulb swells to a low warm glow. The finger closes the last gap and touches the paint; the glow does not jump any further, it is already rising.",
+    "end": "The bulb glows low and warm, the fingertip now flat on the painted stem.",
+    "props": [
+     "touch-lamp-open",
+     "hand-point"
+    ],
+    "states": {
+     "cover": [
+      0.0,
+      0.0
+     ],
+     "charge": [
+      0.0,
+      1.0
+     ],
+     "light": [
+      0.0,
+      1.0
+     ],
+     "level": [
+      0.0,
+      0.0
+     ],
+     "paint": [
+      0.0,
+      0.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Extreme side close-up of the stem wall, cutaway open, cover at 1. The fingertip comes straight down onto the paint; the glow spreads sideways through it.",
+    "framing": "touch-lamp-open: the painted stem wall with the metal plate behind it fills about 90% of the width, dead centre, the fingertip entering from the top of frame",
+    "start": "The cut stem wall fills the frame: opaque matte paint, the plate hidden behind it. fingertip descends from above, pad flat, about to press.",
+    "action": "fingertip presses down flat on the paint. As it presses, paint goes 0 to 1: the coat turns ghosted and translucent so the metal plate shows beneath it, and a soft cyan halo blooms through the paint onto the plate. A cyan pulse then runs up the insulated wire toward the top of frame and the bulb glow behind it lifts one step.",
+    "end": "The fingertip still pressing, the paint ghosted, the plate glowing steady cyan beneath it, the bulb one step brighter.",
+    "props": [
+     "touch-lamp-open",
+     "fingertip"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "paint": [
+      0.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      1.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "level": [
+      0.0,
+      1.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "Whole lamp from the front, cutaway open at the stem, cover at 1. The hand hovers, never lands; only the plate's glow swells.",
+    "framing": "touch-lamp-open: the mid-stem with the touch plate fills about 75% of the width, centred, the hovering hand entering from the right",
+    "start": "The cut-open stem, plate flashing in its even beat, bulb lit low. hand-point held a hand's width away from the stem, palm toward it, not touching.",
+    "action": "As the palm approaches, charge swells from its even flashing into one thick, slow cyan glow that spreads over the whole plate and holds there, past its old peak. The bulb brightens with it. The skin never reaches the paint.",
+    "end": "The plate holds a steady bright cyan glow, the palm still hovering clear of the stem, the bulb brighter than before.",
+    "props": [
+     "touch-lamp-open",
+     "hand-point"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      1.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "level": [
+      1.0,
+      1.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Same cut-open stem, straight on. The even beat breaks; the bulb jumps.",
+    "framing": "touch-lamp-open: the metal touch plate fills about 60% of the width in the middle with the socket and bulb visible at the top of frame, both readable at once",
+    "start": "The plate holds its steady bright cyan glow, the bulb lit at one level, the hovering hand just leaving frame.",
+    "action": "The plate's rhythm breaks: the cyan glow stutters into two fast uneven bursts, then a single hard flash. On that flash light and level jump together, the bulb snapping from dim to full bright warm white. The hand is gone; nothing touches the lamp.",
+    "end": "The plate dark again, the bulb blazing at full brightness, no hand in the picture.",
+    "props": [
+     "touch-lamp-open"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      1.0,
+      0.0
+     ],
+     "level": [
+      0.0,
+      1.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Whole lamp from the front, closed, cover at 0. The knuckle comes down twice on the base; the bulb steps up twice.",
+    "framing": "touch-lamp-open: the domed base and lower stem fill about 85% of the width, centred, the bulb visible at the top edge",
+    "start": "The lamp stands lit at one brightness level, base smooth. hand-point rotated so the extended index finger comes down toward the base from the upper right.",
+    "action": "The fingertip taps the base once: the bulb steps brighter, level climbs one notch. The finger lifts, then taps the same spot a second time: the bulb steps brighter again to full. Two taps, two separate, clearly different brightnesses.",
+    "end": "The finger has lifted away; the bulb burns at full brightness, one step above where the shot began.",
+    "props": [
+     "touch-lamp-open",
+     "hand-point"
+    ],
+    "states": {
+     "cover": [
+      0.0,
+      0.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "level": [
+      0.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      0.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ],
+     "bulb": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "Cut-open socket and bulb, straight on, cover at 1. The bulb is unscrewed and replaced; the hand works at the top of frame.",
+    "framing": "touch-lamp-open: the socket and bulb fill about 80% of the width, centred, the top of the stem and the cut base edge visible below",
+    "start": "A clear glass bulb with a visible coiled filament sits in the socket, lit. The plate below glows in its even beat.",
+    "action": "The clear bulb stutters and flickers: its light chops on and off unevenly, the filament dimming and surging, and it cannot hold a steady brightness when the plate flashes. hand-grip closes on the bulb, twists it out of frame, and a milky white LED bulb with yellow chips is screwed back in; it takes the same taps and glows smoothly, brightening and holding without a flicker.",
+    "end": "The milky LED bulb sits steady and smooth in the socket, no flicker, hand gone.",
+    "props": [
+     "touch-lamp-open",
+     "hand-grip"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "bulb": [
+      0.0,
+      1.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "level": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      0.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "The whole lamp from the side, cutaway open along base and cord, cover at 1. The hand grips the cord behind the desk; a cyan pulse runs up the cord into the base and the lamp flares.",
+    "framing": "touch-lamp-open: the base, the cord running back to the wall socket and the bulb fill about 85% of the width, the cord and base centred, the gripping hand entering from the right",
+    "start": "The lamp stands on the desk with its bulb lit only faintly, level at its lowest step; its grey fabric cord runs back to the plug in the wall socket. No hand.",
+    "action": "hand-grip closes on the cord and squeezes. The moment it does, a faint cyan pulse runs up the cord into the base, along the copper trace, and the metal plate flashes hard white-cyan. On that flash level goes 0 to 1 and the bulb flares from a faint glow to blazing warm white, overshooting past the level it was on, while the plug stays in the wall socket and nothing about the lamp's shape changes.",
+    "end": "The hand still gripping the cord; the plate glowing bright inside the open base and the bulb blazing far harder than the faint glow it started from, the plug still in the wall. The hidden path from cord to sensor plate is now visible.",
+    "props": [
+     "touch-lamp-open",
+     "hand-grip"
+    ],
+    "states": {
+     "cover": [
+      1.0,
+      1.0
+     ],
+     "charge": [
+      0.0,
+      1.0
+     ],
+     "light": [
+      1.0,
+      1.0
+     ],
+     "level": [
+      0.0,
+      1.0
+     ],
+     "paint": [
+      1.0,
+      1.0
+     ],
+     "bulb": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   }
+  ]
+ },
+ 2
+]

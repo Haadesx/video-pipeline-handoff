@@ -1,0 +1,521 @@
+{
+ "world": "midnight",
+ "look_of_the_invisible": "Charge is one look everywhere: a soft cyan-white glow with a thin halo. It is never painted as arrows or symbols; it pools as tiny bright beads at electrode crossings, leaks into skin as a faint cyan rim inside the fingertip, runs along wires as travelling cyan pulses, and is blocked by a glove as a dull insulating gap with no cyan entering the grid.",
+ "place": "A midnight-blue workbench in a dark repair room. The phone lies flat on a matte charcoal anti-static mat, seen from above; behind it are two quiet blurred items only: a dark tray of tiny screws and a soft grey cleaning cloth. No labels or diagrams in the room.",
+ "needs": "The phone's display layer must be lit for the picture to be visible. The transparent electrode grid must sit under the cover glass and touch the display layer stack. A bare fingertip must contact the cover glass so its charge can change the stored cyan charge at every crossing inside its contact patch, not one crossing alone. The touch controller must receive each crossing signal, scan the rows and columns, calculate X and Y for each touch, and send those coordinates to the phone. Two touches need two separate patches of crossings and two coordinate results. A thick glove insulates the finger, so its charge cannot reach the grid.",
+ "props": [
+  {
+   "name": "touch-glass",
+   "what": "A big close-up slab of a capacitive touchscreen sliced and seen from the side. The cover glass is the thick clear slab on top; below it are fine transparent electrode traces crossing in a grid; below those is the coloured pixel layer; the back plate is underneath. The cutaway window at the lower edge exposes a cluster of crossings wide enough to sit under a whole finger pad, and the short traces leading from that cluster to a small touch-controller chip at the edge. The pixel layer can show a bright photo or a split image below the clear sensor.",
+   "known_by": "thick clear glass you can press, hairline clear wires under it, bright coloured pixels below, small controller chip",
+   "parts": "cover glass surface, clear electrode grid, one cluster of crossings under a finger pad, pixel layer, touch-controller chip, cyan charge glow; cover: from \"the outer cover glass lies directly on the electrode layer, hiding the grid except through the side cutaway\" to \"the cover glass has lifted upward out of the picture, leaving the clear crossing grid exposed\"; touch: from \"every crossing inside the finger's contact patch holds a small steady cyan bead and its row and column traces are dim cyan\" to \"every crossing inside that patch is flattened, brighter and crowded together, and cyan runs out of the patch along both its row traces and its column traces toward the controller\"; scan: from \"the electrode traces are still dark cyan\" to \"cyan pulses run along the row and column traces in order\"; mark: from \"all crossings have the same dim resting glow\" to \"one or two crossings are held bright cyan while the rest continue scanning\"; split: from \"the pixel layer shows one continuous bright photo\" to \"the pixel layer splits and zooms around two bright cyan touch points\"; read: from \"the controller chip is dark and unlit\" to \"the controller chip glows cyan at its pins, showing it has received the touch signal\"",
+   "inside": true
+  },
+  {
+   "name": "fingertip",
+   "what": "One huge human fingertip seen from the side, coming down from above with its pad pressing. The cut top stays out of frame. The skin has a fine natural texture and can show a cyan rim when it conducts charge. The same fingertip can be covered by a thick matte grey glove.",
+   "known_by": "round fingertip pad, nail, soft skin crease",
+   "parts": "fingertip pad, nail, skin edge, cyan rim on the skin, thick grey glove sleeve over the pad; press: from \"the fingertip pad is raised above the cover glass with a clear air gap\" to \"the fingertip pad is flattened against the cover glass over a whole cluster of crossings\"; glove: from \"bare fingertip skin touches the glass\" to \"the same fingertip is covered by a thick matte grey glove and no cyan enters the glass\"",
+   "inside": false
+  },
+  {
+   "name": "hand-point",
+   "what": "A hand with the index finger extended straight down, sleeve cuff at the top. It can be rotated for left or right pointing and used for the two-finger and gloved presses.",
+   "known_by": "one extended index finger, closed fist, cuff",
+   "parts": "index finger, fist, cuff",
+   "inside": false
+  },
+  {
+   "name": "smartphone",
+   "what": "The same modern smartphone standing upright, seen straight from the front, filling the frame width when whole. Its screen is lit with a sunset wallpaper, clock and weather widgets and app icons.",
+   "known_by": "rectangular phone, rounded corners, black bezel, lit wallpaper and icons",
+   "parts": "screen image, app icons, wallpaper",
+   "inside": false
+  }
+ ],
+ "handles": [
+  {
+   "name": "cover",
+   "prop": "touch-glass",
+   "zero": "the outer cover glass lies directly on the electrode layer, hiding the grid except through the side cutaway",
+   "one": "the cover glass has lifted upward out of the picture, leaving the clear crossing grid exposed"
+  },
+  {
+   "name": "press",
+   "prop": "fingertip",
+   "zero": "the fingertip pad is raised above the cover glass with a clear air gap",
+   "one": "the fingertip pad is flattened against the cover glass over a whole cluster of crossings"
+  },
+  {
+   "name": "touch",
+   "prop": "touch-glass",
+   "zero": "every crossing inside the finger's contact patch holds a small steady cyan bead and its row and column traces are dim cyan",
+   "one": "every crossing inside that patch is flattened, brighter and crowded together, and cyan runs out of the patch along both its row traces and its column traces toward the controller"
+  },
+  {
+   "name": "scan",
+   "prop": "touch-glass",
+   "zero": "the electrode traces are still dark cyan",
+   "one": "cyan pulses run along the row and column traces in order"
+  },
+  {
+   "name": "mark",
+   "prop": "touch-glass",
+   "zero": "all crossings have the same dim resting glow",
+   "one": "one or two crossings are held bright cyan while the rest continue scanning"
+  },
+  {
+   "name": "split",
+   "prop": "touch-glass",
+   "zero": "the pixel layer shows one continuous bright photo",
+   "one": "the pixel layer splits and zooms around two bright cyan touch points"
+  },
+  {
+   "name": "glove",
+   "prop": "fingertip",
+   "zero": "bare fingertip skin touches the glass",
+   "one": "the same fingertip is covered by a thick matte grey glove and no cyan enters the glass"
+  },
+  {
+   "name": "read",
+   "prop": "touch-glass",
+   "zero": "the controller chip is dark and unlit",
+   "one": "the controller chip glows cyan at its pins, showing it has received the touch signal"
+  }
+ ],
+ "shots": [
+  {
+   "view": "Side cutaway of the touch slab, seen from the side. The fingertip moves straight down toward the cover glass; the charge leaks downward into the skin.",
+   "framing": "touch-glass cover glass edge and one crossing fill the width; the fingertip runs off the top edge, and the pad stays in the centre.",
+   "start": "The clear cover glass edge already fills the frame, and a fingertip is one millimetre above it with the first tiny cyan spark stretching between skin and glass.",
+   "action": "The fingertip presses onto the glass. The hair-thin clear crossings beneath the pad flicker, and a soft cyan glow drains from the electrode crossings into the skin, lighting a faint cyan rim inside the fingertip outline.",
+   "end": "The fingertip is in contact, the crossings under it are visibly disturbed, and the cyan charge has moved into the finger instead of staying trapped in the glass.",
+   "props": [
+    "touch-glass",
+    "fingertip"
+   ],
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "Side cutaway of the touch slab, seen from the side. The cover glass lifts straight upward while the grid below stays still.",
+   "framing": "The cover glass fills most of the width at the start; after it lifts, the exposed crossing grid fills the width and the phone shell edge remains visible at the sides.",
+   "start": "The whole layer stack is in the same side cutaway: cover glass on top, electrode grid under it, coloured pixels below, back plate underneath. The fingertip is lifted away above.",
+   "action": "The cover glass handle moves from 0 to 1 and slides upward out of frame, revealing the dense hairline transparent wires crossing again and again beneath it.",
+   "end": "The grid is exposed under the lifted glass position, with every crossing visible as a tiny clear junction.",
+   "props": [
+    "touch-glass"
+   ],
+   "states": {
+    "cover": [
+     0.0,
+     1.0
+    ],
+    "press": [
+     1.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "Side cutaway of the touch slab, seen from the side. Coloured light from the pixel layer travels straight upward through the clear electrode grid.",
+   "framing": "The clear electrode grid and the bright pixel layer below it fill the width; the cover glass is back in place above.",
+   "start": "The touch slab is assembled again, with the pixel layer below showing a bright sunset colour field and the clear grid above it.",
+   "action": "The pixel layer brightens, and visible shafts of colour pass straight upward through the transparent electrode wires without being broken.",
+   "end": "The viewer sees the clear top sheet sitting over the bright display, with the picture still reaching upward through it.",
+   "props": [
+    "touch-glass"
+   ],
+   "states": {
+    "cover": [
+     1.0,
+     0.0
+    ],
+    "press": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "The same side cutaway zooms into one electrode crossing; the camera move stays inside the layer stack. The fingertip approaches from above.",
+   "framing": "One crossing of two hairline transparent wires fills half the picture width, with enough surrounding clear wires left and right to show it is part of the grid.",
+   "start": "The crossing is steady: two clear wires cross over a thin insulating gap, with a small cyan bead of stored charge held at the junction.",
+   "action": "The camera pushes in until the junction fills the frame. The fingertip enters from above and stops just short of the glass, and the cyan bead trembles in anticipation but has not yet been touched.",
+   "end": "The fingertip hovers at the surface while the crossing holds the disturbed cyan bead, ready for the press.",
+   "props": [
+    "touch-glass",
+    "fingertip"
+   ],
+   "states": {
+    "press": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     0.0,
+     0.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "view": "Extreme side cutaway of the contact patch, seen from the side. The finger pad is wide enough to cover several crossings at once; it moves down and the charge changes across the whole patch, then a cyan signal runs out along both the row and the column traces to the controller.",
+   "framing": "The contact patch fills the width: the finger pad runs off both side edges, three crossings under it sit in the middle, and the controller trace is visible at the lower edge.",
+   "start": "The fingertip is hovering above the cover glass, and three crossings inside the coming contact patch each hold a small steady cyan bead on dim traces.",
+   "action": "The fingertip presses. All three crossings under the pad flatten, brighten and crowd toward the skin at once, while crossings further out along the same wires stay small and unchanged. Cyan then leaves the disturbed patch in two directions at once: along its row traces to the left and along its column traces down to the small controller chip.",
+   "end": "A whole cluster of crossings under the pad is brighter and misshapen, cyan runs out along both the row and the column traces, and the controller chip at the edge glows cyan, showing it has read the shift.",
+   "props": [
+    "touch-glass",
+    "fingertip"
+   ],
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     0.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "Side cutaway extreme close-up of the fingertip on the cover glass, seen from the side. Charge travels upward from the crossings into the skin.",
+   "framing": "The contact point fills the width: cover glass below, fingertip pad above, and the cyan path running from the crossings into the finger.",
+   "start": "The fingertip remains pressed on the glass, and the touched crossings are bright cyan.",
+   "action": "A thin cyan glow crawls from the crossings through the glass contact into the skin. The outline of the fingertip lights faintly, showing that the body is carrying electricity too.",
+   "end": "The fingertip rim remains faintly cyan while the crossings stay bright, making the cause of the grid's response visible.",
+   "props": [
+    "touch-glass",
+    "fingertip"
+   ],
+   "states": {
+    "press": [
+     1.0,
+     1.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "scan": [
+     0.0,
+     0.0
+    ],
+    "mark": [
+     0.0,
+     0.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ]
+   },
+   "label": "",
+   "enter": "zoom"
+  },
+  {
+   "view": "Side cutaway of the touch slab, seen from the side. Cyan scan pulses run along the grid traces, then selected crossings are held bright.",
+   "framing": "The clear electrode grid fills the width from edge to edge, with the controller chip visible at the lower edge.",
+   "start": "The grid is quiet, with all crossings at the same dim resting glow and the controller chip cyan from the previous read.",
+   "action": "The scan handle moves: cyan pulses race along row and column traces many times in quick succession. Two dim crossings are picked out, held bright cyan, while the rest of the grid keeps scanning.",
+   "end": "Two crossings stay marked bright, and the controller chip shows two separate cyan pin lights.",
+   "props": [
+    "touch-glass"
+   ],
+   "states": {
+    "scan": [
+     0.0,
+     1.0
+    ],
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "press": [
+     1.0,
+     1.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     0.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "Side cutaway of the touch slab, seen from the side. Two fingertips land at the same time; the pixel layer below splits and zooms around the two bright points.",
+   "framing": "The cover glass and pixel layer fill the width; two separate crossings are large enough to stay in the middle of the frame.",
+   "start": "The grid is scanning, and the pixel layer below shows one continuous bright image.",
+   "action": "Two fingertips come down together. Two crossings dim and then flare separately as cyan marks. The image layer below splits along the two touch points and zooms apart, so the phone visibly knows both positions.",
+   "end": "Two bright cyan touch points remain, and the picture beneath them is enlarged around both.",
+   "props": [
+    "touch-glass",
+    "hand-point"
+   ],
+   "states": {
+    "mark": [
+     1.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     1.0
+    ],
+    "press": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ],
+    "touch": [
+     1.0,
+     1.0
+    ],
+    "scan": [
+     1.0,
+     1.0
+    ],
+    "glove": [
+     0.0,
+     0.0
+    ],
+    "read": [
+     1.0,
+     1.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  },
+  {
+   "view": "Side cutaway of the same touch slab, seen from the side. A gloved fingertip presses the same crossing first and nothing happens; the glove then lifts away and a bare fingertip presses the identical spot.",
+   "framing": "The cover glass edge and one cluster of crossings fill the width; the finger enters from above and the controller trace runs off the right edge.",
+   "start": "The same crossing cluster sits under the cover glass, all crossings at their dim resting glow, the pixel layer below showing one continuous bright photo, and a thick grey glove on the fingertip raised above the glass.",
+   "action": "The gloved finger presses down and holds: the pad flattens on the glass but no cyan reaches the crossings, the picture does not move and the controller stays dark. Then the glove pulls back off the finger and away, leaving bare skin still flattened on the glass. Cyan floods into the whole contact patch, one crossing is held bright, the pixel layer splits and zooms around it, and the controller chip lights at its pins.",
+   "end": "The glove is gone, bare skin is flattened on the glass, the touched crossings are bright cyan, the image below is split and zoomed around them, and the controller glows cyan: every visible change now comes from bare skin.",
+   "props": [
+    "touch-glass",
+    "fingertip"
+   ],
+   "states": {
+    "press": [
+     0.0,
+     1.0
+    ],
+    "glove": [
+     1.0,
+     0.0
+    ],
+    "touch": [
+     0.0,
+     1.0
+    ],
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "split": [
+     0.0,
+     1.0
+    ],
+    "read": [
+     0.0,
+     1.0
+    ],
+    "scan": [
+     1.0,
+     1.0
+    ],
+    "cover": [
+     0.0,
+     0.0
+    ]
+   },
+   "label": "",
+   "enter": "cut"
+  }
+ ],
+ "true": [
+  "A touchscreen combines a display layer that shows images with a separate sensor layer that detects where the surface is touched.",
+  "A touchscreen can detect contact from a finger, a stylus, or another object on its surface.",
+  "A touchscreen typically has multiple layers, including a glass or plastic panel with a transparent conductive layer on top.",
+  "The sensor layer turns a touch into an electrical signal that the device can process.",
+  "Capacitive screens use a grid of tiny transparent electrodes placed under the glass surface.",
+  "When a finger touches a capacitive screen, it changes the stored electrical charge at nearby electrode crossing points.",
+  "A human finger can close an electrical circuit because the human body conducts electricity.",
+  "A small chip called a touch controller scans the sensor many times per second and calculates the X and Y position of each touch.",
+  "The operating system translates the touch coordinates into actions like a mouse click or a multi-finger gesture.",
+  "Ordinary thick gloves block a capacitive touchscreen because they insulate the finger from the screen's electrical field.",
+  "A resistive touchscreen works by having two conductive layers pressed together, and it responds to any object that applies pressure including a gloved finger or a plastic stick."
+ ]
+}

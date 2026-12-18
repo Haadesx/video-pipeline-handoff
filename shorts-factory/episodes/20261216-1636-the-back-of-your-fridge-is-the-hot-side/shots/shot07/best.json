@@ -1,0 +1,49 @@
+{
+ "svg": "<g class=\"world\">\n  <ellipse id=\"chill\" cx=\"760\" cy=\"302\" rx=\"90\" ry=\"26\" fill=\"#BFE6FF\" opacity=\"0\" filter=\"url(#blur)\"/>\n  <g id=\"jet\" opacity=\"0\">\n    <path d=\"M706 301 C726 298 744 300 764 302 C780 303 790 300 798 301\" fill=\"none\" stroke=\"#7FD4FF\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n    <path d=\"M706 301 C726 298 744 300 764 302 C780 303 790 300 798 301\" fill=\"none\" stroke=\"#EAF8FF\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"798\" cy=\"301\" r=\"7\" fill=\"#BFE9FF\"/>\n    <circle cx=\"798\" cy=\"301\" r=\"3.5\" fill=\"#FFFFFF\"/>\n  </g>\n  <g id=\"crystals\" fill=\"#E8F7FF\" stroke=\"#9FD8FF\" stroke-width=\"1.8\" stroke-linejoin=\"round\">\n    <path d=\"M708 294 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n    <path d=\"M724 288 l9 -6 l7 8 l-5 8 l-9 -2 z\"/>\n    <path d=\"M742 294 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n    <path d=\"M758 288 l9 -6 l7 8 l-5 8 l-9 -2 z\"/>\n    <path d=\"M774 294 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n    <path d=\"M716 309 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n    <path d=\"M734 307 l9 -6 l7 8 l-5 8 l-9 -2 z\"/>\n    <path d=\"M752 309 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n    <path d=\"M770 307 l9 -6 l7 8 l-5 8 l-9 -2 z\"/>\n    <path d=\"M786 309 l8 -7 l8 6 l-3 9 l-9 1 z\"/>\n  </g>\n</g>",
+ "js": "const open = S.at('lets'), crash = S.at('crash'), cold = S.at('cold');\nS.look('.valve, .valve-frost', 0.52, 0, 0);\nS.cam({ z: 1.9 }, 0.15, 1.0, 'sine.inOut');\nS.pose({ valve: 0.4 }, open, 0.55);\nS.pose({ valve: 1 }, crash - 0.2, 0.12);\nconst jetOut = open + 0.6;\nS.to('#jet', { opacity: 1, duration: 0.08 }, jetOut);\nS.to('#jet', { opacity: 0.9, duration: 0.6 }, jetOut + 0.5);\nS.frame(t => {\n  const k = S.clamp((t - jetOut) / 0.45);\n  S.$('#jet').setAttribute('transform', `translate(${(1 - k) * -22} 0) scale(${0.5 + 0.5 * k} 1)`);\n  S.$('#jet').setAttribute('transform-origin', '706 301');\n  S.$$('#crystals path').forEach((p, i) => {\n    const s = S.clamp((t - jetOut - 0.05 - i * 0.07) / 0.3);\n    p.setAttribute('opacity', s);\n    p.setAttribute('transform', `translate(${(1 - s) * -12} 0) scale(${0.4 + 0.6 * s})`);\n    p.setAttribute('transform-origin', '708 300');\n  });\n  S.$('#chill').setAttribute('opacity', 0.3 * S.clamp((t - jetOut) / 1.0) * (0.8 + 0.2 * Math.sin(t * 5)));\n});\nS.look('.valve-frost', 0.5, crash + 0.1, 0.9, 'sine.inOut');\nS.sfx('tick', open).sfx('whoosh', jetOut, 0.7).sfx('chime', cold - 0.1, 0.6);",
+ "files": [
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00000.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00001.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00002.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00003.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00004.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00005.jpg",
+  "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/take13/00006.jpg"
+ ],
+ "problems": [],
+ "faults": [],
+ "lost": 0,
+ "broken": false,
+ "n": 13,
+ "score": 6.0,
+ "seen": "A small orange bead sits in a valve, then a pale blue jet and crystals appear on the pipe to the right of the valve while a frosty trail runs down the pipe inside the fridge.",
+ "keep": "The valve block with the orange bead inside it reads clearly as a narrow valve holding warm liquid.",
+ "fixes": [
+  {
+   "kind": "WRONG",
+   "when": "3.0s",
+   "what": "The frost crystals appear on the pipe to the right of the valve, the side the bead came from, while the pipe inside the cabinet (the side the fluid should have passed to) only gets a faint pale trail.",
+   "do": "Move the crystal burst and the frost coating to the pipe on the far side of the valve from the bead, so the frost follows the burst."
+  },
+  {
+   "kind": "UNCLEAR",
+   "when": "1.5s",
+   "what": "The valve is shown in a different, wider view with the orange bead still sitting in it; nothing indicates the valve opening.",
+   "do": "Keep the same framing as 0.0s and show the valve gap widening and the bead starting to squeeze through."
+  },
+  {
+   "kind": "LATE",
+   "when": "1.5s",
+   "what": "The burst does not begin until 3.0s, so the shot sits still for the first half.",
+   "do": "Start the bead squeezing through the valve by about 1.0s and the burst leaving by 1.5s."
+  },
+  {
+   "kind": "WEAK",
+   "when": "3.0s",
+   "what": "The frost trail inside the cabinet is a soft pale smear that reads as fog rather than crystals, and the crystals on the right are few and small.",
+   "do": "Draw distinct angular white-blue crystals along the pipe, denser near the valve and thinning with distance."
+  }
+ ],
+ "sheet": "/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261216-1636-the-back-of-your-fridge-is-the-hot-side/shots/shot07/review16.jpg",
+ "look": "Yes: the bead is held in the valve, then a jet and crystals appear at the valve and the pipe to its right. But the frost appears on the pipe on the far side of the valve from the bead, and the bead itself never visibly moves through the valve. The bead sits inside the valve block at 0.0s and the burst leaves the valve mouth at 3.0s; the frost crystals sit on the pipe to the right of the valve, touching it, while the frost trail inside the cabinet is on the vertical pipe, not on the pipe behind the burst."
+}

@@ -1,0 +1,28 @@
+{
+ "status": "waiting for your review, nothing has been uploaded",
+ "verdict": "weak",
+ "title": "Why a tiny clip on your wheel stops the shudder",
+ "other_titles": [
+  "The heavy spot inside every wheel",
+  "That clip on your wheel isn't for alignment",
+  "Why a tiny clip on your wheel isn't alignment",
+  "What that small weight on your wheel actually does"
+ ],
+ "description": "A wheel can look perfect while sitting still and still shudder at highway speed. Here is what a balancing machine finds inside it, and why a tiny clip is added on the opposite side.\n\nSources:\n- What Are Wheel Weights For? A Complete Guide (performanceplustire.com): https://www.performanceplustire.com/Blog/what-are-wheel-weights-for-a-complete-guide\n- What Do Wheel Weights Do and How Do They Work? - Engineer Fix (engineerfix.com): https://engineerfix.com/what-do-wheel-weights-do-and-how-do-they-work/\n- Wheel Balancing Machine Guide | Derek Weaver Co. (derekweaver.com): https://www.derekweaver.com/learn/wheel-balancer/\n- Balancing tires | Continental Tires (continental-tires.com): https://www.continental-tires.com/tire-knowledge/balancing-tires/\n- How Wheel Balancing Works: Machines, Weights & the Process | Century Auto Parts (centurymanufacture.com): https://centurymanufacture.com/news/how-wheel-balancing-works/\n\nAnimated with code. Narrated by a synthetic voice.",
+ "tags": [
+  "wheel balancing",
+  "tire balancing",
+  "wheel weights",
+  "tire vibration",
+  "steering wheel vibration",
+  "wheel imbalance",
+  "tire shake at highway speed",
+  "balancing machine",
+  "wheel weight placement",
+  "tire wear",
+  "suspension wear",
+  "why do wheels need weights"
+ ],
+ "synthetic_voice": true,
+ "category": "Science & Technology"
+}

@@ -1,0 +1,90 @@
+{
+ "title": "Why do your headphones add noise to cancel noise?",
+ "shots": [
+  {
+   "say": "Your headphones cancel noise by adding more noise.",
+   "tone": "hook",
+   "show": "Inside the earcup, a jagged wave meets its mirror image; peak lands on trough and both flatten.",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "say": "Slide them on, and the engine's drone starts to fade.",
+   "tone": "normal",
+   "show": "A man slides the headphones over his ears; the low rumble reaching his ear thins out as the cup settles around it.",
+   "facts": [
+    "F9",
+    "F11"
+   ]
+  },
+  {
+   "say": "A tiny microphone on the outside listens to that hum.",
+   "tone": "normal",
+   "show": "A small microphone on the outer shell trembles; a copy of the rumble slides down a wire into the cup.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "A chip inside flips that sound over, top to bottom.",
+   "tone": "normal",
+   "show": "On the circuit board, the chip takes the copied wave and turns it upside down, its peaks now pointing down.",
+   "facts": [
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "say": "The speaker plays that flipped wave into your ear.",
+   "tone": "normal",
+   "show": "The small speaker pumps the flipped wave down the ear canal, where it runs into the original hum.",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "say": "The two waves meet, and they cancel out at your eardrum.",
+   "tone": "reveal",
+   "show": "Close-up at the eardrum: the flipped wave's peak lands in the hum's hollow, and both lines go flat.",
+   "facts": [
+    "F2",
+    "F8"
+   ]
+  },
+  {
+   "say": "It keeps listening and flipping, chasing the hum as it changes.",
+   "tone": "normal",
+   "show": "The engine hum wavers and deepens; the microphone follows, the chip flips again, and the flat line holds.",
+   "facts": [
+    "F10"
+   ]
+  },
+  {
+   "say": "A dog's bark is sudden and high. Its spike punches through to your eardrum.",
+   "tone": "normal",
+   "show": "A sharp bark slams into the cup; the anti-noise signal cannot match it, and the spike jabs straight to the eardrum.",
+   "facts": [
+    "F12"
+   ]
+  },
+  {
+   "say": "It's not true silence. A little sound still gets through.",
+   "tone": "normal",
+   "show": "A thin leftover wiggle slips past the flattening waves and reaches the eardrum.",
+   "facts": [
+    "F13"
+   ]
+  },
+  {
+   "say": "Kill the battery, and you're wearing plain headphones.",
+   "tone": "reveal",
+   "show": "A small battery inside the cup runs down; the speaker stops pushing the flipped wave, and the engine rumble rolls back into the ear.",
+   "facts": [
+    "F15",
+    "F14"
+   ]
+  }
+ ]
+}

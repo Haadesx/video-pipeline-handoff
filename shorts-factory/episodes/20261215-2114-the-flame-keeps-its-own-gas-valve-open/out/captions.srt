@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:00,750
+A tiny flame is
+
+2
+00:00:00,750 --> 00:00:01,940
+holding your gas valve
+
+3
+00:00:01,940 --> 00:00:03,933
+open through a thermocouple.
+
+4
+00:00:04,083 --> 00:00:05,073
+The sensor is just
+
+5
+00:00:05,073 --> 00:00:06,603
+two different metals,
+
+6
+00:00:06,603 --> 00:00:07,500
+joined at one tip.
+
+7
+00:00:07,650 --> 00:00:09,370
+The pilot flame licks
+
+8
+00:00:09,370 --> 00:00:09,900
+that tip and heats it.
+
+9
+00:00:10,120 --> 00:00:11,180
+Heat that two-metal
+
+10
+00:00:11,180 --> 00:00:12,320
+joint and it makes
+
+11
+00:00:12,320 --> 00:00:13,570
+a tiny voltage.
+
+12
+00:00:13,570 --> 00:00:14,580
+Less than a tenth
+
+13
+00:00:14,580 --> 00:00:15,167
+of a volt.
+
+14
+00:00:15,317 --> 00:00:16,497
+That voltage pushes a
+
+15
+00:00:16,497 --> 00:00:17,847
+current through a coil
+
+16
+00:00:17,847 --> 00:00:19,033
+inside the gas valve.
+
+17
+00:00:19,183 --> 00:00:20,343
+The current turns the
+
+18
+00:00:20,343 --> 00:00:21,653
+coil into a magnet.
+
+19
+00:00:21,653 --> 00:00:22,713
+The magnet holds
+
+20
+00:00:22,713 --> 00:00:23,300
+the valve open.
+
+21
+00:00:23,700 --> 00:00:24,740
+The thermocouple has no
+
+22
+00:00:24,740 --> 00:00:26,704
+brain watching the fire.
+
+23
+00:00:26,704 --> 00:00:27,933
+It feels the heat.
+
+24
+00:00:28,103 --> 00:00:29,413
+Blow out the pilot.
+
+25
+00:00:29,413 --> 00:00:30,203
+The tip cools,
+
+26
+00:00:30,203 --> 00:00:31,493
+the voltage falls,
+
+27
+00:00:31,493 --> 00:00:32,600
+the magnet lets go.
+
+28
+00:00:32,750 --> 00:00:33,950
+The valve clicks shut,
+
+29
+00:00:33,950 --> 00:00:35,100
+but not right away.
+
+30
+00:00:35,100 --> 00:00:35,730
+The metal has
+
+31
+00:00:35,730 --> 00:00:36,800
+to cool first.
+
+32
+00:00:37,200 --> 00:00:37,860
+If the pilot lights
+
+33
+00:00:37,860 --> 00:00:39,100
+and still clicks off,
+
+34
+00:00:39,100 --> 00:00:39,980
+the flame may be
+
+35
+00:00:39,980 --> 00:00:41,253
+missing the tip.

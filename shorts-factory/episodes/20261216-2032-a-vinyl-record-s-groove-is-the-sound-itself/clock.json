@@ -1,0 +1,480 @@
+[
+ {
+  "start": 0.0,
+  "dur": 2.3,
+  "end_of_speech": 1.991,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.06
+   },
+   {
+    "text": "record",
+    "start": 0.25
+   },
+   {
+    "text": "stores",
+    "start": 0.62
+   },
+   {
+    "text": "sound",
+    "start": 0.99
+   },
+   {
+    "text": "as",
+    "start": 1.3
+   },
+   {
+    "text": "a",
+    "start": 1.42
+   },
+   {
+    "text": "shape.",
+    "start": 1.48
+   }
+  ]
+ },
+ {
+  "start": 2.3,
+  "dur": 3.5,
+  "end_of_speech": 3.177,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.16
+   },
+   {
+    "text": "machine",
+    "start": 0.19
+   },
+   {
+    "text": "drags",
+    "start": 0.72
+   },
+   {
+    "text": "a",
+    "start": 1.17
+   },
+   {
+    "text": "needle",
+    "start": 1.26
+   },
+   {
+    "text": "across",
+    "start": 1.87
+   },
+   {
+    "text": "a",
+    "start": 2.32
+   },
+   {
+    "text": "spinning",
+    "start": 2.43
+   },
+   {
+    "text": "record.",
+    "start": 2.974
+   }
+  ]
+ },
+ {
+  "start": 5.8,
+  "dur": 3.5,
+  "end_of_speech": 3.17,
+  "words": [
+   {
+    "text": "Sound",
+    "start": 0.19
+   },
+   {
+    "text": "is",
+    "start": 0.41
+   },
+   {
+    "text": "air",
+    "start": 0.57
+   },
+   {
+    "text": "shoving",
+    "start": 0.81
+   },
+   {
+    "text": "and",
+    "start": 1.38
+   },
+   {
+    "text": "yanking,",
+    "start": 1.62
+   },
+   {
+    "text": "over",
+    "start": 2.39
+   },
+   {
+    "text": "and",
+    "start": 2.66
+   },
+   {
+    "text": "over.",
+    "start": 2.9
+   }
+  ]
+ },
+ {
+  "start": 9.3,
+  "dur": 3.9,
+  "end_of_speech": 3.598,
+  "words": [
+   {
+    "text": "That",
+    "start": 0.18
+   },
+   {
+    "text": "same",
+    "start": 0.29
+   },
+   {
+    "text": "shove",
+    "start": 0.58
+   },
+   {
+    "text": "pushes",
+    "start": 0.94
+   },
+   {
+    "text": "the",
+    "start": 1.38
+   },
+   {
+    "text": "needle",
+    "start": 1.58
+   },
+   {
+    "text": "left,",
+    "start": 1.94
+   },
+   {
+    "text": "right,",
+    "start": 2.44
+   },
+   {
+    "text": "left,",
+    "start": 2.94
+   },
+   {
+    "text": "right.",
+    "start": 3.37
+   }
+  ]
+ },
+ {
+  "start": 13.2,
+  "dur": 3.3667,
+  "end_of_speech": 3.054,
+  "words": [
+   {
+    "text": "So",
+    "start": 0.46
+   },
+   {
+    "text": "the",
+    "start": 0.49
+   },
+   {
+    "text": "groove",
+    "start": 0.599
+   },
+   {
+    "text": "is",
+    "start": 1.04
+   },
+   {
+    "text": "literally",
+    "start": 1.26
+   },
+   {
+    "text": "the",
+    "start": 2.08
+   },
+   {
+    "text": "shape",
+    "start": 2.309
+   },
+   {
+    "text": "of",
+    "start": 2.612
+   },
+   {
+    "text": "the",
+    "start": 2.785
+   },
+   {
+    "text": "song.",
+    "start": 3.001
+   }
+  ]
+ },
+ {
+  "start": 16.5667,
+  "dur": 3.2333,
+  "end_of_speech": 2.919,
+  "words": [
+   {
+    "text": "It's",
+    "start": 0.18
+   },
+   {
+    "text": "a",
+    "start": 0.45
+   },
+   {
+    "text": "tiny",
+    "start": 0.51
+   },
+   {
+    "text": "V,",
+    "start": 0.93
+   },
+   {
+    "text": "cut",
+    "start": 1.438
+   },
+   {
+    "text": "deep",
+    "start": 1.5
+   },
+   {
+    "text": "into",
+    "start": 1.9
+   },
+   {
+    "text": "the",
+    "start": 2.32
+   },
+   {
+    "text": "plastic.",
+    "start": 2.59
+   }
+  ]
+ },
+ {
+  "start": 19.8,
+  "dur": 4.0,
+  "end_of_speech": 3.669,
+  "words": [
+   {
+    "text": "One",
+    "start": 0.18
+   },
+   {
+    "text": "wall",
+    "start": 0.23
+   },
+   {
+    "text": "carries",
+    "start": 0.54
+   },
+   {
+    "text": "the",
+    "start": 1.07
+   },
+   {
+    "text": "left",
+    "start": 1.31
+   },
+   {
+    "text": "sound.",
+    "start": 1.62
+   },
+   {
+    "text": "The",
+    "start": 2.26
+   },
+   {
+    "text": "other",
+    "start": 2.47
+   },
+   {
+    "text": "carries",
+    "start": 2.86
+   },
+   {
+    "text": "the",
+    "start": 3.373
+   },
+   {
+    "text": "right.",
+    "start": 3.583
+   }
+  ]
+ },
+ {
+  "start": 23.8,
+  "dur": 3.6667,
+  "end_of_speech": 3.35,
+  "words": [
+   {
+    "text": "Drop",
+    "start": 0.21
+   },
+   {
+    "text": "a",
+    "start": 0.4
+   },
+   {
+    "text": "needle",
+    "start": 0.5
+   },
+   {
+    "text": "in.",
+    "start": 1.09
+   },
+   {
+    "text": "It",
+    "start": 1.69
+   },
+   {
+    "text": "rides",
+    "start": 1.8
+   },
+   {
+    "text": "both",
+    "start": 2.3
+   },
+   {
+    "text": "walls",
+    "start": 2.7
+   },
+   {
+    "text": "at",
+    "start": 3.073
+   },
+   {
+    "text": "once.",
+    "start": 3.173
+   }
+  ]
+ },
+ {
+  "start": 27.4667,
+  "dur": 5.6333,
+  "end_of_speech": 5.328,
+  "words": [
+   {
+    "text": "The",
+    "start": 0.18
+   },
+   {
+    "text": "walls",
+    "start": 0.24
+   },
+   {
+    "text": "shake",
+    "start": 0.64
+   },
+   {
+    "text": "the",
+    "start": 1.05
+   },
+   {
+    "text": "needle.",
+    "start": 1.28
+   },
+   {
+    "text": "What",
+    "start": 2.01
+   },
+   {
+    "text": "comes",
+    "start": 2.32
+   },
+   {
+    "text": "out",
+    "start": 2.71
+   },
+   {
+    "text": "is",
+    "start": 2.96
+   },
+   {
+    "text": "tiny,",
+    "start": 3.12
+   },
+   {
+    "text": "so",
+    "start": 3.62
+   },
+   {
+    "text": "it",
+    "start": 3.76
+   },
+   {
+    "text": "gets",
+    "start": 3.92
+   },
+   {
+    "text": "pumped",
+    "start": 4.24
+   },
+   {
+    "text": "into",
+    "start": 4.742
+   },
+   {
+    "text": "speakers.",
+    "start": 5.037
+   }
+  ]
+ },
+ {
+  "start": 33.1,
+  "dur": 5.3333,
+  "end_of_speech": 4.122,
+  "words": [
+   {
+    "text": "Your",
+    "start": 0.21
+   },
+   {
+    "text": "whole",
+    "start": 0.33
+   },
+   {
+    "text": "album",
+    "start": 0.74
+   },
+   {
+    "text": "is",
+    "start": 1.15
+   },
+   {
+    "text": "one",
+    "start": 1.31
+   },
+   {
+    "text": "line.",
+    "start": 1.55
+   },
+   {
+    "text": "One",
+    "start": 2.33
+   },
+   {
+    "text": "groove,",
+    "start": 2.41
+   },
+   {
+    "text": "edge",
+    "start": 3.21
+   },
+   {
+    "text": "to",
+    "start": 3.46
+   },
+   {
+    "text": "center.",
+    "start": 3.6
+   }
+  ]
+ }
+]

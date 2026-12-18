@@ -1,0 +1,38 @@
+20:39:40 === Your kettle doesn't know when water boils
+20:39:53 spoken: 40.7 s
+20:41:38 world reef; props kettle-whole, kettle-open, fingertip, hand-grip; the invisible: Steam is one continuous soft, pale mint-white curling ribbon with a warm peach core when f
+20:41:38 prop fingertip: from the shelf
+20:41:38 prop hand-grip: from the shelf
+20:42:13 prop kettle-open: 8/10, a stranger called it "A kettle with water and heater"
+20:43:04 prop kettle-whole: 7/10, a stranger called it "Electric kettle with thin spout"
+20:44:45 shot 1: 5/10, A hand grips a kettle's handle, the kettle lifts off its base, and a small switch on the side flips up while t
+20:44:50 shot 2: 7/10, A fingertip presses the kettle's switch down and the coiled element under the water lights orange and starts t
+20:44:51 shot 8: 7/10, A bimetallic strip inside a chamber bends upward and its tip presses against a small switch lever, holding it 
+20:44:57 shot 9: 7/10, A bimetallic strip inside a chamber straightens from a bent position and flicks a lever, which releases a swit
+20:44:59 shot 7: 4/10, A kettle of water boils over an orange element while a small bent strip sits in a chamber at the end of a tube
+20:45:01 shot 6: 6/10, A cutaway kettle's orange element dims to dull red as a small switch beside it flips up, while the camera push
+20:45:05 shot 3: 6/10, A glass kettle boils over a glowing element, steam rises to the lid and then a pale ribbon runs down the handl
+20:45:07 shot 10: 5/10, A hand lifts the lid off a boiling kettle and a thin wisp of steam rises straight up past the hand while the w
+20:45:16 shot 4: 5/10, A chamber with a flat two-layer metal strip gets filled with steam from a channel, and the strip stays flat wi
+20:45:27 shot 5: 5/10, A flat metal strip on a frame is hit by steam and bends upward, pushing a small lever aside.
+20:47:13 shot 3: 6 to 6/10, A glass kettle boils over a glowing element while pale steam rises from the water, gathers under the
+20:47:20 shot 6: 6 to 5/10, A cutaway kettle with a glowing orange element and a small switch lever; the lever tilts and the ele
+20:47:21 shot 2: 7 to 6/10, A fingertip presses the kettle's switch down and the coiled element under the water lights orange wh
+20:47:25 shot 9: 7 to 6/10, A bent strip inside a chamber straightens flat and pushes a lever away from a switch, which turns fr
+20:47:28 shot 8: 7 to 7/10, A curved metal strip inside a chamber stays pressed against a small lever at the upper right while t
+20:47:29 shot 10: 5 to 6/10, A hand lifts the lid off a boiling kettle and a thin wisp of steam rises from the open top while the
+20:47:33 shot 5: 5 to 7/10, A flat metal strip on a plate is hit by steam and bends upward into an arc, pushing a small lever as
+20:47:37 shot 1: 5 to 7/10, A hand grips a kettle's handle, the kettle lifts off its base and tilts, the switch rocker flips up 
+20:47:44 shot 7: 4 to 5/10, A kettle of boiling water sits on a heater while a small strip inside a chamber at the right of the 
+20:47:52 shot 4: 5 to 7/10, A flat two-layer metal strip sits in a dark chamber while pale steam rises and fills the chamber aro
+20:48:26 shot 6: 5 to 5/10, A cutaway kettle with a glowing orange element and a small lever beside it; the lever shifts slightl
+20:48:45 shot 7: 5 to 6/10, A kettle boils with a bent strip in a small chamber beside it, and a burst of steam rises from the w
+20:48:53 shot 2: 6 to 7/10, A fingertip presses the kettle's switch down, the coiled element under the water turns orange, and b
+20:49:00 a stranger watched it: 7/10. I would stay; the cutaway kettle and the curling strip keep the cause and effect clear enough to follow to the end.
+20:49:00 filming every frame
+/Volumes/Auxilary/Hermes/shorts-factory/factory/sound.py:51: RuntimeWarning: invalid value encountered in power
+  x = (np.sin(2 * np.pi * 110 * t) + 0.5 * np.sin(2 * np.pi * 220 * t) + 0.25 * np.sin(2 * np.pi * 331 * t)) * np.sin(np.pi * t / t[-1]) ** 0.7
+/Volumes/Auxilary/Hermes/shorts-factory/factory/voice.py:41: RuntimeWarning: invalid value encountered in cast
+  f.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
+20:49:32 DONE in 10 min, $0.45 at list price: /Volumes/Auxilary/Hermes/shorts-factory/episodes/20261215-2100-kettle/out/kettle.mp4
+/Volumes/Auxilary/Hermes/shorts-factory/episodes/20261215-2100-kettle/out/kettle.mp4

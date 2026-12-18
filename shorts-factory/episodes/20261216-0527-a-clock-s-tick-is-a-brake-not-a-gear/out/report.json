@@ -1,0 +1,104 @@
+{
+ "film": "a-clock-s-tick-is-a-brake-not-a-gear.mp4",
+ "verdict": "ready",
+ "why": "",
+ "measured": {
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "seconds": 45.53,
+  "sound_minus_picture": 0.067,
+  "lufs": -14.68,
+  "peak": -1.49,
+  "black_stretches": 0,
+  "faults": []
+ },
+ "viewer": {
+  "objects": [
+   "wall clock",
+   "clock face and hands",
+   "gears and toothed escape wheel",
+   "spring",
+   "lever/pallet fork",
+   "red jewel pin",
+   "swinging balance wheel",
+   "clock case/back"
+  ],
+  "score": 7.0,
+  "would_leave": "I would stay through the mechanism shots, but I would swipe away around shot 4–5 if the jewel, lever, and tooth keep changing shape and position between shots, because the cause-and-effect stops being visible and becomes something I have to read.",
+  "ending": "The last shot returns to the intact wall clock, but it is nearly the same opening image, so the payoff is weak: I am told the clock counts by stopping, yet the final picture does not show a new consequence or a clearly different state.",
+  "redo": [
+   {
+    "shot": 4,
+    "why": "The jewel, lever, and wheel are drawn in a different style and arrangement from shots 3 and 5, so the object identity and spatial relationship are confusing.",
+    "do": "Draw the same escape wheel, lever, and red jewel from shot 3 in one consistent close-up, with the jewel clearly pinned to the swinging wheel and visibly beside the lever."
+   },
+   {
+    "shot": 5,
+    "why": "The mechanism changes scale and layout again, and the lever/tooth contact is not clearly readable as the jewel shoving the lever and freeing the tooth.",
+    "do": "Use the same mechanism view as shot 4 and show the jewel contacting the lever, the lever moving, and the trapped tooth visibly releasing in one continuous action."
+   },
+   {
+    "shot": 10,
+    "why": "The final frame repeats the opening clock image instead of paying off the mechanism explanation with a new visible result.",
+    "do": "End on a new but related image, such as the clock face with the second hand visibly paused between ticks or a split view of the stopped gear and the clock, so the last picture shows the consequence."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "score": 7.0,
+   "seen": "A wall clock hangs still with its red second hand snapping one notch forward and then holding frozen, while the hour and minute hands stay put."
+  },
+  {
+   "shot": 2,
+   "score": 6.0,
+   "seen": "A watch movement's mainspring barrel and brass gear train sit inside a gold case; an amber glow spreads from the barrel through the wheels and ends piled at the escape wheel, which stops against a red pallet."
+  },
+  {
+   "shot": 3,
+   "score": 6.0,
+   "seen": "A brass escape wheel creeps up against a red ruby pallet on a white fork, a small amber glow appears at the contact, and the wheel then holds still pressed against the stone."
+  },
+  {
+   "shot": 4,
+   "score": 7.0,
+   "seen": "A gold balance wheel with a red jewel pin swings down and left until the pin meets the forked tip of a white pallet fork, which barely moves."
+  },
+  {
+   "shot": 5,
+   "score": 6.0,
+   "seen": "A red-tipped jewel on a silver arm swings down and taps a small gold lever, which tilts and releases a gold tooth that snaps forward, while a large gold ring swings away behind it."
+  },
+  {
+   "shot": 6,
+   "score": 7.0,
+   "seen": "A gold escape wheel turns a short step while a red-tipped tooth pushes the grey lever sideways, and the lever ends tilted with the wheel advanced."
+  },
+  {
+   "shot": 7,
+   "score": 6.0,
+   "seen": "A gold fork tip nudges a red jewel pin, and the balance wheel swings away to the right, clear of the fork."
+  },
+  {
+   "shot": 8,
+   "score": 6.0,
+   "seen": "A golden escape wheel with a red-tipped anchor above it sits in a clock mechanism; in take B the anchor's right tip glows and the wheel nudges one tooth, then everything holds still, while take A barely moves at all."
+  },
+  {
+   "shot": 9,
+   "score": 7.0,
+   "seen": "A gold balance wheel swings back and forth with a red jewel pin on its rim, passing close to but never touching a grey lever arm, while the lever stays still."
+  },
+  {
+   "shot": 10,
+   "score": 6.0,
+   "seen": "A close-up of a gold escape wheel held by a ruby pallet pulls back to a wall clock whose red second hand jumps one notch and stops."
+  }
+ ],
+ "minutes": 24.6,
+ "model": "deepseek-v4.1-flash",
+ "model_calls": 150,
+ "usd_at_list_price": 0.433
+}

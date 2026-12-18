@@ -1,0 +1,493 @@
+[
+ {
+  "world": "paper",
+  "look_of_the_invisible": "Heat is one look for the whole film: a soft red-orange glowing ribbon or blob with a pale yellow core. It stretches, curls, is dragged, and piles up into a thick plume. Cold is shown only as pale icy-blue wisps of air and white-blue frost crystals on metal, thin and crystalline, not as a second glowing substance.",
+  "place": "A sunny cream kitchen: warm honey-coloured wooden floor, pale cream wall with one line of simple square tiles, and the fridge standing against the wall. Behind it are a wooden stool with a bowl of two oranges, a striped tea towel on a brass hook, and a small potted basil on the sill. The same wall, floor and quiet things stay behind every shot.",
+  "needs": "Electricity makes the compressor run; the compressor squeezes the vapor, which makes it hotter; the hot vapor needs the compressor to reach the back coils; the back coils give heat to the kitchen air, so the plume needs hot gas in the coils; the liquid in the back coils needs the coils to cool it; the cold evaporator needs the expansion valve to drop the pressure; the evaporator boiling needs low pressure and takes heat from the food; the back gives off more heat than the food lost because the compressor adds work.",
+  "props": [
+   {
+    "name": "fridge-open",
+    "what": "The shelf fridge-open: a classic kitchen fridge sliced from front to back and seen from the side, door opening on the left, freezer above, food on the shelves, cold plate on the inside back wall, compressor in the bottom back corner, and the warm condenser coil running up the outside of the back on the right. Inside the cutaway: a clear evaporator pipe along the cold plate, a compressor chamber with piston, a narrow expansion valve, and a dark liquid line returning to the evaporator. Add the movable/glowing parts: bubbling evaporator pipe, compressor chamber, back condenser coils, expansion valve, heat ribbon, cold wisps and frost.",
+    "known_by": "Round-bellied white fridge, open door on the left, shelves of food, freezer compartment above, compressor hump at the bottom back and coils on the outside of the back.",
+    "parts": "Evaporator pipe with bubbles, compressor chamber and piston, back condenser coil glow, expansion valve with frost, red-orange heat ribbon/plume, pale blue cold wisps.",
+    "inside": false
+   },
+   {
+    "name": "hand-point",
+    "what": "The shelf hand-point: a hand with its index finger stretched out, pointing straight down, sleeve cuff at the top. Keep the sleeve end out of frame. It can rotate to touch the back coils from the right or reach into the open fridge.",
+    "known_by": "One pointing index finger, simple hand, cuff at the top, no face.",
+    "parts": "Whole hand can rotate and move; no internal handle.",
+    "inside": false
+   }
+  ],
+  "handles": [
+   {
+    "name": "pull",
+    "prop": "fridge-open",
+    "zero": "The red-orange heat blob is wrapped around the food inside the food compartment; the food glows warm.",
+    "one": "The red-orange heat blob has been dragged through the back wall and hangs in the kitchen air to the right of the fridge; the food inside is pale and no longer glowing."
+   },
+   {
+    "name": "phase",
+    "prop": "fridge-open",
+    "zero": "The refrigerant in the pipe is a still clear liquid bead with no bubbles.",
+    "one": "The refrigerant in the pipe is bubbling pale gas with visible bubbles and a light rippling motion."
+   },
+   {
+    "name": "squeeze",
+    "prop": "fridge-open",
+    "zero": "The compressor chamber is wide, the piston is pulled back, and the gas in it is blue.",
+    "one": "The compressor chamber is small, the piston is pushed in, and the gas in it glows red-hot."
+   },
+   {
+    "name": "shimmer",
+    "prop": "fridge-open",
+    "zero": "No heat shimmer rises above the back coils.",
+    "one": "Thin rippling heat shimmer rises upward from the back coils into the kitchen air."
+   },
+   {
+    "name": "glow",
+    "prop": "fridge-open",
+    "zero": "The back coils are dull warm amber and give off no thick plume.",
+    "one": "The back coils glow bright red-orange and a thick red-orange plume pours upward into the kitchen air."
+   },
+   {
+    "name": "valve",
+    "prop": "fridge-open",
+    "zero": "The expansion valve is narrow, holding a warm liquid bead, with no frost on the pipe behind it.",
+    "one": "The expansion valve has opened and the liquid has burst through; white-blue frost crystals race along the pipe behind it."
+   },
+   {
+    "name": "cold",
+    "prop": "fridge-open",
+    "zero": "No cold wisps move in the food compartment.",
+    "one": "Pale icy-blue cold wisps curl around the milk and the cold plate, with a little frost sparkling on the cold plate."
+   }
+  ],
+  "shots": [
+   {
+    "view": "fridge-open cutaway side view, seen from the side; the red-orange heat blob moves left to right through the back wall into the kitchen.",
+    "framing": "Starts close on the heat blob wrapped around the milk and food in the food compartment, the blob filling at least half the picture width and already sliding; the camera pulls back within two seconds to show the whole fridge-open cutaway with the kitchen air on the right.",
+    "start": "Close-up: a red-orange heat blob with a pale yellow core is wrapped around the milk carton and food in the food compartment, already moving right. The fridge-open cutaway is emerging as the camera pulls back.",
+    "action": "The red-orange blob is dragged out of the food compartment, through the back wall of the fridge, and out into the kitchen air; the food left behind loses its warm glow and turns pale.",
+    "end": "The heat blob hangs in the kitchen air to the right of the fridge; the milk and food inside are pale and still. The whole fridge-open cutaway is visible.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "pull": [
+      0.0,
+      1.0
+     ],
+     "phase": [
+      0.0,
+      0.0
+     ],
+     "squeeze": [
+      0.0,
+      0.0
+     ],
+     "shimmer": [
+      0.0,
+      0.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "fridge-open cutaway side view, close on the outside back on the right; heat shimmer rises upward; the hand comes in from the right and presses the coils.",
+    "framing": "Back condenser coils and the touching fingertip in the middle; the coils fill about half the picture width, with part of the fridge body at left.",
+    "start": "The back coils are warm amber; the hand-point finger approaches from the right. No shimmer rises yet.",
+    "action": "The fingertip presses the warm coils; thin rippling heat shimmer rises upward from the coils into the kitchen air.",
+    "end": "The fingertip rests on the warm coils and a thin heat shimmer is visibly rising above them.",
+    "props": [
+     "fridge-open",
+     "hand-point"
+    ],
+    "states": {
+     "shimmer": [
+      0.0,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      0.0,
+      0.0
+     ],
+     "squeeze": [
+      0.0,
+      0.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "fridge-open cutaway side view, close inside the food compartment; clear liquid in the evaporator pipe boils to bubbles beside the milk; a warm thread is pulled from the milk into the pipe.",
+    "framing": "Evaporator pipe and milk carton in the middle; the pipe section fills about half the picture width.",
+    "start": "Clear liquid sits still in the evaporator pipe beside the milk; the milk has a faint warm glow.",
+    "action": "Bubbles form in the pipe and the clear liquid turns to bubbling pale gas; a thin red-orange thread of heat lifts off the milk and slides into the pipe.",
+    "end": "The evaporator pipe is full of bubbles and pale gas; the milk is paler and the thin heat thread has entered the pipe.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "phase": [
+      0.0,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "squeeze": [
+      0.0,
+      0.0
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "fridge-open cutaway side view, close on the compressor in the bottom back corner; the piston squeezes the chamber from left to right.",
+    "framing": "Compressor chamber fills the middle of the picture, about three quarters of the width, with pipes entering left and right.",
+    "start": "The compressor chamber is wide, the piston is pulled back, and the gas inside is blue.",
+    "action": "The piston pushes in and the chamber shrinks; the gas glows from blue through violet to red-orange.",
+    "end": "The chamber is smaller and the gas inside glows red-orange.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "squeeze": [
+      0.0,
+      0.6
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      1.0,
+      1.0
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      0.0,
+      0.0
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "fridge-open cutaway side view, close on the back condenser coils on the outside of the back; hot gas runs through the coils and heat rises upward into the kitchen.",
+    "framing": "The condenser coil section fills about two thirds of the picture width; the kitchen air is at the upper right.",
+    "start": "The back coils are warm amber with no thick plume yet.",
+    "action": "Red-orange gas pulses through the coil; the coils glow red-orange and a red-orange plume begins to pour upward into the kitchen air.",
+    "end": "The coils are orange-red and a medium red-orange plume is rising from them.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "glow": [
+      0.0,
+      0.6
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      1.0,
+      1.0
+     ],
+     "squeeze": [
+      0.6,
+      0.6
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "fridge-open cutaway side view, close inside the back coil pipe; the glowing gas cools and thickens into dark liquid that drips down the pipe.",
+    "framing": "A section of the back coil pipe fills about three quarters of the picture width, with droplets in the middle.",
+    "start": "Red glowing gas fills the coil pipe.",
+    "action": "The red gas cools and dark liquid beads form on the inside of the pipe; the beads join and drip downward.",
+    "end": "Dark liquid droplets slide down the coil pipe; the pipe behind them is no longer glowing red.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "phase": [
+      1.0,
+      0.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "squeeze": [
+      0.6,
+      0.6
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      0.6,
+      0.6
+     ],
+     "valve": [
+      0.0,
+      0.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "fridge-open cutaway side view, close on the narrow expansion valve; liquid reaches the valve from the left and bursts through to the right; frost races along the pipe behind it.",
+    "framing": "The expansion valve and pipe section fill about half the picture width; the valve sits in the middle.",
+    "start": "A warm liquid bead sits against the narrow expansion valve; no frost on the pipe.",
+    "action": "The valve opens a little and the liquid bursts through; white-blue frost crystals race along the pipe behind the burst.",
+    "end": "The valve is open, the liquid has passed through, and white-blue frost coats the pipe behind it.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "valve": [
+      0.0,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      0.0,
+      0.0
+     ],
+     "squeeze": [
+      0.6,
+      0.6
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      0.6,
+      0.6
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "zoom"
+   },
+   {
+    "view": "fridge-open cutaway side view; the camera pans from the milk and evaporator pipe inside to the back coils on the right; a thin heat thread lifts from the milk into the pipe, and at the back a thick plume pours off the coils.",
+    "framing": "Starts on the milk and evaporator pipe, milk filling about half the width; pans right to the back coils and thick plume, which fills about half the width.",
+    "start": "The evaporator pipe holds clear liquid; a thin red-orange thread lifts from the milk. At the back, the coils already glow orange-red with a medium plume.",
+    "action": "The thin heat thread slides from the milk into the evaporator pipe; the pipe begins to bubble. The camera pans to the back, where the thick red-orange plume rolls upward from the coils.",
+    "end": "The evaporator pipe is bubbling and the back coils pour a thick red-orange plume into the kitchen air.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "phase": [
+      0.0,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "squeeze": [
+      0.6,
+      0.6
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      0.6,
+      0.6
+     ],
+     "valve": [
+      1.0,
+      1.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "fridge-open cutaway side view; close on the compressor chamber, then the red pulse travels up the pipe to the back coils and the plume grows thicker.",
+    "framing": "Starts with the compressor chamber filling about half the width; pans up the pipe to the back coils, which fill about half the width.",
+    "start": "The compressor chamber is partly squeezed with red-orange gas; the back coils glow orange-red with a medium plume.",
+    "action": "The piston pushes farther in and the chamber shrinks more; the gas glows brighter red and a bright red pulse travels up the pipe to the back coils, where the red-orange plume grows thicker and taller.",
+    "end": "The compressor chamber is small and bright red; the back coils are red-orange and the thick plume is visibly larger.",
+    "props": [
+     "fridge-open"
+    ],
+    "states": {
+     "squeeze": [
+      0.6,
+      1.0
+     ],
+     "glow": [
+      0.6,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      1.0,
+      1.0
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "valve": [
+      1.0,
+      1.0
+     ],
+     "cold": [
+      0.0,
+      0.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   },
+   {
+    "view": "fridge-open cutaway side view, whole fridge in the same kitchen, seen from the side; the open door is on the left and the back coils are on the right, so the hand reaches the milk from the left through the open door and the warm back coils from the right outside.",
+    "framing": "Whole fridge-open cutaway fills the picture width; the hand enters first from the left into the open food compartment, withdraws out of frame to the left, then enters from the right toward the back coils.",
+    "start": "The milk sits pale in the food compartment; no cold wisps yet. The back coils already give a thick red-orange plume. The hand-point is just outside the open door on the left, sleeve end out of frame, and the back coils on the right are clear of any hand.",
+    "action": "The hand-point enters from the left through the open door, rotates to press the cold milk, then withdraws out of frame to the left. Pale icy-blue cold wisps curl around the milk and cold plate. The hand-point then enters from the right, rotates to press the warm back coils, and stays there.",
+    "end": "The fingertip rests on the warm back coils from the right; cold wisps curl around the milk inside while the thick red-orange plume rolls off the back into the kitchen air.",
+    "props": [
+     "fridge-open",
+     "hand-point"
+    ],
+    "states": {
+     "cold": [
+      0.0,
+      1.0
+     ],
+     "pull": [
+      1.0,
+      1.0
+     ],
+     "phase": [
+      1.0,
+      1.0
+     ],
+     "squeeze": [
+      1.0,
+      1.0
+     ],
+     "shimmer": [
+      1.0,
+      1.0
+     ],
+     "glow": [
+      1.0,
+      1.0
+     ],
+     "valve": [
+      1.0,
+      1.0
+     ]
+    },
+    "label": "",
+    "enter": "cut"
+   }
+  ]
+ },
+ 1
+]

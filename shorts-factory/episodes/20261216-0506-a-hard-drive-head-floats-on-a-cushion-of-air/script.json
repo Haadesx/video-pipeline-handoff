@@ -1,0 +1,87 @@
+{
+ "title": "Why your hard drive's head never touches the disk",
+ "shots": [
+  {
+   "say": "You think your hard drive's head touches the disk. It floats.",
+   "tone": "hook",
+   "show": "Open drive, extreme close-up: the read head hovers a hair above the spinning platter, a thin sliver of space visible between them.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "Pop the cover off and the disk is already spinning.",
+   "tone": "normal",
+   "show": "The lid lifts away; underneath, the bare disk is already blurred with spin.",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "say": "A small arm swings the head across the disk, with a clear gap under the head.",
+   "tone": "normal",
+   "show": "A small arm pivots and sweeps the head over the spinning disk while the gap beneath the head stays visibly open.",
+   "facts": [
+    "F7",
+    "F3"
+   ]
+  },
+  {
+   "say": "The spinning disk drags air around with it.",
+   "tone": "normal",
+   "show": "The disk surface pulls visible air streaks around in the direction it turns.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "It gets dragged right under the head.",
+   "tone": "normal",
+   "show": "The dragged air streaks curl down and slip in underneath the hovering head.",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "say": "Air piles up under the head and pushes it up.",
+   "tone": "reveal",
+   "show": "The trapped air bunches into a bright wedge beneath the head and lifts it, the gap opening as the head rises.",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "say": "That air cushion has a name: an air bearing.",
+   "tone": "reveal",
+   "show": "Cutaway: the head rides on a squashed layer of air, the layer visibly holding the metal clear of the platter.",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "say": "That tiny gap under the head is called the flying height.",
+   "tone": "normal",
+   "show": "Extreme close-up of the sliver between head and platter, the flat head skimmed just above the flat surface.",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "say": "In modern drives, that gap is less than five nanometers.",
+   "tone": "reveal",
+   "show": "The gap narrows and narrows until the head looks almost glued to the platter, the air layer barely a thread.",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "say": "The disk isn't carrying the head. The air it drags is.",
+   "tone": "normal",
+   "show": "In cutaway, the head rides on a bright wedge of moving air above the spinning disk, held clear of the surface.",
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  }
+ ]
+}
